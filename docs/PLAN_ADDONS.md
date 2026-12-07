@@ -142,7 +142,21 @@ The four-way review recommended narrowing the product. The owner has chosen brea
 - **Translations:** every new string breaks the 40-language check. English is written first; other languages are batch-translated at the end of each phase, machine-written and unreviewed as before.
 - **Store pack is now stale** (338 screenshots, 50 listings). It is regenerated once after Phase 3, not per phase. Keywords stay within 100 bytes per locale.
 
-## 9. Open decisions for the owner
-1. **What is paid?** Default in this plan: Numeracy Assist, Fractions & Ratios and Homeschool lock are free; Calc 101–103, Discrete and PDF export are Pro. One-time unlock vs subscription is still undecided (the review recommended one-time).
-2. **ElevenLabs:** go-ahead to spend credits on the fixed clips, and which voice.
-3. **Device build:** go-ahead for an EAS build, needed for speech, haptics and Siri.
+## 9. Decisions (owner delegated these on 2026-12-07)
+
+1. **What is paid.** Everything in the Everyday group stays free: Calculator, Cooking, Build, Money, School, Fractions & Ratios, plus Numeracy Assist, all languages and the Homeschool lock. **Pro is a one-time unlock** (target $9.99, no subscription) for the Study & Classics group (Calc 1, Calc 2, Calc 3, Discrete, Lab), PDF export and extra colour themes. Each Study module shows its first worked example free so people can see what they are buying. Reasons: the base tools are what bring installs and good reviews; subscription resentment is the top complaint in this category; the review found one-time pricing is what comparable apps charge. This replaces the $3.99/month and $24.99/year products: the purchases adapter, paywall and store text change in Phase 2.
+2. **ElevenLabs is used for sounds only, for now.** Seven UI and notification clips are in `assets/sounds/` (key, equals, error, toggle, correct, try again, reminder). Sounds are off by default, follow the silent switch and get a Settings toggle. Spoken readback uses the on-device voice. No ElevenLabs voice clips yet.
+3. **Device build: yes, one simulator build at the end of Phase 1.** A simulator build needs no Apple signing and lets the app be checked on a real iOS runtime (fonts, speech, layout, purchase mock). It creates the project on the owner's Expo account and uses one build from the plan's quota. A signed device build and Siri wait for the real bundle id and Apple account.
+
+## 10. Onboarding, language and "what is this?" (added to Phase 1)
+
+The owner's rule: nobody should be confused about what a mode does, and everyone should be able to use it.
+
+- **Onboarding is three screens, each skippable:**
+  1. Language: the device language is preselected and shown in its own name with a "change" button; the full list is searchable. One tap continues.
+  2. "What do you need help with?" with plain chips: cooking, building and DIY, money, school fractions, college maths, "numbers are hard for me". The choice reorders the home screen; the last chip turns on Numeracy Assist. Several can be chosen.
+  3. A live example from the first chosen tool, already filled in, with one hint. No tutorial text.
+- **Every module says what it does in one plain line** on its tile, in the switcher and at the top of its screen, and has three tappable examples behind "?".
+- **Names people already know.** Study modules are titled the way courses are: "Calc 1 · limits & derivatives", "Calc 2 · integrals & series", "Calc 3 · multivariable", "Discrete · logic, proofs, mod". The registry carries search keywords for each module (for example Calc 1: calculus 1, calc I, AP calculus AB, differentiation, slope, tangent, limit; Discrete: logic, truth table, modus ponens, proof, mod, gcd, sets). The switcher and home have a search box that matches these, so typing "derivative" or "modus ponens" finds the right place.
+- **Accessibility baseline for every new screen:** VoiceOver labels and hints, 44 pt targets, Dynamic Type without clipping, colour never the only cue, Reduce Motion respected, right-to-left layouts, and Numeracy Assist available from the top bar.
+- **Store keywords** follow the same vocabulary (course names and plain words), within Apple's 100-byte limit per language. They are rewritten with the store pack after Phase 3.
