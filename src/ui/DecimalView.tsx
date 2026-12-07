@@ -39,7 +39,9 @@ export function DecimalView({ decimal, label, variant = 'small', style }: Props)
       // a bare "= 0.25" is maths and reads left to right everywhere; with a word in front the line follows the page
       style={[{ flexDirection: 'row', alignItems: 'flex-end', direction: label ? undefined : 'ltr' }, style]}
     >
-      <Text variant={variant} tone="soft" style={{ marginEnd: size * 0.6 }}>{label ? `${label} ${sign}` : sign}</Text>
+      <Text variant={variant} tone="soft">{label ? `${label} ${sign}` : sign}</Text>
+      {/* a spacer, not a start/end margin: those follow the app's direction, not this row's */}
+      <View style={{ width: size * 0.6 }} />
       {/* digits always read left to right, also inside a right-to-left page */}
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', direction: 'ltr' }}>
         <Text variant={variant} tone="soft" style={num}>{decimal.lead}</Text>
