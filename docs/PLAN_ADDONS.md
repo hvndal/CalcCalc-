@@ -88,7 +88,7 @@ export const MODULES: readonly ModuleDef[];
    - exact-lock output: reduced fraction, mixed number, simplified `a:b` (and `a:b:c`);
    - swipe or tap a row to peek at the decimal without losing the exact form;
    - ratio scaler strip: lock a ratio such as `3:5`, edit either side or the total, the rest recalculates exactly as you type.
-3. **Numeracy Assist** (`src/modules/assist/`), an opt-in toggle in Settings with a quick toggle in the top bar while it is on. It changes rendering and feedback only, never the engine:
+3. **Numeracy Assist** (`src/modules/assist/`), an opt-in toggle in Settings with a quick toggle in the top bar while it is on. It changes rendering and feedback only, never the engine. The full design, including the task index and the "why is this here" layer, is in section 11:
    - place-value grouping and optional colour bands for ones/tens/hundreds/thousands (colour is never the only cue: bands also alternate weight);
    - a small bar next to every exact fraction showing how big it is;
    - plain-language sub-labels under operator keys (`+` plus, `×` times, `÷` divide, `a:b` ratio);
@@ -160,3 +160,82 @@ The owner's rule: nobody should be confused about what a mode does, and everyone
 - **Names people already know.** Study modules are titled the way courses are: "Calc 1 · limits & derivatives", "Calc 2 · integrals & series", "Calc 3 · multivariable", "Discrete · logic, proofs, mod". The registry carries search keywords for each module (for example Calc 1: calculus 1, calc I, AP calculus AB, differentiation, slope, tangent, limit; Discrete: logic, truth table, modus ponens, proof, mod, gcd, sets). The switcher and home have a search box that matches these, so typing "derivative" or "modus ponens" finds the right place.
 - **Accessibility baseline for every new screen:** VoiceOver labels and hints, 44 pt targets, Dynamic Type without clipping, colour never the only cue, Reduce Motion respected, right-to-left layouts, and Numeracy Assist available from the top bar.
 - **Store keywords** follow the same vocabulary (course names and plain words), within Apple's 100-byte limit per language. They are rewritten with the store pack after Phase 3.
+
+## 11. Numeracy Assist in full: dyscalculia-friendly from basic to advanced (added 2026-12-07)
+
+The owner has dyscalculia and asked for support that actually helps, from basic to advanced, that takes the fear out, that says why each thing is there, and that does not disturb the normal tools. This section replaces the short list in Phase 1 item 3.
+
+### 11.1 What it is and is not
+- **A layer over the same tools, not a course.** No lessons, levels, quizzes, streaks or scores. The calculator, the recipes and (later) the logic checker are the same; Assist changes how they are shown and explained.
+- **Not a diagnosis and not a treatment.** Wording everywhere is "Numeracy Assist" and "dyscalculia-friendly". Never "treats", "improves" or "therapy" (see 11.8).
+- **Free, everywhere.** Assist works inside paid modules as well. Only the modules themselves are paid.
+
+### 11.2 Three views of everything: picture, words, symbol
+The same idea at every level. The user chooses which view is in front; the other two are one tap away.
+
+| Level | Picture | Words | Symbol |
+|---|---|---|---|
+| Numbers | position on a number line; place-value bands | spoken and written out ("one thousand two hundred") | `1,200` |
+| Operations | times as rows of dots or an area; divide as sharing (small numbers only) | key sub-labels: plus, times, divide | `+ × ÷` |
+| Order of operations | the line folds up one step at a time | "times before plus, because..." | `2 + 3 × 4` |
+| Fractions, ratios | bar showing how big; two bars side by side to compare | "three quarters", "three to five" | `3/4`, `3:5` |
+| Percent, money | bar of one hundred squares | "ten percent is one tenth" | `10%` |
+| Logic (Phase 2) | truth-table row lit up | "if it rains then the street is wet" using the user's own sentences for p and q | `p → q` |
+| Calculus (Phase 2) | curve with the tangent drawn | rule named per step: "power rule: bring the power down" | `d/dx x³ = 3x²` |
+
+### 11.3 "Why is this here?"
+- **Long-press any key or symbol** for a small card with three lines: what it is called, what it does in plain words, when you would use it. One worked example underneath that fills the screen when tapped.
+- **Every step in "show precedence" has a "why this first" line**, looked up by the step's rule id (`brackets`, `power`, `times-divide`, `plus-minus`, `left-to-right`). The engine returns ids only; the words live in the i18n files.
+- **Every module has "why does this exist"** as the first line of its "?" sheet (for example Discrete: "to check whether an argument really follows").
+
+### 11.4 Calm rules (taking the fear out)
+- No timers and no countdowns anywhere. No scores, streaks or percent-correct.
+- No red, no buzzer. An unfinished line is described, not marked wrong: "a bracket is still open here", with the place underlined.
+- With Assist on, `error.mp3` and `tryagain.mp3` are never played. Phase 3 oral drills use neutral wording ("here is the working") rather than correct / try again.
+- Nothing disappears: the tape keeps every line, undo is always there, and "where was I" pins the last line.
+- The user sets the pace: steps advance on tap, never on their own.
+
+### 11.5 Help for the things that go wrong in practice
+- **Ballpark line.** Next to the exact answer, a rounded "about 400" and a dot on a number line, so an answer that is ten times too big is visible at a glance.
+- **Copy check.** If a typed number has the same digits as a number already on the tape but in a different order (1,243 against 1,234), a quiet note asks "same as the line above?". Never blocks.
+- **Say it back.** Any line can be read aloud by the on-device voice, digit groups first ("one thousand, two hundred, thirty-four").
+- **One thing at a time.** Optional focus mode dims everything but the current line and the keypad.
+
+### 11.6 Finding things by what you want to do
+Two routes to the same screens:
+- **By task:** "double a recipe", "split a bill", "simplify a fraction", "what is 15% off", "check an argument (modus ponens)", "is this always true (tautology)", "find a derivative", "remainder (mod)". Choosing one opens the right module with an example already filled in.
+- **By course or tool:** the existing module names (Calc 1, Discrete, Cooking...).
+
+Implementation: `src/modules/tasks.ts`, a second index beside the registry: `{ id, titleKey, keywords, module, example }`. The search box on home and in the switcher matches tasks first, then modules. A task whose module is not built yet is hidden, so Phase 1 search for "modus ponens" finds nothing; it appears with Discrete in Phase 2. Discrete is Pro; its first worked example (a modus ponens check) is free.
+
+### 11.7 Not disturbing the baseline
+- Assist is off by default and every Assist setting defaults to off.
+- `src/engine` may not import from `src/modules/assist` (lint rule, same as the existing no-React rule).
+- A test runs a table of inputs with Assist settings off and on and asserts identical engine results and identical plain output.
+- Assist only adds: it never removes a key, moves a key, or changes what a key does.
+- With Assist off, the screens match the pre-Assist screenshots in `docs/screens/`.
+
+### 11.8 What the evidence supports, and what it does not
+The design choices are accommodations informed by research, not a proven intervention.
+- Number-line training and concrete-then-picture-then-symbol teaching have support in children with dyscalculia or maths difficulty [1][2][3][4]. That is where the three views and the number line come from.
+- The clinical guideline review found the best results from specialist-led, individual work on the specific problem area, and says suitable programmes for older adolescents and adults are lacking [5]. An app cannot claim that effect.
+- Self-directed computer training helped children with high maths anxiety less [3]. Interventions that give cognitive support or help with emotion reduce anxiety and improve performance on average [6], and removing time pressure is a common recommendation [7]. That is why the calm rules come before any practice feature.
+
+References
+1. Kucian et al. 2011, Mental number line training in children with developmental dyscalculia, NeuroImage. https://consensus.app/papers/details/w:a5c8bd07-145f-41f7-bdd8-40085e6eec99/
+2. Ebner et al. 2024, A meta-analytic review of the concrete-representational-abstract math approach, Learning Disabilities Research and Practice. https://consensus.app/papers/details/w:40e756b8-32c1-4885-8720-55984dc503a7/
+3. Kohn et al. 2020, Efficacy of a computer-based learning program in children with developmental dyscalculia, Frontiers in Psychology. https://consensus.app/papers/details/w:bdbb2d16-c40e-4e84-9c48-5d16dc889511/
+4. Mehari et al. 2025, Effectiveness of interventions for school children with developmental dyscalculia, Romanian Journal of Applied Psychology. https://consensus.app/papers/details/w:98fcd99f-bf0c-403d-a725-a4b298bb7301/
+5. Haberstroh and Schulte-Körne 2019, The diagnosis and treatment of dyscalculia, Deutsches Ärzteblatt International. https://consensus.app/papers/details/w:a56a43ae-ab01-4c51-9b83-2fb751e8c9ed/
+6. Sammallahti et al. 2023, A meta-analysis of math anxiety interventions, Journal of Numerical Cognition. https://consensus.app/papers/details/w:23136bec-5bb6-4436-ab6f-0c1767dbe5d3/
+7. D'Souza 2025, Theory-based interventions to reduce math anxiety and enhance achievement, NIJMS. https://consensus.app/papers/details/w:2db613f2-1312-4350-98ea-68326b3d9ba6/
+
+### 11.9 Where each piece lands
+- **Phase 1:** the toggle and top-bar switch; place-value bands; fraction bar; key sub-labels; say it back; legible numerals and tints; show precedence with "why this first"; long-press "why is this here" on the operator keys; ballpark line and number line; calm errors; copy check; task index and search for the modules that exist.
+- **Phase 2:** the words view for logic ("name your letters") and calculus (rule named per step); task entries for Discrete and Calc 1 to 3.
+- **Phase 3:** calm oral drills; the "why" lines included in the PDF step log.
+
+### 11.10 Open
+- Which moments are hardest for the owner (copying numbers, long numbers, remembering the steps, the symbols, time pressure, estimating)? The order of work inside Phase 1 follows that answer; until then it follows 11.9 as listed.
+- Whether store text may say the app is made by someone with dyscalculia. It is true and it is a real differentiator, but it is the owner's personal information and their call.
+- ElevenLabs: the owner has a Pro plan, which makes bundling the clips plausible. The licence terms have not been read; that check is still open.
