@@ -57,7 +57,8 @@
     "doctor": "expo-doctor",
     "contrast": "node --experimental-strip-types scripts/contrast.mjs",
     "export:web": "expo export -p web",
-    "brand": "node --experimental-strip-types scripts/brand/build-brand.mjs && node scripts/brand/render-icons.mjs"
+    "brand": "node --experimental-strip-types scripts/brand/build-brand.mjs && node scripts/brand/render-icons.mjs",
+    "check-release": "node scripts/check-release.mjs"
   },
   "private": true
 }
