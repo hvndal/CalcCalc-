@@ -33,7 +33,10 @@ export default function Home() {
         <Text variant="script" tone="accent" style={{ marginBottom: 16 }}>{t('home.hint')} →</Text>
         {groups.map((g) => (
           <View key={g.group} style={{ marginBottom: 8 }}>
-            <Text variant="small" tone="soft" accessibilityRole="header" style={{ marginBottom: 2 }}>{t(g.titleKey)}</Text>
+            {/* the row keeps the heading at the start edge even when its text falls back to English in a right-to-left page */}
+            <View style={{ flexDirection: 'row', marginBottom: 2 }}>
+              <Text variant="small" tone="soft" accessibilityRole="header">{t(g.titleKey)}</Text>
+            </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 }}>
               {g.modules.map(({ m, i }) => (
                 <Pressable

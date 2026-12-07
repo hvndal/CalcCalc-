@@ -36,7 +36,8 @@ export function DecimalView({ decimal, label, variant = 'small', style }: Props)
       accessible
       accessibilityRole="text"
       accessibilityLabel={`${label ? `${label} ` : ''}${decimalSpoken(decimal, (k, v) => t(k, v ?? {}))}`}
-      style={[{ flexDirection: 'row', alignItems: 'flex-end' }, style]}
+      // a bare "= 0.25" is maths and reads left to right everywhere; with a word in front the line follows the page
+      style={[{ flexDirection: 'row', alignItems: 'flex-end', direction: label ? undefined : 'ltr' }, style]}
     >
       <Text variant={variant} tone="soft" style={{ marginEnd: size * 0.6 }}>{label ? `${label} ${sign}` : sign}</Text>
       {/* digits always read left to right, also inside a right-to-left page */}

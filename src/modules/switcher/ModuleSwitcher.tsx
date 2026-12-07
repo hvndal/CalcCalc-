@@ -106,7 +106,9 @@ export function ModuleSwitcher({ moduleId }: { moduleId: ModuleId }) {
       <Sheet visible={open} onClose={() => setOpen(false)} title={t('modules.switch')}>
         {availableByGroup().map((g) => (
           <View key={g.group} style={{ marginTop: 8 }}>
-            <Text variant="small" tone="soft" accessibilityRole="header">{t(g.titleKey)}</Text>
+            <View style={{ flexDirection: 'row' }}>
+              <Text variant="small" tone="soft" accessibilityRole="header">{t(g.titleKey)}</Text>
+            </View>
             {g.modules.map((m) => (
               <ModuleRow key={m.id} m={m} active={m.id === moduleId} onPress={() => choose(m)} />
             ))}
