@@ -25,7 +25,7 @@ Apple's app preview spec (fetched 2026-12-07): up to 3 per device size and langu
 ## Rules for every shot
 
 1. **Real app screens** (Guideline 2.3.3: screenshots show the app in use, not title art). A caption bar on top is fine; the screen below it is the real UI from the build.
-2. Whatever the shot shows must be in the submitted build (see the ship-gate table in `docs/STORE_UPLOAD.md` section 9).
+2. Whatever the shot shows must be in the submitted build (see the ship-gate table in `docs/STORE_UPLOAD.md` section 6).
 3. Pro content is labelled: the Lab shot carries the caption key `shot.lab.pro` ("needs calcCalc Pro") so it is not mistaken for free (Guideline 2.3.2).
 4. No prices, no "free", no competitor names, no device frames of other platforms.
 5. Status bar: 9:41, full battery, no carrier text.
@@ -80,4 +80,4 @@ Number syntax check for every locale: the decimal in slot 1 must follow the loca
 2. Add stable test states (fixtures) so shots are reproducible.
 3. Render en-US at 440x956 and 402x874, DPR 3. Strip alpha. Review each file by eye.
 4. Render the locales that ship in-app translation; run the locale-specific checks above.
-5. Name by slot id and hand over for upload (`docs/STORE_UPLOAD.md` section 4).
+5. Name by slot id and hand over for upload (`docs/STORE_UPLOAD.md` section 3.4).

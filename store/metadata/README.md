@@ -27,7 +27,7 @@ Not every locale should be shipped. A localized listing makes the product page d
 
 ## What the descriptions claim (and the gate)
 
-Every description claims only what the engine in `src/engine` can do (exact fractions, repeating-decimal marking, region cup sizes, inch fractions and rounding to 1/16, tip/split/discount/percent change, step-by-step fraction work, polynomial derivative/integral, prime factors, digits of pi and square roots, exact matrices). The matching screens must exist in the build you submit. See the "claim -> must ship" table in `docs/STORE_UPLOAD.md` section 9.
+Every description claims only what the engine in `src/engine` can do (exact fractions, repeating-decimal marking, region cup sizes, inch fractions and rounding to 1/16, tip/split/discount/percent change, step-by-step fraction work, polynomial derivative/integral, prime factors, digits of pi and square roots, exact matrices). The matching screens must exist in the build you submit. See the "claim -> must ship" table in `docs/STORE_UPLOAD.md` section 6.
 
 Deliberately **not** claimed: saved recipes, history/tape, share-as-image, alternate app icons, any number of colorways, a free trial, any price, any in-app language count, "no data collected".
 
@@ -38,7 +38,7 @@ Run `node scripts/check-store-metadata.mjs` (plain Node 18+; no npm packages, no
 - Every one of the 50 locale folders exists and contains all six files, none empty.
 - Name 2-30 and subtitle <= 30 **graphemes** (`Intl.Segmenter`), promotional text <= 170, description <= 4000, what's new <= 4000.
 - Keywords: <= 100 **UTF-8 bytes** (`Buffer.byteLength`), comma separated with **no spaces after commas**, no empty entries, no duplicates, every keyword longer than 2 graphemes, no word from the same locale's name or subtitle repeated (word-segmented per locale; for Japanese, Chinese, Thai also a substring check), no category word ("utilities", "education"), no trademark names (apple, iphone, google, ...), no "free"-type words in 30+ languages, no currency symbols or codes anywhere.
-- Every description contains the Apple standard EULA link (Terms of Use requirement for auto-renewable subscriptions; see `docs/STORE_UPLOAD.md` section 6).
+- Every description contains the Apple standard EULA link (Terms of Use requirement for auto-renewable subscriptions; see `docs/STORE_UPLOAD.md` section 1.7).
 - No template leftovers (`undefined`, `{{`, `<PLACEHOLDER>`), no HTML tags, no leading/trailing whitespace.
 - `store/cpp/*.json`: required fields, deep link `calccalc://<route>`, promo text <= 170 in all 12 required locales, organic keywords are a unique subset of the en-US `keywords.txt`, at most 70 pages.
 

@@ -9,12 +9,11 @@ import { formatKitchen } from '../src/ui/kitchenFormat';
 import { Card, Key, Text, useTheme } from '../src/ui';
 import { geometry } from '../src/design/tokens';
 
-const SAMPLE = '1 1/2 cups flour\n2 tbsp sugar\n¾ tsp salt\n1 egg\n1/3 cup butter, softened';
 
 export default function Cooking() {
   const { t } = useTranslation();
   const { t: th, fill } = useTheme();
-  const [text, setText] = useState(SAMPLE);
+  const [text, setText] = useState(() => t('cooking.sample'));
   const [from, setFrom] = useState(4);
   const [to, setTo] = useState(6);
 
@@ -63,7 +62,7 @@ export default function Cooking() {
           }}
         />
         <View style={{ flexDirection: 'row', marginTop: 16 }}>
-          {stepper('from', from, setFrom)}
+          {stepper(t('cooking.from'), from, setFrom)}
           {stepper(t('cooking.servings'), to, setTo)}
         </View>
         <Card fill={fill} style={{ padding: 16, marginTop: 16 }}>

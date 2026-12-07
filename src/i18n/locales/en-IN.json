@@ -105,7 +105,9 @@
     "scale": "scale recipe",
     "servings": "servings",
     "paste": "paste a recipe, one ingredient per line",
-    "grams": "grams"
+    "grams": "grams",
+    "from": "from",
+    "sample": "1 1/2 cups flour\n2 tbsp sugar\n¾ tsp salt\n1 egg\n1/3 cup butter, softened"
   },
   "build": {
     "title": "build",
