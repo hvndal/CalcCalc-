@@ -1,5 +1,57 @@
+import React, { useEffect } from 'react';
+import { View } from 'react-native';
 import { Stack } from 'expo-router';
+import { useFonts } from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { I18nextProvider } from 'react-i18next';
+import { useSettings } from '../src/state/settings';
+import { ThemeProvider, useTheme } from '../src/ui/theme';
+import { i18n, initI18n } from '../src/i18n';
+import { isRtl } from '../src/i18n/fontPolicy';
+
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
+const FONTS = {
+  PixelifySans_500Medium: require('../assets/fonts/PixelifySans_500Medium.ttf'),
+  PixelifySans_700Bold: require('../assets/fonts/PixelifySans_700Bold.ttf'),
+  CourierPrime_400Regular: require('../assets/fonts/CourierPrime_400Regular.ttf'),
+  CourierPrime_700Bold: require('../assets/fonts/CourierPrime_700Bold.ttf'),
+  Caveat_500Medium: require('../assets/fonts/Caveat_500Medium.ttf'),
+};
+
+function Shell() {
+  const { t, themeId } = useTheme();
+  const language = useSettings((s) => s.language);
+  useEffect(() => {
+    initI18n(language);
+  }, [language]);
+  const lang = i18n.language;
+  return (
+    <View style={{ flex: 1, backgroundColor: t.bg }} {...({ dir: isRtl(lang) ? 'rtl' : 'ltr' } as object)}>
+      <StatusBar style={themeId === 'carbon' ? 'light' : 'dark'} />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }} />
+    </View>
+  );
+}
 
 export default function RootLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  const hydrated = useSettings((s) => s.hydrated);
+  const [fontsLoaded] = useFonts(FONTS);
+  const ready = hydrated && fontsLoaded;
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync().catch(() => {});
+  }, [ready]);
+  if (!ready) return null;
+  initI18n(useSettings.getState().language);
+  return (
+    <SafeAreaProvider>
+      <I18nextProvider i18n={i18n}>
+        <ThemeProvider>
+          <Shell />
+        </ThemeProvider>
+      </I18nextProvider>
+    </SafeAreaProvider>
+  );
 }

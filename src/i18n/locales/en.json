@@ -1,0 +1,51 @@
+{
+  "app": { "name": "calcCalc", "tagline": "fractions stay fractions." },
+  "tools": {
+    "calculator": { "name": "calculator", "blurb": "exact answers, shows its work" },
+    "cooking": { "name": "cooking", "blurb": "scale recipes, cups to grams" },
+    "build": { "name": "build", "blurb": "inches and fractions, DIY" },
+    "money": { "name": "money", "blurb": "tip, split, discount" },
+    "school": { "name": "school", "blurb": "fractions with steps" },
+    "lab": { "name": "lab", "blurb": "calculus, primes, matrices, digits" }
+  },
+  "home": { "title": "toolbox", "hint": "pick a tool", "settings": "settings" },
+  "onboarding": {
+    "s1": { "title": "fractions stay fractions", "body": "1/3 + 1/6 is 1/2, not 0.5000000001. Everything is exact." },
+    "s2": { "title": "made for real jobs", "body": "Scale a recipe, add inches on a tape, split a bill, check homework." },
+    "s3": { "title": "works offline, always", "body": "No account. No ads. Nothing leaves your phone." },
+    "next": "next",
+    "start": "let's go",
+    "skip": "skip"
+  },
+  "settings": {
+    "title": "settings",
+    "language": "language",
+    "region": "region",
+    "regionAuto": "follow my language",
+    "theme": "theme",
+    "themeSystem": "system",
+    "themePaper": "paper",
+    "themeCarbon": "night",
+    "colorway": "colors",
+    "pro": "calcCalc Pro",
+    "machineNote": "Translations are machine-written and not yet reviewed."
+  },
+  "calc": { "clear": "AC", "history": "history", "exact": "exact", "approx": "approx.", "error": { "syntax": "can't read that", "divZero": "can't divide by zero", "overflow": "too big" } },
+  "cooking": { "title": "cooking", "scale": "scale recipe", "servings": "servings", "paste": "paste a recipe, one ingredient per line", "grams": "grams" },
+  "build": { "title": "build", "enter": "type like 5 3/8 or 2' 4 1/2\"", "nearest": "nearest {{den}}th" },
+  "money": { "title": "money", "bill": "bill", "tip": "tip", "people": "people", "total": "total", "each": "each" },
+  "school": { "title": "school", "steps": "steps" },
+  "lab": { "title": "lab", "derivative": "derivative", "integral": "integral", "digits": "digits" },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "restore purchases",
+    "terms": "terms of use",
+    "privacy": "privacy policy",
+    "monthly": "monthly",
+    "yearly": "yearly",
+    "perMonth": "per month",
+    "perYear": "per year",
+    "continue": "continue",
+    "notNow": "not now"
+  }
+}

@@ -1,0 +1,40 @@
+import React from 'react';
+import { Pressable, View } from 'react-native';
+import { geometry } from '../design/tokens';
+import { useTheme } from './theme';
+import { Text } from './Text';
+
+interface Props {
+  label: string;
+  selected?: boolean;
+  onPress?: () => void;
+  accessibilityLabel?: string;
+}
+
+export function Pill({ label, selected, onPress, accessibilityLabel }: Props) {
+  const { t, accent, fill } = useTheme();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole={onPress ? 'button' : 'text'}
+      accessibilityState={{ selected: !!selected }}
+      accessibilityLabel={accessibilityLabel ?? label}
+      style={{ minHeight: geometry.hit, justifyContent: 'center' }}
+    >
+      <View
+        style={{
+          paddingHorizontal: 14,
+          paddingVertical: 6,
+          borderRadius: geometry.radius.pill,
+          borderWidth: geometry.borderThin,
+          borderColor: t.border,
+          backgroundColor: selected ? accent : fill,
+        }}
+      >
+        <Text variant="small" tone={selected ? 'onAccent' : 'ink'}>
+          {label}
+        </Text>
+      </View>
+    </Pressable>
+  );
+}

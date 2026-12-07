@@ -3,9 +3,9 @@ const mockMem = new Map<string, string>();
 jest.mock('expo-sqlite/kv-store', () => ({
   __esModule: true,
   default: {
-    getItem: async (k: string) => mockMem.get(k) ?? null,
-    setItem: async (k: string, v: string) => { mockMem.set(k, v); },
-    removeItem: async (k: string) => { mockMem.delete(k); },
+    getItemAsync: async (k: string) => mockMem.get(k) ?? null,
+    setItemAsync: async (k: string, v: string) => { mockMem.set(k, v); },
+    removeItemAsync: async (k: string) => { mockMem.delete(k); },
   },
 }));
 jest.mock('react-native-purchases', () => ({
