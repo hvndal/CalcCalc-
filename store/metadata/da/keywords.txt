@@ -1,0 +1,1 @@
+opskrift,kopper,gram,tommer,drikkepenge,rabat,decimal,matematik,primtal,lineal,omregn,procent

@@ -1,0 +1,1 @@
+Primera versió: calculadora amb fraccions exactes, cuina, polzades, diners, passos per a l’escola i laboratori.

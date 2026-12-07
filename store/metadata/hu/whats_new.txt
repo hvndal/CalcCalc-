@@ -1,0 +1,1 @@
+Első verzió: számológép pontos törtekkel, főzés, hüvelyk, pénz, iskolai lépések és labor.

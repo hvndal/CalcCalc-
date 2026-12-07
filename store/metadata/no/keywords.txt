@@ -1,0 +1,1 @@
+oppskrift,kopper,gram,tommer,tips,rabatt,desimal,matte,primtall,linjal,omregning,prosent,dele

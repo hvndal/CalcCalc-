@@ -9,8 +9,7 @@ import { usePro } from '../src/state/pro';
 import { Card, Key, Text, useTheme } from '../src/ui';
 
 // TODO(release): replace with the real hosted pages before submission (check-release fails on example.com).
-export const TERMS_URL = 'https://example.com/calccalc/terms';
-export const PRIVACY_URL = 'https://example.com/calccalc/privacy';
+import { TERMS_URL, PRIVACY_URL } from '../src/config';
 
 /** Only features that actually ship. Keep in sync with the app, not with marketing. */
 const FEATURES = ['paywall.f1', 'paywall.f2'] as const;

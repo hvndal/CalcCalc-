@@ -1,0 +1,1 @@
+tarif,bardak,gram,inç,bahşiş,indirim,ondalık,matematik,asal,cetvel,dönüştür,yüzde,okul

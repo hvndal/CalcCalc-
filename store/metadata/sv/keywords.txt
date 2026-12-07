@@ -1,0 +1,1 @@
+recept,koppar,gram,tum,dricks,rabatt,decimal,matte,primtal,linjal,omvandla,procent,dela

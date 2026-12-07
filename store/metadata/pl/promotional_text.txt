@@ -1,0 +1,1 @@
+Ułamki zostają ułamkami: 1 ÷ 3 to 1/3, a nie 0,33. Skaluj przepisy, dodawaj cale, dziel rachunek i sprawdzaj kroki zadań domowych.

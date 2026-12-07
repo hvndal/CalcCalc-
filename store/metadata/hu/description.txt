@@ -1,0 +1,15 @@
+A calcCalc a törteket törtként tartja meg. Írd be: 1 ÷ 3, és az 1/3 megjelenik a tizedes érték mellett, a szakaszos rész jelölve, nem egy kerekített 0,33.
+
+MI VAN BENNE
+• Számológép: pontos törtek és tizedes számok egymás mellett.
+• Főzés: skálázz egy receptet, válts át csészét, kanalat, grammot és milliliternyi mennyiséget (amerikai, brit, ausztrál és metrikus csészék).
+• Barkácsolás: hüvelyktörtek összeadása, kivonása és felezése, kerekítés 1/16-ra, hüvelyk és milliméter átváltása.
+• Pénz: borravaló, számla elosztása, kedvezmények, százalékos változás.
+• Iskola: törtek a számítás lépéseivel, lépésről lépésre.
+• Labor: polinomok deriváltja és integrálja, prímtényezők, a pi és a négyzetgyökök számjegyei, pontos mátrixok.
+
+Nincs fiók és nincs reklám. Minden az eszközödön fut, offline is.
+
+A calcCalc Pro automatikusan megújuló előfizetés, havi vagy éves számlázással az Apple-fiókodon keresztül. Hozzáadja a labort és további színtémákat; a többi eszköz nélküle is működik. Automatikusan megújul, hacsak legalább 24 órával az időszak vége előtt nem mondod le. Kezeld vagy mondd le az Apple-fiókod beállításaiban.
+
+Felhasználási feltételek (az Apple szabványos EULA-ja): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

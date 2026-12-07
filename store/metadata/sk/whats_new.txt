@@ -1,0 +1,1 @@
+Prvá verzia: kalkulačka s presnými zlomkami, varenie, palce, peniaze, postupy pre školu a laboratórium.

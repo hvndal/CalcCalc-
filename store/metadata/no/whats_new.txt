@@ -1,0 +1,1 @@
+Første versjon: kalkulator med eksakte brøker, matlaging, tommer, penger, trinn for skolen og laboratoriet.

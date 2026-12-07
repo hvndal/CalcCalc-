@@ -1,0 +1,15 @@
+calcCalc nechá zlomky zlomkami. Zadajte 1 ÷ 3 a uvidíte 1/3 vedľa desatinného čísla, s vyznačenou periódou, nie zaokrúhlených 0,33.
+
+ČO OBSAHUJE
+• Kalkulačka: presné zlomky a desatinné čísla vedľa seba.
+• Varenie: prepočítajte recept, prevádzajte hrnčeky, lyžice, gramy a mililitre (americké, britské, austrálske a metrické hrnčeky).
+• Kutilstvo: sčítavajte, odčítavajte a polťte zlomky palcov, zaokrúhľujte na 1/16, prevádzajte palce na milimetre.
+• Peniaze: sprepitné, rozdelenie účtu, zľavy, percentuálna zmena.
+• Škola: zlomky s postupom výpočtu krok za krokom.
+• Laboratórium: derivácie a integrály polynómov, prvočinitele, číslice pí a odmocnín, presné matice.
+
+Bez účtu a bez reklám. Všetko beží vo vašom zariadení, aj offline.
+
+calcCalc Pro je automaticky sa obnovujúce predplatné, účtované mesačne alebo ročne na váš účet Apple. Pridáva laboratórium a ďalšie farebné témy; ostatné nástroje fungujú aj bez neho. Obnovuje sa automaticky, ak ho nezrušíte aspoň 24 hodín pred koncom obdobia. Spravujte alebo zrušte v nastaveniach účtu Apple.
+
+Podmienky používania (štandardná EULA spoločnosti Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
