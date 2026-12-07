@@ -6,7 +6,7 @@ import { Text } from './Text';
 
 const DIG = { fontFamily: 'CourierPrime_700Bold' } as const;
 
-function Stack({ num, den, size }: { num: string; den: string; size: number }) {
+export function FracStack({ num, den, size }: { num: string; den: string; size: number }) {
   const { t } = useTheme();
   return (
     <View style={{ alignItems: 'center', marginHorizontal: 4 }}>
@@ -26,14 +26,14 @@ export function ExactView({ form, size = 40 }: { form: ExactForm; size?: number 
     case 'approx':
       return txt(form.text);
     case 'fraction':
-      return <View style={row}>{form.negative ? txt('−') : null}<Stack num={form.num} den={form.den} size={size * 0.8} /></View>;
+      return <View style={row}>{form.negative ? txt('−') : null}<FracStack num={form.num} den={form.den} size={size * 0.8} /></View>;
     case 'mixed':
-      return <View style={row}>{form.negative ? txt('−') : null}{txt(form.whole)}<Stack num={form.num} den={form.den} size={size * 0.8} /></View>;
+      return <View style={row}>{form.negative ? txt('−') : null}{txt(form.whole)}<FracStack num={form.num} den={form.den} size={size * 0.8} /></View>;
     case 'surd':
       return (
         <View style={row}>
           {form.negative ? txt('−') : null}
-          {form.coef ? <Stack num={form.coef.num} den={form.coef.den} size={size * 0.8} /> : null}
+          {form.coef ? <FracStack num={form.coef.num} den={form.coef.den} size={size * 0.8} /> : null}
           {txt(`√${form.radicand}`)}
         </View>
       );
@@ -41,7 +41,7 @@ export function ExactView({ form, size = 40 }: { form: ExactForm; size?: number 
       return (
         <View style={row}>
           {form.negative ? txt('−') : null}
-          {form.coef ? <Stack num={form.coef.num} den={form.coef.den} size={size * 0.8} /> : null}
+          {form.coef ? <FracStack num={form.coef.num} den={form.coef.den} size={size * 0.8} /> : null}
           {txt('π')}
         </View>
       );
