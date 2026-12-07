@@ -1,0 +1,64 @@
+import React, { useContext } from 'react';
+import { View, type StyleProp, type ViewStyle } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import type { DecimalForm } from '../engine/format';
+import { palette, typeScale } from '../design/tokens';
+import { decimalSign, decimalSpoken } from './decimalText';
+import { OnFill, Text } from './Text';
+import { useTheme } from './theme';
+
+interface Props {
+  decimal: DecimalForm;
+  /** Optional word in front, e.g. "decimal". */
+  label?: string;
+  variant?: 'small' | 'body';
+  style?: StyleProp<ViewStyle>;
+}
+
+/**
+ * One decimal line: "= 0.25", "≈ 0.0588…", or "= 0.3" with a bar over the repeating digits.
+ * React Native has no overline text decoration, so the bar is a thin view laid over the digits;
+ * its height comes from Courier Prime's metrics (digits are 0.59 em tall, 0.37 em above the line centre).
+ */
+export function DecimalView({ decimal, label, variant = 'small', style }: Props) {
+  const { t } = useTranslation();
+  const { t: th } = useTheme();
+  const onFill = useContext(OnFill);
+  const { size, line } = typeScale[variant];
+  const sign = decimalSign(decimal);
+  const thick = Math.max(1, Math.round(size / 13)); // about the stroke of the digits
+  const gap = size / 10;
+  const barTop = line / 2 - size * 0.37 - gap - thick;
+  // numerals keep the typewriter face in every language (the bar is measured for it)
+  const num = { fontFamily: 'CourierPrime_400Regular' } as const;
+  return (
+    <View
+      accessible
+      accessibilityRole="text"
+      accessibilityLabel={`${label ? `${label} ` : ''}${decimalSpoken(decimal, (k, v) => t(k, v ?? {}))}`}
+      style={[{ flexDirection: 'row', alignItems: 'flex-end' }, style]}
+    >
+      <Text variant={variant} tone="soft" style={{ marginEnd: size * 0.6 }}>{label ? `${label} ${sign}` : sign}</Text>
+      {/* digits always read left to right, also inside a right-to-left page */}
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', direction: 'ltr' }}>
+        <Text variant={variant} tone="soft" style={num}>{decimal.lead}</Text>
+        {decimal.repeat ? (
+          <View>
+            <Text variant={variant} tone="soft" style={num}>{decimal.repeat}</Text>
+            <View
+              style={{
+                position: 'absolute',
+                left: size * 0.06,
+                right: size * 0.06,
+                top: barTop,
+                height: thick,
+                backgroundColor: onFill ? palette.inkSoft : th.inkSoft,
+              }}
+            />
+          </View>
+        ) : null}
+        {decimal.ellipsis ? <Text variant={variant} tone="soft" style={num}>…</Text> : null}
+      </View>
+    </View>
+  );
+}

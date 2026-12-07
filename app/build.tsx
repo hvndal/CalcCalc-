@@ -8,6 +8,7 @@ import { PRECISIONS, combineLengths, type Precision } from '../src/features/buil
 import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
 import { shotEnum, shotNum, shotStr } from '../src/shot/params';
+import { parseBinaryExample, type ModuleExample } from '../src/modules/examples';
 import { Card, Field, Pill, Row, Rule, Screen, Text, useTheme } from '../src/ui';
 import { FracStack } from '../src/ui/Fraction';
 
@@ -26,8 +27,15 @@ export default function Build() {
   const res = useMemo(() => combineLengths(a, b, op, den, syntax), [a, b, op, den, syntax]);
   const dec = (r: Rat, places: number) => formatRatDecimal(r, places, syntax);
 
+  // "5' 3 3/8\" + 2' 4 1/2\"" from the "?" sheet fills both lengths and the operator
+  const applyExample = (ex: ModuleExample) => {
+    const b = parseBinaryExample(ex.text);
+    if (!b || (b.op !== '+' && b.op !== '-')) return;
+    setA(b.a); setB(b.b); setOp(b.op);
+  };
+
   return (
-    <Screen title={t('build.title')}>
+    <Screen title={t('build.title')} moduleId="build" onExample={applyExample}>
       <Text variant="small" tone="soft" style={{ marginBottom: 12 }}>{t('build.enter')}</Text>
       <Field label={t('build.first')} value={a} onChangeText={setA} placeholder={t('build.placeholderA')} digits invalid={res.status === 'error' && res.which === 'a'} />
       <Row style={{ marginBottom: 8 }}>

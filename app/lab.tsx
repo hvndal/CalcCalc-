@@ -250,7 +250,7 @@ export default function Lab() {
   const isPro = usePro((s) => s.isPro);
   const [section, setSection] = useState<Section>(shotEnum('section', ['calculus', 'primes', 'digits', 'matrix'] as const, 'calculus'));
   return (
-    <Screen title={t('lab.title')}>
+    <Screen title={t('lab.title')} moduleId="lab">
       {!isPro ? (
         <Locked />
       ) : (

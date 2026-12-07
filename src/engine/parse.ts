@@ -11,6 +11,21 @@ import {
 
 export interface CalcOptions { syntax?: NumberSyntax; angle?: 'deg' | 'rad' }
 
+/**
+ * One reduction of the evaluator, reported in evaluation (post-)order with the value it produced; explain.ts rebuilds
+ * the expression tree from these. `pos`/`end` index the input. Observation only: a tracer never changes a result.
+ */
+export type TraceEvent =
+  | { t: 'num'; pos: number; end: number; v: Value }
+  | { t: 'const'; name: 'pi' | 'e'; v: Value }
+  | { t: 'group'; v: Value }
+  | { t: 'unary'; op: '-' | '+' | 'sqrt'; v: Value }
+  | { t: 'postfix'; op: '!' | '%'; v: Value }
+  | { t: 'binary'; op: BinOp; pos: number; implicit: boolean; pct: boolean; v: Value } // pct: "a + b%" / "a - b%"
+  | { t: 'call'; name: string; argc: number; v: Value };
+export type Trace = (e: TraceEvent) => void;
+type BinOp = '+' | '-' | '*' | '/' | '^' | 'mod';
+
 const MAX_INPUT = 10_000;
 const MAX_DEPTH = 200;
 const WORK_BUDGET = 1e10; // sum of squared bit sizes of fraction results; keeps adversarial input to a few seconds
@@ -142,7 +157,7 @@ class Parser {
   depth = 0;
   err: { code: CalcErrorCode; pos?: number } | null = null;
   work = 0;
-  constructor(readonly toks: Tok[], readonly angle: 'deg' | 'rad') {}
+  constructor(readonly toks: Tok[], readonly angle: 'deg' | 'rad', readonly trace?: Trace) {}
 
   peek(): Tok { return this.toks[this.i]; }
 
@@ -170,7 +185,7 @@ class Parser {
       let left = this.parsePrefix();
       for (;;) {
         const t = this.peek();
-        let prec = -1, right = false, kind: string, implicit = false;
+        let prec = -1, right = false, kind: BinOp, implicit = false;
         if (t.t === 'op') {
           kind = t.op;
           prec = t.op === '+' || t.op === '-' ? P_ADD : t.op === '^' ? P_POW : P_MUL;
@@ -193,6 +208,7 @@ class Parser {
           case '^': v = this.run(pos, () => pow(a, b)); break;
           default: v = this.run(pos, () => mul(a, b));
         }
+        this.trace?.({ t: 'binary', op: kind, pos, implicit, pct: rhs.pct && (kind === '+' || kind === '-'), v });
         left = { v, pct: false };
       }
       return left;
@@ -206,12 +222,16 @@ class Parser {
     if (t.t === 'op' && (t.op === '-' || t.op === '+')) {
       this.i++;
       const operand = this.parseExpr(P_UNARY);
-      return { v: t.op === '-' ? this.run(t.pos, () => neg(operand.v)) : operand.v, pct: false };
+      const v = t.op === '-' ? this.run(t.pos, () => neg(operand.v)) : operand.v;
+      this.trace?.({ t: 'unary', op: t.op, v });
+      return { v, pct: false };
     }
     if (t.t === 'sqrt') {
       this.i++;
       const operand = this.parseExpr(P_ATOM);
-      return { v: this.run(t.pos, () => sqrtV(operand.v)), pct: false };
+      const v = this.run(t.pos, () => sqrtV(operand.v));
+      this.trace?.({ t: 'unary', op: 'sqrt', v });
+      return { v, pct: false };
     }
     return this.parsePostfix();
   }
@@ -223,7 +243,14 @@ class Parser {
       if (t.t === 'fact') { this.i++; const a = pv.v; pv = { v: this.run(t.pos, () => factorial(a)), pct: false }; }
       else if (t.t === 'pct') { this.i++; const a = pv.v; pv = { v: this.run(t.pos, () => div(a, intV(100))), pct: true }; }
       else return pv;
+      this.trace?.({ t: 'postfix', op: t.t === 'fact' ? '!' : '%', v: pv.v });
     }
+  }
+
+  /** A literal or constant: reports it to the tracer (if any) and returns it. */
+  leaf(v: Value, e: { t: 'num'; pos: number; end: number } | { t: 'const'; name: 'pi' | 'e' }): PV {
+    this.trace?.({ ...e, v });
+    return { v, pct: false };
   }
 
   expectClose(): void {
@@ -238,12 +265,13 @@ class Parser {
       case 'num':
         this.i++;
         if (t.err && !this.err) this.err = { code: t.err, pos: t.pos };
-        return { v: { kind: 'rat', r: t.v }, pct: false };
-      case 'pi': this.i++; return { v: piV(Rat.ONE), pct: false };
+        return this.leaf({ kind: 'rat', r: t.v }, { t: 'num', pos: t.pos, end: this.peek().pos });
+      case 'pi': this.i++; return this.leaf(piV(Rat.ONE), { t: 'const', name: 'pi' });
       case 'lp': {
         this.i++;
         const inner = this.parseExpr(0);
         this.expectClose();
+        this.trace?.({ t: 'group', v: inner.v });
         return { v: inner.v, pct: false };
       }
       case 'ident': {
@@ -262,10 +290,12 @@ class Parser {
           }
           this.expectClose();
           if (args.length < fn.min || args.length > fn.max) throw new CalcError('syntax', t.pos);
-          return { v: this.run(t.pos, () => fn.f(args, this.angle)), pct: false };
+          const v = this.run(t.pos, () => fn.f(args, this.angle));
+          this.trace?.({ t: 'call', name: t.name, argc: args.length, v });
+          return { v, pct: false };
         }
-        if (t.name === 'pi') return { v: piV(Rat.ONE), pct: false };
-        if (t.name === 'e') return { v: approxV(Math.E), pct: false };
+        if (t.name === 'pi') return this.leaf(piV(Rat.ONE), { t: 'const', name: 'pi' });
+        if (t.name === 'e') return this.leaf(approxV(Math.E), { t: 'const', name: 'e' });
         throw new CalcError('syntax', t.pos);
       }
       default:
@@ -278,13 +308,14 @@ function fail(code: CalcErrorCode, pos?: number): CalcResult {
   return pos === undefined ? { ok: false, code } : { ok: false, code, pos };
 }
 
-export function calculate(input: string, opts: CalcOptions = {}): CalcResult {
+/** `trace` (optional, used by explain.ts) observes every reduction; it must not throw. Results are identical with or without it. */
+export function calculate(input: string, opts: CalcOptions = {}, trace?: Trace): CalcResult {
   try {
     if (input.length > MAX_INPUT) return fail('overflow');
     if (/^\s*$/.test(input)) return fail('empty');
     const syntax = opts.syntax ?? EN;
     const toks = tokenize(input, syntax);
-    const parser = new Parser(toks, opts.angle ?? 'deg');
+    const parser = new Parser(toks, opts.angle ?? 'deg', trace);
     try {
       const pv = parser.parseExpr(0);
       const t = parser.peek();

@@ -5,3 +5,5 @@ export * from './Key';
 export * from './Pill';
 export * from './Screen';
 export * from './Field';
+export * from './Sheet';
+export * from './DecimalView';

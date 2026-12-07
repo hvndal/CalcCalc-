@@ -8,10 +8,20 @@ import { formatMoney, parseAmount, unevenShares } from '../src/features/money';
 import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
 import { shotEnum, shotNum, shotStr } from '../src/shot/params';
+import type { ModuleExample } from '../src/modules/examples';
 import { Card, Field, Pill, Row, Rule, Screen, Stepper, Text, useTheme } from '../src/ui';
 
 const DIG = { fontFamily: 'CourierPrime_700Bold' } as const;
 const TIPS = ['10', '15', '18', '20'];
+
+/** What the three "?" examples fill in, in the order of modules.money.ex1..3 in the locale file. */
+type SplitSeed = { mode: 'split'; bill: string; tip: string; people: number; up: boolean };
+type DiscountSeed = { mode: 'discount'; price: string; off: string; tax: string };
+const EXAMPLES: readonly (SplitSeed | DiscountSeed)[] = [
+  { mode: 'split', bill: '86.40', tip: '18', people: 3, up: false },
+  { mode: 'split', bill: '120', tip: '20', people: 4, up: true },
+  { mode: 'discount', price: '49.99', off: '25', tax: '8' },
+];
 
 function Line({ label, value, big }: { label: string; value: string; big?: boolean }) {
   return (
@@ -22,15 +32,15 @@ function Line({ label, value, big }: { label: string; value: string; big?: boole
   );
 }
 
-function Split() {
+function Split({ seed }: { seed?: SplitSeed }) {
   const { t } = useTranslation();
   const { fill } = useTheme();
   const lang = useSettings((s) => s.language) ?? i18n.language;
   const syntax = useMemo(() => resolveNumberSyntax(lang), [lang]);
-  const [bill, setBill] = useState(shotStr('bill', '86.40'));
-  const [tipText, setTipText] = useState(shotStr('tip', '18'));
-  const [people, setPeople] = useState(shotNum('people', 3));
-  const [up, setUp] = useState(false);
+  const [bill, setBill] = useState(seed?.bill ?? shotStr('bill', '86.40'));
+  const [tipText, setTipText] = useState(seed?.tip ?? shotStr('tip', '18'));
+  const [people, setPeople] = useState(seed?.people ?? shotNum('people', 3));
+  const [up, setUp] = useState(seed?.up ?? false);
 
   const b = parseAmount(bill, syntax);
   const pct = parseAmount(tipText, syntax);
@@ -70,14 +80,14 @@ function Split() {
   );
 }
 
-function Discount() {
+function Discount({ seed }: { seed?: DiscountSeed }) {
   const { t } = useTranslation();
   const { fill } = useTheme();
   const lang = useSettings((s) => s.language) ?? i18n.language;
   const syntax = useMemo(() => resolveNumberSyntax(lang), [lang]);
-  const [price, setPrice] = useState(shotStr('price', '49.99'));
-  const [off, setOff] = useState(shotStr('off', '25'));
-  const [tax, setTax] = useState(shotStr('tax', '8'));
+  const [price, setPrice] = useState(seed?.price ?? shotStr('price', '49.99'));
+  const [off, setOff] = useState(seed?.off ?? shotStr('off', '25'));
+  const [tax, setTax] = useState(seed?.tax ?? shotStr('tax', '8'));
 
   const p = parseAmount(price, syntax);
   const d = parseAmount(off, syntax);
@@ -111,13 +121,23 @@ function Discount() {
 export default function Money() {
   const { t } = useTranslation();
   const [mode, setMode] = useState<'split' | 'discount'>(shotEnum('mode', ['split', 'discount'] as const, 'split'));
+  // a tapped example remounts the form (new key) with that example's numbers
+  const [seed, setSeed] = useState<{ n: number; ex: SplitSeed | DiscountSeed } | null>(null);
+  const applyExample = (e: ModuleExample) => {
+    const ex = EXAMPLES[e.index];
+    setMode(ex.mode);
+    setSeed((s) => ({ n: (s?.n ?? 0) + 1, ex }));
+  };
+  const ex = seed?.ex;
   return (
-    <Screen title={t('money.title')}>
+    <Screen title={t('money.title')} moduleId="money" onExample={applyExample}>
       <Row style={{ marginBottom: 8 }}>
         <Pill label={t('money.split')} selected={mode === 'split'} onPress={() => setMode('split')} />
         <Pill label={t('money.discount')} selected={mode === 'discount'} onPress={() => setMode('discount')} />
       </Row>
-      {mode === 'split' ? <Split /> : <Discount />}
+      {mode === 'split'
+        ? <Split key={seed?.n ?? 0} seed={ex?.mode === 'split' ? ex : undefined} />
+        : <Discount key={seed?.n ?? 0} seed={ex?.mode === 'discount' ? ex : undefined} />}
     </Screen>
   );
 }

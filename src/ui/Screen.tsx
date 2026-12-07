@@ -1,29 +1,29 @@
 import React, { useContext } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
-import { router } from 'expo-router';
+import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useTranslation } from 'react-i18next';
-import { isRtl } from '../i18n/fontPolicy';
-import { geometry, palette } from '../design/tokens';
+import { palette } from '../design/tokens';
+import type { ModuleExample } from '../modules/examples';
+import type { ModuleId } from '../modules/registry';
+import { ModuleHeader } from '../modules/switcher/ModuleHeader';
 import { OnFill, Text } from './Text';
 
 import { useTheme } from './theme';
 
-/** Standard tool screen: back link, pixel title, scrolling body. Matches calculator / cooking. */
-export function Screen({ title, children }: { title: string; children: React.ReactNode }) {
-  const { t, i18n } = useTranslation();
-  const arrow = isRtl(i18n.language) ? '→' : '←';
+interface ScreenProps {
+  title: string;
+  children: React.ReactNode;
+  /** The workspace this screen is: adds the module pill and the "?" to the header row. */
+  moduleId?: ModuleId;
+  /** Called with the example tapped in the "?" sheet; without it the examples are shown as text. */
+  onExample?: (example: ModuleExample) => void;
+}
+
+/** Standard tool screen: header row (back link, module pill, "?"), pixel title, scrolling body. */
+export function Screen({ title, children, moduleId, onExample }: ScreenProps) {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
-        <Pressable
-          onPress={() => router.back()}
-          accessibilityRole="button"
-          accessibilityLabel={t('home.title')}
-          style={{ minHeight: geometry.hit, justifyContent: 'center', alignSelf: 'flex-start' }}
-        >
-          <Text variant="small" tone="accent">{arrow} {t('home.title')}</Text>
-        </Pressable>
+        <ModuleHeader moduleId={moduleId} onExample={onExample} />
         <Text variant="h1" accessibilityRole="header" style={{ marginBottom: 12 }}>{title}</Text>
         {children}
       </ScrollView>

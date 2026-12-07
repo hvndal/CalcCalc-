@@ -7,7 +7,8 @@ import { fractionSteps, type Frac, type FracStep } from '../src/engine/school';
 import { parseWhole } from '../src/features/school';
 import { geometry } from '../src/design/tokens';
 import { shotEnum, shotFraction } from '../src/shot/params';
-import { Card, Pill, Row, Screen, Text, useTheme } from '../src/ui';
+import { parseBinaryExample, parseFractionText, type ModuleExample } from '../src/modules/examples';
+import { Card, DecimalView, Pill, Row, Screen, Text, useTheme } from '../src/ui';
 import { ExactView, FracStack } from '../src/ui/Fraction';
 
 const DIG = { fontFamily: 'CourierPrime_700Bold' } as const;
@@ -117,8 +118,17 @@ export default function School() {
   const mixed = out.r ? formatValue({ kind: 'rat', r: out.r.result }, undefined, { mixed: true }) : null;
   const res: Rat | null = out.r ? out.r.result : null;
 
+  // "3/4 + 5/6" from the "?" sheet fills the two fractions and the operator
+  const applyExample = (ex: ModuleExample) => {
+    const b = parseBinaryExample(ex.text);
+    const left = b && parseFractionText(b.a);
+    const right = b && parseFractionText(b.b);
+    if (!b || !left || !right) return;
+    setAn(left[0]); setAd(left[1]); setBn(right[0]); setBd(right[1]); setOp(b.op);
+  };
+
   return (
-    <Screen title={t('school.title')}>
+    <Screen title={t('school.title')} moduleId="school" onExample={applyExample}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
         <FracInput num={an} den={ad} onNum={setAn} onDen={setAd} topLabel={`${t('school.first')}: ${t('school.top')}`} bottomLabel={`${t('school.first')}: ${t('school.bottom')}`} invalid={bad(an) || bad(ad) || ad.trim() === '0'} />
         <Text variant="hero" style={DIG} accessibilityLabel={t('school.operator')}>{op === '-' ? '−' : op}</Text>
@@ -144,9 +154,7 @@ export default function School() {
               </View>
             ) : null}
             {shown && res && !res.isInt() ? (
-              <Text variant="small" tone="soft" style={{ marginTop: 8 }}>
-                {t('school.decimal')} ≈ {shown.decimal.lead}{shown.decimal.ellipsis ? '…' : ''}
-              </Text>
+              <DecimalView decimal={shown.decimal} label={t('school.decimal')} style={{ marginTop: 8 }} />
             ) : null}
           </Card>
           <Card style={{ padding: 16, borderColor: th.border }}>

@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
-import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { calculate } from '../src/engine/parse';
@@ -9,10 +8,12 @@ import { resolveNumberSyntax } from '../src/engine/numberSyntax';
 import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
 import { shotStr } from '../src/shot/params';
-import { Card, Key, Text, useTheme } from '../src/ui';
+import { ModuleHeader } from '../src/modules/switcher/ModuleHeader';
+import { Card, DecimalView, Key, Text, useTheme } from '../src/ui';
 import { ExactView } from '../src/ui/Fraction';
 
-type KeyDef = { l: string; ins?: string; kind?: 'num' | 'op' | 'primary' | 'ghost'; fn?: 'ac' | 'del' | 'eq' | 'mixed' };
+/** `tw`: set the label in the typewriter face (in the pixel face "AC" reads as "A0" and "( )" as "{ }"). */
+type KeyDef = { l: string; ins?: string; kind?: 'num' | 'op' | 'primary' | 'ghost'; fn?: 'ac' | 'del' | 'eq' | 'mixed'; tw?: boolean };
 
 export default function Calculator() {
   const { t } = useTranslation();
@@ -28,7 +29,7 @@ export default function Calculator() {
 
   const dec = syntax.decimal;
   const rows: KeyDef[][] = [
-    [{ l: 'AC', fn: 'ac', kind: 'ghost' }, { l: '( )', ins: '(', kind: 'op' }, { l: '%', ins: '%', kind: 'op' }, { l: '÷', ins: '÷', kind: 'op' }],
+    [{ l: 'AC', fn: 'ac', kind: 'ghost', tw: true }, { l: '( )', ins: '(', kind: 'op', tw: true }, { l: '%', ins: '%', kind: 'op' }, { l: '÷', ins: '÷', kind: 'op' }],
     [{ l: '7' }, { l: '8' }, { l: '9' }, { l: '×', ins: '×', kind: 'op' }],
     [{ l: '4' }, { l: '5' }, { l: '6' }, { l: '−', ins: '−', kind: 'op' }],
     [{ l: '1' }, { l: '2' }, { l: '3' }, { l: '+', ins: '+', kind: 'op' }],
@@ -54,7 +55,7 @@ export default function Calculator() {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <View style={{ paddingHorizontal: 20, paddingTop: 8 }}>
-        <Text variant="small" tone="accent" onPress={() => router.back()} accessibilityRole="button">← {t('home.title')}</Text>
+        <ModuleHeader moduleId="calculator" onExample={(ex) => { setExpr(ex.text); setCommitted(false); }} />
       </View>
       <View style={{ padding: 20, flex: 1 }}>
         <Card fill={fill} style={{ padding: 16, minHeight: 190, justifyContent: 'space-between' }}>
@@ -66,9 +67,7 @@ export default function Calculator() {
               <>
                 <ExactView form={shown.exact} />
                 {shown.exact.type !== 'integer' && shown.exact.type !== 'approx' ? (
-                  <Text variant="small" tone="soft" accessibilityLabel={shown.decimal.lead}>
-                    ≈ {shown.decimal.lead}{shown.decimal.ellipsis ? '…' : ''}
-                  </Text>
+                  <DecimalView decimal={shown.decimal} />
                 ) : null}
               </>
             ) : expr ? (
@@ -85,7 +84,7 @@ export default function Calculator() {
           {rows.map((r, i) => (
             <View key={i} style={{ flex: 1, flexDirection: 'row' }}>
               {r.map((k) => (
-                <Key key={k.l} label={k.l} kind={k.kind} digits={/\d/.test(k.l)} onPress={() => press(k)} />
+                <Key key={k.l} label={k.l} kind={k.kind} digits={k.tw || /\d/.test(k.l)} onPress={() => press(k)} />
               ))}
             </View>
           ))}

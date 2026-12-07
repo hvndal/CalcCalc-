@@ -3,7 +3,7 @@ import { Pressable, View, type StyleProp, type ViewStyle } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { geometry, motion } from '../design/tokens';
 import { useTheme } from './theme';
-import { Text } from './Text';
+import { OnFill, Text } from './Text';
 
 interface Props {
   label: string;
@@ -47,9 +47,12 @@ export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, d
             transform: [{ translateX: dy }, { translateY: dy }],
           }}
         >
-          <Text variant="key" tone={fg as 'ink' | 'onAccent'} style={digits ? { fontFamily: 'CourierPrime_700Bold' } : undefined}>
-            {label}
-          </Text>
+          {/* operator keys sit on a pastel fill: keep the dark ink there in the Night theme too */}
+          <OnFill.Provider value={kind === 'op'}>
+            <Text variant="key" tone={fg as 'ink' | 'onAccent'} style={digits ? { fontFamily: 'CourierPrime_700Bold' } : undefined}>
+              {label}
+            </Text>
+          </OnFill.Provider>
         </View>
       </View>
     </Pressable>
