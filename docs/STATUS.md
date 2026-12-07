@@ -13,7 +13,7 @@ Updated on every push. "Done" means it exists, is tested or visibly checked, and
 
 
 ## Not done
-- Calculator, Build, Money, School, Lab screens
+- Build, Money, School, Lab screens (Calculator + Cooking done)
 - Translations (30+ languages) — only `en` exists
 - Real screenshots, store pack (metadata per locale, keywords, custom product pages, upload guide)
 - Real bundle id, Terms/Privacy URLs, RevenueCat keys (placeholders; `check-release` will refuse them)
@@ -22,3 +22,7 @@ Updated on every push. "Done" means it exists, is tested or visibly checked, and
 
 ## Not touched without a go-ahead
 - `eas init`, EAS builds, App Store Connect, Agent Archive account
+
+## Vertical slice (first real screenshots)
+`docs/screens/web-*.png` are **web renders** of the actual app (`expo export -p web`, Playwright, 440×956, DPR 1), not device screenshots and not yet store-sized.
+Calculator (exact fractions) and Cooking (scale recipe) run end to end from engine to screen.
