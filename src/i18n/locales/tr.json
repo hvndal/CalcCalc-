@@ -1,0 +1,246 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "kesirler kesir kalır."
+  },
+  "tools": {
+    "calculator": {
+      "name": "hesap makinesi",
+      "blurb": "kesin sonuçlar, işlemi gösterir"
+    },
+    "cooking": {
+      "name": "mutfak",
+      "blurb": "tarifleri ölçekle, bardaktan grama"
+    },
+    "build": {
+      "name": "atölye",
+      "blurb": "inç ve kesirler, kendin yap"
+    },
+    "money": {
+      "name": "para",
+      "blurb": "bahşiş, hesabı bölme, indirim"
+    },
+    "school": {
+      "name": "okul",
+      "blurb": "adım adım kesirler"
+    },
+    "lab": {
+      "name": "laboratuvar",
+      "blurb": "analiz, asal sayılar, matrisler, basamaklar"
+    }
+  },
+  "home": {
+    "title": "alet çantası",
+    "hint": "bir araç seç",
+    "settings": "ayarlar",
+    "pro": "calcCalc Pro",
+    "proBlurb": "daha çok renk ve laboratuvar",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "kesirler kesir kalır",
+      "body": "1/3 + 1/6 sonucu 1/2'dir, 0,5000000001 değil. Her şey kesin."
+    },
+    "s2": {
+      "title": "gerçek işler için",
+      "body": "Tarifi ölçekle, metredeki inçleri topla, hesabı böl, ödevi kontrol et."
+    },
+    "s3": {
+      "title": "her zaman çevrimdışı çalışır",
+      "body": "Hesap yok. Reklam yok. Hiçbir şey telefonundan çıkmaz."
+    },
+    "next": "ileri",
+    "start": "başlayalım",
+    "skip": "geç"
+  },
+  "settings": {
+    "title": "ayarlar",
+    "language": "dil",
+    "region": "bölge",
+    "regionAuto": "dilimi takip et",
+    "theme": "tema",
+    "themeSystem": "sistem",
+    "themePaper": "kâğıt",
+    "themeCarbon": "gece",
+    "colorway": "renkler",
+    "pro": "calcCalc Pro",
+    "machineNote": "Çeviriler makine tarafından yapıldı ve henüz gözden geçirilmedi.",
+    "languageAuto": "cihaz dili",
+    "search": "dil ara",
+    "noMatch": "eşleşen dil yok",
+    "regionUs": "Amerika Birleşik Devletleri",
+    "regionUk": "Birleşik Krallık",
+    "regionAu": "Avustralya",
+    "regionCa": "Kanada",
+    "regionNz": "Yeni Zelanda",
+    "regionMetric": "metrik",
+    "regionJp": "Japonya",
+    "cw_zine": "fanzin",
+    "cw_blueprint": "mavi baskı",
+    "cw_strawberry": "çilek",
+    "cw_mint": "nane",
+    "cw_butter": "tereyağı",
+    "cw_slate": "arduvaz",
+    "proTag": "pro",
+    "proActive": "etkin, teşekkürler",
+    "proGet": "tüm renklerin ve laboratuvarın kilidini aç",
+    "about": "hakkında",
+    "version": "sürüm {{v}}",
+    "selected": "seçili"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "geçmiş",
+    "exact": "kesin",
+    "approx": "yaklaşık",
+    "error": {
+      "syntax": "okunamadı",
+      "divZero": "sıfıra bölünemez",
+      "overflow": "çok büyük"
+    }
+  },
+  "cooking": {
+    "title": "mutfak",
+    "scale": "tarifi ölçekle",
+    "servings": "porsiyon",
+    "paste": "bir tarif yapıştır, her satırda bir malzeme",
+    "grams": "gram"
+  },
+  "build": {
+    "title": "atölye",
+    "enter": "şöyle yaz: 5 3/8 veya 2' 4 1/2\"",
+    "nearest": "en yakın 1/{{den}}",
+    "first": "ilk uzunluk",
+    "second": "ikinci uzunluk",
+    "add": "topla",
+    "subtract": "çıkar",
+    "precision": "yuvarla",
+    "result": "sonuç",
+    "exact": "kesin",
+    "off": "sapma {{err}} inç",
+    "decimal": "inç",
+    "metric": "metrik",
+    "error": "uzunluk okunamadı",
+    "empty": "başlamak için yukarıya bir uzunluk yaz",
+    "ft": "ft",
+    "in": "inç",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "işlem",
+    "zero": "0 inç"
+  },
+  "money": {
+    "title": "para",
+    "bill": "hesap",
+    "tip": "bahşiş",
+    "people": "kişi",
+    "total": "toplam",
+    "each": "kişi başı",
+    "split": "hesabı böl",
+    "discount": "indirim",
+    "tipPct": "bahşiş %",
+    "roundUp": "toplamı yukarı yuvarla",
+    "price": "fiyat",
+    "discountPct": "indirim %",
+    "taxPct": "vergi %",
+    "saved": "kazancın",
+    "after": "indirimden sonra",
+    "final": "son fiyat",
+    "error": "başlamak için bir tutar gir",
+    "uneven_one": "{{count}} kişi {{amount}} öder",
+    "uneven_other": "{{count}} kişi {{amount}} öder",
+    "bad": "tutar okunamadı",
+    "mode": "mod"
+  },
+  "school": {
+    "title": "okul",
+    "steps": "adımlar",
+    "first": "ilk kesir",
+    "second": "ikinci kesir",
+    "top": "pay",
+    "bottom": "payda",
+    "operator": "işlem",
+    "answer": "cevap",
+    "simplified": "sadeleştirilmiş",
+    "mixed": "bileşik kesir",
+    "decimal": "ondalık",
+    "badWhole": "tam sayı kullan",
+    "zeroDen": "payda sıfır olamaz",
+    "divZero": "sıfıra bölünemez",
+    "step": {
+      "lcd": "{{a}} ve {{b}} için ortak payda: {{lcd}}",
+      "convert": "pay ve paydayı {{factor}} ile çarp",
+      "flip": "ikinci kesri ters çevir",
+      "add": "payları topla",
+      "sub": "payları çıkar",
+      "mul": "payları ve paydaları çarp",
+      "simplify": "pay ve paydayı {{gcd}} ile böl",
+      "mixed": "bileşik kesir olarak yaz"
+    }
+  },
+  "lab": {
+    "title": "laboratuvar",
+    "derivative": "türev",
+    "integral": "integral",
+    "digits": "basamaklar",
+    "tangent": "teğet",
+    "definite": "belirli",
+    "calculus": "analiz",
+    "primes": "asal sayılar",
+    "matrix": "matris",
+    "locked": "laboratuvar Pro'ya dahildir",
+    "lockedBody": "analiz, asal sayılar, matrisler ve basamaklar, hepsi kesin.",
+    "unlock": "Pro ile aç",
+    "poly": "x cinsinden polinom",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "polinom okunamadı",
+    "at": "x =",
+    "from": "alt sınır",
+    "to": "üst sınır",
+    "slope": "eğim",
+    "line": "teğet doğrusu",
+    "value": "değer",
+    "plusC": "+ C",
+    "number": "tam sayı, 2 veya daha büyük",
+    "badNumber": "2'den 9 kuintilyona kadar bir tam sayı gir",
+    "isPrime": "asal",
+    "factors": "asal çarpanlar",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "karekökü",
+    "count": "ondalık basamak",
+    "badRadicand": "0 veya daha büyük bir sayı gir",
+    "digitsCount_one": "{{count}} basamak",
+    "digitsCount_other": "{{count}} basamak",
+    "size": "boyut",
+    "cell": "satır {{r}}, sütun {{c}}",
+    "det": "determinant",
+    "inverse": "ters",
+    "singular": "tersi yok: determinant 0",
+    "badMatrix": "her hücreyi bir sayıyla doldur",
+    "mode": "mod",
+    "kind": "bölüm"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "satın alımları geri yükle",
+    "terms": "kullanım koşulları",
+    "privacy": "gizlilik politikası",
+    "monthly": "aylık",
+    "yearly": "yıllık",
+    "perMonth": "aylık",
+    "perYear": "yıllık",
+    "continue": "devam",
+    "notNow": "şimdi değil",
+    "f1": "tüm renk temaları",
+    "f2": "laboratuvar: analiz, asal sayılar, matrisler, basamaklar",
+    "offline": "fiyatlar yüklenemedi",
+    "failed": "satın alma tamamlanamadı",
+    "nothingToRestore": "geri yüklenecek bir şey yok",
+    "save": "aylığa göre %{{pct}} tasarruf"
+  }
+}

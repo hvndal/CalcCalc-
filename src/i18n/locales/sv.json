@@ -1,0 +1,246 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "bråk förblir bråk."
+  },
+  "tools": {
+    "calculator": {
+      "name": "kalkylator",
+      "blurb": "exakta svar, visar uträkningen"
+    },
+    "cooking": {
+      "name": "matlagning",
+      "blurb": "skala recept, dl till gram"
+    },
+    "build": {
+      "name": "bygg",
+      "blurb": "tum och bråk, gör-det-själv"
+    },
+    "money": {
+      "name": "pengar",
+      "blurb": "dricks, dela notan, rabatt"
+    },
+    "school": {
+      "name": "skola",
+      "blurb": "bråk med steg för steg"
+    },
+    "lab": {
+      "name": "labb",
+      "blurb": "analys, primtal, matriser, decimaler"
+    }
+  },
+  "home": {
+    "title": "verktygslåda",
+    "hint": "välj ett verktyg",
+    "settings": "inställningar",
+    "pro": "calcCalc Pro",
+    "proBlurb": "fler färger och labbet",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "bråk förblir bråk",
+      "body": "1/3 + 1/6 är 1/2, inte 0,5000000001. Allt är exakt."
+    },
+    "s2": {
+      "title": "gjord för riktiga sysslor",
+      "body": "Skala ett recept, lägg ihop tum på måttbandet, dela notan, kolla läxan."
+    },
+    "s3": {
+      "title": "funkar alltid offline",
+      "body": "Inget konto. Inga annonser. Inget lämnar din telefon."
+    },
+    "next": "nästa",
+    "start": "kör igång",
+    "skip": "hoppa över"
+  },
+  "settings": {
+    "title": "inställningar",
+    "language": "språk",
+    "region": "region",
+    "regionAuto": "följ mitt språk",
+    "theme": "tema",
+    "themeSystem": "system",
+    "themePaper": "papper",
+    "themeCarbon": "natt",
+    "colorway": "färger",
+    "pro": "calcCalc Pro",
+    "machineNote": "Översättningarna är maskinskrivna och ännu inte granskade.",
+    "languageAuto": "enhetens språk",
+    "search": "sök språk",
+    "noMatch": "inget språk matchar",
+    "regionUs": "USA",
+    "regionUk": "Storbritannien",
+    "regionAu": "Australien",
+    "regionCa": "Kanada",
+    "regionNz": "Nya Zeeland",
+    "regionMetric": "metrisk",
+    "regionJp": "Japan",
+    "cw_zine": "zine",
+    "cw_blueprint": "ritning",
+    "cw_strawberry": "jordgubbe",
+    "cw_mint": "mynta",
+    "cw_butter": "smör",
+    "cw_slate": "skiffer",
+    "proTag": "pro",
+    "proActive": "aktivt, tack",
+    "proGet": "lås upp alla färger och labbet",
+    "about": "om",
+    "version": "version {{v}}",
+    "selected": "vald"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "historik",
+    "exact": "exakt",
+    "approx": "ca",
+    "error": {
+      "syntax": "kan inte läsa det",
+      "divZero": "kan inte dela med noll",
+      "overflow": "för stort"
+    }
+  },
+  "cooking": {
+    "title": "matlagning",
+    "scale": "skala recept",
+    "servings": "portioner",
+    "paste": "klistra in ett recept, en ingrediens per rad",
+    "grams": "gram"
+  },
+  "build": {
+    "title": "bygg",
+    "enter": "skriv t.ex. 5 3/8 eller 2' 4 1/2\"",
+    "nearest": "närmaste 1/{{den}}",
+    "first": "första längden",
+    "second": "andra längden",
+    "add": "addera",
+    "subtract": "subtrahera",
+    "precision": "avrunda till",
+    "result": "resultat",
+    "exact": "exakt",
+    "off": "avvikelse {{err}} tum",
+    "decimal": "tum",
+    "metric": "metriskt",
+    "error": "kan inte läsa längden",
+    "empty": "skriv en längd ovan för att börja",
+    "ft": "fot",
+    "in": "tum",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "räknesätt",
+    "zero": "0 tum"
+  },
+  "money": {
+    "title": "pengar",
+    "bill": "nota",
+    "tip": "dricks",
+    "people": "personer",
+    "total": "totalt",
+    "each": "per person",
+    "split": "dela notan",
+    "discount": "rabatt",
+    "tipPct": "dricks %",
+    "roundUp": "avrunda totalen uppåt",
+    "price": "pris",
+    "discountPct": "rabatt %",
+    "taxPct": "moms %",
+    "saved": "du sparar",
+    "after": "efter rabatt",
+    "final": "slutpris",
+    "error": "ange ett belopp för att börja",
+    "uneven_one": "{{count}} person betalar {{amount}}",
+    "uneven_other": "{{count}} personer betalar {{amount}}",
+    "bad": "kan inte läsa beloppet",
+    "mode": "läge"
+  },
+  "school": {
+    "title": "skola",
+    "steps": "steg",
+    "first": "första bråket",
+    "second": "andra bråket",
+    "top": "täljare",
+    "bottom": "nämnare",
+    "operator": "räknesätt",
+    "answer": "svar",
+    "simplified": "förkortat",
+    "mixed": "blandat tal",
+    "decimal": "decimaltal",
+    "badWhole": "använd heltal",
+    "zeroDen": "nämnaren kan inte vara noll",
+    "divZero": "kan inte dela med noll",
+    "step": {
+      "lcd": "gemensam nämnare för {{a}} och {{b}}: {{lcd}}",
+      "convert": "multiplicera täljare och nämnare med {{factor}}",
+      "flip": "vänd på det andra bråket",
+      "add": "addera täljarna",
+      "sub": "subtrahera täljarna",
+      "mul": "multiplicera täljare och nämnare",
+      "simplify": "dividera täljare och nämnare med {{gcd}}",
+      "mixed": "skriv det som blandat tal"
+    }
+  },
+  "lab": {
+    "title": "labb",
+    "derivative": "derivata",
+    "integral": "integral",
+    "digits": "decimaler",
+    "tangent": "tangent",
+    "definite": "bestämd",
+    "calculus": "analys",
+    "primes": "primtal",
+    "matrix": "matris",
+    "locked": "labbet ingår i Pro",
+    "lockedBody": "analys, primtal, matriser och decimaler, allt exakt.",
+    "unlock": "lås upp med Pro",
+    "poly": "polynom i x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "kan inte läsa polynomet",
+    "at": "vid x =",
+    "from": "från",
+    "to": "till",
+    "slope": "lutning",
+    "line": "tangentlinje",
+    "value": "värde",
+    "plusC": "+ C",
+    "number": "heltal, 2 eller mer",
+    "badNumber": "ange ett heltal, från 2 upp till 9 triljoner",
+    "isPrime": "primtal",
+    "factors": "primfaktorer",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "kvadratroten ur",
+    "count": "decimaler",
+    "badRadicand": "ange ett tal, 0 eller mer",
+    "digitsCount_one": "{{count}} siffra",
+    "digitsCount_other": "{{count}} siffror",
+    "size": "storlek",
+    "cell": "rad {{r}}, kolumn {{c}}",
+    "det": "determinant",
+    "inverse": "invers",
+    "singular": "ingen invers: determinanten är 0",
+    "badMatrix": "fyll i varje ruta med ett tal",
+    "mode": "läge",
+    "kind": "avsnitt"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "återställ köp",
+    "terms": "användarvillkor",
+    "privacy": "integritetspolicy",
+    "monthly": "månadsvis",
+    "yearly": "årsvis",
+    "perMonth": "per månad",
+    "perYear": "per år",
+    "continue": "fortsätt",
+    "notNow": "inte nu",
+    "f1": "alla färgteman",
+    "f2": "labb: analys, primtal, matriser, decimaler",
+    "offline": "kunde inte läsa in priser",
+    "failed": "köpet gick inte igenom",
+    "nothingToRestore": "inget att återställa",
+    "save": "spara {{pct}} % jämfört med månadsvis"
+  }
+}

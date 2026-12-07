@@ -1,0 +1,45 @@
+{
+  "id": "school-fractions",
+  "reference_name": "School fractions with steps",
+  "deep_link": "calccalc://school",
+  "deep_link_note": "Needs iOS 18+; must be approved with the page; route must exist in the shipped build (see docs/STORE_UPLOAD.md).",
+  "screenshots": [
+    "05-school-steps",
+    "10-school-common-denominator",
+    "01-fractions-exact",
+    "07-private-offline"
+  ],
+  "audience": "Students, parents helping with homework, teachers; fraction homework help.",
+  "search_ads_theme": {
+    "ad_group": "school-fractions",
+    "themes": [
+      "fraction calculator with steps",
+      "simplify fractions",
+      "mixed number to improper fraction",
+      "fraction homework help",
+      "common denominator calculator",
+      "repeating decimal to fraction"
+    ],
+    "note": "Use \"maths\" copy for en-GB/en-AU/en-IN storefronts. Keep to adult/parent targeting where the store rules require."
+  },
+  "organic_keywords_en-US": [
+    "decimal",
+    "mixed",
+    "math"
+  ],
+  "organic_keywords_note": "Apple only lets a page use keywords from the latest approved version, per localization, each unique to one page. For other locales pick words from that locale's keywords.txt.",
+  "promotional_text": {
+    "en-US": "See the working, not just the answer. Common denominators, simplifying and mixed numbers shown one step at a time, with the fraction and its decimal side by side.",
+    "en-GB": "See the working, not just the answer. Common denominators, simplifying and mixed numbers shown one step at a time, with the fraction and its decimal side by side.",
+    "de-DE": "Sieh den Rechenweg, nicht nur das Ergebnis. Hauptnenner, Kürzen und gemischte Zahlen Schritt für Schritt, mit Bruch und Dezimalzahl nebeneinander.",
+    "fr-FR": "Voyez le calcul, pas seulement la réponse. Dénominateur commun, simplification et nombres mixtes étape par étape, fraction et décimal côte à côte.",
+    "es-ES": "Mira el desarrollo, no solo el resultado. Denominador común, simplificación y números mixtos paso a paso, con la fracción y su decimal juntos.",
+    "es-MX": "Mira el procedimiento, no solo el resultado. Denominador común, simplificación y números mixtos paso a paso, con la fracción y su decimal juntos.",
+    "pt-BR": "Veja a resolução, não só a resposta. Denominador comum, simplificação e números mistos passo a passo, com a fração e o decimal lado a lado.",
+    "it": "Guarda i passaggi, non solo il risultato. Denominatore comune, semplificazione e numeri misti uno step alla volta, con frazione e decimale affiancati.",
+    "ja": "答えだけでなく途中式も。通分、約分、帯分数を一歩ずつ表示し、分数と小数を並べて確認できます。",
+    "ko": "답만 말고 풀이 과정을 보세요. 통분, 약분, 대분수를 한 단계씩 보여 주고 분수와 소수를 나란히 표시합니다.",
+    "zh-Hans": "不只看答案，更看过程。通分、约分和带分数逐步展示，分数与小数并排对照。",
+    "ru": "Смотрите решение, а не только ответ. Общий знаменатель, сокращение и смешанные числа по шагам, дробь и десятичная запись рядом."
+  }
+}

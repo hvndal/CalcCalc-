@@ -1,0 +1,250 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "zlomky ostávajú zlomkami."
+  },
+  "tools": {
+    "calculator": {
+      "name": "kalkulačka",
+      "blurb": "presné výsledky s postupom"
+    },
+    "cooking": {
+      "name": "varenie",
+      "blurb": "prepočet receptov, šálky na gramy"
+    },
+    "build": {
+      "name": "dielňa",
+      "blurb": "palce a zlomky, pre domácich majstrov"
+    },
+    "money": {
+      "name": "peniaze",
+      "blurb": "sprepitné, delenie účtu, zľavy"
+    },
+    "school": {
+      "name": "škola",
+      "blurb": "zlomky s postupom"
+    },
+    "lab": {
+      "name": "laboratórium",
+      "blurb": "analýza, prvočísla, matice, desatinné miesta"
+    }
+  },
+  "home": {
+    "title": "nástroje",
+    "hint": "vyberte nástroj",
+    "settings": "nastavenia",
+    "pro": "calcCalc Pro",
+    "proBlurb": "viac farieb a laboratórium",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "zlomky ostávajú zlomkami",
+      "body": "1/3 + 1/6 je 1/2, nie 0,5000000001. Všetko je presné."
+    },
+    "s2": {
+      "title": "stvorené pre skutočné veci",
+      "body": "Prepočítajte recept, sčítajte palce na metri, rozdeľte účet, skontrolujte domácu úlohu."
+    },
+    "s3": {
+      "title": "funguje vždy offline",
+      "body": "Žiadny účet. Žiadne reklamy. Nič neopúšťa váš telefón."
+    },
+    "next": "ďalej",
+    "start": "poďme na to",
+    "skip": "preskočiť"
+  },
+  "settings": {
+    "title": "nastavenia",
+    "language": "jazyk",
+    "region": "región",
+    "regionAuto": "podľa jazyka",
+    "theme": "vzhľad",
+    "themeSystem": "systémový",
+    "themePaper": "papier",
+    "themeCarbon": "noc",
+    "colorway": "farby",
+    "pro": "calcCalc Pro",
+    "machineNote": "Preklady vytvoril stroj a zatiaľ ich nikto nekontroloval.",
+    "languageAuto": "jazyk zariadenia",
+    "search": "hľadať jazyk",
+    "noMatch": "žiadny jazyk nevyhovuje",
+    "regionUs": "Spojené štáty",
+    "regionUk": "Spojené kráľovstvo",
+    "regionAu": "Austrália",
+    "regionCa": "Kanada",
+    "regionNz": "Nový Zéland",
+    "regionMetric": "metrický",
+    "regionJp": "Japonsko",
+    "cw_zine": "zin",
+    "cw_blueprint": "modrotlač",
+    "cw_strawberry": "jahoda",
+    "cw_mint": "mäta",
+    "cw_butter": "maslo",
+    "cw_slate": "bridlica",
+    "proTag": "pro",
+    "proActive": "aktívne, ďakujeme",
+    "proGet": "odomknúť všetky farby a laboratórium",
+    "about": "o aplikácii",
+    "version": "verzia {{v}}",
+    "selected": "vybrané"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "história",
+    "exact": "presne",
+    "approx": "približne",
+    "error": {
+      "syntax": "nedá sa prečítať",
+      "divZero": "nulou sa deliť nedá",
+      "overflow": "príliš veľké"
+    }
+  },
+  "cooking": {
+    "title": "varenie",
+    "scale": "upraviť recept",
+    "servings": "porcie",
+    "paste": "vložte recept, jedna surovina na riadok",
+    "grams": "gramy"
+  },
+  "build": {
+    "title": "dielňa",
+    "enter": "píšte napr. 5 3/8 alebo 2' 4 1/2\"",
+    "nearest": "najbližšie 1/{{den}}",
+    "first": "prvá dĺžka",
+    "second": "druhá dĺžka",
+    "add": "sčítať",
+    "subtract": "odčítať",
+    "precision": "zaokrúhliť na",
+    "result": "výsledok",
+    "exact": "presne",
+    "off": "odchýlka {{err}} palca",
+    "decimal": "palce",
+    "metric": "metrické",
+    "error": "dĺžka sa nedá prečítať",
+    "empty": "začnite zadaním dĺžky vyššie",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "operácia",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "peniaze",
+    "bill": "účet",
+    "tip": "sprepitné",
+    "people": "ľudia",
+    "total": "spolu",
+    "each": "na osobu",
+    "split": "rozdeliť účet",
+    "discount": "zľava",
+    "tipPct": "sprepitné %",
+    "roundUp": "zaokrúhliť sumu nahor",
+    "price": "cena",
+    "discountPct": "zľava %",
+    "taxPct": "daň %",
+    "saved": "ušetríte",
+    "after": "po zľave",
+    "final": "konečná cena",
+    "error": "začnite zadaním sumy",
+    "uneven_one": "{{count}} človek platí {{amount}}",
+    "uneven_few": "{{count}} ľudia platia {{amount}}",
+    "uneven_many": "{{count}} človeka platí {{amount}}",
+    "uneven_other": "{{count}} ľudí platí {{amount}}",
+    "bad": "suma sa nedá prečítať",
+    "mode": "režim"
+  },
+  "school": {
+    "title": "škola",
+    "steps": "postup",
+    "first": "prvý zlomok",
+    "second": "druhý zlomok",
+    "top": "čitateľ",
+    "bottom": "menovateľ",
+    "operator": "operácia",
+    "answer": "odpoveď",
+    "simplified": "v základnom tvare",
+    "mixed": "zmiešané číslo",
+    "decimal": "desatinné číslo",
+    "badWhole": "použite celé čísla",
+    "zeroDen": "menovateľ nemôže byť nula",
+    "divZero": "nulou sa deliť nedá",
+    "step": {
+      "lcd": "spoločný menovateľ pre {{a}} a {{b}}: {{lcd}}",
+      "convert": "vynásobte čitateľa aj menovateľa číslom {{factor}}",
+      "flip": "otočte druhý zlomok",
+      "add": "sčítajte čitateľov",
+      "sub": "odčítajte čitateľov",
+      "mul": "vynásobte čitateľov a menovateľov",
+      "simplify": "vydeľte čitateľa aj menovateľa číslom {{gcd}}",
+      "mixed": "zapíšte ako zmiešané číslo"
+    }
+  },
+  "lab": {
+    "title": "laboratórium",
+    "derivative": "derivácia",
+    "integral": "integrál",
+    "digits": "miesta",
+    "tangent": "dotyčnica",
+    "definite": "určitý",
+    "calculus": "analýza",
+    "primes": "prvočísla",
+    "matrix": "matica",
+    "locked": "laboratórium je súčasťou Pro",
+    "lockedBody": "analýza, prvočísla, matice a desatinné miesta, všetko presne.",
+    "unlock": "odomknúť s Pro",
+    "poly": "polynóm v x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "polynóm sa nedá prečítať",
+    "at": "pri x =",
+    "from": "od",
+    "to": "do",
+    "slope": "sklon",
+    "line": "dotyčnica",
+    "value": "hodnota",
+    "plusC": "+ C",
+    "number": "celé číslo, 2 alebo viac",
+    "badNumber": "zadajte celé číslo od 2 do 9 triliónov",
+    "isPrime": "prvočíslo",
+    "factors": "prvočinitele",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "druhá odmocnina z",
+    "count": "desatinné miesta",
+    "badRadicand": "zadajte číslo, 0 alebo viac",
+    "digitsCount_one": "{{count}} číslica",
+    "digitsCount_few": "{{count}} číslice",
+    "digitsCount_many": "{{count}} číslice",
+    "digitsCount_other": "{{count}} číslic",
+    "size": "veľkosť",
+    "cell": "riadok {{r}}, stĺpec {{c}}",
+    "det": "determinant",
+    "inverse": "inverzná",
+    "singular": "inverzná neexistuje: determinant je 0",
+    "badMatrix": "vyplňte každú bunku číslom",
+    "mode": "režim",
+    "kind": "sekcia"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "obnoviť nákupy",
+    "terms": "podmienky používania",
+    "privacy": "zásady ochrany osobných údajov",
+    "monthly": "mesačne",
+    "yearly": "ročne",
+    "perMonth": "za mesiac",
+    "perYear": "za rok",
+    "continue": "pokračovať",
+    "notNow": "teraz nie",
+    "f1": "všetky farebné schémy",
+    "f2": "laboratórium: analýza, prvočísla, matice, desatinné miesta",
+    "offline": "ceny sa nepodarilo načítať",
+    "failed": "nákup sa nepodaril",
+    "nothingToRestore": "nie je čo obnoviť",
+    "save": "ušetríte {{pct}} % oproti mesačnému"
+  }
+}

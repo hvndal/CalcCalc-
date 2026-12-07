@@ -1,0 +1,244 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "分数，还是分数。"
+  },
+  "tools": {
+    "calculator": {
+      "name": "计算器",
+      "blurb": "结果精确，附带过程"
+    },
+    "cooking": {
+      "name": "烹饪",
+      "blurb": "食谱按比例缩放，杯换算成克"
+    },
+    "build": {
+      "name": "动手做",
+      "blurb": "英寸和分数，DIY 必备"
+    },
+    "money": {
+      "name": "账单",
+      "blurb": "小费、AA 分账、折扣"
+    },
+    "school": {
+      "name": "学习",
+      "blurb": "分数运算，一步一步来"
+    },
+    "lab": {
+      "name": "实验室",
+      "blurb": "微积分、质数、矩阵、小数位"
+    }
+  },
+  "home": {
+    "title": "工具箱",
+    "hint": "选一个工具",
+    "settings": "设置",
+    "pro": "calcCalc Pro",
+    "proBlurb": "更多配色和实验室",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "分数，还是分数",
+      "body": "1/3 + 1/6 等于 1/2，而不是 0.5000000001。一切都精确无误。"
+    },
+    "s2": {
+      "title": "为日常小事而生",
+      "body": "调整食谱用量、把卷尺上的英寸相加、AA 分账、检查作业。"
+    },
+    "s3": {
+      "title": "随时离线可用",
+      "body": "无需账号，没有广告，数据不会离开你的手机。"
+    },
+    "next": "下一步",
+    "start": "开始吧",
+    "skip": "跳过"
+  },
+  "settings": {
+    "title": "设置",
+    "language": "语言",
+    "region": "地区",
+    "regionAuto": "跟随语言",
+    "theme": "外观",
+    "themeSystem": "跟随系统",
+    "themePaper": "纸张",
+    "themeCarbon": "夜间",
+    "colorway": "配色",
+    "pro": "calcCalc Pro",
+    "machineNote": "翻译由机器生成，尚未经过人工审校。",
+    "languageAuto": "设备语言",
+    "search": "搜索语言",
+    "noMatch": "没有匹配的语言",
+    "regionUs": "美国",
+    "regionUk": "英国",
+    "regionAu": "澳大利亚",
+    "regionCa": "加拿大",
+    "regionNz": "新西兰",
+    "regionMetric": "公制",
+    "regionJp": "日本",
+    "cw_zine": "杂志",
+    "cw_blueprint": "蓝图",
+    "cw_strawberry": "草莓",
+    "cw_mint": "薄荷",
+    "cw_butter": "黄油",
+    "cw_slate": "石板",
+    "proTag": "pro",
+    "proActive": "已开通，谢谢支持",
+    "proGet": "解锁全部配色和实验室",
+    "about": "关于",
+    "version": "版本 {{v}}",
+    "selected": "已选择"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "历史记录",
+    "exact": "精确",
+    "approx": "约",
+    "error": {
+      "syntax": "无法识别",
+      "divZero": "不能除以零",
+      "overflow": "数值太大"
+    }
+  },
+  "cooking": {
+    "title": "烹饪",
+    "scale": "缩放食谱",
+    "servings": "份数",
+    "paste": "粘贴食谱，每行一种食材",
+    "grams": "克"
+  },
+  "build": {
+    "title": "动手做",
+    "enter": "输入格式如 5 3/8 或 2' 4 1/2\"",
+    "nearest": "最接近 1/{{den}}",
+    "first": "第一个长度",
+    "second": "第二个长度",
+    "add": "相加",
+    "subtract": "相减",
+    "precision": "精确到",
+    "result": "结果",
+    "exact": "精确值",
+    "off": "误差 {{err}} 英寸",
+    "decimal": "英寸",
+    "metric": "公制",
+    "error": "无法识别这个长度",
+    "empty": "在上方输入长度即可开始",
+    "ft": "英尺",
+    "in": "英寸",
+    "mm": "毫米",
+    "cm": "厘米",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "运算",
+    "zero": "0 英寸"
+  },
+  "money": {
+    "title": "账单",
+    "bill": "账单金额",
+    "tip": "小费",
+    "people": "人数",
+    "total": "合计",
+    "each": "每人",
+    "split": "AA 分账",
+    "discount": "折扣",
+    "tipPct": "小费 %",
+    "roundUp": "合计向上取整",
+    "price": "价格",
+    "discountPct": "折扣 %",
+    "taxPct": "税率 %",
+    "saved": "为你省下",
+    "after": "折后价",
+    "final": "最终价格",
+    "error": "输入金额即可开始",
+    "uneven_other": "{{count}} 人各付 {{amount}}",
+    "bad": "无法识别这个金额",
+    "mode": "模式"
+  },
+  "school": {
+    "title": "学习",
+    "steps": "步骤",
+    "first": "第一个分数",
+    "second": "第二个分数",
+    "top": "分子",
+    "bottom": "分母",
+    "operator": "运算",
+    "answer": "答案",
+    "simplified": "约分后",
+    "mixed": "带分数",
+    "decimal": "小数",
+    "badWhole": "请使用整数",
+    "zeroDen": "分母不能为零",
+    "divZero": "不能除以零",
+    "step": {
+      "lcd": "{{a}} 和 {{b}} 的公分母：{{lcd}}",
+      "convert": "分子分母同时乘以 {{factor}}",
+      "flip": "把第二个分数倒过来",
+      "add": "分子相加",
+      "sub": "分子相减",
+      "mul": "分子乘分子，分母乘分母",
+      "simplify": "分子分母同时除以 {{gcd}}",
+      "mixed": "写成带分数"
+    }
+  },
+  "lab": {
+    "title": "实验室",
+    "derivative": "导数",
+    "integral": "积分",
+    "digits": "小数位",
+    "tangent": "切线",
+    "definite": "定积分",
+    "calculus": "微积分",
+    "primes": "质数",
+    "matrix": "矩阵",
+    "locked": "实验室属于 Pro 功能",
+    "lockedBody": "微积分、质数、矩阵和小数位，全部精确计算。",
+    "unlock": "开通 Pro 解锁",
+    "poly": "关于 x 的多项式",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "无法识别这个多项式",
+    "at": "当 x =",
+    "from": "从",
+    "to": "到",
+    "slope": "斜率",
+    "line": "切线方程",
+    "value": "值",
+    "plusC": "+ C",
+    "number": "整数，不小于 2",
+    "badNumber": "请输入整数，范围从 2 到 900 亿亿",
+    "isPrime": "是质数",
+    "factors": "质因数",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "平方根：",
+    "count": "小数位数",
+    "badRadicand": "请输入不小于 0 的数",
+    "digitsCount_other": "{{count}} 位数字",
+    "size": "大小",
+    "cell": "第 {{r}} 行，第 {{c}} 列",
+    "det": "行列式",
+    "inverse": "逆矩阵",
+    "singular": "没有逆矩阵：行列式为 0",
+    "badMatrix": "每个格子都要填上数字",
+    "mode": "模式",
+    "kind": "类别"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "恢复购买",
+    "terms": "使用条款",
+    "privacy": "隐私政策",
+    "monthly": "按月",
+    "yearly": "按年",
+    "perMonth": "每月",
+    "perYear": "每年",
+    "continue": "继续",
+    "notNow": "以后再说",
+    "f1": "全部配色",
+    "f2": "实验室：微积分、质数、矩阵、小数位",
+    "offline": "无法加载价格",
+    "failed": "购买未成功",
+    "nothingToRestore": "没有可恢复的购买",
+    "save": "比按月付费省 {{pct}}%"
+  }
+}

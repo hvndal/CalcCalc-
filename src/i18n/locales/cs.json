@@ -1,0 +1,250 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "zlomky zůstávají zlomky."
+  },
+  "tools": {
+    "calculator": {
+      "name": "kalkulačka",
+      "blurb": "přesné výsledky, ukáže postup"
+    },
+    "cooking": {
+      "name": "vaření",
+      "blurb": "přepočet receptů, hrnky na gramy"
+    },
+    "build": {
+      "name": "kutil",
+      "blurb": "palce a zlomky, pro kutily"
+    },
+    "money": {
+      "name": "peníze",
+      "blurb": "spropitné, rozdělení, sleva"
+    },
+    "school": {
+      "name": "škola",
+      "blurb": "zlomky s postupem"
+    },
+    "lab": {
+      "name": "laboratoř",
+      "blurb": "analýza, prvočísla, matice, číslice"
+    }
+  },
+  "home": {
+    "title": "nástroje",
+    "hint": "vyber nástroj",
+    "settings": "nastavení",
+    "pro": "calcCalc Pro",
+    "proBlurb": "víc barev a laboratoř",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "zlomky zůstávají zlomky",
+      "body": "1/3 + 1/6 je 1/2, ne 0,5000000001. Všechno je přesné."
+    },
+    "s2": {
+      "title": "pro skutečné práce",
+      "body": "Přepočítej recept, sečti palce na metru, rozděl účet, zkontroluj domácí úkol."
+    },
+    "s3": {
+      "title": "funguje offline, vždycky",
+      "body": "Bez účtu. Bez reklam. Nic neopustí tvůj telefon."
+    },
+    "next": "další",
+    "start": "jdeme na to",
+    "skip": "přeskočit"
+  },
+  "settings": {
+    "title": "nastavení",
+    "language": "jazyk",
+    "region": "region",
+    "regionAuto": "podle mého jazyka",
+    "theme": "vzhled",
+    "themeSystem": "systém",
+    "themePaper": "papír",
+    "themeCarbon": "noc",
+    "colorway": "barvy",
+    "pro": "calcCalc Pro",
+    "machineNote": "Překlady vznikly strojově a zatím nebyly zkontrolovány.",
+    "languageAuto": "jazyk zařízení",
+    "search": "hledat jazyky",
+    "noMatch": "žádný jazyk nenalezen",
+    "regionUs": "Spojené státy",
+    "regionUk": "Spojené království",
+    "regionAu": "Austrálie",
+    "regionCa": "Kanada",
+    "regionNz": "Nový Zéland",
+    "regionMetric": "metrické",
+    "regionJp": "Japonsko",
+    "cw_zine": "fanzin",
+    "cw_blueprint": "modrotisk",
+    "cw_strawberry": "jahoda",
+    "cw_mint": "máta",
+    "cw_butter": "máslo",
+    "cw_slate": "břidlice",
+    "proTag": "pro",
+    "proActive": "aktivní, děkujeme",
+    "proGet": "odemkni všechny barvy a laboratoř",
+    "about": "o aplikaci",
+    "version": "verze {{v}}",
+    "selected": "vybráno"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "historie",
+    "exact": "přesně",
+    "approx": "přibl.",
+    "error": {
+      "syntax": "tomu nerozumím",
+      "divZero": "nulou dělit nelze",
+      "overflow": "příliš velké"
+    }
+  },
+  "cooking": {
+    "title": "vaření",
+    "scale": "přepočítat recept",
+    "servings": "porce",
+    "paste": "vlož recept, jedna surovina na řádek",
+    "grams": "gramy"
+  },
+  "build": {
+    "title": "kutil",
+    "enter": "napiš třeba 5 3/8 nebo 2' 4 1/2\"",
+    "nearest": "nejbližší 1/{{den}}",
+    "first": "první délka",
+    "second": "druhá délka",
+    "add": "sečíst",
+    "subtract": "odečíst",
+    "precision": "zaokrouhlit na",
+    "result": "výsledek",
+    "exact": "přesně",
+    "off": "odchylka {{err}} in",
+    "decimal": "palce",
+    "metric": "metrické",
+    "error": "té délce nerozumím",
+    "empty": "pro start napiš nahoře délku",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "operace",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "peníze",
+    "bill": "účet",
+    "tip": "spropitné",
+    "people": "lidé",
+    "total": "celkem",
+    "each": "každý",
+    "split": "rozdělit účet",
+    "discount": "sleva",
+    "tipPct": "spropitné %",
+    "roundUp": "zaokrouhlit celkem nahoru",
+    "price": "cena",
+    "discountPct": "sleva %",
+    "taxPct": "daň %",
+    "saved": "ušetříš",
+    "after": "po slevě",
+    "final": "konečná cena",
+    "error": "pro start zadej částku",
+    "uneven_one": "{{count}} člověk platí {{amount}}",
+    "uneven_few": "{{count}} lidé platí {{amount}}",
+    "uneven_many": "{{count}} člověka platí {{amount}}",
+    "uneven_other": "{{count}} lidí platí {{amount}}",
+    "bad": "té částce nerozumím",
+    "mode": "režim"
+  },
+  "school": {
+    "title": "škola",
+    "steps": "postup",
+    "first": "první zlomek",
+    "second": "druhý zlomek",
+    "top": "čitatel",
+    "bottom": "jmenovatel",
+    "operator": "operace",
+    "answer": "odpověď",
+    "simplified": "zkráceno",
+    "mixed": "smíšené číslo",
+    "decimal": "desetinné číslo",
+    "badWhole": "použij celá čísla",
+    "zeroDen": "jmenovatel nesmí být nula",
+    "divZero": "nulou dělit nelze",
+    "step": {
+      "lcd": "společný jmenovatel pro {{a}} a {{b}}: {{lcd}}",
+      "convert": "vynásob čitatele i jmenovatele číslem {{factor}}",
+      "flip": "otoč druhý zlomek",
+      "add": "sečti čitatele",
+      "sub": "odečti čitatele",
+      "mul": "vynásob čitatele a jmenovatele",
+      "simplify": "vyděl čitatele i jmenovatele číslem {{gcd}}",
+      "mixed": "zapiš jako smíšené číslo"
+    }
+  },
+  "lab": {
+    "title": "laboratoř",
+    "derivative": "derivace",
+    "integral": "integrál",
+    "digits": "číslice",
+    "tangent": "tečna",
+    "definite": "určitý",
+    "calculus": "analýza",
+    "primes": "prvočísla",
+    "matrix": "matice",
+    "locked": "laboratoř je součástí Pro",
+    "lockedBody": "analýza, prvočísla, matice a číslice, vše přesně.",
+    "unlock": "odemknout s Pro",
+    "poly": "polynom v x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "tomu polynomu nerozumím",
+    "at": "v x =",
+    "from": "od",
+    "to": "do",
+    "slope": "směrnice",
+    "line": "rovnice tečny",
+    "value": "hodnota",
+    "plusC": "+ C",
+    "number": "celé číslo, 2 nebo víc",
+    "badNumber": "zadej celé číslo od 2 do 9 trilionů",
+    "isPrime": "prvočíslo",
+    "factors": "prvočinitelé",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "odmocnina z",
+    "count": "desetinná místa",
+    "badRadicand": "zadej číslo, 0 nebo víc",
+    "digitsCount_one": "{{count}} číslice",
+    "digitsCount_few": "{{count}} číslice",
+    "digitsCount_many": "{{count}} číslice",
+    "digitsCount_other": "{{count}} číslic",
+    "size": "velikost",
+    "cell": "řádek {{r}}, sloupec {{c}}",
+    "det": "determinant",
+    "inverse": "inverzní",
+    "singular": "inverzní matice neexistuje: determinant je 0",
+    "badMatrix": "vyplň každé políčko číslem",
+    "mode": "režim",
+    "kind": "sekce"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "obnovit nákupy",
+    "terms": "podmínky použití",
+    "privacy": "zásady ochrany soukromí",
+    "monthly": "měsíčně",
+    "yearly": "ročně",
+    "perMonth": "za měsíc",
+    "perYear": "za rok",
+    "continue": "pokračovat",
+    "notNow": "teď ne",
+    "f1": "všechny barevné motivy",
+    "f2": "laboratoř: analýza, prvočísla, matice, číslice",
+    "offline": "ceny se nepodařilo načíst",
+    "failed": "nákup se nezdařil",
+    "nothingToRestore": "není co obnovit",
+    "save": "ušetři {{pct}} % oproti měsíčnímu"
+  }
+}

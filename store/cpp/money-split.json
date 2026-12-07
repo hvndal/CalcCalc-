@@ -1,0 +1,43 @@
+{
+  "id": "money-split",
+  "reference_name": "Tip, split and discount",
+  "deep_link": "calccalc://money",
+  "deep_link_note": "Needs iOS 18+; must be approved with the page; route must exist in the shipped build (see docs/STORE_UPLOAD.md).",
+  "screenshots": [
+    "04-money-tip-split",
+    "11-money-discount",
+    "01-fractions-exact",
+    "07-private-offline"
+  ],
+  "audience": "Diners splitting a bill, shoppers checking discounts, anyone calculating a tip.",
+  "search_ads_theme": {
+    "ad_group": "money-split",
+    "themes": [
+      "tip calculator",
+      "split bill calculator",
+      "discount calculator",
+      "percent off calculator",
+      "percentage change calculator"
+    ],
+    "note": "Highly competitive generic terms; start with long-tail (e.g. \"split bill with tip\") and watch CPA."
+  },
+  "organic_keywords_en-US": [
+    "split",
+    "discount"
+  ],
+  "organic_keywords_note": "Apple only lets a page use keywords from the latest approved version, per localization, each unique to one page. For other locales pick words from that locale's keywords.txt.",
+  "promotional_text": {
+    "en-US": "Tip, split the bill and work out a discount in a few taps. Percent change too. Everything is calculated exactly before it is rounded for display.",
+    "en-GB": "Tip, split the bill and work out a discount in a few taps. Percent change too. Everything is calculated exactly before it is rounded for display.",
+    "de-DE": "Trinkgeld, Rechnung teilen und Rabatt ausrechnen in wenigen Tipps. Auch prozentuale Änderung. Alles wird exakt gerechnet und erst zur Anzeige gerundet.",
+    "fr-FR": "Pourboire, partage de l’addition et remise en quelques touches. Variation en pourcentage aussi. Tout est calculé exactement, puis arrondi seulement à l’affichage.",
+    "es-ES": "Propina, dividir la cuenta y calcular un descuento en pocos toques. También variación porcentual. Todo se calcula exacto y se redondea solo al mostrarlo.",
+    "es-MX": "Propina, dividir la cuenta y calcular un descuento en pocos toques. También cambio porcentual. Todo se calcula exacto y se redondea solo al mostrarlo.",
+    "pt-BR": "Gorjeta, divisão da conta e desconto em poucos toques. Também variação percentual. Tudo é calculado com exatidão e só arredondado para exibir.",
+    "it": "Mancia, divisione del conto e sconto in pochi tocchi. Anche variazione percentuale. Tutto è calcolato in modo esatto e arrotondato solo per la visualizzazione.",
+    "ja": "チップ、割り勘、割引計算が数タップで。増減率にも対応。計算は正確に行い、表示するときだけ丸めます。",
+    "ko": "팁, 더치페이, 할인 계산을 몇 번의 터치로. 증감률도 지원. 계산은 정확하게 하고 표시할 때만 반올림합니다.",
+    "zh-Hans": "小费、平分账单、折扣计算，轻点几下完成，还支持百分比变化。先精确计算，仅在显示时才四舍五入。",
+    "ru": "Чаевые, раздел счёта и скидка за несколько касаний. Есть и изменение в процентах. Всё считается точно, округление только при показе."
+  }
+}

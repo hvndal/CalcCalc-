@@ -1,0 +1,244 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "phân số vẫn là phân số."
+  },
+  "tools": {
+    "calculator": {
+      "name": "máy tính",
+      "blurb": "kết quả chính xác, có các bước giải"
+    },
+    "cooking": {
+      "name": "nấu ăn",
+      "blurb": "chia tỉ lệ công thức, cốc sang gam"
+    },
+    "build": {
+      "name": "tự làm",
+      "blurb": "inch và phân số, đồ DIY"
+    },
+    "money": {
+      "name": "tiền bạc",
+      "blurb": "tiền boa, chia hóa đơn, giảm giá"
+    },
+    "school": {
+      "name": "học tập",
+      "blurb": "phân số kèm các bước giải"
+    },
+    "lab": {
+      "name": "phòng lab",
+      "blurb": "giải tích, số nguyên tố, ma trận, chữ số"
+    }
+  },
+  "home": {
+    "title": "hộp công cụ",
+    "hint": "chọn một công cụ",
+    "settings": "cài đặt",
+    "pro": "calcCalc Pro",
+    "proBlurb": "thêm màu sắc và phòng lab",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "phân số vẫn là phân số",
+      "body": "1/3 + 1/6 bằng 1/2, không phải 0,5000000001. Mọi thứ đều chính xác."
+    },
+    "s2": {
+      "title": "làm cho việc thật",
+      "body": "Chia lại công thức nấu ăn, cộng inch trên thước cuộn, chia hóa đơn, kiểm tra bài tập."
+    },
+    "s3": {
+      "title": "luôn dùng được khi offline",
+      "body": "Không cần tài khoản. Không quảng cáo. Không có gì rời khỏi điện thoại của bạn."
+    },
+    "next": "tiếp",
+    "start": "bắt đầu thôi",
+    "skip": "bỏ qua"
+  },
+  "settings": {
+    "title": "cài đặt",
+    "language": "ngôn ngữ",
+    "region": "khu vực",
+    "regionAuto": "theo ngôn ngữ của tôi",
+    "theme": "giao diện",
+    "themeSystem": "theo hệ thống",
+    "themePaper": "giấy",
+    "themeCarbon": "đêm",
+    "colorway": "màu sắc",
+    "pro": "calcCalc Pro",
+    "machineNote": "Bản dịch do máy viết và chưa được kiểm duyệt.",
+    "languageAuto": "ngôn ngữ thiết bị",
+    "search": "tìm ngôn ngữ",
+    "noMatch": "không có ngôn ngữ phù hợp",
+    "regionUs": "Hoa Kỳ",
+    "regionUk": "Vương quốc Anh",
+    "regionAu": "Úc",
+    "regionCa": "Canada",
+    "regionNz": "New Zealand",
+    "regionMetric": "hệ mét",
+    "regionJp": "Nhật Bản",
+    "cw_zine": "zine",
+    "cw_blueprint": "bản vẽ xanh",
+    "cw_strawberry": "dâu tây",
+    "cw_mint": "bạc hà",
+    "cw_butter": "bơ",
+    "cw_slate": "đá phiến",
+    "proTag": "pro",
+    "proActive": "đang bật, cảm ơn bạn",
+    "proGet": "mở khóa mọi màu sắc và phòng lab",
+    "about": "giới thiệu",
+    "version": "phiên bản {{v}}",
+    "selected": "đã chọn"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "lịch sử",
+    "exact": "chính xác",
+    "approx": "xấp xỉ",
+    "error": {
+      "syntax": "không đọc được",
+      "divZero": "không thể chia cho 0",
+      "overflow": "quá lớn"
+    }
+  },
+  "cooking": {
+    "title": "nấu ăn",
+    "scale": "chia tỉ lệ công thức",
+    "servings": "khẩu phần",
+    "paste": "dán công thức, mỗi dòng một nguyên liệu",
+    "grams": "gam"
+  },
+  "build": {
+    "title": "tự làm",
+    "enter": "nhập như 5 3/8 hoặc 2' 4 1/2\"",
+    "nearest": "gần nhất 1/{{den}}",
+    "first": "chiều dài thứ nhất",
+    "second": "chiều dài thứ hai",
+    "add": "cộng",
+    "subtract": "trừ",
+    "precision": "làm tròn đến",
+    "result": "kết quả",
+    "exact": "chính xác",
+    "off": "lệch {{err}} inch",
+    "decimal": "inch",
+    "metric": "hệ mét",
+    "error": "không đọc được chiều dài",
+    "empty": "nhập một chiều dài ở trên để bắt đầu",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "phép tính",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "tiền bạc",
+    "bill": "hóa đơn",
+    "tip": "tiền boa",
+    "people": "số người",
+    "total": "tổng",
+    "each": "mỗi người",
+    "split": "chia hóa đơn",
+    "discount": "giảm giá",
+    "tipPct": "tiền boa %",
+    "roundUp": "làm tròn tổng lên",
+    "price": "giá",
+    "discountPct": "giảm giá %",
+    "taxPct": "thuế %",
+    "saved": "bạn tiết kiệm",
+    "after": "sau giảm giá",
+    "final": "giá cuối",
+    "error": "nhập một số tiền để bắt đầu",
+    "uneven_other": "{{count}} người trả {{amount}}",
+    "bad": "không đọc được số tiền",
+    "mode": "chế độ"
+  },
+  "school": {
+    "title": "học tập",
+    "steps": "các bước",
+    "first": "phân số thứ nhất",
+    "second": "phân số thứ hai",
+    "top": "tử số",
+    "bottom": "mẫu số",
+    "operator": "phép tính",
+    "answer": "đáp án",
+    "simplified": "rút gọn",
+    "mixed": "hỗn số",
+    "decimal": "số thập phân",
+    "badWhole": "hãy dùng số nguyên",
+    "zeroDen": "mẫu số không thể bằng 0",
+    "divZero": "không thể chia cho 0",
+    "step": {
+      "lcd": "mẫu số chung của {{a}} và {{b}}: {{lcd}}",
+      "convert": "nhân cả tử và mẫu với {{factor}}",
+      "flip": "đảo ngược phân số thứ hai",
+      "add": "cộng các tử số",
+      "sub": "trừ các tử số",
+      "mul": "nhân các tử số và các mẫu số",
+      "simplify": "chia cả tử và mẫu cho {{gcd}}",
+      "mixed": "viết dưới dạng hỗn số"
+    }
+  },
+  "lab": {
+    "title": "phòng lab",
+    "derivative": "đạo hàm",
+    "integral": "tích phân",
+    "digits": "chữ số",
+    "tangent": "tiếp tuyến",
+    "definite": "xác định",
+    "calculus": "giải tích",
+    "primes": "số nguyên tố",
+    "matrix": "ma trận",
+    "locked": "phòng lab nằm trong gói Pro",
+    "lockedBody": "giải tích, số nguyên tố, ma trận và chữ số, tất cả đều chính xác.",
+    "unlock": "mở khóa với Pro",
+    "poly": "đa thức theo x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "không đọc được đa thức",
+    "at": "tại x =",
+    "from": "từ",
+    "to": "đến",
+    "slope": "hệ số góc",
+    "line": "đường tiếp tuyến",
+    "value": "giá trị",
+    "plusC": "+ C",
+    "number": "số nguyên, từ 2 trở lên",
+    "badNumber": "nhập một số nguyên, từ 2 đến 9 tỉ tỉ",
+    "isPrime": "nguyên tố",
+    "factors": "thừa số nguyên tố",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "căn bậc hai của",
+    "count": "chữ số thập phân",
+    "badRadicand": "nhập một số, từ 0 trở lên",
+    "digitsCount_other": "{{count}} chữ số",
+    "size": "kích thước",
+    "cell": "hàng {{r}}, cột {{c}}",
+    "det": "định thức",
+    "inverse": "nghịch đảo",
+    "singular": "không có nghịch đảo: định thức bằng 0",
+    "badMatrix": "điền số vào mọi ô",
+    "mode": "chế độ",
+    "kind": "phần"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "khôi phục giao dịch mua",
+    "terms": "điều khoản sử dụng",
+    "privacy": "chính sách quyền riêng tư",
+    "monthly": "theo tháng",
+    "yearly": "theo năm",
+    "perMonth": "mỗi tháng",
+    "perYear": "mỗi năm",
+    "continue": "tiếp tục",
+    "notNow": "để sau",
+    "f1": "tất cả bảng màu",
+    "f2": "phòng lab: giải tích, số nguyên tố, ma trận, chữ số",
+    "offline": "không tải được giá",
+    "failed": "giao dịch mua không thành công",
+    "nothingToRestore": "không có gì để khôi phục",
+    "save": "tiết kiệm {{pct}}% so với gói tháng"
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "les fraccions es queden fraccions."
+  },
+  "tools": {
+    "calculator": {
+      "name": "calculadora",
+      "blurb": "resultats exactes, amb el procediment"
+    },
+    "cooking": {
+      "name": "cuina",
+      "blurb": "escala receptes, de tasses a grams"
+    },
+    "build": {
+      "name": "bricolatge",
+      "blurb": "polzades i fraccions, per a manetes"
+    },
+    "money": {
+      "name": "diners",
+      "blurb": "propina, repartir, descompte"
+    },
+    "school": {
+      "name": "escola",
+      "blurb": "fraccions pas a pas"
+    },
+    "lab": {
+      "name": "laboratori",
+      "blurb": "càlcul, primers, matrius, decimals"
+    }
+  },
+  "home": {
+    "title": "eines",
+    "hint": "tria una eina",
+    "settings": "configuració",
+    "pro": "calcCalc Pro",
+    "proBlurb": "més colors i el laboratori",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "les fraccions es queden fraccions",
+      "body": "1/3 + 1/6 és 1/2, no 0,5000000001. Tot és exacte."
+    },
+    "s2": {
+      "title": "pensada per al dia a dia",
+      "body": "Escala una recepta, suma polzades al metre, reparteix el compte, revisa els deures."
+    },
+    "s3": {
+      "title": "funciona sense connexió, sempre",
+      "body": "Sense compte. Sense anuncis. Res surt del teu mòbil."
+    },
+    "next": "següent",
+    "start": "som-hi",
+    "skip": "omet"
+  },
+  "settings": {
+    "title": "configuració",
+    "language": "idioma",
+    "region": "regió",
+    "regionAuto": "segons el meu idioma",
+    "theme": "tema",
+    "themeSystem": "sistema",
+    "themePaper": "paper",
+    "themeCarbon": "nit",
+    "colorway": "colors",
+    "pro": "calcCalc Pro",
+    "machineNote": "Les traduccions les ha fet una màquina i encara no s'han revisat.",
+    "languageAuto": "idioma del dispositiu",
+    "search": "cerca idiomes",
+    "noMatch": "cap idioma coincideix",
+    "regionUs": "Estats Units",
+    "regionUk": "Regne Unit",
+    "regionAu": "Austràlia",
+    "regionCa": "Canadà",
+    "regionNz": "Nova Zelanda",
+    "regionMetric": "mètric",
+    "regionJp": "Japó",
+    "cw_zine": "fanzine",
+    "cw_blueprint": "plànol",
+    "cw_strawberry": "maduixa",
+    "cw_mint": "menta",
+    "cw_butter": "mantega",
+    "cw_slate": "pissarra",
+    "proTag": "pro",
+    "proActive": "actiu, gràcies",
+    "proGet": "desbloqueja tots els colors i el laboratori",
+    "about": "quant a",
+    "version": "versió {{v}}",
+    "selected": "seleccionat"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "historial",
+    "exact": "exacte",
+    "approx": "aprox.",
+    "error": {
+      "syntax": "no ho entenc",
+      "divZero": "no es pot dividir per zero",
+      "overflow": "massa gran"
+    }
+  },
+  "cooking": {
+    "title": "cuina",
+    "scale": "escalar recepta",
+    "servings": "racions",
+    "paste": "enganxa una recepta, un ingredient per línia",
+    "grams": "grams"
+  },
+  "build": {
+    "title": "bricolatge",
+    "enter": "escriu com 5 3/8 o 2' 4 1/2\"",
+    "nearest": "més proper a 1/{{den}}",
+    "first": "primera mesura",
+    "second": "segona mesura",
+    "add": "sumar",
+    "subtract": "restar",
+    "precision": "arrodonir a",
+    "result": "resultat",
+    "exact": "exacte",
+    "off": "diferència de {{err}} in",
+    "decimal": "polzades",
+    "metric": "mètric",
+    "error": "no entenc aquesta mesura",
+    "empty": "escriu una mesura a dalt per començar",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "operació",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "diners",
+    "bill": "compte",
+    "tip": "propina",
+    "people": "persones",
+    "total": "total",
+    "each": "cadascú",
+    "split": "repartir el compte",
+    "discount": "descompte",
+    "tipPct": "propina %",
+    "roundUp": "arrodonir el total cap amunt",
+    "price": "preu",
+    "discountPct": "descompte %",
+    "taxPct": "impost %",
+    "saved": "estalvies",
+    "after": "amb descompte",
+    "final": "preu final",
+    "error": "introdueix un import per començar",
+    "uneven_one": "{{count}} persona paga {{amount}}",
+    "uneven_other": "{{count}} persones paguen {{amount}}",
+    "bad": "no entenc aquest import",
+    "mode": "mode"
+  },
+  "school": {
+    "title": "escola",
+    "steps": "passos",
+    "first": "primera fracció",
+    "second": "segona fracció",
+    "top": "numerador",
+    "bottom": "denominador",
+    "operator": "operació",
+    "answer": "resposta",
+    "simplified": "simplificada",
+    "mixed": "nombre mixt",
+    "decimal": "decimal",
+    "badWhole": "fes servir nombres enters",
+    "zeroDen": "el denominador no pot ser zero",
+    "divZero": "no es pot dividir per zero",
+    "step": {
+      "lcd": "denominador comú de {{a}} i {{b}}: {{lcd}}",
+      "convert": "multiplica numerador i denominador per {{factor}}",
+      "flip": "gira la segona fracció",
+      "add": "suma els numeradors",
+      "sub": "resta els numeradors",
+      "mul": "multiplica numeradors i denominadors",
+      "simplify": "divideix numerador i denominador entre {{gcd}}",
+      "mixed": "escriu-ho com a nombre mixt"
+    }
+  },
+  "lab": {
+    "title": "laboratori",
+    "derivative": "derivada",
+    "integral": "integral",
+    "digits": "decimals",
+    "tangent": "tangent",
+    "definite": "definida",
+    "calculus": "càlcul",
+    "primes": "primers",
+    "matrix": "matriu",
+    "locked": "el laboratori és part de Pro",
+    "lockedBody": "càlcul, primers, matrius i decimals, tot exacte.",
+    "unlock": "desbloqueja amb Pro",
+    "poly": "polinomi en x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "no entenc aquest polinomi",
+    "at": "en x =",
+    "from": "des de",
+    "to": "fins a",
+    "slope": "pendent",
+    "line": "recta tangent",
+    "value": "valor",
+    "plusC": "+ C",
+    "number": "nombre enter, 2 o més",
+    "badNumber": "introdueix un nombre enter, de 2 a 9 trilions",
+    "isPrime": "primer",
+    "factors": "factors primers",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "arrel quadrada de",
+    "count": "decimals",
+    "badRadicand": "introdueix un nombre, 0 o més",
+    "digitsCount_one": "{{count}} dígit",
+    "digitsCount_other": "{{count}} dígits",
+    "size": "mida",
+    "cell": "fila {{r}}, columna {{c}}",
+    "det": "determinant",
+    "inverse": "inversa",
+    "singular": "sense inversa: el determinant és 0",
+    "badMatrix": "omple totes les cel·les amb un nombre",
+    "mode": "mode",
+    "kind": "secció"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "restaura les compres",
+    "terms": "condicions d'ús",
+    "privacy": "política de privadesa",
+    "monthly": "mensual",
+    "yearly": "anual",
+    "perMonth": "al mes",
+    "perYear": "a l'any",
+    "continue": "continua",
+    "notNow": "ara no",
+    "f1": "tots els colors",
+    "f2": "laboratori: càlcul, primers, matrius, decimals",
+    "offline": "no s'han pogut carregar els preus",
+    "failed": "la compra no s'ha completat",
+    "nothingToRestore": "no hi ha res a restaurar",
+    "save": "estalvia un {{pct}}% respecte al pla mensual"
+  }
+}

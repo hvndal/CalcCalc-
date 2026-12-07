@@ -1,0 +1,45 @@
+{
+  "id": "diy-build",
+  "reference_name": "DIY inch fractions",
+  "deep_link": "calccalc://build",
+  "deep_link_note": "Needs iOS 18+; must be approved with the page; route must exist in the shipped build (see docs/STORE_UPLOAD.md).",
+  "screenshots": [
+    "03-diy-inch-fractions",
+    "09-diy-round-1-16",
+    "01-fractions-exact",
+    "07-private-offline"
+  ],
+  "audience": "Woodworkers, DIYers, sewists and makers who work in inches and fractions of an inch.",
+  "search_ads_theme": {
+    "ad_group": "diy-build",
+    "themes": [
+      "inch fraction calculator",
+      "add fractions inches",
+      "tape measure calculator",
+      "woodworking calculator",
+      "inches to mm",
+      "sewing measurements"
+    ],
+    "note": "Mostly US/CA/UK/AU storefronts."
+  },
+  "organic_keywords_en-US": [
+    "inches",
+    "ruler",
+    "measure"
+  ],
+  "organic_keywords_note": "Apple only lets a page use keywords from the latest approved version, per localization, each unique to one page. For other locales pick words from that locale's keywords.txt.",
+  "promotional_text": {
+    "en-US": "Add, subtract and halve inch fractions without a screen full of decimals: 3 5/16 + 1 7/8 = 5 3/16. Round to 1/16 and switch to millimetres.",
+    "en-GB": "Add, subtract and halve inch fractions without a screen full of decimals: 3 5/16 + 1 7/8 = 5 3/16. Round to 1/16 and switch to millimetres.",
+    "de-DE": "Zollbrüche addieren, subtrahieren und halbieren, ohne Dezimalchaos: 3 5/16 + 1 7/8 = 5 3/16. Auf 1/16 runden und in Millimeter umrechnen.",
+    "fr-FR": "Additionnez, soustrayez et divisez par deux des fractions de pouce sans décimales : 3 5/16 + 1 7/8 = 5 3/16. Arrondi au 1/16 et conversion en millimètres.",
+    "es-ES": "Suma, resta y divide por la mitad fracciones de pulgada sin decimales: 3 5/16 + 1 7/8 = 5 3/16. Redondea a 1/16 y pasa a milímetros.",
+    "es-MX": "Suma, resta y divide a la mitad fracciones de pulgada sin decimales: 3 5/16 + 1 7/8 = 5 3/16. Redondea a 1/16 y pasa a milímetros.",
+    "pt-BR": "Some, subtraia e divida ao meio frações de polegada sem decimais: 3 5/16 + 1 7/8 = 5 3/16. Arredonde para 1/16 e converta para milímetros.",
+    "it": "Somma, sottrai e dimezza frazioni di pollice senza decimali: 3 5/16 + 1 7/8 = 5 3/16. Arrotonda a 1/16 e passa ai millimetri.",
+    "ja": "インチ分数の足し算・引き算・半分を小数なしで。3 5/16 + 1 7/8 = 5 3/16。1/16 への丸めやミリメートル換算も。",
+    "ko": "인치 분수를 소수 없이 더하고, 빼고, 반으로 나누세요. 3 5/16 + 1 7/8 = 5 3/16. 1/16 반올림과 밀리미터 변환까지.",
+    "zh-Hans": "英寸分数的加、减、取半，不必换成小数：3 5/16 + 1 7/8 = 5 3/16。可舍入到 1/16，也可换算成毫米。",
+    "ru": "Складывайте, вычитайте и делите пополам дроби дюйма без десятичных: 3 5/16 + 1 7/8 = 5 3/16. Округление до 1/16 и перевод в миллиметры."
+  }
+}

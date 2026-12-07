@@ -1,0 +1,244 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "分數，還是分數。"
+  },
+  "tools": {
+    "calculator": {
+      "name": "計算機",
+      "blurb": "結果精確，附上過程"
+    },
+    "cooking": {
+      "name": "料理",
+      "blurb": "食譜依比例調整，杯換算成公克"
+    },
+    "build": {
+      "name": "動手做",
+      "blurb": "英吋與分數，DIY 必備"
+    },
+    "money": {
+      "name": "帳單",
+      "blurb": "小費、分帳、折扣"
+    },
+    "school": {
+      "name": "學習",
+      "blurb": "分數運算，一步一步來"
+    },
+    "lab": {
+      "name": "實驗室",
+      "blurb": "微積分、質數、矩陣、小數位數"
+    }
+  },
+  "home": {
+    "title": "工具箱",
+    "hint": "選一個工具",
+    "settings": "設定",
+    "pro": "calcCalc Pro",
+    "proBlurb": "更多配色與實驗室",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "分數，還是分數",
+      "body": "1/3 + 1/6 等於 1/2，而不是 0.5000000001。一切都精確無誤。"
+    },
+    "s2": {
+      "title": "為日常小事而生",
+      "body": "調整食譜份量、把捲尺上的英吋相加、分帳、檢查功課。"
+    },
+    "s3": {
+      "title": "隨時離線可用",
+      "body": "不用帳號，沒有廣告，資料不會離開你的手機。"
+    },
+    "next": "下一步",
+    "start": "開始吧",
+    "skip": "略過"
+  },
+  "settings": {
+    "title": "設定",
+    "language": "語言",
+    "region": "地區",
+    "regionAuto": "跟隨語言",
+    "theme": "外觀",
+    "themeSystem": "跟隨系統",
+    "themePaper": "紙張",
+    "themeCarbon": "夜間",
+    "colorway": "配色",
+    "pro": "calcCalc Pro",
+    "machineNote": "翻譯由機器產生，尚未經過人工審閱。",
+    "languageAuto": "裝置語言",
+    "search": "搜尋語言",
+    "noMatch": "找不到符合的語言",
+    "regionUs": "美國",
+    "regionUk": "英國",
+    "regionAu": "澳洲",
+    "regionCa": "加拿大",
+    "regionNz": "紐西蘭",
+    "regionMetric": "公制",
+    "regionJp": "日本",
+    "cw_zine": "小誌",
+    "cw_blueprint": "藍圖",
+    "cw_strawberry": "草莓",
+    "cw_mint": "薄荷",
+    "cw_butter": "奶油",
+    "cw_slate": "石板",
+    "proTag": "pro",
+    "proActive": "已啟用，感謝支持",
+    "proGet": "解鎖所有配色與實驗室",
+    "about": "關於",
+    "version": "版本 {{v}}",
+    "selected": "已選取"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "歷史記錄",
+    "exact": "精確",
+    "approx": "約",
+    "error": {
+      "syntax": "無法辨識",
+      "divZero": "不能除以零",
+      "overflow": "數值太大"
+    }
+  },
+  "cooking": {
+    "title": "料理",
+    "scale": "調整食譜份量",
+    "servings": "份數",
+    "paste": "貼上食譜，每行一種食材",
+    "grams": "公克"
+  },
+  "build": {
+    "title": "動手做",
+    "enter": "輸入格式如 5 3/8 或 2' 4 1/2\"",
+    "nearest": "最接近 1/{{den}}",
+    "first": "第一個長度",
+    "second": "第二個長度",
+    "add": "相加",
+    "subtract": "相減",
+    "precision": "精確到",
+    "result": "結果",
+    "exact": "精確值",
+    "off": "誤差 {{err}} 英吋",
+    "decimal": "英吋",
+    "metric": "公制",
+    "error": "無法辨識這個長度",
+    "empty": "在上方輸入長度即可開始",
+    "ft": "英尺",
+    "in": "英吋",
+    "mm": "公釐",
+    "cm": "公分",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "運算",
+    "zero": "0 英吋"
+  },
+  "money": {
+    "title": "帳單",
+    "bill": "帳單金額",
+    "tip": "小費",
+    "people": "人數",
+    "total": "總計",
+    "each": "每人",
+    "split": "分帳",
+    "discount": "折扣",
+    "tipPct": "小費 %",
+    "roundUp": "總計無條件進位",
+    "price": "價格",
+    "discountPct": "折扣 %",
+    "taxPct": "稅率 %",
+    "saved": "幫你省下",
+    "after": "折扣後",
+    "final": "最終價格",
+    "error": "輸入金額即可開始",
+    "uneven_other": "{{count}} 人各付 {{amount}}",
+    "bad": "無法辨識這個金額",
+    "mode": "模式"
+  },
+  "school": {
+    "title": "學習",
+    "steps": "步驟",
+    "first": "第一個分數",
+    "second": "第二個分數",
+    "top": "分子",
+    "bottom": "分母",
+    "operator": "運算",
+    "answer": "答案",
+    "simplified": "約分後",
+    "mixed": "帶分數",
+    "decimal": "小數",
+    "badWhole": "請使用整數",
+    "zeroDen": "分母不能為零",
+    "divZero": "不能除以零",
+    "step": {
+      "lcd": "{{a}} 和 {{b}} 的公分母：{{lcd}}",
+      "convert": "分子分母同時乘以 {{factor}}",
+      "flip": "把第二個分數倒過來",
+      "add": "分子相加",
+      "sub": "分子相減",
+      "mul": "分子乘分子，分母乘分母",
+      "simplify": "分子分母同時除以 {{gcd}}",
+      "mixed": "寫成帶分數"
+    }
+  },
+  "lab": {
+    "title": "實驗室",
+    "derivative": "導數",
+    "integral": "積分",
+    "digits": "小數位數",
+    "tangent": "切線",
+    "definite": "定積分",
+    "calculus": "微積分",
+    "primes": "質數",
+    "matrix": "矩陣",
+    "locked": "實驗室屬於 Pro 功能",
+    "lockedBody": "微積分、質數、矩陣與小數位數，全部精確計算。",
+    "unlock": "升級 Pro 解鎖",
+    "poly": "關於 x 的多項式",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "無法辨識這個多項式",
+    "at": "當 x =",
+    "from": "從",
+    "to": "到",
+    "slope": "斜率",
+    "line": "切線方程式",
+    "value": "值",
+    "plusC": "+ C",
+    "number": "整數，不小於 2",
+    "badNumber": "請輸入整數，範圍從 2 到 900 京",
+    "isPrime": "是質數",
+    "factors": "質因數",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "平方根：",
+    "count": "小數位數",
+    "badRadicand": "請輸入不小於 0 的數",
+    "digitsCount_other": "{{count}} 位數字",
+    "size": "大小",
+    "cell": "第 {{r}} 列，第 {{c}} 欄",
+    "det": "行列式",
+    "inverse": "反矩陣",
+    "singular": "沒有反矩陣：行列式為 0",
+    "badMatrix": "每個格子都要填上數字",
+    "mode": "模式",
+    "kind": "類別"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "恢復購買",
+    "terms": "使用條款",
+    "privacy": "隱私權政策",
+    "monthly": "月付",
+    "yearly": "年付",
+    "perMonth": "每月",
+    "perYear": "每年",
+    "continue": "繼續",
+    "notNow": "以後再說",
+    "f1": "所有配色",
+    "f2": "實驗室：微積分、質數、矩陣、小數位數",
+    "offline": "無法載入價格",
+    "failed": "購買未成功",
+    "nothingToRestore": "沒有可恢復的購買項目",
+    "save": "比月付省 {{pct}}%"
+  }
+}
