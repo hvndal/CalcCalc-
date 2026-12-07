@@ -11,7 +11,7 @@ import { availableTasks, search, type TaskDef } from '../src/modules/tasks';
 import { exampleIndexOf, setPendingExample } from '../src/modules/pending';
 import { calmTasks, featured, isAnswered, trackOf } from '../src/features/profile';
 import { shotStr } from '../src/shot/params';
-import { Card, Text, useTheme } from '../src/ui';
+import { Art, ArtChip, Card, Text, useTheme } from '../src/ui';
 
 const FILLS = ['rose', 'cream', 'mint'] as const;
 
@@ -44,22 +44,29 @@ export default function Home() {
 
   const tile = (m: ModuleDef, i: number) => (
     <Pressable key={m.id} accessibilityRole="button" accessibilityLabel={`${t(m.titleKey)}, ${t(m.blurbKey)}`} onPress={() => openModule(m)} style={{ width: '50%', padding: 6 }}>
-      <Card fill={fills[FILLS[i % 3]]} style={{ padding: 14, minHeight: 120, justifyContent: 'space-between' }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Text variant="h3">{t(m.titleKey)}</Text>
+      <Card fill={fills[FILLS[i % 3]]} style={{ padding: 14, minHeight: 156, justifyContent: 'space-between' }}>
+        <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+          <Art kind={m.id} size={58} />
           {m.pro && !isPro ? <Text variant="micro" tone="soft">{t('home.proTag')}</Text> : null}
         </View>
-        <Text variant="small" tone="soft">{t(m.blurbKey)}</Text>
+        <View>
+          <Text variant="h3">{t(m.titleKey)}</Text>
+          <Text variant="small" tone="soft">{t(m.blurbKey)}</Text>
+        </View>
       </Card>
     </Pressable>
   );
 
   /** A wide row: a task in plain words, with the tool it opens underneath. */
-  const row = (key: string, title: string, sub: string, onPress: () => void, big: boolean) => (
+  const CHIP = ['#ECC7D1', '#F9F2D3', '#D4E7D9'];
+  const row = (key: string, kind: string, title: string, sub: string, onPress: () => void, big: boolean, i: number) => (
     <Pressable key={key} accessibilityRole="button" accessibilityLabel={`${title}, ${sub}`} onPress={onPress} style={{ marginBottom: 10 }}>
-      <Card style={{ paddingHorizontal: 14, paddingVertical: big ? 14 : 10, minHeight: big ? 76 : 56, justifyContent: 'center' }}>
-        <Text variant="bodyBold" style={big ? { fontSize: 18, lineHeight: 24 } : undefined}>{title}</Text>
-        <Text variant="small" tone="soft">{sub}</Text>
+      <Card style={{ paddingHorizontal: 12, paddingVertical: big ? 12 : 8, minHeight: big ? 76 : 56, flexDirection: 'row', alignItems: 'center' }}>
+        <ArtChip kind={kind} fill={CHIP[i % 3]} size={big ? 52 : 40} />
+        <View style={{ flex: 1, marginStart: 12 }}>
+          <Text variant="bodyBold" style={big ? { fontSize: 18, lineHeight: 24 } : undefined}>{title}</Text>
+          <Text variant="small" tone="soft">{sub}</Text>
+        </View>
       </Card>
     </Pressable>
   );
@@ -81,9 +88,9 @@ export default function Home() {
   let main: React.ReactNode;
   if (query.trim()) {
     main = hits.length ? (
-      hits.map((h) => (h.kind === 'task'
-        ? row(`t-${h.task.id}`, h.title, t(h.module.titleKey), () => openTask(h.task), false)
-        : row(`m-${h.module.id}`, h.title, t(h.module.blurbKey), () => openModule(h.module), false)))
+      hits.map((h, i) => (h.kind === 'task'
+        ? row(`t-${h.task.id}`, h.module.id, h.title, t(h.module.titleKey), () => openTask(h.task), false, i)
+        : row(`m-${h.module.id}`, h.module.id, h.title, t(h.module.blurbKey), () => openModule(h.module), false, i)))
     ) : (
       <Text variant="body" tone="soft" style={{ marginVertical: 12 }}>{t('home.noMatch')}</Text>
     );
@@ -93,9 +100,9 @@ export default function Home() {
     const byId = new Map(availableTasks().map((x) => [x.id, x] as const));
     main = (
       <>
-        {calmTasks(profile, [...byId.keys()]).map((id) => {
+        {calmTasks(profile, [...byId.keys()]).map((id, i) => {
           const task = byId.get(id)!;
-          return row(id, t(task.titleKey), t(getModule(task.module).titleKey), () => openTask(task), true);
+          return row(id, task.module, t(task.titleKey), t(getModule(task.module).titleKey), () => openTask(task), true, i);
         })}
         <Text variant="script" tone="accent" style={{ textAlign: 'center', marginBottom: 8 }}>{t('home.calmHint')}</Text>
       </>

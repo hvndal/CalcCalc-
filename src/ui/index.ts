@@ -7,3 +7,4 @@ export * from './Screen';
 export * from './Field';
 export * from './Sheet';
 export * from './DecimalView';
+export * from './Art';

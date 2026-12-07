@@ -35,3 +35,4 @@ Not done:
 - Pixel-font digits (2 reads as 8) are still used on the Cooking servings stepper.
 - Nothing has run on a device. The logo hold, the keyboard on Home and the switch were only seen in Chromium.
 - Settings has a "your setup" section (calm view on or off, change my answers); it was type-checked but not screenshotted.
+- Drawings are back: every tool tile, task row and purpose answer has an original line drawing (`src/design/illustrations/tiles.ts`, shown through `src/ui/Art.tsx`). The earlier design board had them; the built app had dropped them. Tool screens themselves (calculator, cooking and so on) still have no drawings.

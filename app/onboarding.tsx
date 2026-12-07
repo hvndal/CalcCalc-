@@ -9,7 +9,7 @@ import { languageLabel } from '../src/i18n/languageNames';
 import { availableModules, getModule } from '../src/modules/registry';
 import { featured, LEVELS, PURPOSES, WHO, type Level, type Purpose, type Who } from '../src/features/profile';
 import { shotNum } from '../src/shot/params';
-import { Card, Key, Text, useTheme } from '../src/ui';
+import { Art, ArtChip, Card, Key, Text, useTheme } from '../src/ui';
 
 /** How long the logo stays on the very first launch. Tapping skips it. */
 export const LOGO_HOLD_MS = 3000;
@@ -24,7 +24,7 @@ const SUB: Partial<Record<Who | Level | Purpose, string>> = {
 };
 
 /** One big answer row: a round mark for "pick one", a square one for "pick any". */
-function Option({ label, sub, on, multi, onPress }: { label: string; sub?: string; on: boolean; multi?: boolean; onPress: () => void }) {
+function Option({ label, sub, on, multi, art, onPress }: { label: string; sub?: string; on: boolean; multi?: boolean; art?: string; onPress: () => void }) {
   const { accent } = useTheme();
   return (
     <Pressable
@@ -43,10 +43,11 @@ function Option({ label, sub, on, multi, onPress }: { label: string; sub?: strin
             backgroundColor: on ? accent : palette.paperLift,
           }}
         />
-        <View style={{ flexShrink: 1 }}>
+        <View style={{ flex: 1 }}>
           <Text variant="bodyBold">{label}</Text>
           {sub ? <Text variant="micro" tone="soft">{sub}</Text> : null}
         </View>
+        {art ? <ArtChip kind={art} size={42} /> : null}
       </Card>
     </Pressable>
   );
@@ -139,7 +140,7 @@ export default function Onboarding() {
         <Text variant="h1" accessibilityRole="header">{t('onboarding.purpose.title')}</Text>
         <Text variant="micro" tone="soft" style={{ marginBottom: 10 }}>{t('onboarding.purpose.any')}</Text>
         {PURPOSES.map((p) => (
-          <Option key={p} multi label={t(`onboarding.purpose.${p}`)} sub={SUB[p] ? t(SUB[p]!) : undefined} on={purposes.includes(p)} onPress={() => togglePurpose(p)} />
+          <Option key={p} multi art={p} label={t(`onboarding.purpose.${p}`)} sub={SUB[p] ? t(SUB[p]!) : undefined} on={purposes.includes(p)} onPress={() => togglePurpose(p)} />
         ))}
         <Pressable onPress={() => set({ assist: !assist })} accessibilityRole="switch" accessibilityState={{ checked: assist }} accessibilityLabel={t('onboarding.assist.title')} accessibilityHint={t('onboarding.assist.body')} style={{ marginTop: 4 }}>
           <Card fill={palette.mint} style={{ padding: 12 }}>
@@ -167,7 +168,13 @@ export default function Onboarding() {
         <Text variant="h1" accessibilityRole="header" style={{ marginBottom: 14 }}>{t('onboarding.setup.title')}</Text>
         <Card fill={palette.cream} style={{ padding: 12, marginBottom: 12 }}>
           <Text variant="micro" style={{ color: palette.inkSoft, marginBottom: 4 }}>{t('onboarding.setup.home')}</Text>
-          {shown.map((m) => row(t(m.titleKey), t(m.blurbKey)))}
+          {shown.map((m) => (
+            <View key={m.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 3 }}>
+              <Art kind={m.id} size={30} />
+              <Text variant="bodyBold" style={{ color: palette.ink, marginStart: 8 }}>{t(m.titleKey)}</Text>
+              <Text variant="small" style={{ color: palette.inkSoft, flex: 1, textAlign: 'right', marginStart: 8 }}>{t(m.blurbKey)}</Text>
+            </View>
+          ))}
           <Text variant="micro" style={{ color: palette.inkSoft, marginTop: 6 }}>{t('onboarding.setup.rest')}</Text>
         </Card>
         <Card fill={palette.mint} style={{ padding: 12, marginBottom: 12 }}>
