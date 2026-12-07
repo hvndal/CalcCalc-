@@ -1,0 +1,246 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "brüche bleiben brüche."
+  },
+  "tools": {
+    "calculator": {
+      "name": "rechner",
+      "blurb": "exakte ergebnisse, mit rechenweg"
+    },
+    "cooking": {
+      "name": "kochen",
+      "blurb": "rezepte skalieren, tassen in gramm"
+    },
+    "build": {
+      "name": "heimwerken",
+      "blurb": "zoll und brüche, für heimwerker"
+    },
+    "money": {
+      "name": "geld",
+      "blurb": "trinkgeld, teilen, rabatt"
+    },
+    "school": {
+      "name": "schule",
+      "blurb": "brüche mit rechenschritten"
+    },
+    "lab": {
+      "name": "labor",
+      "blurb": "analysis, primzahlen, matrizen, nachkommastellen"
+    }
+  },
+  "home": {
+    "title": "werkzeugkasten",
+    "hint": "wähle ein werkzeug",
+    "settings": "einstellungen",
+    "pro": "calcCalc Pro",
+    "proBlurb": "mehr farben und das labor",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "brüche bleiben brüche",
+      "body": "1/3 + 1/6 ist 1/2, nicht 0,5000000001. Alles ist exakt."
+    },
+    "s2": {
+      "title": "für den alltag gemacht",
+      "body": "Rezepte skalieren, Zoll am Maßband addieren, die Rechnung teilen, Hausaufgaben prüfen."
+    },
+    "s3": {
+      "title": "funktioniert immer offline",
+      "body": "Kein Konto. Keine Werbung. Nichts verlässt dein Handy."
+    },
+    "next": "weiter",
+    "start": "los geht's",
+    "skip": "überspringen"
+  },
+  "settings": {
+    "title": "einstellungen",
+    "language": "sprache",
+    "region": "region",
+    "regionAuto": "wie meine sprache",
+    "theme": "design",
+    "themeSystem": "system",
+    "themePaper": "papier",
+    "themeCarbon": "nacht",
+    "colorway": "farben",
+    "pro": "calcCalc Pro",
+    "machineNote": "Die Übersetzungen sind maschinell erstellt und noch nicht geprüft.",
+    "languageAuto": "gerätesprache",
+    "search": "sprachen suchen",
+    "noMatch": "keine sprache gefunden",
+    "regionUs": "USA",
+    "regionUk": "Vereinigtes Königreich",
+    "regionAu": "Australien",
+    "regionCa": "Kanada",
+    "regionNz": "Neuseeland",
+    "regionMetric": "metrisch",
+    "regionJp": "Japan",
+    "cw_zine": "fanzine",
+    "cw_blueprint": "blaupause",
+    "cw_strawberry": "erdbeere",
+    "cw_mint": "minze",
+    "cw_butter": "butter",
+    "cw_slate": "schiefer",
+    "proTag": "pro",
+    "proActive": "aktiv, danke",
+    "proGet": "alle farben und das labor freischalten",
+    "about": "info",
+    "version": "version {{v}}",
+    "selected": "ausgewählt"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "verlauf",
+    "exact": "exakt",
+    "approx": "ca.",
+    "error": {
+      "syntax": "das verstehe ich nicht",
+      "divZero": "durch null teilen geht nicht",
+      "overflow": "zu groß"
+    }
+  },
+  "cooking": {
+    "title": "kochen",
+    "scale": "rezept skalieren",
+    "servings": "portionen",
+    "paste": "rezept einfügen, eine zutat pro zeile",
+    "grams": "gramm"
+  },
+  "build": {
+    "title": "heimwerken",
+    "enter": "tippe z. b. 5 3/8 oder 2' 4 1/2\"",
+    "nearest": "nächster wert auf 1/{{den}}",
+    "first": "erste länge",
+    "second": "zweite länge",
+    "add": "addieren",
+    "subtract": "subtrahieren",
+    "precision": "runden auf",
+    "result": "ergebnis",
+    "exact": "exakt",
+    "off": "abweichung {{err}} in",
+    "decimal": "zoll",
+    "metric": "metrisch",
+    "error": "diese länge verstehe ich nicht",
+    "empty": "gib oben eine länge ein",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "rechenart",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "geld",
+    "bill": "rechnung",
+    "tip": "trinkgeld",
+    "people": "personen",
+    "total": "gesamt",
+    "each": "pro person",
+    "split": "rechnung teilen",
+    "discount": "rabatt",
+    "tipPct": "trinkgeld %",
+    "roundUp": "gesamtbetrag aufrunden",
+    "price": "preis",
+    "discountPct": "rabatt %",
+    "taxPct": "steuer %",
+    "saved": "du sparst",
+    "after": "nach rabatt",
+    "final": "endpreis",
+    "error": "gib einen betrag ein",
+    "uneven_one": "{{count}} person zahlt {{amount}}",
+    "uneven_other": "{{count}} personen zahlen {{amount}}",
+    "bad": "diesen betrag verstehe ich nicht",
+    "mode": "modus"
+  },
+  "school": {
+    "title": "schule",
+    "steps": "schritte",
+    "first": "erster bruch",
+    "second": "zweiter bruch",
+    "top": "zähler",
+    "bottom": "nenner",
+    "operator": "rechenart",
+    "answer": "antwort",
+    "simplified": "gekürzt",
+    "mixed": "gemischte zahl",
+    "decimal": "dezimalzahl",
+    "badWhole": "nimm ganze zahlen",
+    "zeroDen": "der nenner darf nicht null sein",
+    "divZero": "durch null teilen geht nicht",
+    "step": {
+      "lcd": "gemeinsamer nenner für {{a}} und {{b}}: {{lcd}}",
+      "convert": "zähler und nenner mit {{factor}} multiplizieren",
+      "flip": "zweiten bruch umdrehen",
+      "add": "zähler addieren",
+      "sub": "zähler subtrahieren",
+      "mul": "zähler und nenner multiplizieren",
+      "simplify": "zähler und nenner durch {{gcd}} teilen",
+      "mixed": "als gemischte zahl schreiben"
+    }
+  },
+  "lab": {
+    "title": "labor",
+    "derivative": "ableitung",
+    "integral": "integral",
+    "digits": "nachkommastellen",
+    "tangent": "tangente",
+    "definite": "bestimmt",
+    "calculus": "analysis",
+    "primes": "primzahlen",
+    "matrix": "matrix",
+    "locked": "das labor gehört zu Pro",
+    "lockedBody": "analysis, primzahlen, matrizen und nachkommastellen, alles exakt.",
+    "unlock": "mit Pro freischalten",
+    "poly": "polynom in x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "dieses polynom verstehe ich nicht",
+    "at": "bei x =",
+    "from": "von",
+    "to": "bis",
+    "slope": "steigung",
+    "line": "tangentengleichung",
+    "value": "wert",
+    "plusC": "+ C",
+    "number": "ganze zahl, 2 oder mehr",
+    "badNumber": "gib eine ganze zahl ein, von 2 bis 9 Trillionen",
+    "isPrime": "primzahl",
+    "factors": "primfaktoren",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "quadratwurzel von",
+    "count": "nachkommastellen",
+    "badRadicand": "gib eine zahl ein, 0 oder mehr",
+    "digitsCount_one": "{{count}} stelle",
+    "digitsCount_other": "{{count}} stellen",
+    "size": "größe",
+    "cell": "zeile {{r}}, spalte {{c}}",
+    "det": "determinante",
+    "inverse": "inverse",
+    "singular": "keine inverse: die determinante ist 0",
+    "badMatrix": "fülle jedes feld mit einer zahl",
+    "mode": "modus",
+    "kind": "bereich"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "käufe wiederherstellen",
+    "terms": "nutzungsbedingungen",
+    "privacy": "datenschutzerklärung",
+    "monthly": "monatlich",
+    "yearly": "jährlich",
+    "perMonth": "pro monat",
+    "perYear": "pro jahr",
+    "continue": "weiter",
+    "notNow": "nicht jetzt",
+    "f1": "alle farben",
+    "f2": "labor: analysis, primzahlen, matrizen, nachkommastellen",
+    "offline": "preise konnten nicht geladen werden",
+    "failed": "kauf nicht abgeschlossen",
+    "nothingToRestore": "nichts wiederherzustellen",
+    "save": "{{pct}} % sparen gegenüber monatlich"
+  }
+}

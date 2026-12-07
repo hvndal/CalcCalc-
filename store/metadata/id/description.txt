@@ -1,0 +1,15 @@
+calcCalc menjaga pecahan tetap pecahan. Ketik 1 ÷ 3 dan Anda melihat 1/3 di samping desimalnya, bagian berulang ditandai, bukan 0,33 yang dibulatkan.
+
+ISINYA
+• Kalkulator: pecahan eksak dan desimal berdampingan.
+• Memasak: skalakan resep, konversi cangkir, sendok, gram, dan mililiter (cangkir AS, Inggris, Australia, dan metrik).
+• DIY: jumlahkan, kurangkan, dan bagi dua pecahan inci, bulatkan ke 1/16, konversi inci dan milimeter.
+• Uang: tip, membagi tagihan, diskon, perubahan persen.
+• Sekolah: pecahan dengan langkah pengerjaan satu per satu.
+• Lab: turunan dan integral polinomial, faktor prima, digit pi dan akar kuadrat, matriks eksak.
+
+Tanpa akun dan tanpa iklan. Semuanya berjalan di perangkat Anda, bahkan saat offline.
+
+calcCalc Pro adalah langganan perpanjangan otomatis, ditagih bulanan atau tahunan ke akun Apple Anda. Langganan ini membuka lab dan tema warna tambahan; alat lainnya berfungsi tanpa langganan. Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Kelola atau batalkan di pengaturan akun Apple Anda.
+
+Ketentuan Penggunaan (EULA standar Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
