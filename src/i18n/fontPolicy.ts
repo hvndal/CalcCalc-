@@ -17,9 +17,13 @@ export function headingFamilyFor(lang: string | null | undefined): { family: str
   return SYSTEM_HEADING.has(baseLang(lang)) ? { family: 'System', weight: '700' } : null;
 }
 
+/** Courier Prime lacks Cyrillic, Greek and Vietnamese stacked marks: body copy uses the system face there (digits keep Courier). */
+const SYSTEM_BODY = new Set(['ru', 'uk', 'bg', 'el', 'vi', 'ja', 'ko', 'zh', 'ar', 'he', 'hi', 'th']);
+export const needsSystemBody = (lang: string | null | undefined): boolean => SYSTEM_BODY.has(baseLang(lang));
+
 export function useScriptFonts() {
   const language = useSettings((s) => s.language);
-  return { headingFamily: headingFamilyFor(language) };
+  return { headingFamily: headingFamilyFor(language), systemBody: needsSystemBody(language) };
 }
 
 const RTL = new Set(['ar', 'he', 'fa', 'ur']);

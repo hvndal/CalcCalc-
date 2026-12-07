@@ -1,0 +1,248 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "razlomci ostaju razlomci."
+  },
+  "tools": {
+    "calculator": {
+      "name": "kalkulator",
+      "blurb": "točni odgovori, s postupkom"
+    },
+    "cooking": {
+      "name": "kuhanje",
+      "blurb": "prilagodi recepte, šalice u grame"
+    },
+    "build": {
+      "name": "gradnja",
+      "blurb": "inči i razlomci, uradi sam"
+    },
+    "money": {
+      "name": "novac",
+      "blurb": "napojnica, dijeljenje, popust"
+    },
+    "school": {
+      "name": "škola",
+      "blurb": "razlomci korak po korak"
+    },
+    "lab": {
+      "name": "laboratorij",
+      "blurb": "analiza, prosti brojevi, matrice, znamenke"
+    }
+  },
+  "home": {
+    "title": "kutija s alatom",
+    "hint": "odaberi alat",
+    "settings": "postavke",
+    "pro": "calcCalc Pro",
+    "proBlurb": "više boja i laboratorij",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "razlomci ostaju razlomci",
+      "body": "1/3 + 1/6 je 1/2, a ne 0,5000000001. Sve je točno."
+    },
+    "s2": {
+      "title": "napravljeno za stvarne poslove",
+      "body": "Prilagodi recept, zbroji inče na metru, podijeli račun, provjeri zadaću."
+    },
+    "s3": {
+      "title": "radi bez interneta, uvijek",
+      "body": "Bez računa. Bez reklama. Ništa ne napušta tvoj telefon."
+    },
+    "next": "dalje",
+    "start": "idemo",
+    "skip": "preskoči"
+  },
+  "settings": {
+    "title": "postavke",
+    "language": "jezik",
+    "region": "regija",
+    "regionAuto": "prema mom jeziku",
+    "theme": "tema",
+    "themeSystem": "sustav",
+    "themePaper": "papir",
+    "themeCarbon": "noć",
+    "colorway": "boje",
+    "pro": "calcCalc Pro",
+    "machineNote": "Prijevodi su strojni i još nisu provjereni.",
+    "languageAuto": "jezik uređaja",
+    "search": "traži jezike",
+    "noMatch": "nema jezika koji odgovara",
+    "regionUs": "Sjedinjene Američke Države",
+    "regionUk": "Ujedinjeno Kraljevstvo",
+    "regionAu": "Australija",
+    "regionCa": "Kanada",
+    "regionNz": "Novi Zeland",
+    "regionMetric": "metrički",
+    "regionJp": "Japan",
+    "cw_zine": "zine",
+    "cw_blueprint": "nacrt",
+    "cw_strawberry": "jagoda",
+    "cw_mint": "metvica",
+    "cw_butter": "maslac",
+    "cw_slate": "škriljevac",
+    "proTag": "pro",
+    "proActive": "aktivno, hvala",
+    "proGet": "otključaj sve boje i laboratorij",
+    "about": "o aplikaciji",
+    "version": "verzija {{v}}",
+    "selected": "odabrano"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "povijest",
+    "exact": "točno",
+    "approx": "približno",
+    "error": {
+      "syntax": "ne razumijem to",
+      "divZero": "ne može se dijeliti s nulom",
+      "overflow": "prevelik broj"
+    }
+  },
+  "cooking": {
+    "title": "kuhanje",
+    "scale": "prilagodi recept",
+    "servings": "porcije",
+    "paste": "zalijepi recept, jedan sastojak po retku",
+    "grams": "grami"
+  },
+  "build": {
+    "title": "gradnja",
+    "enter": "upiši npr. 5 3/8 ili 2' 4 1/2\"",
+    "nearest": "najbliže 1/{{den}}",
+    "first": "prva duljina",
+    "second": "druga duljina",
+    "add": "zbroji",
+    "subtract": "oduzmi",
+    "precision": "zaokruži na",
+    "result": "rezultat",
+    "exact": "točno",
+    "off": "odstupanje {{err}} in",
+    "decimal": "inči",
+    "metric": "metrički",
+    "error": "ne razumijem tu duljinu",
+    "empty": "upiši duljinu gore za početak",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "operacija",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "novac",
+    "bill": "račun",
+    "tip": "napojnica",
+    "people": "osobe",
+    "total": "ukupno",
+    "each": "po osobi",
+    "split": "podijeli račun",
+    "discount": "popust",
+    "tipPct": "napojnica %",
+    "roundUp": "zaokruži ukupno naviše",
+    "price": "cijena",
+    "discountPct": "popust %",
+    "taxPct": "porez %",
+    "saved": "štediš",
+    "after": "nakon popusta",
+    "final": "konačna cijena",
+    "error": "unesi iznos za početak",
+    "uneven_one": "{{count}} osoba plaća {{amount}}",
+    "uneven_few": "{{count}} osobe plaćaju {{amount}}",
+    "uneven_other": "{{count}} osoba plaća {{amount}}",
+    "bad": "ne razumijem taj iznos",
+    "mode": "način"
+  },
+  "school": {
+    "title": "škola",
+    "steps": "koraci",
+    "first": "prvi razlomak",
+    "second": "drugi razlomak",
+    "top": "brojnik",
+    "bottom": "nazivnik",
+    "operator": "operacija",
+    "answer": "odgovor",
+    "simplified": "skraćeno",
+    "mixed": "mješoviti broj",
+    "decimal": "decimalni broj",
+    "badWhole": "koristi cijele brojeve",
+    "zeroDen": "nazivnik ne može biti nula",
+    "divZero": "ne može se dijeliti s nulom",
+    "step": {
+      "lcd": "zajednički nazivnik za {{a}} i {{b}}: {{lcd}}",
+      "convert": "pomnoži brojnik i nazivnik s {{factor}}",
+      "flip": "okreni drugi razlomak",
+      "add": "zbroji brojnike",
+      "sub": "oduzmi brojnike",
+      "mul": "pomnoži brojnike i nazivnike",
+      "simplify": "podijeli brojnik i nazivnik s {{gcd}}",
+      "mixed": "zapiši kao mješoviti broj"
+    }
+  },
+  "lab": {
+    "title": "laboratorij",
+    "derivative": "derivacija",
+    "integral": "integral",
+    "digits": "znamenke",
+    "tangent": "tangenta",
+    "definite": "određeni",
+    "calculus": "analiza",
+    "primes": "prosti brojevi",
+    "matrix": "matrica",
+    "locked": "laboratorij je dio paketa Pro",
+    "lockedBody": "analiza, prosti brojevi, matrice i znamenke, sve točno.",
+    "unlock": "otključaj uz Pro",
+    "poly": "polinom po x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "ne razumijem taj polinom",
+    "at": "u x =",
+    "from": "od",
+    "to": "do",
+    "slope": "nagib",
+    "line": "jednadžba tangente",
+    "value": "vrijednost",
+    "plusC": "+ C",
+    "number": "cijeli broj, 2 ili veći",
+    "badNumber": "unesi cijeli broj od 2 do 9 trilijuna",
+    "isPrime": "prost",
+    "factors": "prosti faktori",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "drugi korijen od",
+    "count": "decimale",
+    "badRadicand": "unesi broj, 0 ili veći",
+    "digitsCount_one": "{{count}} znamenka",
+    "digitsCount_few": "{{count}} znamenke",
+    "digitsCount_other": "{{count}} znamenki",
+    "size": "veličina",
+    "cell": "redak {{r}}, stupac {{c}}",
+    "det": "determinanta",
+    "inverse": "inverz",
+    "singular": "nema inverza: determinanta je 0",
+    "badMatrix": "u svako polje upiši broj",
+    "mode": "način",
+    "kind": "odjeljak"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "vrati kupnje",
+    "terms": "uvjeti korištenja",
+    "privacy": "pravila privatnosti",
+    "monthly": "mjesečno",
+    "yearly": "godišnje",
+    "perMonth": "po mjesecu",
+    "perYear": "po godini",
+    "continue": "nastavi",
+    "notNow": "ne sad",
+    "f1": "sve boje",
+    "f2": "laboratorij: analiza, prosti brojevi, matrice, znamenke",
+    "offline": "cijene se nisu mogle učitati",
+    "failed": "kupnja nije uspjela",
+    "nothingToRestore": "nema se što vratiti",
+    "save": "uštedi {{pct}}% u odnosu na mjesečno"
+  }
+}

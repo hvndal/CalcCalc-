@@ -19,7 +19,7 @@ interface Props extends TextProps {
 export function Text({ variant = 'body', tone = 'ink', style, ...rest }: Props) {
   const { t, accentInk } = useTheme();
   const spec = typeScale[variant];
-  const { headingFamily } = useScriptFonts();
+  const { headingFamily, systemBody } = useScriptFonts();
   const onFill = useContext(OnFill);
   const isHeading = spec.family.startsWith('Pixelify');
   const color =
@@ -32,7 +32,7 @@ export function Text({ variant = 'body', tone = 'ink', style, ...rest }: Props) 
           color,
           fontSize: spec.size,
           lineHeight: spec.line,
-          fontFamily: isHeading && headingFamily ? headingFamily.family : spec.family,
+          fontFamily: isHeading && headingFamily ? headingFamily.family : !isHeading && systemBody && (variant === 'body' || variant === 'bodyBold' || variant === 'small' || variant === 'micro') ? undefined : spec.family,
           fontWeight: isHeading && headingFamily ? headingFamily.weight : undefined,
         },
         style,

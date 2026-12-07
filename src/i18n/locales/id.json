@@ -1,0 +1,244 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "pecahan tetap jadi pecahan."
+  },
+  "tools": {
+    "calculator": {
+      "name": "kalkulator",
+      "blurb": "jawaban pasti, lengkap dengan langkahnya"
+    },
+    "cooking": {
+      "name": "memasak",
+      "blurb": "skala resep, cup ke gram"
+    },
+    "build": {
+      "name": "pertukangan",
+      "blurb": "inci dan pecahan, proyek DIY"
+    },
+    "money": {
+      "name": "uang",
+      "blurb": "tip, patungan, diskon"
+    },
+    "school": {
+      "name": "sekolah",
+      "blurb": "pecahan dengan langkah-langkah"
+    },
+    "lab": {
+      "name": "lab",
+      "blurb": "kalkulus, bilangan prima, matriks, digit"
+    }
+  },
+  "home": {
+    "title": "kotak alat",
+    "hint": "pilih alat",
+    "settings": "pengaturan",
+    "pro": "calcCalc Pro",
+    "proBlurb": "lebih banyak warna dan lab",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "pecahan tetap pecahan",
+      "body": "1/3 + 1/6 itu 1/2, bukan 0,5000000001. Semuanya pasti."
+    },
+    "s2": {
+      "title": "dibuat untuk kerjaan nyata",
+      "body": "Skala resep, jumlahkan inci di meteran, patungan bayar, cek PR."
+    },
+    "s3": {
+      "title": "selalu jalan tanpa internet",
+      "body": "Tanpa akun. Tanpa iklan. Tidak ada yang keluar dari ponselmu."
+    },
+    "next": "lanjut",
+    "start": "yuk mulai",
+    "skip": "lewati"
+  },
+  "settings": {
+    "title": "pengaturan",
+    "language": "bahasa",
+    "region": "wilayah",
+    "regionAuto": "ikuti bahasaku",
+    "theme": "tema",
+    "themeSystem": "sistem",
+    "themePaper": "kertas",
+    "themeCarbon": "malam",
+    "colorway": "warna",
+    "pro": "calcCalc Pro",
+    "machineNote": "Terjemahan ditulis mesin dan belum ditinjau.",
+    "languageAuto": "bahasa perangkat",
+    "search": "cari bahasa",
+    "noMatch": "tidak ada bahasa yang cocok",
+    "regionUs": "Amerika Serikat",
+    "regionUk": "Inggris Raya",
+    "regionAu": "Australia",
+    "regionCa": "Kanada",
+    "regionNz": "Selandia Baru",
+    "regionMetric": "metrik",
+    "regionJp": "Jepang",
+    "cw_zine": "zine",
+    "cw_blueprint": "cetak biru",
+    "cw_strawberry": "stroberi",
+    "cw_mint": "mint",
+    "cw_butter": "mentega",
+    "cw_slate": "batu tulis",
+    "proTag": "pro",
+    "proActive": "aktif, terima kasih",
+    "proGet": "buka semua warna dan lab",
+    "about": "tentang",
+    "version": "versi {{v}}",
+    "selected": "dipilih"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "riwayat",
+    "exact": "pasti",
+    "approx": "perkiraan",
+    "error": {
+      "syntax": "tidak bisa dibaca",
+      "divZero": "tidak bisa dibagi nol",
+      "overflow": "terlalu besar"
+    }
+  },
+  "cooking": {
+    "title": "memasak",
+    "scale": "skala resep",
+    "servings": "porsi",
+    "paste": "tempel resep, satu bahan per baris",
+    "grams": "gram"
+  },
+  "build": {
+    "title": "pertukangan",
+    "enter": "ketik seperti 5 3/8 atau 2' 4 1/2\"",
+    "nearest": "terdekat 1/{{den}}",
+    "first": "panjang pertama",
+    "second": "panjang kedua",
+    "add": "tambah",
+    "subtract": "kurang",
+    "precision": "bulatkan ke",
+    "result": "hasil",
+    "exact": "pasti",
+    "off": "selisih {{err}} in",
+    "decimal": "inci",
+    "metric": "metrik",
+    "error": "panjang tidak bisa dibaca",
+    "empty": "ketik panjang di atas untuk mulai",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "operator",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "uang",
+    "bill": "tagihan",
+    "tip": "tip",
+    "people": "orang",
+    "total": "total",
+    "each": "per orang",
+    "split": "bagi tagihan",
+    "discount": "diskon",
+    "tipPct": "tip %",
+    "roundUp": "bulatkan total ke atas",
+    "price": "harga",
+    "discountPct": "diskon %",
+    "taxPct": "pajak %",
+    "saved": "kamu hemat",
+    "after": "setelah diskon",
+    "final": "harga akhir",
+    "error": "masukkan jumlah untuk mulai",
+    "uneven_other": "{{count}} orang bayar {{amount}}",
+    "bad": "jumlah tidak bisa dibaca",
+    "mode": "mode"
+  },
+  "school": {
+    "title": "sekolah",
+    "steps": "langkah",
+    "first": "pecahan pertama",
+    "second": "pecahan kedua",
+    "top": "pembilang",
+    "bottom": "penyebut",
+    "operator": "operator",
+    "answer": "jawaban",
+    "simplified": "disederhanakan",
+    "mixed": "bilangan campuran",
+    "decimal": "desimal",
+    "badWhole": "pakai bilangan bulat",
+    "zeroDen": "penyebut tidak boleh nol",
+    "divZero": "tidak bisa dibagi nol",
+    "step": {
+      "lcd": "penyebut sama untuk {{a}} dan {{b}}: {{lcd}}",
+      "convert": "kalikan pembilang dan penyebut dengan {{factor}}",
+      "flip": "balik pecahan kedua",
+      "add": "jumlahkan pembilangnya",
+      "sub": "kurangkan pembilangnya",
+      "mul": "kalikan pembilang dan penyebutnya",
+      "simplify": "bagi pembilang dan penyebut dengan {{gcd}}",
+      "mixed": "tulis sebagai bilangan campuran"
+    }
+  },
+  "lab": {
+    "title": "lab",
+    "derivative": "turunan",
+    "integral": "integral",
+    "digits": "digit",
+    "tangent": "singgung",
+    "definite": "tentu",
+    "calculus": "kalkulus",
+    "primes": "prima",
+    "matrix": "matriks",
+    "locked": "lab adalah bagian dari Pro",
+    "lockedBody": "kalkulus, bilangan prima, matriks, dan digit, semuanya pasti.",
+    "unlock": "buka dengan Pro",
+    "poly": "polinomial dalam x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "polinomial tidak bisa dibaca",
+    "at": "di x =",
+    "from": "dari",
+    "to": "sampai",
+    "slope": "gradien",
+    "line": "persamaan garis singgung",
+    "value": "nilai",
+    "plusC": "+ C",
+    "number": "bilangan bulat, 2 atau lebih",
+    "badNumber": "masukkan bilangan bulat, 2 sampai 9 kuintiliun",
+    "isPrime": "prima",
+    "factors": "faktor prima",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "akar kuadrat dari",
+    "count": "desimal",
+    "badRadicand": "masukkan angka, 0 atau lebih",
+    "digitsCount_other": "{{count}} digit",
+    "size": "ukuran",
+    "cell": "baris {{r}}, kolom {{c}}",
+    "det": "determinan",
+    "inverse": "invers",
+    "singular": "tidak ada invers: determinannya 0",
+    "badMatrix": "isi setiap sel dengan angka",
+    "mode": "mode",
+    "kind": "bagian"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "pulihkan pembelian",
+    "terms": "ketentuan penggunaan",
+    "privacy": "kebijakan privasi",
+    "monthly": "bulanan",
+    "yearly": "tahunan",
+    "perMonth": "per bulan",
+    "perYear": "per tahun",
+    "continue": "lanjutkan",
+    "notNow": "nanti saja",
+    "f1": "semua pilihan warna",
+    "f2": "lab: kalkulus, bilangan prima, matriks, digit",
+    "offline": "harga gagal dimuat",
+    "failed": "pembelian gagal",
+    "nothingToRestore": "tidak ada yang dipulihkan",
+    "save": "hemat {{pct}}% dibanding bulanan"
+  }
+}

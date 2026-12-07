@@ -44,6 +44,17 @@ export default function RootLayout() {
   useEffect(() => {
     usePro.getState().refresh();
   }, []);
+  // Screenshot pipeline only: built with EXPO_PUBLIC_SHOT=1 (never set for store builds).
+  useEffect(() => {
+    if (process.env.EXPO_PUBLIC_SHOT !== '1' || typeof window === 'undefined' || !ready) return;
+    const q = new URLSearchParams(window.location.search);
+    const patch: Record<string, unknown> = { onboarded: true };
+    if (q.get('lang')) patch.language = q.get('lang');
+    if (q.get('theme')) patch.theme = q.get('theme');
+    if (q.get('colorway')) patch.colorway = q.get('colorway');
+    useSettings.getState().set(patch);
+    if (q.get('pro') === '1') usePro.getState().setPro(true);
+  }, [ready]);
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => {});
   }, [ready]);

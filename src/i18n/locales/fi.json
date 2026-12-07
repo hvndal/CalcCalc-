@@ -1,0 +1,246 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "murtoluvut pysyvät murtolukuina."
+  },
+  "tools": {
+    "calculator": {
+      "name": "laskin",
+      "blurb": "tarkat vastaukset, näyttää laskun kulun"
+    },
+    "cooking": {
+      "name": "ruoanlaitto",
+      "blurb": "skaalaa reseptit, kupit grammoiksi"
+    },
+    "build": {
+      "name": "rakennus",
+      "blurb": "tuumat ja murtoluvut, tee-se-itse"
+    },
+    "money": {
+      "name": "raha",
+      "blurb": "tippi, jako, alennus"
+    },
+    "school": {
+      "name": "koulu",
+      "blurb": "murtoluvut vaiheittain"
+    },
+    "lab": {
+      "name": "laboratorio",
+      "blurb": "analyysi, alkuluvut, matriisit, desimaalit"
+    }
+  },
+  "home": {
+    "title": "työkalupakki",
+    "hint": "valitse työkalu",
+    "settings": "asetukset",
+    "pro": "calcCalc Pro",
+    "proBlurb": "lisää värejä ja laboratorio",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "murtoluvut pysyvät murtolukuina",
+      "body": "1/3 + 1/6 on 1/2, ei 0,5000000001. Kaikki on tarkkaa."
+    },
+    "s2": {
+      "title": "tehty oikeisiin hommiin",
+      "body": "Skaalaa resepti, laske mittanauhan tuumia yhteen, jaa lasku, tarkista läksyt."
+    },
+    "s3": {
+      "title": "toimii aina ilman nettiä",
+      "body": "Ei tiliä. Ei mainoksia. Mikään ei lähde puhelimestasi."
+    },
+    "next": "seuraava",
+    "start": "aloitetaan",
+    "skip": "ohita"
+  },
+  "settings": {
+    "title": "asetukset",
+    "language": "kieli",
+    "region": "alue",
+    "regionAuto": "seuraa kieltäni",
+    "theme": "teema",
+    "themeSystem": "järjestelmä",
+    "themePaper": "paperi",
+    "themeCarbon": "yö",
+    "colorway": "värit",
+    "pro": "calcCalc Pro",
+    "machineNote": "Käännökset on tehty koneellisesti, eikä niitä ole vielä tarkistettu.",
+    "languageAuto": "laitteen kieli",
+    "search": "hae kieliä",
+    "noMatch": "ei vastaavaa kieltä",
+    "regionUs": "Yhdysvallat",
+    "regionUk": "Iso-Britannia",
+    "regionAu": "Australia",
+    "regionCa": "Kanada",
+    "regionNz": "Uusi-Seelanti",
+    "regionMetric": "metrinen",
+    "regionJp": "Japani",
+    "cw_zine": "zine",
+    "cw_blueprint": "sinikopio",
+    "cw_strawberry": "mansikka",
+    "cw_mint": "minttu",
+    "cw_butter": "voi",
+    "cw_slate": "liuskekivi",
+    "proTag": "pro",
+    "proActive": "käytössä, kiitos",
+    "proGet": "avaa kaikki värit ja laboratorio",
+    "about": "tietoja",
+    "version": "versio {{v}}",
+    "selected": "valittu"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "historia",
+    "exact": "tarkka",
+    "approx": "likim.",
+    "error": {
+      "syntax": "en ymmärrä tuota",
+      "divZero": "nollalla ei voi jakaa",
+      "overflow": "liian suuri"
+    }
+  },
+  "cooking": {
+    "title": "ruoanlaitto",
+    "scale": "skaalaa resepti",
+    "servings": "annokset",
+    "paste": "liitä resepti, yksi ainesosa per rivi",
+    "grams": "grammat"
+  },
+  "build": {
+    "title": "rakennus",
+    "enter": "kirjoita esim. 5 3/8 tai 2' 4 1/2\"",
+    "nearest": "lähin 1/{{den}}",
+    "first": "ensimmäinen pituus",
+    "second": "toinen pituus",
+    "add": "lisää",
+    "subtract": "vähennä",
+    "precision": "pyöristä",
+    "result": "tulos",
+    "exact": "tarkka",
+    "off": "heittoa {{err}} in",
+    "decimal": "tuumaa",
+    "metric": "metrinen",
+    "error": "en ymmärrä tuota pituutta",
+    "empty": "kirjoita pituus yläpuolelle aloittaaksesi",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "laskutoimitus",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "raha",
+    "bill": "lasku",
+    "tip": "tippi",
+    "people": "henkilöt",
+    "total": "yhteensä",
+    "each": "per henkilö",
+    "split": "jaa lasku",
+    "discount": "alennus",
+    "tipPct": "tippi %",
+    "roundUp": "pyöristä summa ylös",
+    "price": "hinta",
+    "discountPct": "alennus %",
+    "taxPct": "vero %",
+    "saved": "säästät",
+    "after": "alennuksen jälkeen",
+    "final": "lopullinen hinta",
+    "error": "syötä summa aloittaaksesi",
+    "uneven_one": "{{count}} henkilö maksaa {{amount}}",
+    "uneven_other": "{{count}} henkilöä maksaa {{amount}}",
+    "bad": "en ymmärrä tuota summaa",
+    "mode": "tila"
+  },
+  "school": {
+    "title": "koulu",
+    "steps": "vaiheet",
+    "first": "ensimmäinen murtoluku",
+    "second": "toinen murtoluku",
+    "top": "osoittaja",
+    "bottom": "nimittäjä",
+    "operator": "laskutoimitus",
+    "answer": "vastaus",
+    "simplified": "sievennetty",
+    "mixed": "sekaluku",
+    "decimal": "desimaaliluku",
+    "badWhole": "käytä kokonaislukuja",
+    "zeroDen": "nimittäjä ei voi olla nolla",
+    "divZero": "nollalla ei voi jakaa",
+    "step": {
+      "lcd": "lukujen {{a}} ja {{b}} yhteinen nimittäjä: {{lcd}}",
+      "convert": "kerro osoittaja ja nimittäjä luvulla {{factor}}",
+      "flip": "käännä toinen murtoluku ylösalaisin",
+      "add": "laske osoittajat yhteen",
+      "sub": "vähennä osoittajat",
+      "mul": "kerro osoittajat ja nimittäjät keskenään",
+      "simplify": "jaa osoittaja ja nimittäjä luvulla {{gcd}}",
+      "mixed": "kirjoita sekalukuna"
+    }
+  },
+  "lab": {
+    "title": "laboratorio",
+    "derivative": "derivaatta",
+    "integral": "integraali",
+    "digits": "desimaalit",
+    "tangent": "tangentti",
+    "definite": "määrätty",
+    "calculus": "analyysi",
+    "primes": "alkuluvut",
+    "matrix": "matriisi",
+    "locked": "laboratorio kuuluu Pro-versioon",
+    "lockedBody": "analyysi, alkuluvut, matriisit ja desimaalit, kaikki tarkasti.",
+    "unlock": "avaa Prolla",
+    "poly": "polynomi muuttujalle x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "en ymmärrä tuota polynomia",
+    "at": "kun x =",
+    "from": "alaraja",
+    "to": "yläraja",
+    "slope": "kulmakerroin",
+    "line": "tangenttisuora",
+    "value": "arvo",
+    "plusC": "+ C",
+    "number": "kokonaisluku, vähintään 2",
+    "badNumber": "syötä kokonaisluku, 2 – 9 kvintiljoonaa",
+    "isPrime": "alkuluku",
+    "factors": "alkutekijät",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "neliöjuuri luvusta",
+    "count": "desimaalit",
+    "badRadicand": "syötä luku, vähintään 0",
+    "digitsCount_one": "{{count}} numero",
+    "digitsCount_other": "{{count}} numeroa",
+    "size": "koko",
+    "cell": "rivi {{r}}, sarake {{c}}",
+    "det": "determinantti",
+    "inverse": "käänteismatriisi",
+    "singular": "ei käänteismatriisia: determinantti on 0",
+    "badMatrix": "täytä jokainen ruutu luvulla",
+    "mode": "tila",
+    "kind": "osio"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "palauta ostokset",
+    "terms": "käyttöehdot",
+    "privacy": "tietosuojaseloste",
+    "monthly": "kuukausittain",
+    "yearly": "vuosittain",
+    "perMonth": "kuukaudessa",
+    "perYear": "vuodessa",
+    "continue": "jatka",
+    "notNow": "ei nyt",
+    "f1": "kaikki värit",
+    "f2": "laboratorio: analyysi, alkuluvut, matriisit, desimaalit",
+    "offline": "hintoja ei voitu ladata",
+    "failed": "osto ei onnistunut",
+    "nothingToRestore": "ei palautettavaa",
+    "save": "säästä {{pct}} % kuukausihintaan verrattuna"
+  }
+}

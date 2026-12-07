@@ -1,0 +1,246 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "le frazioni restano frazioni."
+  },
+  "tools": {
+    "calculator": {
+      "name": "calcolatrice",
+      "blurb": "risposte esatte, con i passaggi"
+    },
+    "cooking": {
+      "name": "cucina",
+      "blurb": "scala le ricette, tazze in grammi"
+    },
+    "build": {
+      "name": "fai da te",
+      "blurb": "pollici e frazioni, per il bricolage"
+    },
+    "money": {
+      "name": "soldi",
+      "blurb": "mancia, dividi, sconto"
+    },
+    "school": {
+      "name": "scuola",
+      "blurb": "frazioni passo dopo passo"
+    },
+    "lab": {
+      "name": "laboratorio",
+      "blurb": "analisi, numeri primi, matrici, cifre"
+    }
+  },
+  "home": {
+    "title": "cassetta degli attrezzi",
+    "hint": "scegli uno strumento",
+    "settings": "impostazioni",
+    "pro": "calcCalc Pro",
+    "proBlurb": "più colori e il laboratorio",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "le frazioni restano frazioni",
+      "body": "1/3 + 1/6 fa 1/2, non 0,5000000001. Tutto è esatto."
+    },
+    "s2": {
+      "title": "pensata per i lavori di tutti i giorni",
+      "body": "Scala una ricetta, somma i pollici sul metro, dividi il conto, controlla i compiti."
+    },
+    "s3": {
+      "title": "funziona sempre offline",
+      "body": "Nessun account. Nessuna pubblicità. Niente lascia il tuo telefono."
+    },
+    "next": "avanti",
+    "start": "iniziamo",
+    "skip": "salta"
+  },
+  "settings": {
+    "title": "impostazioni",
+    "language": "lingua",
+    "region": "regione",
+    "regionAuto": "segui la mia lingua",
+    "theme": "tema",
+    "themeSystem": "sistema",
+    "themePaper": "carta",
+    "themeCarbon": "notte",
+    "colorway": "colori",
+    "pro": "calcCalc Pro",
+    "machineNote": "Le traduzioni sono generate automaticamente e non ancora riviste.",
+    "languageAuto": "lingua del dispositivo",
+    "search": "cerca lingue",
+    "noMatch": "nessuna lingua trovata",
+    "regionUs": "Stati Uniti",
+    "regionUk": "Regno Unito",
+    "regionAu": "Australia",
+    "regionCa": "Canada",
+    "regionNz": "Nuova Zelanda",
+    "regionMetric": "metrico",
+    "regionJp": "Giappone",
+    "cw_zine": "zine",
+    "cw_blueprint": "cianotipo",
+    "cw_strawberry": "fragola",
+    "cw_mint": "menta",
+    "cw_butter": "burro",
+    "cw_slate": "ardesia",
+    "proTag": "pro",
+    "proActive": "attivo, grazie",
+    "proGet": "sblocca tutti i colori e il laboratorio",
+    "about": "info",
+    "version": "versione {{v}}",
+    "selected": "selezionato"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "cronologia",
+    "exact": "esatto",
+    "approx": "appross.",
+    "error": {
+      "syntax": "non riesco a leggerlo",
+      "divZero": "non si può dividere per zero",
+      "overflow": "troppo grande"
+    }
+  },
+  "cooking": {
+    "title": "cucina",
+    "scale": "scala la ricetta",
+    "servings": "porzioni",
+    "paste": "incolla una ricetta, un ingrediente per riga",
+    "grams": "grammi"
+  },
+  "build": {
+    "title": "fai da te",
+    "enter": "scrivi ad es. 5 3/8 o 2' 4 1/2\"",
+    "nearest": "più vicino a 1/{{den}}",
+    "first": "prima lunghezza",
+    "second": "seconda lunghezza",
+    "add": "somma",
+    "subtract": "sottrai",
+    "precision": "arrotonda a",
+    "result": "risultato",
+    "exact": "esatto",
+    "off": "scarto di {{err}} in",
+    "decimal": "pollici",
+    "metric": "metrico",
+    "error": "non riesco a leggere la lunghezza",
+    "empty": "scrivi una lunghezza qui sopra per iniziare",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "operazione",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "soldi",
+    "bill": "conto",
+    "tip": "mancia",
+    "people": "persone",
+    "total": "totale",
+    "each": "a testa",
+    "split": "dividi il conto",
+    "discount": "sconto",
+    "tipPct": "mancia %",
+    "roundUp": "arrotonda il totale per eccesso",
+    "price": "prezzo",
+    "discountPct": "sconto %",
+    "taxPct": "IVA %",
+    "saved": "risparmi",
+    "after": "dopo lo sconto",
+    "final": "prezzo finale",
+    "error": "inserisci un importo per iniziare",
+    "uneven_one": "{{count}} persona paga {{amount}}",
+    "uneven_other": "{{count}} persone pagano {{amount}}",
+    "bad": "non riesco a leggere l'importo",
+    "mode": "modalità"
+  },
+  "school": {
+    "title": "scuola",
+    "steps": "passaggi",
+    "first": "prima frazione",
+    "second": "seconda frazione",
+    "top": "numeratore",
+    "bottom": "denominatore",
+    "operator": "operazione",
+    "answer": "risposta",
+    "simplified": "semplificata",
+    "mixed": "numero misto",
+    "decimal": "decimale",
+    "badWhole": "usa numeri interi",
+    "zeroDen": "il denominatore non può essere zero",
+    "divZero": "non si può dividere per zero",
+    "step": {
+      "lcd": "denominatore comune di {{a}} e {{b}}: {{lcd}}",
+      "convert": "moltiplica numeratore e denominatore per {{factor}}",
+      "flip": "capovolgi la seconda frazione",
+      "add": "somma i numeratori",
+      "sub": "sottrai i numeratori",
+      "mul": "moltiplica numeratori e denominatori",
+      "simplify": "dividi numeratore e denominatore per {{gcd}}",
+      "mixed": "scrivila come numero misto"
+    }
+  },
+  "lab": {
+    "title": "laboratorio",
+    "derivative": "derivata",
+    "integral": "integrale",
+    "digits": "cifre",
+    "tangent": "tangente",
+    "definite": "definito",
+    "calculus": "analisi",
+    "primes": "primi",
+    "matrix": "matrice",
+    "locked": "il laboratorio fa parte di Pro",
+    "lockedBody": "analisi, numeri primi, matrici e cifre, tutto esatto.",
+    "unlock": "sblocca con Pro",
+    "poly": "polinomio in x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "non riesco a leggere il polinomio",
+    "at": "in x =",
+    "from": "da",
+    "to": "a",
+    "slope": "pendenza",
+    "line": "retta tangente",
+    "value": "valore",
+    "plusC": "+ C",
+    "number": "numero intero, 2 o più",
+    "badNumber": "inserisci un numero intero, da 2 a 9 trilioni",
+    "isPrime": "primo",
+    "factors": "fattori primi",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "radice quadrata di",
+    "count": "decimali",
+    "badRadicand": "inserisci un numero, 0 o più",
+    "digitsCount_one": "{{count}} cifra",
+    "digitsCount_other": "{{count}} cifre",
+    "size": "dimensione",
+    "cell": "riga {{r}}, colonna {{c}}",
+    "det": "determinante",
+    "inverse": "inversa",
+    "singular": "nessuna inversa: il determinante è 0",
+    "badMatrix": "riempi ogni cella con un numero",
+    "mode": "modalità",
+    "kind": "sezione"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "ripristina acquisti",
+    "terms": "termini d'uso",
+    "privacy": "informativa sulla privacy",
+    "monthly": "mensile",
+    "yearly": "annuale",
+    "perMonth": "al mese",
+    "perYear": "all'anno",
+    "continue": "continua",
+    "notNow": "non ora",
+    "f1": "tutti i colori",
+    "f2": "laboratorio: analisi, numeri primi, matrici, cifre",
+    "offline": "impossibile caricare i prezzi",
+    "failed": "acquisto non riuscito",
+    "nothingToRestore": "niente da ripristinare",
+    "save": "risparmia il {{pct}}% rispetto al mensile"
+  }
+}

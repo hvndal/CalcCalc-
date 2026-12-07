@@ -6,6 +6,7 @@ export const NATIVE_NAMES: Record<string, string> = {
   hr: 'Hrvatski', el: 'Ελληνικά', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', id: 'Bahasa Indonesia',
   vi: 'Tiếng Việt', ms: 'Bahasa Melayu', th: 'ไทย', ja: '日本語', ko: '한국어', zh: '简体中文',
   'zh-Hant': '繁體中文', hi: 'हिन्दी', bn: 'বাংলা', he: 'עברית', ar: 'العربية', ca: 'Català',
+  'zh-Hans': '简体中文', 'zh-Hant': '繁體中文', 'en-GB': 'English (UK)', 'en-AU': 'English (Australia)', 'en-IN': 'English (India)', 'es-MX': 'Español (México)', 'pt-PT': 'Português (Portugal)', 'fr-CA': 'Français (Canada)', nb: 'Norsk bokmål',
   sl: 'Slovenščina', fa: 'فارسی', ur: 'اردو', mr: 'मराठी',
 };
 

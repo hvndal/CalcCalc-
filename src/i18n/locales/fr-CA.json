@@ -1,0 +1,246 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "les fractions restent des fractions."
+  },
+  "tools": {
+    "calculator": {
+      "name": "calculatrice",
+      "blurb": "résultats exacts, avec le détail"
+    },
+    "cooking": {
+      "name": "cuisine",
+      "blurb": "ajuster les recettes, tasses en grammes"
+    },
+    "build": {
+      "name": "bricolage",
+      "blurb": "pouces et fractions, rénovation et bricolage"
+    },
+    "money": {
+      "name": "argent",
+      "blurb": "pourboire, partage, rabais"
+    },
+    "school": {
+      "name": "école",
+      "blurb": "fractions pas à pas"
+    },
+    "lab": {
+      "name": "labo",
+      "blurb": "analyse, nombres premiers, matrices, décimales"
+    }
+  },
+  "home": {
+    "title": "boîte à outils",
+    "hint": "choisis un outil",
+    "settings": "réglages",
+    "pro": "calcCalc Pro",
+    "proBlurb": "plus de couleurs et le labo",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "les fractions restent des fractions",
+      "body": "1/3 + 1/6 font 1/2, pas 0,5000000001. Tout est exact."
+    },
+    "s2": {
+      "title": "pensée pour les vrais besoins",
+      "body": "Ajuste une recette, additionne des pouces sur un ruban à mesurer, partage l'addition, vérifie les devoirs."
+    },
+    "s3": {
+      "title": "fonctionne toujours hors ligne",
+      "body": "Pas de compte. Pas de pub. Rien ne quitte ton cellulaire."
+    },
+    "next": "suivant",
+    "start": "c'est parti",
+    "skip": "passer"
+  },
+  "settings": {
+    "title": "réglages",
+    "language": "langue",
+    "region": "région",
+    "regionAuto": "suivre ma langue",
+    "theme": "thème",
+    "themeSystem": "système",
+    "themePaper": "papier",
+    "themeCarbon": "nuit",
+    "colorway": "couleurs",
+    "pro": "calcCalc Pro",
+    "machineNote": "Les traductions sont générées automatiquement et n'ont pas encore été relues.",
+    "languageAuto": "langue de l'appareil",
+    "search": "rechercher une langue",
+    "noMatch": "aucune langue trouvée",
+    "regionUs": "États-Unis",
+    "regionUk": "Royaume-Uni",
+    "regionAu": "Australie",
+    "regionCa": "Canada",
+    "regionNz": "Nouvelle-Zélande",
+    "regionMetric": "métrique",
+    "regionJp": "Japon",
+    "cw_zine": "fanzine",
+    "cw_blueprint": "plan bleu",
+    "cw_strawberry": "fraise",
+    "cw_mint": "menthe",
+    "cw_butter": "beurre",
+    "cw_slate": "ardoise",
+    "proTag": "pro",
+    "proActive": "activé, merci",
+    "proGet": "débloquer toutes les couleurs et le labo",
+    "about": "à propos",
+    "version": "version {{v}}",
+    "selected": "sélectionné"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "historique",
+    "exact": "exact",
+    "approx": "approx.",
+    "error": {
+      "syntax": "je ne comprends pas ça",
+      "divZero": "division par zéro impossible",
+      "overflow": "trop grand"
+    }
+  },
+  "cooking": {
+    "title": "cuisine",
+    "scale": "ajuster la recette",
+    "servings": "portions",
+    "paste": "colle une recette, un ingrédient par ligne",
+    "grams": "grammes"
+  },
+  "build": {
+    "title": "bricolage",
+    "enter": "saisis par ex. 5 3/8 ou 2' 4 1/2\"",
+    "nearest": "au 1/{{den}} près",
+    "first": "première longueur",
+    "second": "deuxième longueur",
+    "add": "ajouter",
+    "subtract": "soustraire",
+    "precision": "arrondir à",
+    "result": "résultat",
+    "exact": "exact",
+    "off": "écart de {{err}} po",
+    "decimal": "pouces",
+    "metric": "métrique",
+    "error": "longueur illisible",
+    "empty": "saisis une longueur ci-dessus pour commencer",
+    "ft": "pi",
+    "in": "po",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "opération",
+    "zero": "0 po"
+  },
+  "money": {
+    "title": "argent",
+    "bill": "addition",
+    "tip": "pourboire",
+    "people": "personnes",
+    "total": "total",
+    "each": "chacun",
+    "split": "partager l'addition",
+    "discount": "rabais",
+    "tipPct": "pourboire %",
+    "roundUp": "arrondir le total au supérieur",
+    "price": "prix",
+    "discountPct": "rabais %",
+    "taxPct": "taxe %",
+    "saved": "tu économises",
+    "after": "après rabais",
+    "final": "prix final",
+    "error": "saisis un montant pour commencer",
+    "uneven_one": "{{count}} personne paie {{amount}}",
+    "uneven_other": "{{count}} personnes paient {{amount}}",
+    "bad": "montant illisible",
+    "mode": "mode"
+  },
+  "school": {
+    "title": "école",
+    "steps": "étapes",
+    "first": "première fraction",
+    "second": "deuxième fraction",
+    "top": "numérateur",
+    "bottom": "dénominateur",
+    "operator": "opération",
+    "answer": "réponse",
+    "simplified": "simplifiée",
+    "mixed": "nombre mixte",
+    "decimal": "décimal",
+    "badWhole": "utilise des nombres entiers",
+    "zeroDen": "le dénominateur ne peut pas être zéro",
+    "divZero": "division par zéro impossible",
+    "step": {
+      "lcd": "dénominateur commun de {{a}} et {{b}} : {{lcd}}",
+      "convert": "multiplie le numérateur et le dénominateur par {{factor}}",
+      "flip": "inverse la deuxième fraction",
+      "add": "additionne les numérateurs",
+      "sub": "soustrais les numérateurs",
+      "mul": "multiplie les numérateurs et les dénominateurs",
+      "simplify": "divise le numérateur et le dénominateur par {{gcd}}",
+      "mixed": "écris-la sous forme de nombre mixte"
+    }
+  },
+  "lab": {
+    "title": "labo",
+    "derivative": "dérivée",
+    "integral": "intégrale",
+    "digits": "décimales",
+    "tangent": "tangente",
+    "definite": "définie",
+    "calculus": "analyse",
+    "primes": "premiers",
+    "matrix": "matrice",
+    "locked": "le labo fait partie de Pro",
+    "lockedBody": "analyse, nombres premiers, matrices et décimales, le tout exact.",
+    "unlock": "débloquer avec Pro",
+    "poly": "polynôme en x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "polynôme illisible",
+    "at": "en x =",
+    "from": "de",
+    "to": "à",
+    "slope": "pente",
+    "line": "droite tangente",
+    "value": "valeur",
+    "plusC": "+ C",
+    "number": "nombre entier, 2 ou plus",
+    "badNumber": "saisis un nombre entier, de 2 à 9 trillions",
+    "isPrime": "premier",
+    "factors": "facteurs premiers",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "racine carrée de",
+    "count": "décimales",
+    "badRadicand": "saisis un nombre, 0 ou plus",
+    "digitsCount_one": "{{count}} chiffre",
+    "digitsCount_other": "{{count}} chiffres",
+    "size": "taille",
+    "cell": "ligne {{r}}, colonne {{c}}",
+    "det": "déterminant",
+    "inverse": "inverse",
+    "singular": "pas d'inverse : le déterminant est 0",
+    "badMatrix": "remplis chaque case avec un nombre",
+    "mode": "mode",
+    "kind": "section"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "restaurer les achats",
+    "terms": "conditions d'utilisation",
+    "privacy": "politique de confidentialité",
+    "monthly": "mensuel",
+    "yearly": "annuel",
+    "perMonth": "par mois",
+    "perYear": "par an",
+    "continue": "continuer",
+    "notNow": "pas maintenant",
+    "f1": "tous les coloris",
+    "f2": "labo : analyse, nombres premiers, matrices, décimales",
+    "offline": "impossible de charger les prix",
+    "failed": "l'achat n'a pas abouti",
+    "nothingToRestore": "rien à restaurer",
+    "save": "économise {{pct}} % par rapport au mensuel"
+  }
+}

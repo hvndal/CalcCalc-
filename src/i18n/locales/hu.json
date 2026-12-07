@@ -1,0 +1,246 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "a törtek törtek maradnak."
+  },
+  "tools": {
+    "calculator": {
+      "name": "számológép",
+      "blurb": "pontos eredmény, mutatja a lépéseket"
+    },
+    "cooking": {
+      "name": "főzés",
+      "blurb": "receptek átszámítása, csésze grammba"
+    },
+    "build": {
+      "name": "barkácsolás",
+      "blurb": "hüvelyk és törtek, otthoni munkákhoz"
+    },
+    "money": {
+      "name": "pénz",
+      "blurb": "borravaló, számlaosztás, kedvezmény"
+    },
+    "school": {
+      "name": "iskola",
+      "blurb": "törtek lépésről lépésre"
+    },
+    "lab": {
+      "name": "labor",
+      "blurb": "analízis, prímek, mátrixok, számjegyek"
+    }
+  },
+  "home": {
+    "title": "szerszámosláda",
+    "hint": "válassz egy eszközt",
+    "settings": "beállítások",
+    "pro": "calcCalc Pro",
+    "proBlurb": "több szín és a labor",
+    "proTag": "pro"
+  },
+  "onboarding": {
+    "s1": {
+      "title": "a törtek törtek maradnak",
+      "body": "Az 1/3 + 1/6 az 1/2, nem 0,5000000001. Minden pontos."
+    },
+    "s2": {
+      "title": "valódi feladatokra",
+      "body": "Méretezz receptet, adj össze hüvelyket a mérőszalagon, oszd el a számlát, ellenőrizd a leckét."
+    },
+    "s3": {
+      "title": "mindig offline is működik",
+      "body": "Nincs fiók. Nincs hirdetés. Semmi nem hagyja el a telefonod."
+    },
+    "next": "tovább",
+    "start": "kezdjük",
+    "skip": "kihagyás"
+  },
+  "settings": {
+    "title": "beállítások",
+    "language": "nyelv",
+    "region": "régió",
+    "regionAuto": "a nyelvem szerint",
+    "theme": "téma",
+    "themeSystem": "rendszer",
+    "themePaper": "papír",
+    "themeCarbon": "éj",
+    "colorway": "színek",
+    "pro": "calcCalc Pro",
+    "machineNote": "A fordítások gépiek, és még nem ellenőrizték őket.",
+    "languageAuto": "eszköz nyelve",
+    "search": "nyelvek keresése",
+    "noMatch": "nincs egyező nyelv",
+    "regionUs": "Egyesült Államok",
+    "regionUk": "Egyesült Királyság",
+    "regionAu": "Ausztrália",
+    "regionCa": "Kanada",
+    "regionNz": "Új-Zéland",
+    "regionMetric": "metrikus",
+    "regionJp": "Japán",
+    "cw_zine": "zine",
+    "cw_blueprint": "tervrajz",
+    "cw_strawberry": "eper",
+    "cw_mint": "menta",
+    "cw_butter": "vaj",
+    "cw_slate": "pala",
+    "proTag": "pro",
+    "proActive": "aktív, köszönjük",
+    "proGet": "az összes szín és a labor feloldása",
+    "about": "névjegy",
+    "version": "{{v}} verzió",
+    "selected": "kiválasztva"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "előzmények",
+    "exact": "pontos",
+    "approx": "kb.",
+    "error": {
+      "syntax": "ezt nem értem",
+      "divZero": "nullával nem lehet osztani",
+      "overflow": "túl nagy"
+    }
+  },
+  "cooking": {
+    "title": "főzés",
+    "scale": "recept átszámítása",
+    "servings": "adag",
+    "paste": "illessz be egy receptet, soronként egy hozzávalót",
+    "grams": "gramm"
+  },
+  "build": {
+    "title": "barkácsolás",
+    "enter": "írd be pl. 5 3/8 vagy 2' 4 1/2\"",
+    "nearest": "legközelebbi 1/{{den}}",
+    "first": "első hossz",
+    "second": "második hossz",
+    "add": "összeadás",
+    "subtract": "kivonás",
+    "precision": "kerekítés",
+    "result": "eredmény",
+    "exact": "pontos",
+    "off": "eltérés: {{err}} in",
+    "decimal": "hüvelyk",
+    "metric": "metrikus",
+    "error": "ezt a hosszt nem értem",
+    "empty": "a kezdéshez írj be egy hosszt fent",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "művelet",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "pénz",
+    "bill": "számla",
+    "tip": "borravaló",
+    "people": "fő",
+    "total": "összesen",
+    "each": "fejenként",
+    "split": "számla elosztása",
+    "discount": "kedvezmény",
+    "tipPct": "borravaló %",
+    "roundUp": "végösszeg felkerekítése",
+    "price": "ár",
+    "discountPct": "kedvezmény %",
+    "taxPct": "adó %",
+    "saved": "megtakarítás",
+    "after": "kedvezmény után",
+    "final": "végső ár",
+    "error": "a kezdéshez adj meg egy összeget",
+    "uneven_one": "{{count}} ember fizet: {{amount}}",
+    "uneven_other": "{{count}} ember fizet: {{amount}}",
+    "bad": "ezt az összeget nem értem",
+    "mode": "mód"
+  },
+  "school": {
+    "title": "iskola",
+    "steps": "lépések",
+    "first": "első tört",
+    "second": "második tört",
+    "top": "számláló",
+    "bottom": "nevező",
+    "operator": "művelet",
+    "answer": "válasz",
+    "simplified": "egyszerűsítve",
+    "mixed": "vegyes szám",
+    "decimal": "tizedes tört",
+    "badWhole": "egész számokat használj",
+    "zeroDen": "a nevező nem lehet nulla",
+    "divZero": "nullával nem lehet osztani",
+    "step": {
+      "lcd": "{{a}} és {{b}} közös nevezője: {{lcd}}",
+      "convert": "szorozd meg a számlálót és a nevezőt ezzel: {{factor}}",
+      "flip": "fordítsd meg a második törtet",
+      "add": "add össze a számlálókat",
+      "sub": "vond ki a számlálókat",
+      "mul": "szorozd össze a számlálókat és a nevezőket",
+      "simplify": "oszd el a számlálót és a nevezőt ezzel: {{gcd}}",
+      "mixed": "írd fel vegyes számként"
+    }
+  },
+  "lab": {
+    "title": "labor",
+    "derivative": "derivált",
+    "integral": "integrál",
+    "digits": "számjegyek",
+    "tangent": "érintő",
+    "definite": "határozott",
+    "calculus": "analízis",
+    "primes": "prímek",
+    "matrix": "mátrix",
+    "locked": "a labor a Pro része",
+    "lockedBody": "analízis, prímek, mátrixok és számjegyek, mind pontosan.",
+    "unlock": "feloldás Pro-val",
+    "poly": "polinom x-ben",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "ezt a polinomot nem értem",
+    "at": "x = esetén",
+    "from": "alsó határ",
+    "to": "felső határ",
+    "slope": "meredekség",
+    "line": "érintőegyenes",
+    "value": "érték",
+    "plusC": "+ C",
+    "number": "egész szám, 2 vagy több",
+    "badNumber": "adj meg egy egész számot, 2-től 9 trillióig",
+    "isPrime": "prím",
+    "factors": "prímtényezők",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "négyzetgyöke ennek:",
+    "count": "tizedesjegyek",
+    "badRadicand": "adj meg egy számot, 0 vagy több",
+    "digitsCount_one": "{{count}} számjegy",
+    "digitsCount_other": "{{count}} számjegy",
+    "size": "méret",
+    "cell": "{{r}}. sor, {{c}}. oszlop",
+    "det": "determináns",
+    "inverse": "inverz",
+    "singular": "nincs inverz: a determináns 0",
+    "badMatrix": "tölts ki minden cellát számmal",
+    "mode": "mód",
+    "kind": "rész"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "vásárlások visszaállítása",
+    "terms": "felhasználási feltételek",
+    "privacy": "adatvédelmi irányelvek",
+    "monthly": "havi",
+    "yearly": "éves",
+    "perMonth": "havonta",
+    "perYear": "évente",
+    "continue": "tovább",
+    "notNow": "most nem",
+    "f1": "az összes színvilág",
+    "f2": "labor: analízis, prímek, mátrixok, számjegyek",
+    "offline": "nem sikerült betölteni az árakat",
+    "failed": "a vásárlás nem sikerült",
+    "nothingToRestore": "nincs mit visszaállítani",
+    "save": "{{pct}}% megtakarítás a havihoz képest"
+  }
+}
