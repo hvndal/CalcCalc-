@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CalcCalc · Numeracy Assist and Logic · design mockups</title>
+<style>
+@font-face{font-family:'Pixelify Sans';font-weight:700;src:url('../../assets/fonts/PixelifySans_700Bold.ttf')}
+@font-face{font-family:'Pixelify Sans';font-weight:500;src:url('../../assets/fonts/PixelifySans_500Medium.ttf')}
+@font-face{font-family:'Courier Prime';font-weight:400;src:url('../../assets/fonts/CourierPrime_400Regular.ttf')}
+@font-face{font-family:'Courier Prime';font-weight:700;src:url('../../assets/fonts/CourierPrime_700Bold.ttf')}
+@font-face{font-family:'Caveat';font-weight:500;src:url('../../assets/fonts/Caveat_500Medium.ttf')}
+:root{--paper:#F9F8F4;--lift:#FFFEFB;--ink:#1C1B1A;--soft:#55524C;--pink:#ECC7D1;--cream:#F9F2D3;--mint:#D4E7D9;--blue:#5465F6;--blueink:#3F4FE0;--bluefill:#C9D1FA}
+*{box-sizing:border-box;margin:0;font-variant-ligatures:none}
+body{background:#EDEBE4;color:var(--ink);font-family:'Courier Prime',monospace;font-size:15px;line-height:1.35;padding:36px}
+h1{font-family:'Pixelify Sans',sans-serif;font-size:34px}
+.sub{color:var(--soft);margin:6px 0 28px;max-width:900px}
+.board{display:grid;grid-template-columns:repeat(3,390px);gap:44px 48px}
+.cap{display:flex;flex-direction:column;gap:2px;margin-bottom:10px;height:44px}
+.cap b{font-family:'Pixelify Sans',sans-serif;font-size:19px}
+.tag{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.phone{width:390px;height:844px;background:var(--paper);border:2px solid var(--ink);border-radius:38px;box-shadow:7px 7px 0 var(--ink);padding:52px 18px 18px;overflow:hidden;position:relative;display:flex;flex-direction:column;gap:10px}
+.sym{font-family:'JetBrains Mono','Courier Prime',monospace;font-weight:700}
+.hdr{display:flex;align-items:center;gap:8px}
+.sp{flex:1}
+.pill{font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:16px;background:var(--pink);border:2px solid var(--ink);border-radius:999px;padding:5px 12px}
+.pill .sym{font-size:11px}
+.logo{font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:24px}
+.chip{font-size:12px;border:1.5px solid var(--ink);border-radius:999px;padding:4px 9px;background:var(--lift);white-space:nowrap}
+.chip.on{background:var(--mint)}
+.q{width:32px;height:32px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--lift)}
+h2{font-family:'Pixelify Sans',sans-serif;font-size:24px;line-height:1.1;margin-top:2px}
+.card{background:var(--lift);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px 12px;margin-right:4px}
+.cream{background:var(--cream)}.mint{background:var(--mint)}
+.lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);margin-bottom:4px}
+.lbl.so{margin-top:8px;border-top:2px solid var(--ink);padding-top:6px}
+.row{display:flex;gap:10px;align-items:center;margin-top:4px}
+.row b{width:18px;font-size:17px}
+.in{flex:1;background:var(--lift);border:1.5px solid var(--ink);padding:3px 8px}
+.arg{display:flex;gap:12px;align-items:baseline;padding:3px 0}
+.arg .sym{min-width:74px;font-size:17px}
+.arg em{font-style:normal;color:var(--soft);font-size:14px}
+.verdict{font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:22px}
+.rule{margin:2px 0 4px}
+.card p{font-size:13.5px}
+.case{margin:5px 0;padding:5px 8px;background:var(--lift);border:1.5px dashed var(--ink)}
+.tt{border-collapse:collapse;width:calc(100% - 4px);font-size:13px}
+.tt th,.tt td{border:1.5px solid var(--ink);padding:3px 4px;text-align:center}
+.tt th{background:var(--lift);font-weight:700}
+.tt tr.hit td{background:var(--bluefill);font-weight:700}
+.hint{font-family:'Caveat',cursive;font-size:19px;color:var(--blueink);text-align:center;line-height:1}
+.hint.left{text-align:left}
+.strip{display:flex;gap:6px;margin-top:auto}
+.key{flex:1;height:42px;display:grid;place-items:center;border:2px solid var(--ink);background:var(--lift);box-shadow:2px 2px 0 var(--ink);font-weight:700;font-size:16px}
+.disp{background:var(--lift);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px;margin-right:4px;text-align:right}
+.expr{color:var(--soft);font-size:18px}
+.ans{font-weight:700;font-size:40px;line-height:1.15}
+.band{padding:0 3px}.b1{background:var(--mint)}.b0{background:var(--cream)}
+.band.b1{border-bottom:3px solid var(--ink)}.band.b0{border-bottom:3px dotted var(--ink)}
+.bands{display:flex;justify-content:flex-end;gap:6px;font-size:11px;margin-top:3px}
+.bands span{padding:1px 6px;border:1px solid var(--ink)}
+.about{font-weight:700;font-size:22px}
+.nl{position:relative;height:3px;background:var(--ink);margin:12px 6px 6px}
+.nl:before,.nl:after{content:'';position:absolute;top:-5px;width:2px;height:13px;background:var(--ink)}
+.nl:before{left:0}.nl:after{right:0}
+.nl i{position:absolute;top:-7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--blue);border:2px solid var(--ink)}
+.nlt{display:flex;justify-content:space-between;font-size:12px;color:var(--soft)}
+.step{display:flex;gap:8px;align-items:baseline;font-weight:700;font-size:16px;margin-top:2px}
+.step b{width:20px;height:20px;border:1.5px solid var(--ink);border-radius:50%;display:inline-grid;place-items:center;font-size:12px;background:var(--lift);flex:none}
+.why{color:var(--ink);margin:2px 0 6px 28px;font-size:13px !important}
+.btn{display:inline-block;margin-top:6px;background:var(--blue);color:var(--paper);border:2px solid var(--ink);padding:5px 14px;font-weight:700;box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:var(--lift);color:var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:auto}
+.k{height:50px;border:2px solid var(--ink);background:var(--lift);box-shadow:2px 2px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:20px;line-height:1}
+.k small{font-size:10px;font-weight:400;color:var(--soft);height:10px}
+.k.op{background:var(--pink)}.k.eq{background:var(--blue);color:var(--paper)}.k.eq small{color:var(--paper)}
+.dim{opacity:.35}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:150px;background:var(--paper);border-top:2px solid var(--ink);border-radius:22px 22px 0 0;padding:16px 18px;display:flex;flex-direction:column;gap:5px}
+.bigkey{width:64px;height:64px;border:2px solid var(--ink);background:var(--pink);box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center;font-weight:700;font-size:36px;margin-bottom:6px}
+.expr2{font-size:19px;margin-top:4px}
+.pl{font-size:16px;margin-bottom:5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.search{border:2px solid var(--ink);background:var(--lift);padding:10px 12px;color:var(--soft);box-shadow:3px 3px 0 var(--ink);margin-right:3px}
+.seg{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;font-size:14px}
+.seg span{flex:1;text-align:center;padding:6px}
+.seg .on{background:var(--blue);color:var(--paper);font-weight:700}
+.grp{margin-top:6px;margin-bottom:0}
+.task{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--lift);padding:9px 10px;box-shadow:3px 3px 0 var(--ink);margin-right:3px;font-weight:700;font-size:14.5px}
+.task .m{font-weight:400;font-size:12px;color:var(--soft);white-space:nowrap}
+.ans.frac{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05}
+.fr i{font-style:normal;padding:0 6px}.fr i:first-child{border-bottom:3px solid var(--ink)}
+.words{font-size:17px;font-weight:400;color:var(--soft)}
+.fbar{display:flex;border:2px solid var(--ink);height:26px;margin:4px 0}
+.fbar i{flex:1;border-right:2px solid var(--ink)}.fbar i:last-child{border-right:0}
+.fbar i.on{background:var(--blue)}
+.alt{display:flex;justify-content:space-between;padding:1px 0}
+.scale{display:flex;gap:8px;align-items:center;font-size:19px}
+.in.n{flex:none;width:58px;text-align:center;font-weight:700}
+.sm{font-size:14px}
+</style></head><body>
+<h1>CalcCalc · Numeracy Assist and Logic</h1>
+<p class="sub">Design mockups, not built screens. Nothing here is in the app yet. Numbers and truth tables are computed by scripts/make-mockups.py.</p>
+<div class="board"><section class="shot" id="s1">
+  <div class="cap"><b>1. an argument that holds</b><span class="tag">design · next phase · paid, first example free</span></div>
+  <div class="phone"><div class="hdr"><span class="pill">discrete · logic <span class="sym">▾</span></span><span class="sp"></span><span class="chip on">assist on</span><span class="q">?</span></div>
+<h2>check an argument</h2>
+<div class="card cream sm"><div class="lbl">name your letters</div>
+<div class="row"><b class="sym">p</b><span class="in">it rains</span></div>
+<div class="row"><b class="sym">q</b><span class="in">the street is wet</span></div></div>
+<div class="card sm"><div class="lbl">starting lines</div>
+<div class="arg"><span class="sym">p → q</span><em>if it rains, then the street is wet</em></div>
+<div class="arg"><span class="sym">p</span><em>it rains</em></div>
+<div class="lbl so">so</div>
+<div class="arg"><span class="sym">q</span><em>the street is wet</em></div></div>
+<div class="card mint sm"><div class="verdict">it follows.</div>
+<div class="rule">rule: <b>modus ponens</b></div>
+<p>why: there is one case where both starting lines are true, and in it the last line is true too.</p></div>
+<table class="tt"><tr><th>p</th><th>q</th><th>line 1</th><th>line 2</th><th>so</th></tr><tr class="hit"><td>true</td><td>true</td><td>true</td><td>true</td><td>true</td></tr><tr><td>true</td><td>false</td><td>false</td><td>true</td><td>false</td></tr><tr><td>false</td><td>true</td><td>true</td><td>false</td><td>true</td></tr><tr><td>false</td><td>false</td><td>true</td><td>false</td><td>false</td></tr></table>
+<div class="hint">the lit row is the only one that matters</div>
+<div class="strip"><span class="key sym">p</span><span class="key sym">q</span><span class="key sym">r</span><span class="key sym">¬</span><span class="key sym">∧</span><span class="key sym">∨</span><span class="key sym">→</span><span class="key sym">↔</span><span class="key sym">( )</span></div></div>
+</section><section class="shot" id="s2">
+  <div class="cap"><b>2. an argument that does not hold</b><span class="tag">design · next phase</span></div>
+  <div class="phone"><div class="hdr"><span class="pill">discrete · logic <span class="sym">▾</span></span><span class="sp"></span><span class="chip on">assist on</span><span class="q">?</span></div>
+<h2>check an argument</h2>
+<div class="card cream sm"><div class="lbl">name your letters</div>
+<div class="row"><b class="sym">p</b><span class="in">it rains</span></div>
+<div class="row"><b class="sym">q</b><span class="in">the street is wet</span></div></div>
+<div class="card sm"><div class="lbl">starting lines</div>
+<div class="arg"><span class="sym">p → q</span><em>if it rains, then the street is wet</em></div>
+<div class="arg"><span class="sym">q</span><em>the street is wet</em></div>
+<div class="lbl so">so</div>
+<div class="arg"><span class="sym">p</span><em>it rains</em></div></div>
+<div class="card cream sm"><div class="verdict">it does not follow.</div>
+<p>both starting lines true, last line false:</p>
+<p class="case">"it rains" is <b>false</b><br>"the street is wet" is <b>true</b></p>
+<div class="rule">name of this slip: <b>affirming the consequent</b></div></div>
+<table class="tt"><tr><th>p</th><th>q</th><th>line 1</th><th>line 2</th><th>so</th></tr><tr><td>true</td><td>true</td><td>true</td><td>true</td><td>true</td></tr><tr><td>true</td><td>false</td><td>false</td><td>false</td><td>true</td></tr><tr class="hit"><td>false</td><td>true</td><td>true</td><td>true</td><td>false</td></tr><tr><td>false</td><td>false</td><td>true</td><td>false</td><td>false</td></tr></table>
+<div class="strip"><span class="key sym">p</span><span class="key sym">q</span><span class="key sym">r</span><span class="key sym">¬</span><span class="key sym">∧</span><span class="key sym">∨</span><span class="key sym">→</span><span class="key sym">↔</span><span class="key sym">( )</span></div></div>
+</section><section class="shot" id="s3">
+  <div class="cap"><b>3. why is this key here?</b><span class="tag">design · free</span></div>
+  <div class="phone"><div class="hdr"><span class="pill">calculator <span class="sym">▾</span></span><span class="sp"></span><span class="chip on">assist on</span><span class="q">?</span></div>
+<div class="dim"><div class="disp"><div class="expr">86.40 ÷ 4</div></div></div>
+<div class="sheet">
+<div class="hint left">you held down</div>
+<div class="bigkey">÷</div>
+<div class="lbl">when you would reach for it</div>
+<div class="card mint sm"><p>4 friends, one bill of 86.40.</p>
+<div class="expr2">86.40 ÷ 4 = <b>21.60</b> each</div>
+<span class="btn">try it</span></div>
+<div class="lbl">what it is called</div><p class="pl">divide</p>
+<div class="lbl">what it does</div><p class="pl">shares one amount into equal parts.</p>
+<div class="lbl">what you do not need</div><p class="pl">to remember how. the calculator does the sharing. you only choose when.</p>
+<div class="lbl">also for</div>
+<div class="chips"><span class="chip">price per item</span><span class="chip">halve a recipe</span><span class="chip">distance ÷ time</span></div>
+</div></div>
+</section><section class="shot" id="s4">
+  <div class="cap"><b>4. calculator with Assist on</b><span class="tag">design · free</span></div>
+  <div class="phone"><div class="hdr"><span class="pill">calculator <span class="sym">▾</span></span><span class="sp"></span><span class="chip on">assist on</span><span class="q">?</span></div>
+<div class="disp"><div class="expr">1,250 + 3 × 480</div>
+<div class="ans">= <span class="band b1">2</span><span class="comma">,</span><span class="band b0">690</span></div>
+<div class="bands"><span class="b1">thousands</span><span class="b0">ones</span></div></div>
+<div class="card sm"><div class="lbl">roughly</div>
+<div class="about">about 3,000</div>
+<div class="nl"><i style="left:26.9%"></i></div>
+<div class="nlt"><span>0</span><span>5,000</span><span>10,000</span></div></div>
+<div class="card cream sm"><div class="lbl">how it got there</div>
+<div class="step"><b>1</b><span>3 × 480 = 1,440</span></div>
+<p class="why">why first: times before plus. "3 × 480" is one amount, so it has to be known before it can be added.</p>
+<div class="step"><b>2</b><span>1,250 + 1,440 = 2,690</span></div>
+<span class="btn ghost">say it back</span></div>
+<div class="pad"><span class="k ">7<small></small></span><span class="k ">8<small></small></span><span class="k ">9<small></small></span><span class="k op">÷<small>divide</small></span><span class="k ">4<small></small></span><span class="k ">5<small></small></span><span class="k ">6<small></small></span><span class="k op">×<small>times</small></span><span class="k ">1<small></small></span><span class="k ">2<small></small></span><span class="k ">3<small></small></span><span class="k op">−<small>minus</small></span><span class="k ">0<small></small></span><span class="k ">.<small></small></span><span class="k eq">=<small>equals</small></span><span class="k op">+<small>plus</small></span></div></div>
+</section><section class="shot" id="s5">
+  <div class="cap"><b>5. find it by what you want to do</b><span class="tag">design · free</span></div>
+  <div class="phone"><div class="hdr"><span class="logo">CalcCalc</span><span class="sp"></span><span class="chip on">assist on</span></div>
+<h2>what do you want to do?</h2>
+<div class="search">try "split a bill" or "modus ponens"</div>
+<div class="seg"><span class="on">by task</span><span>by tool or course</span></div>
+<div class="lbl grp">everyday</div><div class="task"><span>double or halve a recipe</span><span class="m">cooking</span></div><div class="task"><span>cups to grams</span><span class="m">cooking</span></div><div class="task"><span>split a bill and tip</span><span class="m">money</span></div><div class="task"><span>what is the sale price</span><span class="m">money</span></div><div class="task"><span>add feet and inches</span><span class="m">build</span></div><div class="task"><span>simplify a fraction</span><span class="m">fractions</span></div><div class="lbl grp">study</div><div class="task"><span>check an argument</span><span class="m">discrete · pro</span></div><div class="task"><span>is it always true (truth table)</span><span class="m">discrete · pro</span></div><div class="task"><span>find a derivative</span><span class="m">calc 1 · pro</span></div></div>
+</section><section class="shot" id="s6">
+  <div class="cap"><b>6. fractions and ratios</b><span class="tag">design · free</span></div>
+  <div class="phone"><div class="hdr"><span class="pill">fractions &amp; ratios <span class="sym">▾</span></span><span class="sp"></span><span class="chip on">assist on</span><span class="q">?</span></div>
+<div class="disp"><div class="expr">18/24</div>
+<div class="ans frac"><span class="fr"><i>3</i><i>4</i></span><span class="words">three quarters</span></div></div>
+<div class="card sm"><div class="lbl">how big</div>
+<div class="fbar"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div>
+<div class="nlt"><span>0</span><span>half</span><span>1</span></div></div>
+<div class="card cream sm"><div class="lbl">how it got there</div>
+<div class="step"><b>1</b><span>18 and 24 both divide by 6</span></div>
+<div class="step"><b>2</b><span>18 ÷ 6 = 3, 24 ÷ 6 = 4</span></div>
+<p class="why">why: same amount, smaller numbers.</p></div>
+<div class="card sm"><div class="lbl">other ways to write it</div>
+<div class="alt"><span>ratio</span><b>3 : 4</b></div>
+<div class="alt"><span>decimal</span><b>0.75</b></div>
+<div class="alt"><span>percent</span><b>75%</b></div></div>
+<div class="card mint sm"><div class="lbl">keep the ratio, change one side</div>
+<div class="scale"><b>3 : 4</b><span>=</span><span class="in n">15</span><span>:</span><span class="in n">20</span></div></div>
+<div class="strip"><span class="key">a/b</span><span class="key">a:b</span><span class="key">scale</span></div></div>
+</section></div>
+</body></html>
