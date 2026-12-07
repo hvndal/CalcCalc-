@@ -55,6 +55,11 @@ export default function RootLayout() {
     if (q.get('lang')) patch.language = q.get('lang');
     if (q.get('theme')) patch.theme = q.get('theme');
     if (q.get('colorway')) patch.colorway = q.get('colorway');
+    // always set, so one screenshot's answers never leak into the next through storage
+    patch.who = q.get('who');
+    patch.level = q.get('level');
+    patch.purposes = q.get('purposes') ? q.get('purposes')!.split(',') : [];
+    patch.assist = q.get('assist') === '1';
     useSettings.getState().set(patch);
     initI18n(useSettings.getState().language);
     if (q.get('pro') === '1') usePro.getState().setPro(true);

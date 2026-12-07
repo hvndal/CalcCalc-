@@ -152,10 +152,14 @@ The four-way review recommended narrowing the product. The owner has chosen brea
 
 The owner's rule: nobody should be confused about what a mode does, and everyone should be able to use it.
 
-- **Onboarding is three screens, each skippable:**
-  1. Language: the device language is preselected and shown in its own name with a "change" button; the full list is searchable. One tap continues.
-  2. "What do you need help with?" with plain chips: cooking, building and DIY, money, school fractions, college maths, "numbers are hard for me". The choice reorders the home screen; the last chip turns on Numeracy Assist. Several can be chosen.
-  3. A live example from the first chosen tool, already filled in, with one hint. No tutorial text.
+- **First launch (revised 2026-12-07, built):** the logo holds about 3 seconds on the very first launch only (tap to skip), then three questions, one per screen, each skippable, then a summary.
+  1. Who is it for: me, my child, my students.
+  2. Age or grade, as a band (primary, middle, high school, college, adult). Never a birth date.
+  3. Purpose, pick any: everyday sums, school homework, college courses, teaching at home. Below it, one separate switch: "numbers are hard for me". It is a switch and not a type, so it combines with any of the above.
+  4. "Your setup": what Home will show, whether the calm view is on, the language with a change link.
+  The language is the device language, shown as a small "change" link on every question rather than its own screen.
+- **The answers only choose what Home shows first** (up to four tools, or four plain-words tasks when the switch is on). Every tool stays under "all tools". Logic: `src/features/profile.ts`.
+- **The answers stay on the phone.** They are stored in local settings only and must never be copied into purchase or analytics attributes, or the "no data collected" store label stops being true.
 - **Every module says what it does in one plain line** on its tile, in the switcher and at the top of its screen, and has three tappable examples behind "?".
 - **Names people already know.** Study modules are titled the way courses are: "Calc 1 · limits & derivatives", "Calc 2 · integrals & series", "Calc 3 · multivariable", "Discrete · logic, proofs, mod". The registry carries search keywords for each module (for example Calc 1: calculus 1, calc I, AP calculus AB, differentiation, slope, tangent, limit; Discrete: logic, truth table, modus ponens, proof, mod, gcd, sets). The switcher and home have a search box that matches these, so typing "derivative" or "modus ponens" finds the right place.
 - **Accessibility baseline for every new screen:** VoiceOver labels and hints, 44 pt targets, Dynamic Type without clipping, colour never the only cue, Reduce Motion respected, right-to-left layouts, and Numeracy Assist available from the top bar.
@@ -245,6 +249,8 @@ The owner said the hard parts were memorising and "why does it even matter, why 
 ### 11.11 Findings from making the mockups
 - **None of the three app fonts has the logic symbols** (→ ∧ ∨ ↔). The mockups use JetBrains Mono Bold for them (open licence). Discrete needs a symbol face bundled, or it falls back to whatever the system picks.
 - **The pixel heading font joins "f" and "i" into one glyph that reads like "A"** ("find" looks like "And"). Headings must turn ligatures off.
+- **The pixel font's 2 looks like 8, and its 5 like S.** Digits must never be set in it: "calc 2" on a tile and the servings number in Cooking both need the typewriter face. Not fixed in the app yet.
+- **Adobe:** the connector in this environment cannot generate pictures (its guide says so). An import of the board into Adobe Express was submitted and timed out without confirming; it was not retried.
 
 ### 11.12 Open
 - Whether store text may say the app is made by someone with dyscalculia. It is true and it is a real differentiator, but it is the owner's personal information and their call.

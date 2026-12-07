@@ -121,6 +121,7 @@ export default function Settings() {
   const isPro = usePro((s) => s.isPro);
   const version = Constants.expoConfig?.version ?? '1.0.0';
   const set = useSettings.getState().set;
+  const assist = useSettings((s) => s.assist);
 
   return (
     <Screen title={t('settings.title')}>
@@ -130,6 +131,18 @@ export default function Settings() {
             <Text variant="bodyBold">{t('settings.pro')}</Text>
             <Text variant="small" tone="soft">{isPro ? t('settings.proActive') : t('settings.proGet')}</Text>
           </Card>
+        </Pressable>
+      </Section>
+
+      <Section title={t('settings.setup')}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' }}>
+          <Pill label={t('settings.calmOn')} selected={assist} onPress={() => set({ assist: true })} />
+          <View style={{ width: 8 }} />
+          <Pill label={t('settings.calmOff')} selected={!assist} onPress={() => set({ assist: false })} />
+        </View>
+        <Text variant="small" tone="soft" style={{ marginBottom: 8 }}>{t('settings.calmBody')}</Text>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/onboarding?edit=1' as never)} style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
+          <Text variant="small" tone="accent">{t('settings.setupChange')}</Text>
         </Pressable>
       </Section>
 

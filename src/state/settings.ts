@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { ColorwayId, ThemeId } from '../design/tokens';
+import type { Level, Purpose, Who } from '../features/profile';
 import { kvStorage } from './storage';
 
 export type ThemeChoice = ThemeId | 'system';
@@ -13,6 +14,15 @@ export interface SettingsState {
   theme: ThemeChoice;
   colorway: ColorwayId;
   onboarded: boolean;
+  /**
+   * First-launch answers. They only choose what Home shows first; they never leave the phone
+   * (do not copy them into purchase or analytics attributes). null / [] = not answered.
+   */
+  who: Who | null;
+  level: Level | null;
+  purposes: Purpose[];
+  /** "numbers are hard for me": the calm view (Numeracy Assist). Off unless the user turns it on. */
+  assist: boolean;
   /** Which tool tiles the user pinned first on Home. */
   hydrated: boolean;
   set: (patch: Partial<Omit<SettingsState, 'set' | 'hydrated'>>) => void;
@@ -26,6 +36,10 @@ export const useSettings = create<SettingsState>()(
       theme: 'system',
       colorway: 'zine',
       onboarded: false,
+      who: null,
+      level: null,
+      purposes: [],
+      assist: false,
       hydrated: false,
       set: (patch) => set(patch),
     }),
@@ -38,6 +52,10 @@ export const useSettings = create<SettingsState>()(
         theme: s.theme,
         colorway: s.colorway,
         onboarded: s.onboarded,
+        who: s.who,
+        level: s.level,
+        purposes: s.purposes,
+        assist: s.assist,
       }),
       onRehydrateStorage: () => () => {
         useSettings.setState({ hydrated: true });

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -6,7 +6,8 @@ import { isRtl } from '../../i18n/fontPolicy';
 import { geometry } from '../../design/tokens';
 import { Text } from '../../ui/Text';
 import type { ModuleExample } from '../examples';
-import type { ModuleId } from '../registry';
+import { getModule, type ModuleId } from '../registry';
+import { takePendingExample } from '../pending';
 import { HowItWorks } from './HowItWorks';
 import { ModuleSwitcher } from './ModuleSwitcher';
 
@@ -25,6 +26,15 @@ export function ModuleHeader({ moduleId, onExample }: Props) {
   const arrow = isRtl(i18n.language) ? '→' : '←';
   // a workspace opened by a deep link has nothing to go back to: land on the toolbox instead
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
+  // a task chosen on Home arrives with its example: fill it in once, on first show
+  useEffect(() => {
+    if (!moduleId || !onExample) return;
+    const index = takePendingExample(moduleId);
+    if (index === null) return;
+    const key = getModule(moduleId).examples[index];
+    onExample({ index, key, text: t(key) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
       <Pressable
