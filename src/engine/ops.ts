@@ -1,7 +1,7 @@
 // Exact arithmetic and elementary functions on Value. Everything throws CalcError (caught by calculate()).
 import { Rat, gcd } from './rat';
 import type { CalcErrorCode, Value } from './value';
-import { toApprox } from './value';
+import { bigSqrtNumber, toApprox } from './value';
 
 export class CalcError extends Error {
   readonly isCalcError = true;
@@ -14,8 +14,12 @@ const fail = (code: CalcErrorCode): never => { throw new CalcError(code); };
 
 export const MAX_EXP = 10000;
 export const MAX_FACTORIAL = 1000;
-/** Any rational whose numerator or denominator exceeds this many bits is an overflow. */
-export const BIT_CAP = 100_000;
+/**
+ * Size limits (bits of numerator / denominator). Rat normalises with a quadratic gcd, so true fractions get a
+ * much lower cap than integers; the contract's 2^10000 and 1000! sit far below both.
+ */
+export const BIT_CAP = 200_000;
+export const BIT_CAP_FRAC = 40_000;
 
 const bitLen = (x: bigint): number => {
   if (x < 0n) x = -x;
@@ -23,9 +27,17 @@ const bitLen = (x: bigint): number => {
   return x.toString(16).length * 4; // within 3 bits; plenty for a cap
 };
 const checked = (r: Rat): Rat => {
-  if (bitLen(r.n) > BIT_CAP || bitLen(r.d) > BIT_CAP) fail('overflow');
+  const cap = r.d === 1n ? BIT_CAP : BIT_CAP_FRAC;
+  if (bitLen(r.n) > cap || bitLen(r.d) > cap) fail('overflow');
   return r;
 };
+/** Rough cost of producing a value (quadratic in the size of a fraction); calculate() budgets the total. */
+export function workOf(v: Value): number {
+  const r = v.kind === 'approx' ? null : v.kind === 'rat' ? v.r : v.coef;
+  if (!r || r.d === 1n) return 0;
+  const b = Math.max(bitLen(r.n), bitLen(r.d));
+  return b * b;
+}
 
 export const ratV = (r: Rat): Value => ({ kind: 'rat', r: checked(r) });
 export const intV = (n: bigint | number): Value => ({ kind: 'rat', r: Rat.of(n) });
@@ -85,9 +97,11 @@ export function splitSquare(m: bigint): { k: bigint; rest: bigint } | null {
   let e = 0n;
   while ((rem & 1n) === 0n) { rem >>= 1n; e++; }
   if (e > 0n) { k <<= e >> 1n; if (e & 1n) rest <<= 1n; }
+  const limit = Math.min(TRIAL_LIMIT, Math.floor(2e8 / (rem.toString(16).length * 4 / 64 + 1)));
+  let bound = iroot(rem, 3); // primes up to ∛rem are tried; recomputed whenever rem shrinks
   let p = 3n;
-  for (let i = 0; i < TRIAL_LIMIT; i++, p += 2n) {
-    if (p * p * p > rem) {
+  for (let i = 0; i < limit; i++, p += 2n) {
+    if (p > bound) {
       const s = isqrt(rem);
       if (s * s === rem) { k *= s; } else rest *= rem;
       return { k, rest };
@@ -97,6 +111,7 @@ export function splitSquare(m: bigint): { k: bigint; rest: bigint } | null {
       do { rem /= p; c++; } while (rem % p === 0n);
       k *= p ** (c >> 1n);
       if (c & 1n) rest *= p;
+      bound = iroot(rem, 3);
     }
   }
   return null;
@@ -107,7 +122,7 @@ export function sqrtRat(r: Rat): Value {
   if (r.n === 0n) return ZERO;
   // √(n/d) = √(n·d) / d
   const sp = splitSquare(r.n * r.d);
-  if (!sp) return approxV(Math.sqrt(r.toNumber()));
+  if (!sp) return approxV(bigSqrtNumber(r.n) / bigSqrtNumber(r.d));
   return surdV(Rat.of(sp.k, r.d), sp.rest);
 }
 
@@ -182,12 +197,12 @@ function powInt(a: Value, e: number): Value {
   switch (a.kind) {
     case 'rat': {
       if (a.r.n === 0n) return e < 0 ? fail('divByZero') : ZERO;
-      if (Math.abs(e) * Math.max(bitLen(a.r.n), bitLen(a.r.d)) > BIT_CAP) return fail('overflow');
+      if (Math.abs(e) * Math.max(bitLen(a.r.n), bitLen(a.r.d)) > (a.r.d === 1n ? BIT_CAP : BIT_CAP_FRAC)) return fail('overflow');
       return ratV(a.r.pow(e));
     }
     case 'surd': {
       const k = Math.abs(e);
-      if (k * (bitLen(a.coef.n) + bitLen(a.coef.d) + bitLen(a.radicand)) > BIT_CAP) return fail('overflow');
+      if (k * (bitLen(a.coef.n) + bitLen(a.coef.d) + bitLen(a.radicand)) > BIT_CAP_FRAC) return fail('overflow');
       const c = a.coef.pow(k).mul(Rat.of(a.radicand ** BigInt(k >> 1)));
       const p = k % 2 === 0 ? ratV(c) : surdV(c, a.radicand);
       return e < 0 ? div(ONE, p) : p;
@@ -265,7 +280,7 @@ export function absV(v: Value): Value {
 
 const bigToRat = (x: number): Rat => Rat.of(BigInt(x)); // x must be an integer-valued finite double
 export function roundingV(v: Value, mode: 'floor' | 'ceil' | 'round', digits = 0): Value {
-  if (!Number.isInteger(digits) || digits < 0 || digits > 1000) return fail('domain');
+  if (!Number.isInteger(digits) || digits < 0 || digits > 100) return fail('domain');
   const scale = Rat.of(10).pow(digits);
   if (v.kind === 'rat') {
     const s = v.r.mul(scale);

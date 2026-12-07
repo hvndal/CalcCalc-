@@ -5,12 +5,12 @@ Updated on every push. "Done" means it exists, is tested or visibly checked, and
 ## Done
 - Plan, design system (tokens, contrast checked), logo, icons (light/dark/tinted), poster, Figma + Express exports
 - Expo SDK 58 scaffold: router, i18n, zustand, RevenueCat, jest; `tsc`, `expo-doctor` and lint green
-- Exact engine foundation: `Rat` (bigint), repeating decimals
+- Exact engine: Rat (bigint), parser, formatter, locale number syntax, repeating decimals (350 tests)
 - Engine domain modules with tests: units, cooking (64 densities, region cups), inch fractions, money, school steps, lab (calculus, primes, matrices, digits)
 - App shell: settings store (persisted), theme, UI kit (Card, Key, Pill, Text), onboarding, home, cooking screen, paywall + purchases adapter
 
 ## In progress
-- Engine core: parser, formatter, number syntax (agent)
+
 
 ## Not done
 - Calculator, Build, Money, School, Lab screens
