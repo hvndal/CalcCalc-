@@ -7,12 +7,12 @@
  * They take resolved colours (`ArtColors`) so they follow the active theme + colourway.
  * No React / React Native imports here — keep it that way.
  */
-import { colorways, palette, themes, type ColorwayId, type ThemeId } from '../tokens.ts';
+import { colorways, DEFAULT_COLORWAY, palette, themes, type ColorwayId, type ThemeId } from '../tokens.ts';
 
 export interface ArtColors {
   ink: string; // outlines + hard shadows
   paper: string; // lightest surface
-  fill: string; // colourway fill (blue-first by default)
+  fill: string; // colourway fill (pink by default)
   accent: string; // colourway accent (fills only)
   accentInk: string; // colourway text accent
   cream: string;
@@ -23,7 +23,7 @@ export interface ArtColors {
   shadow: string; // hard-shadow colour
 }
 
-export function artColors(themeId: ThemeId = 'paper', colorwayId: ColorwayId = 'blueprint'): ArtColors {
+export function artColors(themeId: ThemeId = 'paper', colorwayId: ColorwayId = DEFAULT_COLORWAY): ArtColors {
   const t = themes[themeId];
   const c = colorways[colorwayId];
   return {

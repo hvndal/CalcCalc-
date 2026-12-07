@@ -3,10 +3,10 @@
  * "handmade computing" look (hard ink shadows, 2px ink borders, checkered strip).
  *
  * Provenance: neutral/ink/paper/cream/mint/rose values were SAMPLED from the owner's
- * reference carousel (1170×2532 screenshots). The reference's dominant pink fill is
- * replaced by a blue tint (blue-first art direction); rose is kept only for
- * destructive / error / "falsified" states. The signature blue is the reference's
- * active-dot blue (#5465F6).
+ * reference carousel (1170×2532 screenshots). The base is that carousel's trio —
+ * pink (`rose`), cream, mint — on paper with ink outlines. The signature blue is the
+ * reference's active-dot blue (#5465F6) and is the single accent. Errors use coral,
+ * so pink stays a friendly base colour.
  *
  * Pure data: no React / React Native imports, so scripts (contrast check, brand
  * board, icon renderer) can import this file under plain Node.
@@ -20,9 +20,12 @@ export const palette = {
   inkSoft: '#55524C', // secondary text on paper
   cream: '#F9F2D3',
   mint: '#D4E7D9',
-  rose: '#ECC7D1',
-  roseInk: '#9A2A4B', // text on rose / paper for errors
-  // signature blue family (blue-first)
+  rose: '#ECC7D1', // the reference pink: base card fill + checker strip
+  roseInk: '#9A2A4B', // pink-family text on paper
+  brandRose: '#E46F93', // the logo's small "c" (fills only)
+  coral: '#F6C4B5', // error / destructive fill
+  coralInk: '#A3271B', // error text on paper
+  // signature blue family (the one accent)
   blueFill: '#C9D1FA', // card / strip fill (tint of signature blue)
   blue: '#5465F6', // signature blue — FILLS, dots, large display only (4.32:1 on paper)
   blueInk: '#3F4FE0', // blue TEXT on paper (5.80:1)
@@ -45,8 +48,8 @@ export const themes = {
     shadow: palette.ink,
     onAccent: palette.paper, // text on `accent` fill
     dotInactive: palette.dotInactive,
-    danger: palette.rose,
-    dangerInk: palette.roseInk,
+    danger: palette.coral,
+    dangerInk: palette.coralInk,
   },
   carbon: {
     id: 'carbon',
@@ -70,10 +73,11 @@ export type Theme = (typeof themes)[ThemeId];
  * Colourways change the accent family only; ink/paper stay put so the look is
  * always recognisably CalcCalc. `fill` = card/strip fill, `accent` = fills & dots,
  * `accentInk` = TEXT in the accent hue (must pass AA on paper — see scripts/contrast).
- * Free: blueprint + (the Night theme). Pro: the rest.
+ * Free: zine + (the Night theme). Pro: the rest.
  */
 export const colorways = {
-  blueprint: { id: 'blueprint', fill: '#C9D1FA', accent: '#5465F6', accentInk: '#3F4FE0', pro: false },
+  zine: { id: 'zine', fill: '#ECC7D1', accent: '#5465F6', accentInk: '#3F4FE0', pro: false },
+  blueprint: { id: 'blueprint', fill: '#C9D1FA', accent: '#5465F6', accentInk: '#3F4FE0', pro: true },
   strawberry: { id: 'strawberry', fill: '#ECC7D1', accent: '#D9577A', accentInk: '#B3335A', pro: true },
   mint: { id: 'mint', fill: '#D4E7D9', accent: '#3E9A6B', accentInk: '#1F6B45', pro: true },
   butter: { id: 'butter', fill: '#F9F2D3', accent: '#E5A000', accentInk: '#8B5000', pro: true },
@@ -81,7 +85,7 @@ export const colorways = {
 } as const;
 
 export type ColorwayId = keyof typeof colorways;
-export const DEFAULT_COLORWAY: ColorwayId = 'blueprint';
+export const DEFAULT_COLORWAY: ColorwayId = 'zine';
 
 /** The "handmade" geometry. */
 export const geometry = {
@@ -89,7 +93,7 @@ export const geometry = {
   borderThin: 1.5, // pills / tags
   shadow: { card: 5, key: 3, pill: 2 }, // hard offset, no blur
   radius: { card: 0, key: 0, pill: 999 }, // squares + pills, nothing in between
-  strip: { cellWidth: 20, height: 16 }, // checkered header strip (ink / fill)
+  strip: { cellWidth: 20, height: 16 }, // checkered header strip (ink / pink)
   hit: 44, // minimum touch target
 } as const;
 
@@ -141,7 +145,9 @@ export const contrastPairs: Array<{ name: string; fg: string; bg: string; min: n
   { name: 'blueInk on paperLift (text)', fg: palette.blueInk, bg: palette.paperLift, min: 4.5 },
   { name: 'blueDeep on blueFill (text)', fg: palette.blueDeep, bg: palette.blueFill, min: 4.5 },
   { name: 'paper on blue (large keys, >=3)', fg: palette.paper, bg: palette.blue, min: 3 },
-  { name: 'roseInk on paper (errors)', fg: palette.roseInk, bg: palette.paper, min: 4.5 },
+  { name: 'roseInk on paper', fg: palette.roseInk, bg: palette.paper, min: 4.5 },
+  { name: 'coralInk on paper (errors)', fg: palette.coralInk, bg: palette.paper, min: 4.5 },
+  { name: 'ink on coral', fg: palette.ink, bg: palette.coral, min: 7 },
   { name: 'carbon ink on bg', fg: themes.carbon.ink, bg: themes.carbon.bg, min: 7 },
   { name: 'carbon inkSoft on bg', fg: themes.carbon.inkSoft, bg: themes.carbon.bg, min: 4.5 },
   { name: 'carbon ink on surface', fg: themes.carbon.ink, bg: themes.carbon.surface, min: 7 },

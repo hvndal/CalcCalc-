@@ -1,18 +1,18 @@
 # CalcCalc — Visual Language & Asset Contract
 
 > Companion to `ARCHITECTURE.md`. This is the contract the illustrators, the UI components and the brand board all follow.
-> Direction supplied by the owner: a "handmade computing" zine carousel (pixel display type, typewriter body, hard-shadow cards, pastel fills, hand-written script hints, checkered header strip) — **kept visually blue**.
+> Direction supplied by the owner: a "handmade computing" zine carousel (pixel display type, typewriter body, hard-shadow cards, pastel fills, hand-written script hints, checkered header strip). Base colours are the carousel's own pink / cream / mint; **blue is the one accent**.
 
 ## 1. Art direction in one paragraph
-A calm, handmade, slightly nerdy zine. **Paper** background (`#F9F8F4`), **ink** outlines (`#1C1B1A`), flat pastel fills, **hard offset shadows with zero blur**, squares and pills only for UI chrome, chunky **pixel** headings, **typewriter** body copy, and a **hand-written blue script** for hints ("swipe →"). Everything is lowercase-friendly and warm. The reference's pink is replaced by a blue tint; pink survives only as the *error / clear* colour.
+A calm, handmade, slightly nerdy zine. **Paper** background (`#F9F8F4`), **ink** outlines (`#1C1B1A`), flat pastel fills, **hard offset shadows with zero blur**, squares and pills only for UI chrome, chunky **pixel** headings, **typewriter** body copy, and a **hand-written blue script** for hints ("swipe →"). Everything is lowercase-friendly and warm. Cards rotate through **pink, cream and mint**; the checker strip is ink / pink; **signature blue** marks the active thing (dots, links, the primary key). Errors are coral, so pink stays friendly.
 
 > We borrow the **style** (type pairing, hard shadows, pastel flats, checker strip). We do **not** copy the reference author's illustrations. Every illustration here is original.
 
 ## 2. Tokens → `src/design/tokens.ts` (single source of truth)
-Paper `#F9F8F4` · ink `#1C1B1A` · cream `#F9F2D3` · mint `#D4E7D9` · rose `#ECC7D1` (errors only) · **blue fill `#C9D1FA`** · **signature blue `#5465F6`** (fills/dots, 4.32:1 — never body text) · **blue text `#3F4FE0`** (5.80:1) · blue-on-tint text `#2B37B8`.
+Paper `#F9F8F4` · ink `#1C1B1A` · **pink `#ECC7D1`** (`rose`) · cream `#F9F2D3` · mint `#D4E7D9` · coral `#F6C4B5` / coral text `#A3271B` (errors) · logo rose `#E46F93` · blue fill `#C9D1FA` · **signature blue `#5465F6`** (fills/dots, 4.32:1 — never body text) · **blue text `#3F4FE0`** (5.80:1) · blue-on-tint text `#2B37B8`.
 Geometry: border **2 pt**, pill border 1.5 pt, hard shadow **5 pt** cards / **3 pt** keys / **2 pt** pills, radius **0** for cards & keys, **999** for pills, checker strip cell 20×16.
 Type: **Pixelify Sans** (display, keys) · **Courier Prime** (body, numerals) · **Caveat** (script hints). Numerals on the calculator display are a *fixed-width* face (checked in `docs/font-coverage.md`).
-Themes: `paper` (light) and `carbon` (night). Colourways: **blueprint** (default, free) · strawberry · mint · butter · slate (Pro). `scripts/contrast.mjs` checks every pair (WCAG AA).
+Themes: `paper` (light) and `carbon` (night). Colourways: **zine** (default, free: pink fill + blue accent) · blueprint · strawberry · mint · butter · slate (Pro). `scripts/contrast.mjs` checks every pair (WCAG AA).
 
 ## 3. Illustration rules (all art)
 1. **Pure functions returning SVG strings** (see `src/design/illustrations/common.ts`): `fn({ ...params, colors: ArtColors }) => string`. No React imports, no external images, no fonts inside SVG (labels are drawn by the app as text; if text is unavoidable use `font-family="monospace"`).
@@ -27,7 +27,7 @@ Themes: `paper` (light) and `carbon` (night). Colourways: **blueprint** (default
 
 | Group | File | Exports | Status |
 |---|---|---|---|
-| Brand | `assets/brand/*.svg`, `icon-1024.png` (+ dark, tinted), `mark-512.png` | built by `scripts/brand/*` | ✅ done |
+| Brand | `assets/brand/*.svg`, `icon-1024.png` (+ dark, tinted), `mark.png`, `lockup.png`, `preview-sheet.png` | built by `scripts/brand/*` | ✅ done |
 | Cooking | `src/design/illustrations/cooking.ts` | `measuringCupSvg`, `cupRowSvg`, `spoonSvg`, `spoonSetSvg`, `kitchenScaleSvg`, `ingredientIconSvg`, `bowlHeroSvg` | Phase 1 |
 | Build | `src/design/illustrations/build.ts` | `tapeMeasureSvg`, `rulerSvg`, `squareHeroSvg` | Phase 1 |
 | Money | `src/design/illustrations/money.ts` | `receiptSvg`, `splitSvg`, `percentBadgeSvg` | Phase 1 |
@@ -47,4 +47,5 @@ Key press: 70 ms translate into its shadow + `Haptics.impactAsync(Light)`. Resul
 Lowercase-friendly, short, a little cheeky, never salesy. Script hints are *instructions*, not ads ("swipe →", "tap & hold a number", "try the cup →"). Brand line: **"fractions stay fractions."** Secondary: "the calculator that shows its work."
 
 ## 8. Logo & icon
-`cC` pixel-grid monogram (16×10 grid) on a die-cut sticker halo with a hard ink shadow; **ruler, protractor and set-square** behind it; checker strip on top. Icon is a 1024² PNG with **no alpha**; **dark** (indigo) and **tinted** (greyscale, white monogram) variants are generated by `scripts/brand/render-icons.mjs`. Do not recolour the monogram outside the three provided variants.
+The mark is a **pink "c" hugging a blue "C"**: plain geometric letters (not pixel), the c's top arm in front of the C and its bottom arm behind, flat fills, ink outline, hard ink shadow. One tilted cream card with a small **abacus** peeks out behind the C. Keep it this simple — no extra cards, tools or text inside the icon.
+The icon is the mark on paper under the pink / ink checker strip: a 1024² PNG with **no alpha**, plus **dark** and **tinted** (greyscale) variants. The lockup sets the mark beside `calcCalc` in the pixel display face with the typewriter subtitle "fractions stay fractions." underneath. Everything is generated by `scripts/brand/build-brand.mjs` + `render-icons.mjs`; do not recolour the mark outside the three provided variants.
