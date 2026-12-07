@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "分数始终是分数",
+  "shot.cooking.caption": "缩放食谱，保留分数",
+  "shot.diy.caption": "英寸分数，无需小数",
+  "shot.money.caption": "小费与分摊，轻松搞定",
+  "shot.school.caption": "看清每一步计算",
+  "shot.lab.caption": "数学实验室",
+  "shot.private.caption": "无账号、无广告、可离线",
+  "shot.cookingHalve.caption": "减半或加倍，仍是分数",
+  "shot.diyRound.caption": "舍入到最接近的 1/16",
+  "shot.schoolDenominator.caption": "通分过程，一步步看",
+  "shot.moneyDiscount.caption": "折扣到底省多少",
+  "shot.labDigits.caption": "平方根位数，精确呈现",
+  "shot.labMatrix.caption": "精确矩阵：行列式与逆",
+  "shot.lab.pro": "需要 calcCalc Pro"
+}

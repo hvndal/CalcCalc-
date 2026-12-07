@@ -105,7 +105,9 @@
     "scale": "skala resep",
     "servings": "porsi",
     "paste": "tempel resep, satu bahan per baris",
-    "grams": "gram"
+    "grams": "gram",
+    "from": "dari",
+    "sample": "250 g tepung\n2 tbsp gula\n¾ tsp garam\n1 telur\n1/4 l susu, hangat"
   },
   "build": {
     "title": "pertukangan",

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
@@ -45,20 +45,25 @@ export default function RootLayout() {
     usePro.getState().refresh();
   }, []);
   // Screenshot pipeline only: built with EXPO_PUBLIC_SHOT=1 (never set for store builds).
+  // The state is applied before the first screen renders (screens seed their fixtures from the URL).
+  const shot = process.env.EXPO_PUBLIC_SHOT === '1' && typeof window !== 'undefined';
+  const [shotApplied, setShotApplied] = useState(!shot);
   useEffect(() => {
-    if (process.env.EXPO_PUBLIC_SHOT !== '1' || typeof window === 'undefined' || !ready) return;
+    if (!shot || !ready || shotApplied) return;
     const q = new URLSearchParams(window.location.search);
     const patch: Record<string, unknown> = { onboarded: true };
     if (q.get('lang')) patch.language = q.get('lang');
     if (q.get('theme')) patch.theme = q.get('theme');
     if (q.get('colorway')) patch.colorway = q.get('colorway');
     useSettings.getState().set(patch);
+    initI18n(useSettings.getState().language);
     if (q.get('pro') === '1') usePro.getState().setPro(true);
-  }, [ready]);
+    queueMicrotask(() => setShotApplied(true));
+  }, [ready, shot, shotApplied]);
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => {});
   }, [ready]);
-  if (!ready) return null;
+  if (!ready || !shotApplied) return null;
   initI18n(useSettings.getState().language);
   return (
     <SafeAreaProvider>

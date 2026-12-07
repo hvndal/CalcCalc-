@@ -105,7 +105,9 @@
     "scale": "přepočítat recept",
     "servings": "porce",
     "paste": "vlož recept, jedna surovina na řádek",
-    "grams": "gramy"
+    "grams": "gramy",
+    "from": "z",
+    "sample": "250 g mouky\n2 tbsp cukru\n¾ tsp soli\n1 vejce\n1/4 l mléka, vlažného"
   },
   "build": {
     "title": "kutil",

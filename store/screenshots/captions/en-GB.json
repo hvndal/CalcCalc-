@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "fractions stay fractions",
+  "shot.cooking.caption": "scale a recipe, keep the fractions",
+  "shot.diy.caption": "inch fractions, no decimals",
+  "shot.money.caption": "tip and split in a few taps",
+  "shot.school.caption": "see the working",
+  "shot.lab.caption": "the maths lab",
+  "shot.private.caption": "no account, no ads, works offline",
+  "shot.cookingHalve.caption": "halve or double, keep the fractions",
+  "shot.diyRound.caption": "round to the nearest 1/16",
+  "shot.schoolDenominator.caption": "common denominators, step by step",
+  "shot.moneyDiscount.caption": "see what a discount really saves",
+  "shot.labDigits.caption": "square-root digits, exactly",
+  "shot.labMatrix.caption": "exact matrices: det and inverse",
+  "shot.lab.pro": "needs calcCalc Pro"
+}

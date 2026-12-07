@@ -59,3 +59,7 @@ To add an npm script, add this line to the `"scripts"` block of `package.json` (
 ## Updating text
 
 Edit the `.txt` file, run the checker. Keep each file as plain UTF-8 with one trailing newline; the validator strips exactly one. Do not hand-edit keywords without re-running the checker: bytes, not characters, are the limit.
+
+## Screenshots
+
+Screenshots for the shipped locales are in `store/screenshots/` (see its README); upload steps are in `store/UPLOAD_RUNBOOK_FOR_LLM.md`.

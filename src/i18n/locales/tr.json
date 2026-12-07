@@ -105,7 +105,9 @@
     "scale": "tarifi ölçekle",
     "servings": "porsiyon",
     "paste": "bir tarif yapıştır, her satırda bir malzeme",
-    "grams": "gram"
+    "grams": "gram",
+    "from": "başlangıç",
+    "sample": "250 g un\n2 tbsp şeker\n¾ tsp tuz\n1 yumurta\n1/4 l süt, ılık"
   },
   "build": {
     "title": "atölye",

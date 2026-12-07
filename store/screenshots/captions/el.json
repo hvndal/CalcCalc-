@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "τα κλάσματα μένουν κλάσματα",
+  "shot.cooking.caption": "κλιμάκωσε συνταγή, κράτα κλάσματα",
+  "shot.diy.caption": "κλάσματα ίντσας, χωρίς δεκαδικά",
+  "shot.money.caption": "φιλοδώρημα και μοίρασμα λογαριασμού",
+  "shot.school.caption": "δες τα βήματα του υπολογισμού",
+  "shot.lab.caption": "το εργαστήριο μαθηματικών",
+  "shot.private.caption": "χωρίς λογαριασμό & διαφημίσεις, offline",
+  "shot.cookingHalve.caption": "μισό ή διπλάσιο, με κλάσματα",
+  "shot.diyRound.caption": "στρογγυλοποίηση στο πλησιέστερο 1/16",
+  "shot.schoolDenominator.caption": "κοινός παρονομαστής βήμα βήμα",
+  "shot.moneyDiscount.caption": "δες πόσο εξοικονομεί η έκπτωση",
+  "shot.labDigits.caption": "ψηφία ριζών, με ακρίβεια",
+  "shot.labMatrix.caption": "ακριβείς πίνακες: det και αντίστροφος",
+  "shot.lab.pro": "απαιτεί calcCalc Pro"
+}

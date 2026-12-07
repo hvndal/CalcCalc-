@@ -105,7 +105,9 @@
     "scale": "ajuster la recette",
     "servings": "portions",
     "paste": "colle une recette, un ingrédient par ligne",
-    "grams": "grammes"
+    "grams": "grammes",
+    "from": "de",
+    "sample": "1 1/2 tasse de farine\n2 c. à s. de sucre\n¾ c. à c. de sel\n1 œuf\n1/3 tasse de beurre, ramolli"
   },
   "build": {
     "title": "bricolage",

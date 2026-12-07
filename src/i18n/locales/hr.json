@@ -105,7 +105,9 @@
     "scale": "prilagodi recept",
     "servings": "porcije",
     "paste": "zalijepi recept, jedan sastojak po retku",
-    "grams": "grami"
+    "grams": "grami",
+    "from": "od",
+    "sample": "250 g brašna\n2 tbsp šećera\n¾ tsp soli\n1 jaje\n1/4 l mlijeka, mlakog"
   },
   "build": {
     "title": "gradnja",

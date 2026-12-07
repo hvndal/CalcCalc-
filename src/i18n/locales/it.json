@@ -105,7 +105,9 @@
     "scale": "scala la ricetta",
     "servings": "porzioni",
     "paste": "incolla una ricetta, un ingrediente per riga",
-    "grams": "grammi"
+    "grams": "grammi",
+    "from": "da",
+    "sample": "250 g di farina\n2 cucchiai di zucchero\n¾ cucchiaino di sale\n1 uovo\n1/4 l di latte, tiepido"
   },
   "build": {
     "title": "fai da te",

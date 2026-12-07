@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "дроби остаются дробями",
+  "shot.cooking.caption": "масштабируйте рецепт, храня дроби",
+  "shot.diy.caption": "дюймовые дроби без десятичных",
+  "shot.money.caption": "чаевые и счёт на всех за пару касаний",
+  "shot.school.caption": "смотрите ход решения",
+  "shot.lab.caption": "математическая лаборатория",
+  "shot.private.caption": "без аккаунта и рекламы, работает офлайн",
+  "shot.cookingHalve.caption": "половина или вдвое, с дробями",
+  "shot.diyRound.caption": "округление до ближайших 1/16",
+  "shot.schoolDenominator.caption": "общий знаменатель по шагам",
+  "shot.moneyDiscount.caption": "узнайте, сколько реально даёт скидка",
+  "shot.labDigits.caption": "цифры корней, точно",
+  "shot.labMatrix.caption": "точные матрицы: det и обратная",
+  "shot.lab.pro": "нужен calcCalc Pro"
+}

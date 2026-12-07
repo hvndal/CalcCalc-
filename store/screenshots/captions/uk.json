@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "дроби залишаються дробами",
+  "shot.cooking.caption": "масштабуйте рецепт, зберігайте дроби",
+  "shot.diy.caption": "дюймові дроби без десяткових",
+  "shot.money.caption": "чайові та поділ за кілька дотиків",
+  "shot.school.caption": "дивіться хід розв’язання",
+  "shot.lab.caption": "математична лабораторія",
+  "shot.private.caption": "без акаунта й реклами, працює офлайн",
+  "shot.cookingHalve.caption": "половина чи вдвічі, з дробами",
+  "shot.diyRound.caption": "округлення до найближчих 1/16",
+  "shot.schoolDenominator.caption": "спільний знаменник покроково",
+  "shot.moneyDiscount.caption": "дізнайтеся, скільки справді дає знижка",
+  "shot.labDigits.caption": "цифри коренів, точно",
+  "shot.labMatrix.caption": "точні матриці: det і обернена",
+  "shot.lab.pro": "потрібен calcCalc Pro"
+}

@@ -105,7 +105,9 @@
     "scale": "調整食譜份量",
     "servings": "份數",
     "paste": "貼上食譜，每行一種食材",
-    "grams": "公克"
+    "grams": "公克",
+    "from": "從",
+    "sample": "1 1/2 cups 麵粉\n2 tbsp 白糖\n¾ tsp 鹽\n1 個 雞蛋\n1/3 cup 奶油, 軟化"
   },
   "build": {
     "title": "動手做",

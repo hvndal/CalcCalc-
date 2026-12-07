@@ -87,7 +87,9 @@
     "scale": "ajustar receita",
     "servings": "porções",
     "paste": "cole uma receita, um ingrediente por linha",
-    "grams": "gramas"
+    "grams": "gramas",
+    "from": "de",
+    "sample": "1 1/2 xícaras de farinha\n2 colheres de sopa de açúcar\n¾ colher de chá de sal\n1 ovo\n1/3 xícara de manteiga, amolecida"
   },
   "build": {
     "title": "obra",

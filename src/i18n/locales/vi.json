@@ -105,7 +105,9 @@
     "scale": "chia tỉ lệ công thức",
     "servings": "khẩu phần",
     "paste": "dán công thức, mỗi dòng một nguyên liệu",
-    "grams": "gam"
+    "grams": "gam",
+    "from": "từ",
+    "sample": "250 g bột mì\n2 tbsp đường\n¾ tsp muối\n1 quả trứng\n1/4 l sữa, ấm"
   },
   "build": {
     "title": "tự làm",

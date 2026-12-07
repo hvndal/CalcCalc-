@@ -105,7 +105,9 @@
     "scale": "upraviť recept",
     "servings": "porcie",
     "paste": "vložte recept, jedna surovina na riadok",
-    "grams": "gramy"
+    "grams": "gramy",
+    "from": "z",
+    "sample": "250 g múky\n2 tbsp cukru\n¾ tsp soli\n1 vajce\n1/4 l mlieka, vlažného"
   },
   "build": {
     "title": "dielňa",

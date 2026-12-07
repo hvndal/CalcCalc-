@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "ułamki zostają ułamkami",
+  "shot.cooking.caption": "skaluj przepis, zachowaj ułamki",
+  "shot.diy.caption": "ułamki cala bez ułamków dziesiętnych",
+  "shot.money.caption": "napiwek i podział w kilku dotknięciach",
+  "shot.school.caption": "zobacz tok obliczeń",
+  "shot.lab.caption": "laboratorium matematyki",
+  "shot.private.caption": "bez konta, bez reklam, działa offline",
+  "shot.cookingHalve.caption": "połowa lub podwójnie, z ułamkami",
+  "shot.diyRound.caption": "zaokrąglij do najbliższej 1/16",
+  "shot.schoolDenominator.caption": "wspólny mianownik krok po kroku",
+  "shot.moneyDiscount.caption": "zobacz, ile naprawdę oszczędza rabat",
+  "shot.labDigits.caption": "cyfry pierwiastków, dokładnie",
+  "shot.labMatrix.caption": "dokładne macierze: det i odwrotna",
+  "shot.lab.pro": "wymaga calcCalc Pro"
+}

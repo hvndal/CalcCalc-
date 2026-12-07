@@ -105,7 +105,9 @@
     "scale": "escalar receta",
     "servings": "raciones",
     "paste": "pega una receta, un ingrediente por línea",
-    "grams": "gramos"
+    "grams": "gramos",
+    "from": "de",
+    "sample": "150 g de harina\n2 cucharadas de azúcar\n¾ cdta de sal\n1 huevo\n1/4 l de leche, tibia"
   },
   "build": {
     "title": "bricolaje",

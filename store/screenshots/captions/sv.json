@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "bråk förblir bråk",
+  "shot.cooking.caption": "skala receptet, behåll bråken",
+  "shot.diy.caption": "tumbråk, inga decimaler",
+  "shot.money.caption": "dricks och delning med få tryck",
+  "shot.school.caption": "se uträkningen steg för steg",
+  "shot.lab.caption": "mattelabbet",
+  "shot.private.caption": "inget konto, inga annonser, offline",
+  "shot.cookingHalve.caption": "halvera eller dubbla, med bråk",
+  "shot.diyRound.caption": "avrunda till närmaste 1/16",
+  "shot.schoolDenominator.caption": "gemensam nämnare, steg för steg",
+  "shot.moneyDiscount.caption": "se vad rabatten verkligen sparar",
+  "shot.labDigits.caption": "rötters decimaler, exakt",
+  "shot.labMatrix.caption": "exakta matriser: det och invers",
+  "shot.lab.pro": "kräver calcCalc Pro"
+}

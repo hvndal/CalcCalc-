@@ -87,7 +87,9 @@
     "scale": "skaler oppskrift",
     "servings": "porsjoner",
     "paste": "lim inn en oppskrift, én ingrediens per linje",
-    "grams": "gram"
+    "grams": "gram",
+    "from": "fra",
+    "sample": "2,5 dl hvetemel\n2 tbsp sukker\n¾ tsp salt\n1 egg\n1/2 dl smør, myknet"
   },
   "build": {
     "title": "bygg",

@@ -7,6 +7,7 @@ import { resolveNumberSyntax } from '../src/engine/numberSyntax';
 import { formatMoney, parseAmount, unevenShares } from '../src/features/money';
 import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
+import { shotEnum, shotNum, shotStr } from '../src/shot/params';
 import { Card, Field, Pill, Row, Rule, Screen, Stepper, Text, useTheme } from '../src/ui';
 
 const DIG = { fontFamily: 'CourierPrime_700Bold' } as const;
@@ -26,9 +27,9 @@ function Split() {
   const { fill } = useTheme();
   const lang = useSettings((s) => s.language) ?? i18n.language;
   const syntax = useMemo(() => resolveNumberSyntax(lang), [lang]);
-  const [bill, setBill] = useState('86.40');
-  const [tipText, setTipText] = useState('18');
-  const [people, setPeople] = useState(3);
+  const [bill, setBill] = useState(shotStr('bill', '86.40'));
+  const [tipText, setTipText] = useState(shotStr('tip', '18'));
+  const [people, setPeople] = useState(shotNum('people', 3));
   const [up, setUp] = useState(false);
 
   const b = parseAmount(bill, syntax);
@@ -74,9 +75,9 @@ function Discount() {
   const { fill } = useTheme();
   const lang = useSettings((s) => s.language) ?? i18n.language;
   const syntax = useMemo(() => resolveNumberSyntax(lang), [lang]);
-  const [price, setPrice] = useState('49.99');
-  const [off, setOff] = useState('25');
-  const [tax, setTax] = useState('8');
+  const [price, setPrice] = useState(shotStr('price', '49.99'));
+  const [off, setOff] = useState(shotStr('off', '25'));
+  const [tax, setTax] = useState(shotStr('tax', '8'));
 
   const p = parseAmount(price, syntax);
   const d = parseAmount(off, syntax);
@@ -109,7 +110,7 @@ function Discount() {
 
 export default function Money() {
   const { t } = useTranslation();
-  const [mode, setMode] = useState<'split' | 'discount'>('split');
+  const [mode, setMode] = useState<'split' | 'discount'>(shotEnum('mode', ['split', 'discount'] as const, 'split'));
   return (
     <Screen title={t('money.title')}>
       <Row style={{ marginBottom: 8 }}>

@@ -14,6 +14,7 @@ import { geometry } from '../src/design/tokens';
 import { useSettings } from '../src/state/settings';
 import { usePro } from '../src/state/pro';
 import { i18n } from '../src/i18n';
+import { shotEnum, shotNum, shotStr } from '../src/shot/params';
 import { Card, Field, Key, Pill, Row, Screen, Text, useTheme } from '../src/ui';
 import { ExactView } from '../src/ui/Fraction';
 
@@ -42,11 +43,11 @@ function Out({ children, error }: { children?: React.ReactNode; error?: string }
 
 function Calculus() {
   const { t } = useTranslation();
-  const [mode, setMode] = useState<CalcMode>('derivative');
-  const [text, setText] = useState('3x^2 - x/2 + 5');
-  const [x0, setX0] = useState('2');
-  const [lo, setLo] = useState('0');
-  const [hi, setHi] = useState('3');
+  const [mode, setMode] = useState<CalcMode>(shotEnum('mode', ['derivative', 'integral', 'tangent', 'definite'] as const, 'derivative'));
+  const [text, setText] = useState(shotStr('expr', '3x^2 - x/2 + 5'));
+  const [x0, setX0] = useState(shotStr('x0', '2'));
+  const [lo, setLo] = useState(shotStr('lo', '0'));
+  const [hi, setHi] = useState(shotStr('hi', '3'));
   const syntax = useSyntax();
   const poly = useMemo(() => parsePoly(text), [text]);
   const rx = parseNumber(x0, syntax);
@@ -106,7 +107,7 @@ function Calculus() {
 
 function Primes() {
   const { t } = useTranslation();
-  const [text, setText] = useState('360360');
+  const [text, setText] = useState(shotStr('n', '360360'));
   const parsed = parseFactorable(text);
   const f = 'n' in parsed ? primeFactors(parsed.n) : null;
   const prime = f && f.length === 1 && f[0].e === 1;
@@ -127,9 +128,9 @@ function Primes() {
 
 function Digits() {
   const { t } = useTranslation();
-  const [what, setWhat] = useState<'pi' | 'e' | 'sqrt'>('pi');
-  const [count, setCount] = useState(50);
-  const [rad, setRad] = useState('2');
+  const [what, setWhat] = useState<'pi' | 'e' | 'sqrt'>(shotEnum('what', ['pi', 'e', 'sqrt'] as const, 'pi'));
+  const [count, setCount] = useState(shotNum('count', 50));
+  const [rad, setRad] = useState(shotStr('rad', '2'));
   const syntax = useSyntax();
   const r = parseRadicand(rad, syntax);
   const digits = what === 'pi' ? piDigits(count) : what === 'e' ? eDigits(count) : r ? sqrtDigits(r, count) : null;
@@ -167,7 +168,7 @@ function MatrixTool() {
   const { t } = useTranslation();
   const { t: th } = useTheme();
   const syntax = useSyntax();
-  const [n, setN] = useState<2 | 3>(2);
+  const [n, setN] = useState<2 | 3>(shotNum('n', 2) === 3 ? 3 : 2);
   const [cells, setCells] = useState<Record<number, string[][]>>(SEED);
   const grid = cells[n];
   const setCell = (r: number, c: number, v: string) =>
@@ -247,7 +248,7 @@ function Locked() {
 export default function Lab() {
   const { t } = useTranslation();
   const isPro = usePro((s) => s.isPro);
-  const [section, setSection] = useState<Section>('calculus');
+  const [section, setSection] = useState<Section>(shotEnum('section', ['calculus', 'primes', 'digits', 'matrix'] as const, 'calculus'));
   return (
     <Screen title={t('lab.title')}>
       {!isPro ? (

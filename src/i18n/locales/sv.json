@@ -105,7 +105,9 @@
     "scale": "skala recept",
     "servings": "portioner",
     "paste": "klistra in ett recept, en ingrediens per rad",
-    "grams": "gram"
+    "grams": "gram",
+    "from": "från",
+    "sample": "2,5 dl vetemjöl\n2 msk socker\n¾ tsk salt\n1 ägg\n1/2 dl smör, mjukt"
   },
   "build": {
     "title": "bygg",

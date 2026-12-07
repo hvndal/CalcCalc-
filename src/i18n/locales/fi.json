@@ -105,7 +105,9 @@
     "scale": "skaalaa resepti",
     "servings": "annokset",
     "paste": "liitä resepti, yksi ainesosa per rivi",
-    "grams": "grammat"
+    "grams": "grammat",
+    "from": "mistä",
+    "sample": "2,5 dl vehnäjauhoja\n2 tbsp sokeria\n¾ tl suolaa\n1 muna\n1/2 dl voita, pehmeää"
   },
   "build": {
     "title": "rakennus",

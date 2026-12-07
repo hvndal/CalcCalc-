@@ -8,6 +8,7 @@ import { formatValue } from '../src/engine/format';
 import { resolveNumberSyntax } from '../src/engine/numberSyntax';
 import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
+import { shotStr } from '../src/shot/params';
 import { Card, Key, Text, useTheme } from '../src/ui';
 import { ExactView } from '../src/ui/Fraction';
 
@@ -18,7 +19,7 @@ export default function Calculator() {
   const { fill } = useTheme();
   const lang = useSettings((s) => s.language) ?? i18n.language;
   const syntax = useMemo(() => resolveNumberSyntax(lang), [lang]);
-  const [expr, setExpr] = useState('1/3 + 1/6');
+  const [expr, setExpr] = useState(shotStr('expr', '1/3 + 1/6'));
   const [mixed, setMixed] = useState(false);
   const [committed, setCommitted] = useState(false);
 

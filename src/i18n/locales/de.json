@@ -105,7 +105,9 @@
     "scale": "rezept skalieren",
     "servings": "portionen",
     "paste": "rezept einfügen, eine zutat pro zeile",
-    "grams": "gramm"
+    "grams": "gramm",
+    "from": "von",
+    "sample": "250 g Mehl\n2 EL Zucker\n¾ TL Salz\n1 Ei\n1/4 l Milch, lauwarm"
   },
   "build": {
     "title": "heimwerken",

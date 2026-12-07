@@ -8,14 +8,15 @@ import { parseIngredientLine, scaleLine, toKitchenFraction } from '../src/engine
 import { formatKitchen } from '../src/ui/kitchenFormat';
 import { Card, Key, Text, useTheme } from '../src/ui';
 import { geometry } from '../src/design/tokens';
+import { shotNum, shotStr } from '../src/shot/params';
 
 
 export default function Cooking() {
   const { t } = useTranslation();
   const { t: th, fill } = useTheme();
-  const [text, setText] = useState(() => t('cooking.sample'));
-  const [from, setFrom] = useState(4);
-  const [to, setTo] = useState(6);
+  const [text, setText] = useState(() => shotStr('recipe', t('cooking.sample')));
+  const [from, setFrom] = useState(shotNum('from', 4));
+  const [to, setTo] = useState(shotNum('to', 6));
 
   const lines = useMemo(() => {
     const f = Rat.of(to, from);

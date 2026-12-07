@@ -105,7 +105,9 @@
     "scale": "缩放食谱",
     "servings": "份数",
     "paste": "粘贴食谱，每行一种食材",
-    "grams": "克"
+    "grams": "克",
+    "from": "从",
+    "sample": "1 1/2 cups 面粉\n2 tbsp 白糖\n¾ tsp 盐\n1 个 鸡蛋\n1/3 cup 黄油, 软化"
   },
   "build": {
     "title": "动手做",

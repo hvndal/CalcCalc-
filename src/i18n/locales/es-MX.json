@@ -105,7 +105,9 @@
     "scale": "ajustar receta",
     "servings": "porciones",
     "paste": "pega una receta, un ingrediente por línea",
-    "grams": "gramos"
+    "grams": "gramos",
+    "from": "de",
+    "sample": "1 1/2 tazas de harina\n2 cucharadas de azúcar\n¾ cdta de sal\n1 huevo\n1/3 taza de mantequilla, suavizada"
   },
   "build": {
     "title": "construcción",

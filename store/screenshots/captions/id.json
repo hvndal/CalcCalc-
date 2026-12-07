@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "pecahan tetap pecahan",
+  "shot.cooking.caption": "skalakan resep, pertahankan pecahan",
+  "shot.diy.caption": "pecahan inci tanpa desimal",
+  "shot.money.caption": "tip dan patungan dalam beberapa ketukan",
+  "shot.school.caption": "lihat langkah hitungnya",
+  "shot.lab.caption": "lab matematika",
+  "shot.private.caption": "tanpa akun, tanpa iklan, bisa offline",
+  "shot.cookingHalve.caption": "bagi dua atau gandakan, tetap pecahan",
+  "shot.diyRound.caption": "bulatkan ke 1/16 terdekat",
+  "shot.schoolDenominator.caption": "penyebut sama, langkah demi langkah",
+  "shot.moneyDiscount.caption": "lihat berapa hemat dari diskon",
+  "shot.labDigits.caption": "digit akar kuadrat, tepat",
+  "shot.labMatrix.caption": "matriks eksak: det dan invers",
+  "shot.lab.pro": "perlu calcCalc Pro"
+}

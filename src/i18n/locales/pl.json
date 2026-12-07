@@ -87,7 +87,9 @@
     "scale": "przelicz przepis",
     "servings": "porcje",
     "paste": "wklej przepis, jeden składnik w wierszu",
-    "grams": "gramy"
+    "grams": "gramy",
+    "from": "z",
+    "sample": "250 g mąki\n2 tbsp cukru\n¾ tsp soli\n1 jajko\n1/4 l mleka, ciepłego"
   },
   "build": {
     "title": "majsterkowanie",

@@ -87,7 +87,9 @@
     "scale": "レシピの倍率",
     "servings": "人数",
     "paste": "レシピを貼り付けてください(材料は1行に1つ)",
-    "grams": "グラム"
+    "grams": "グラム",
+    "from": "から",
+    "sample": "1 1/2 cups 薄力粉\n2 tbsp 砂糖\n¾ tsp 塩\n1 個 卵\n1/3 cup バター、室温に戻す"
   },
   "build": {
     "title": "DIY",

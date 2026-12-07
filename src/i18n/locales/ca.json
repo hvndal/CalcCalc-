@@ -105,7 +105,9 @@
     "scale": "escalar recepta",
     "servings": "racions",
     "paste": "enganxa una recepta, un ingredient per línia",
-    "grams": "grams"
+    "grams": "grams",
+    "from": "de",
+    "sample": "250 g de farina\n2 tbsp de sucre\n¾ tsp de sal\n1 ou\n1/4 l de llet, tèbia"
   },
   "build": {
     "title": "bricolatge",

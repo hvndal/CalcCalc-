@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "frações continuam frações",
+  "shot.cooking.caption": "ajuste a receita, mantenha as frações",
+  "shot.diy.caption": "frações de polegada, sem decimais",
+  "shot.money.caption": "gorjeta e divisão em poucos toques",
+  "shot.school.caption": "veja o passo a passo",
+  "shot.lab.caption": "o laboratório de matemática",
+  "shot.private.caption": "sem conta, sem anúncios, offline",
+  "shot.cookingHalve.caption": "metade ou dobro, com frações",
+  "shot.diyRound.caption": "arredonde para o 1/16 mais próximo",
+  "shot.schoolDenominator.caption": "denominador comum, passo a passo",
+  "shot.moneyDiscount.caption": "veja quanto o desconto economiza",
+  "shot.labDigits.caption": "dígitos de raízes, exatos",
+  "shot.labMatrix.caption": "matrizes exatas: det. e inversa",
+  "shot.lab.pro": "requer o calcCalc Pro"
+}

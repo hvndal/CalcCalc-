@@ -105,7 +105,9 @@
     "scale": "recept átszámítása",
     "servings": "adag",
     "paste": "illessz be egy receptet, soronként egy hozzávalót",
-    "grams": "gramm"
+    "grams": "gramm",
+    "from": "innen",
+    "sample": "250 g liszt\n2 tbsp cukor\n¾ tsp só\n1 tojás\n1/4 l tej, langyos"
   },
   "build": {
     "title": "barkácsolás",

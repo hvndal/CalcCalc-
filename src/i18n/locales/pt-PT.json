@@ -87,7 +87,9 @@
     "scale": "ajustar receita",
     "servings": "doses",
     "paste": "colar uma receita, um ingrediente por linha",
-    "grams": "gramas"
+    "grams": "gramas",
+    "from": "de",
+    "sample": "250 g de farinha\n2 colheres de sopa de açúcar\n¾ colher de chá de sal\n1 ovo\n1/4 l de leite, morno"
   },
   "build": {
     "title": "obras",

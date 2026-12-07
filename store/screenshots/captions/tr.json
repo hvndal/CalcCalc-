@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "kesirler kesir kalır",
+  "shot.cooking.caption": "tarifi ölçekle, kesirleri koru",
+  "shot.diy.caption": "inç kesirleri, ondalık yok",
+  "shot.money.caption": "bahşiş ve hesap bölme birkaç dokunuşta",
+  "shot.school.caption": "işlem adımlarını gör",
+  "shot.lab.caption": "matematik laboratuvarı",
+  "shot.private.caption": "hesapsız, reklamsız, çevrimdışı çalışır",
+  "shot.cookingHalve.caption": "yarıya indir ya da ikiye katla",
+  "shot.diyRound.caption": "en yakın 1/16’ya yuvarla",
+  "shot.schoolDenominator.caption": "ortak payda, adım adım",
+  "shot.moneyDiscount.caption": "indirim gerçekte ne kadar kazandırır",
+  "shot.labDigits.caption": "karekök basamakları, tam doğru",
+  "shot.labMatrix.caption": "tam matrisler: det ve ters",
+  "shot.lab.pro": "calcCalc Pro gerekir"
+}

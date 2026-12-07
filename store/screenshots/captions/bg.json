@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "дробите остават дроби",
+  "shot.cooking.caption": "мащабирай рецептата, запази дробите",
+  "shot.diy.caption": "инчови дроби без десетични",
+  "shot.money.caption": "бакшиш и делене с няколко докосвания",
+  "shot.school.caption": "виж стъпките на изчислението",
+  "shot.lab.caption": "математическата лаборатория",
+  "shot.private.caption": "без акаунт и реклами, работи офлайн",
+  "shot.cookingHalve.caption": "половин или двойно, с дроби",
+  "shot.diyRound.caption": "закръгли до най-близкото 1/16",
+  "shot.schoolDenominator.caption": "общ знаменател стъпка по стъпка",
+  "shot.moneyDiscount.caption": "виж колко наистина спестява отстъпката",
+  "shot.labDigits.caption": "цифри на корени, точно",
+  "shot.labMatrix.caption": "точни матрици: det и обратна",
+  "shot.lab.pro": "изисква calcCalc Pro"
+}

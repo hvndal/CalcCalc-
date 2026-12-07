@@ -87,7 +87,9 @@
     "scale": "recept omrekenen",
     "servings": "porties",
     "paste": "plak een recept, één ingrediënt per regel",
-    "grams": "gram"
+    "grams": "gram",
+    "from": "van",
+    "sample": "250 g bloem\n2 eetlepels suiker\n¾ theelepel zout\n1 ei\n1/4 l melk, lauwarm"
   },
   "build": {
     "title": "klussen",

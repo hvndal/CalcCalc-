@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "zlomky zostanú zlomkami",
+  "shot.cooking.caption": "uprav recept, zachovaj zlomky",
+  "shot.diy.caption": "palcové zlomky bez desatinných čísel",
+  "shot.money.caption": "sprepitné a delenie na pár ťuknutí",
+  "shot.school.caption": "uvidíš postup výpočtu",
+  "shot.lab.caption": "matematické laboratórium",
+  "shot.private.caption": "bez účtu, bez reklám, funguje offline",
+  "shot.cookingHalve.caption": "polovica alebo dvojnásobok, so zlomkami",
+  "shot.diyRound.caption": "zaokrúhli na najbližšie 1/16",
+  "shot.schoolDenominator.caption": "spoločný menovateľ krok za krokom",
+  "shot.moneyDiscount.caption": "uvidíš, koľko zľava naozaj ušetrí",
+  "shot.labDigits.caption": "číslice odmocnín, presne",
+  "shot.labMatrix.caption": "presné matice: det a inverzia",
+  "shot.lab.pro": "vyžaduje calcCalc Pro"
+}

@@ -105,7 +105,9 @@
     "scale": "skaler opskrift",
     "servings": "portioner",
     "paste": "indsæt en opskrift, én ingrediens pr. linje",
-    "grams": "gram"
+    "grams": "gram",
+    "from": "fra",
+    "sample": "2,5 dl hvedemel\n2 tbsp sukker\n¾ tsk salt\n1 æg\n1/2 dl smør, blødt"
   },
   "build": {
     "title": "byg",

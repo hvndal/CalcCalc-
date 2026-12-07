@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "les fractions restent des fractions",
+  "shot.cooking.caption": "ajustez une recette, en fractions",
+  "shot.diy.caption": "fractions de pouce, sans décimales",
+  "shot.money.caption": "pourboire et partage en un clin d’œil",
+  "shot.school.caption": "voyez le détail du calcul",
+  "shot.lab.caption": "le labo de maths",
+  "shot.private.caption": "sans compte, sans pub, hors ligne",
+  "shot.cookingHalve.caption": "moitié ou double, en fractions",
+  "shot.diyRound.caption": "arrondi au 1/16 le plus proche",
+  "shot.schoolDenominator.caption": "dénominateur commun, pas à pas",
+  "shot.moneyDiscount.caption": "voyez ce que la remise fait gagner",
+  "shot.labDigits.caption": "chiffres des racines, exacts",
+  "shot.labMatrix.caption": "matrices exactes : det. et inverse",
+  "shot.lab.pro": "nécessite calcCalc Pro"
+}

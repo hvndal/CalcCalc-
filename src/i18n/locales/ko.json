@@ -87,7 +87,9 @@
     "scale": "레시피 배율",
     "servings": "인분",
     "paste": "레시피를 붙여넣으세요. 재료는 한 줄에 하나씩",
-    "grams": "그램"
+    "grams": "그램",
+    "from": "에서",
+    "sample": "1 1/2 cups 밀가루\n2 tbsp 설탕\n¾ tsp 소금\n1 개 달걀\n1/3 cup 버터, 부드럽게"
   },
   "build": {
     "title": "공작",

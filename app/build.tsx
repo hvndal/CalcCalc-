@@ -7,6 +7,7 @@ import { Rat } from '../src/engine/rat';
 import { PRECISIONS, combineLengths, type Precision } from '../src/features/build';
 import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
+import { shotEnum, shotNum, shotStr } from '../src/shot/params';
 import { Card, Field, Pill, Row, Rule, Screen, Text, useTheme } from '../src/ui';
 import { FracStack } from '../src/ui/Fraction';
 
@@ -17,10 +18,10 @@ export default function Build() {
   const { fill } = useTheme();
   const lang = useSettings((s) => s.language) ?? i18n.language;
   const syntax = useMemo(() => resolveNumberSyntax(lang), [lang]);
-  const [a, setA] = useState("5' 3 3/8\"");
-  const [b, setB] = useState("2' 4 1/2\"");
-  const [op, setOp] = useState<'+' | '-'>('+');
-  const [den, setDen] = useState<Precision>(16);
+  const [a, setA] = useState(shotStr('a', "5' 3 3/8\""));
+  const [b, setB] = useState(shotStr('b', "2' 4 1/2\""));
+  const [op, setOp] = useState<'+' | '-'>(shotEnum('op', ['+', '-'] as const, '+'));
+  const [den, setDen] = useState<Precision>(shotNum('round', 16) as Precision);
 
   const res = useMemo(() => combineLengths(a, b, op, den, syntax), [a, b, op, den, syntax]);
   const dec = (r: Rat, places: number) => formatRatDecimal(r, places, syntax);

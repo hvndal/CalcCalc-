@@ -87,7 +87,9 @@
     "scale": "ubah skala resipi",
     "servings": "hidangan",
     "paste": "tampal resipi, satu bahan setiap baris",
-    "grams": "gram"
+    "grams": "gram",
+    "from": "dari",
+    "sample": "250 g tepung\n2 tbsp gula\n¾ tsp garam\n1 biji telur\n1/4 l susu, suam"
   },
   "build": {
     "title": "bina",

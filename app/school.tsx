@@ -6,6 +6,7 @@ import { Rat } from '../src/engine/rat';
 import { fractionSteps, type Frac, type FracStep } from '../src/engine/school';
 import { parseWhole } from '../src/features/school';
 import { geometry } from '../src/design/tokens';
+import { shotEnum, shotFraction } from '../src/shot/params';
 import { Card, Pill, Row, Screen, Text, useTheme } from '../src/ui';
 import { ExactView, FracStack } from '../src/ui/Fraction';
 
@@ -95,11 +96,11 @@ function StepRow({ i, step }: { i: number; step: FracStep }) {
 export default function School() {
   const { t } = useTranslation();
   const { fill, t: th } = useTheme();
-  const [an, setAn] = useState('3');
-  const [ad, setAd] = useState('4');
-  const [bn, setBn] = useState('5');
-  const [bd, setBd] = useState('6');
-  const [op, setOp] = useState<Op>('+');
+  const [an, setAn] = useState(shotFraction('a', ['3', '4'])[0]);
+  const [ad, setAd] = useState(shotFraction('a', ['3', '4'])[1]);
+  const [bn, setBn] = useState(shotFraction('b', ['5', '6'])[0]);
+  const [bd, setBd] = useState(shotFraction('b', ['5', '6'])[1]);
+  const [op, setOp] = useState<Op>(shotEnum('op', ['+', '-', '×', '÷'] as const, '+'));
 
   const out = useMemo(() => {
     const v = [parseWhole(an), parseWhole(ad), parseWhole(bn), parseWhole(bd)];

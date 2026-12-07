@@ -15,6 +15,16 @@ CalcCalc is an **offline iOS calculator toolbox** built with **Expo (React Nativ
 * **Look:** the "handmade computing" zine style from the reference — pixel display type, typewriter body type, hard ink offset shadows, checkered strip, hand-written blue script hints — **blue-first**.
 * **Global from day one:** 30+ languages, locale-correct decimal separators, regional cooking units, RTL, localized App Store metadata.
 
+## 0.1 As built in v1 (supersedes anything below that disagrees)
+
+* **Free:** Calculator, Cooking, Build, Money, School, all languages, Night theme, the default colourway. Nothing essential is gated.
+* **Pro ($3.99/month or $24.99/year, no lifetime):** the **Lab** (calculus, primes, matrices, digits) and the extra **colourways**. The paywall lists only these two things. The store text must say the same (Guideline 2.3.2). The tables in 2.1 that put cups-to-grams, stacked discounts and step-by-step working on the Pro side are **not** what shipped: those are free.
+* **Paywall rules applied (App Review findings):** the billed price is the largest text; the savings badge is smaller and below it; a trial line shows only when the store says the user is eligible, with the store's own wording; Restore, Terms of Use and Privacy Policy are on screen.
+* **Purchases:** `src/entitlements` has a mock adapter (web, Expo Go, jest) and a RevenueCat adapter with `deviceIdentifierCollectionMode: MANUAL_ONLY`. Without `EXPO_PUBLIC_REVENUECAT_IOS_KEY` the mock is used; `npm run check-release` fails in that case.
+* **iPhone only** (`supportsTablet: false`).
+* **Languages:** 40 in-app locale files (English plus 36 machine-translated languages and the en-GB/en-AU/en-IN varieties), resolved by `matchLocale`; unreviewed by native speakers. Pixelify/Courier fall back to system fonts for Cyrillic, Greek, Vietnamese, CJK, Arabic, Hebrew, Indic and Thai (`src/i18n/fontPolicy.ts`).
+* **Store:** App Store Connect lists 50 locales; keywords are limited to 100 **bytes**. See `docs/STORE_UPLOAD.md` and `store/`.
+
 ## 1. Goals and non-goals
 
 **Goals**

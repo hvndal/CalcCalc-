@@ -87,7 +87,9 @@
     "scale": "scalează rețeta",
     "servings": "porții",
     "paste": "lipește o rețetă, un ingredient pe rând",
-    "grams": "grame"
+    "grams": "grame",
+    "from": "de la",
+    "sample": "250 g făină\n2 tbsp zahăr\n¾ tsp sare\n1 ou\n1/4 l lapte, călduț"
   },
   "build": {
     "title": "construcții",
