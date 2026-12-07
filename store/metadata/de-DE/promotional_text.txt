@@ -1,0 +1,1 @@
+Brüche bleiben Brüche: 1 ÷ 3 ist 1/3, nicht 0,33. Rezepte skalieren, Zollbrüche addieren, Rechnung teilen, Rechenwege nachvollziehen.

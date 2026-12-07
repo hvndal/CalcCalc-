@@ -1,0 +1,1 @@
+receta,tazas,gramos,pulgadas,propina,descuento,decimal,mates,números,primos,regla,convertir

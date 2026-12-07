@@ -1,0 +1,1 @@
+receita,chávenas,gramas,polegadas,gorjeta,desconto,decimal,matemática,números,primos,régua

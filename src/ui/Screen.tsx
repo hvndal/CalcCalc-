@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { isRtl } from '../i18n/fontPolicy';
-import { geometry } from '../design/tokens';
-import { Text } from './Text';
+import { geometry, palette } from '../design/tokens';
+import { OnFill, Text } from './Text';
+
+import { useTheme } from './theme';
 
 /** Standard tool screen: back link, pixel title, scrolling body. Matches calculator / cooking. */
 export function Screen({ title, children }: { title: string; children: React.ReactNode }) {
@@ -32,4 +34,11 @@ export function Screen({ title, children }: { title: string; children: React.Rea
 /** Wrapping row of pills / chips. */
 export function Row({ children, style }: { children: React.ReactNode; style?: object }) {
   return <View style={[{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8 }, style]}>{children}</View>;
+}
+
+/** Thin divider inside cards. */
+export function Rule() {
+  const { t } = useTheme();
+  const onFill = useContext(OnFill);
+  return <View style={{ height: 1, backgroundColor: onFill ? palette.inkSoft : t.inkSoft, marginVertical: 10, opacity: 0.5 }} />;
 }

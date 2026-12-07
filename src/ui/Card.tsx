@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, View, type ViewProps } from 'react-native';
 import { geometry } from '../design/tokens';
 import { useTheme } from './theme';
+import { OnFill } from './Text';
 
 interface Props extends ViewProps {
   fill?: string;
@@ -28,7 +29,7 @@ export function Card({ fill, shadow = geometry.shadow.card, style, children, ...
         {...rest}
         style={[{ backgroundColor: fill ?? t.surface, borderWidth: geometry.border, borderColor: t.border }, inner]}
       >
-        {children}
+        <OnFill.Provider value={fill !== undefined}>{children}</OnFill.Provider>
       </View>
     </View>
   );

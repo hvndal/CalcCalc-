@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { I18nextProvider } from 'react-i18next';
 import { useSettings } from '../src/state/settings';
+import { usePro } from '../src/state/pro';
 import { ThemeProvider, useTheme } from '../src/ui/theme';
 import { i18n, initI18n } from '../src/i18n';
 import { isRtl } from '../src/i18n/fontPolicy';
@@ -40,6 +41,9 @@ export default function RootLayout() {
   const hydrated = useSettings((s) => s.hydrated);
   const [fontsLoaded] = useFonts(FONTS);
   const ready = hydrated && fontsLoaded;
+  useEffect(() => {
+    usePro.getState().refresh();
+  }, []);
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => {});
   }, [ready]);

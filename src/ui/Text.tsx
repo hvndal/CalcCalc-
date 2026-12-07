@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { createContext, useContext } from 'react';
 import { Text as RNText, type TextProps } from 'react-native';
-import { typeScale } from '../design/tokens';
+import { palette, typeScale } from '../design/tokens';
 import { useTheme } from './theme';
 import { useScriptFonts } from '../i18n/fontPolicy';
+
+/** True inside a pastel-filled Card / Pill: text then uses the light-theme ink so it stays readable in Night. */
+export const OnFill = createContext(false);
 
 type Variant = keyof typeof typeScale;
 interface Props extends TextProps {
@@ -17,9 +20,10 @@ export function Text({ variant = 'body', tone = 'ink', style, ...rest }: Props) 
   const { t, accentInk } = useTheme();
   const spec = typeScale[variant];
   const { headingFamily } = useScriptFonts();
+  const onFill = useContext(OnFill);
   const isHeading = spec.family.startsWith('Pixelify');
   const color =
-    tone === 'soft' ? t.inkSoft : tone === 'accent' ? accentInk : tone === 'danger' ? t.dangerInk : tone === 'onAccent' ? t.onAccent : t.ink;
+    onFill && tone === 'soft' ? palette.inkSoft : onFill && tone === 'ink' ? palette.ink : tone === 'soft' ? t.inkSoft : tone === 'accent' ? accentInk : tone === 'danger' ? t.dangerInk : tone === 'onAccent' ? t.onAccent : t.ink;
   return (
     <RNText
       {...rest}

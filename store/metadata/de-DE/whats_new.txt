@@ -1,0 +1,1 @@
+Erste Version: Rechner mit exakten Brüchen, Kochen, Zollbrüche, Geld, Rechenwege für die Schule und das Labor.

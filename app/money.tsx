@@ -1,0 +1,122 @@
+import React, { useMemo, useState } from 'react';
+import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Rat } from '../src/engine/rat';
+import { discount, tipSplit } from '../src/engine/money';
+import { resolveNumberSyntax } from '../src/engine/numberSyntax';
+import { formatMoney, parseAmount, unevenShares } from '../src/features/money';
+import { useSettings } from '../src/state/settings';
+import { i18n } from '../src/i18n';
+import { Card, Field, Pill, Row, Rule, Screen, Stepper, Text, useTheme } from '../src/ui';
+
+const DIG = { fontFamily: 'CourierPrime_700Bold' } as const;
+const TIPS = ['10', '15', '18', '20'];
+
+function Line({ label, value, big }: { label: string; value: string; big?: boolean }) {
+  return (
+    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', paddingVertical: 4 }}>
+      <Text variant={big ? 'bodyBold' : 'body'}>{label}</Text>
+      <Text variant={big ? 'digits' : 'bodyBold'} style={DIG}>{value}</Text>
+    </View>
+  );
+}
+
+function Split() {
+  const { t } = useTranslation();
+  const { fill } = useTheme();
+  const lang = useSettings((s) => s.language) ?? i18n.language;
+  const syntax = useMemo(() => resolveNumberSyntax(lang), [lang]);
+  const [bill, setBill] = useState('86.40');
+  const [tipText, setTipText] = useState('18');
+  const [people, setPeople] = useState(3);
+  const [up, setUp] = useState(false);
+
+  const b = parseAmount(bill, syntax);
+  const pct = parseAmount(tipText, syntax);
+  const out = useMemo(() => (b && pct ? tipSplit({ bill: b, tipPct: pct, people, roundTotalUp: up }) : null), [b, pct, people, up]);
+  const m = (r: Rat) => formatMoney(r, syntax);
+  const uneven = out ? unevenShares(out.shares) : null;
+
+  return (
+    <>
+      <Field label={t('money.bill')} value={bill} onChangeText={setBill} keyboardType="decimal-pad" digits invalid={!!bill.trim() && !b} />
+      <Field label={t('money.tipPct')} value={tipText} onChangeText={setTipText} keyboardType="decimal-pad" digits invalid={!!tipText.trim() && !pct} />
+      <Row style={{ marginBottom: 12 }}>
+        {TIPS.map((p) => (
+          <Pill key={p} label={`${p}%`} selected={tipText.trim() === p} onPress={() => setTipText(p)} />
+        ))}
+        <Pill label={t('money.roundUp')} selected={up} onPress={() => setUp((v) => !v)} />
+      </Row>
+      <View style={{ flexDirection: 'row', marginBottom: 12 }}>
+        <Stepper label={t('money.people')} value={people} onChange={setPeople} />
+      </View>
+      {out ? (
+        <Card fill={fill} style={{ padding: 16 }}>
+          <Line label={t('money.tip')} value={m(out.tip)} />
+          <Line label={t('money.total')} value={m(out.total)} />
+          <Rule />
+          <Line big label={t('money.each')} value={m(out.shares[0])} />
+          {uneven ? (
+            <Text variant="small" tone="soft">{t('money.uneven', { count: uneven.loCount, amount: m(uneven.lo) })}</Text>
+          ) : null}
+        </Card>
+      ) : (
+        <Card fill={fill} style={{ padding: 16 }}>
+          <Text variant="body" tone={bill.trim() || tipText.trim() ? 'danger' : 'soft'}>{bill.trim() || tipText.trim() ? t('money.bad') : t('money.error')}</Text>
+        </Card>
+      )}
+    </>
+  );
+}
+
+function Discount() {
+  const { t } = useTranslation();
+  const { fill } = useTheme();
+  const lang = useSettings((s) => s.language) ?? i18n.language;
+  const syntax = useMemo(() => resolveNumberSyntax(lang), [lang]);
+  const [price, setPrice] = useState('49.99');
+  const [off, setOff] = useState('25');
+  const [tax, setTax] = useState('8');
+
+  const p = parseAmount(price, syntax);
+  const d = parseAmount(off, syntax);
+  const x = tax.trim() ? parseAmount(tax, syntax) : Rat.ZERO;
+  const out = useMemo(() => (p && d && x ? discount(p, d, x) : null), [p, d, x]);
+  const m = (r: Rat) => formatMoney(r, syntax);
+
+  return (
+    <>
+      <Field label={t('money.price')} value={price} onChangeText={setPrice} keyboardType="decimal-pad" digits invalid={!!price.trim() && !p} />
+      <View style={{ flexDirection: 'row', columnGap: 12 }}>
+        <Field flex={1} label={t('money.discountPct')} value={off} onChangeText={setOff} keyboardType="decimal-pad" digits invalid={!!off.trim() && !d} />
+        <Field flex={1} label={t('money.taxPct')} value={tax} onChangeText={setTax} keyboardType="decimal-pad" digits invalid={!!tax.trim() && !x} />
+      </View>
+      {out ? (
+        <Card fill={fill} style={{ padding: 16 }}>
+          <Line label={t('money.saved')} value={m(out.saved)} />
+          <Line label={t('money.after')} value={m(out.discounted)} />
+          <Rule />
+          <Line big label={t('money.final')} value={m(out.final)} />
+        </Card>
+      ) : (
+        <Card fill={fill} style={{ padding: 16 }}>
+          <Text variant="body" tone={price.trim() || off.trim() ? 'danger' : 'soft'}>{price.trim() || off.trim() ? t('money.bad') : t('money.error')}</Text>
+        </Card>
+      )}
+    </>
+  );
+}
+
+export default function Money() {
+  const { t } = useTranslation();
+  const [mode, setMode] = useState<'split' | 'discount'>('split');
+  return (
+    <Screen title={t('money.title')}>
+      <Row style={{ marginBottom: 8 }}>
+        <Pill label={t('money.split')} selected={mode === 'split'} onPress={() => setMode('split')} />
+        <Pill label={t('money.discount')} selected={mode === 'discount'} onPress={() => setMode('discount')} />
+      </Row>
+      {mode === 'split' ? <Split /> : <Discount />}
+    </Screen>
+  );
+}

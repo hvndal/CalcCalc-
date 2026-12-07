@@ -13,7 +13,7 @@ export const TERMS_URL = 'https://example.com/calccalc/terms';
 export const PRIVACY_URL = 'https://example.com/calccalc/privacy';
 
 /** Only features that actually ship. Keep in sync with the app, not with marketing. */
-const FEATURES = ['paywall.f1', 'paywall.f2', 'paywall.f3'] as const;
+const FEATURES = ['paywall.f1', 'paywall.f2'] as const;
 
 export default function Paywall() {
   const { t } = useTranslation();
@@ -53,7 +53,7 @@ export default function Paywall() {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
-        <Text variant="small" tone="accent" onPress={() => router.back()} accessibilityRole="button">{t('paywall.notNow')}</Text>
+        <Text variant="small" tone="accent" onPress={() => router.back()} accessibilityRole="button" style={{ minHeight: 44, textAlignVertical: 'center' as const }}>{t('paywall.notNow')}</Text>
         <Text variant="h1" style={{ marginVertical: 8 }}>{t('paywall.title')}</Text>
         {FEATURES.map((k) => (
           <Text key={k} variant="body" style={{ marginBottom: 4 }}>• {t(k)}</Text>
@@ -77,9 +77,9 @@ export default function Paywall() {
           <Key kind="primary" label={t('paywall.continue')} onPress={buy} />
         </View>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 20 }}>
-          <Text variant="small" tone="accent" onPress={restore} accessibilityRole="button">{t('paywall.restore')}</Text>
-          <Text variant="small" tone="accent" onPress={() => Linking.openURL(TERMS_URL)} accessibilityRole="link">{t('paywall.terms')}</Text>
-          <Text variant="small" tone="accent" onPress={() => Linking.openURL(PRIVACY_URL)} accessibilityRole="link">{t('paywall.privacy')}</Text>
+          <Text variant="small" tone="accent" onPress={restore} accessibilityRole="button" style={{ minHeight: 44, textAlignVertical: 'center' as const }}>{t('paywall.restore')}</Text>
+          <Text variant="small" tone="accent" onPress={() => Linking.openURL(TERMS_URL)} accessibilityRole="link" style={{ minHeight: 44, textAlignVertical: 'center' as const }}>{t('paywall.terms')}</Text>
+          <Text variant="small" tone="accent" onPress={() => Linking.openURL(PRIVACY_URL)} accessibilityRole="link" style={{ minHeight: 44, textAlignVertical: 'center' as const }}>{t('paywall.privacy')}</Text>
         </View>
       </ScrollView>
     </SafeAreaView>

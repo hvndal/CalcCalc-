@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, View } from 'react-native';
 import { geometry } from '../design/tokens';
 import { useTheme } from './theme';
-import { Text } from './Text';
+import { OnFill, Text } from './Text';
 
 interface Props {
   label: string;
@@ -19,21 +19,24 @@ export function Pill({ label, selected, onPress, accessibilityLabel }: Props) {
       accessibilityRole={onPress ? 'button' : 'text'}
       accessibilityState={{ selected: !!selected }}
       accessibilityLabel={accessibilityLabel ?? label}
-      style={{ minHeight: geometry.hit, justifyContent: 'center' }}
+      style={{ minHeight: geometry.hit, minWidth: geometry.hit, justifyContent: 'center' }}
     >
       <View
         style={{
           paddingHorizontal: 14,
           paddingVertical: 6,
+          alignItems: 'center',
           borderRadius: geometry.radius.pill,
           borderWidth: geometry.borderThin,
           borderColor: t.border,
           backgroundColor: selected ? accent : fill,
         }}
       >
-        <Text variant="small" tone={selected ? 'onAccent' : 'ink'}>
-          {label}
-        </Text>
+        <OnFill.Provider value={!selected}>
+          <Text variant="small" tone={selected ? 'onAccent' : 'ink'}>
+            {label}
+          </Text>
+        </OnFill.Provider>
       </View>
     </Pressable>
   );

@@ -1,0 +1,1 @@
+Prima versione: calcolatrice con frazioni esatte, cucina, pollici, denaro, passaggi per la scuola e laboratorio.

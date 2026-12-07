@@ -1,17 +1,19 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { View } from 'react-native';
 import type { ExactForm } from '../engine/format';
 import { useTheme } from './theme';
-import { Text } from './Text';
+import { palette } from '../design/tokens';
+import { OnFill, Text } from './Text';
 
 const DIG = { fontFamily: 'CourierPrime_700Bold' } as const;
 
 export function FracStack({ num, den, size }: { num: string; den: string; size: number }) {
   const { t } = useTheme();
+  const onFill = useContext(OnFill);
   return (
     <View style={{ alignItems: 'center', marginHorizontal: 4 }}>
       <Text variant="digits" style={[DIG, { fontSize: size, lineHeight: size * 1.1 }]}>{num}</Text>
-      <View style={{ alignSelf: 'stretch', height: 3, backgroundColor: t.ink }} />
+      <View style={{ alignSelf: 'stretch', height: 3, backgroundColor: onFill ? palette.ink : t.ink }} />
       <Text variant="digits" style={[DIG, { fontSize: size, lineHeight: size * 1.1 }]}>{den}</Text>
     </View>
   );
