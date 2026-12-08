@@ -5,6 +5,7 @@ import { palette } from '../design/tokens';
 import type { ModuleExample } from '../modules/examples';
 import type { ModuleId } from '../modules/registry';
 import { ModuleHeader } from '../modules/switcher/ModuleHeader';
+import { ArtChip } from './Art';
 import { OnFill, Text } from './Text';
 
 import { useTheme } from './theme';
@@ -24,10 +25,21 @@ export function Screen({ title, children, moduleId, onExample }: ScreenProps) {
     <SafeAreaView style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
         <ModuleHeader moduleId={moduleId} onExample={onExample} />
-        <Text variant="h1" accessibilityRole="header" style={{ marginBottom: 12 }}>{title}</Text>
+        <ToolTitle title={title} moduleId={moduleId} />
         {children}
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+/** A tool screen's title with that tool's drawing beside it, on the tool's colour. */
+export function ToolTitle({ title, moduleId }: { title: string; moduleId?: ModuleId }) {
+  const { fill } = useTheme();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 4, marginBottom: 12 }}>
+      <Text variant="h1" accessibilityRole="header" style={{ flexShrink: 1, marginEnd: 12 }}>{title}</Text>
+      {moduleId ? <ArtChip kind={moduleId} fill={fill} size={56} /> : null}
+    </View>
   );
 }
 

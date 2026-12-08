@@ -9,12 +9,12 @@ import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
 import { shotEnum, shotNum, shotStr } from '../src/shot/params';
 import { parseBinaryExample, type ModuleExample } from '../src/modules/examples';
-import { Card, Field, Pill, Row, Rule, Screen, Text, useTheme } from '../src/ui';
+import { Card, Field, Pill, Row, Rule, Screen, Text, useTheme, withTool } from '../src/ui';
 import { FracStack } from '../src/ui/Fraction';
 
 const DIG = { fontFamily: 'CourierPrime_700Bold' } as const;
 
-export default function Build() {
+function Build() {
   const { t } = useTranslation();
   const { fill } = useTheme();
   const lang = useSettings((s) => s.language) ?? i18n.language;
@@ -94,3 +94,5 @@ export default function Build() {
     </Screen>
   );
 }
+
+export default withTool('build', Build);

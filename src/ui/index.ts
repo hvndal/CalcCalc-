@@ -8,3 +8,4 @@ export * from './Field';
 export * from './Sheet';
 export * from './DecimalView';
 export * from './Art';
+export * from './ShareCard';

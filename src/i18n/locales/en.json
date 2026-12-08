@@ -168,7 +168,8 @@
       "overflow": "too big"
     },
     "repeating": "{{value}} repeating",
-    "repeatingPart": "{{value}}, then {{digits}} repeating"
+    "repeatingPart": "{{value}}, then {{digits}} repeating",
+    "answer": "answer"
   },
   "cooking": {
     "title": "cooking",
@@ -457,5 +458,14 @@
       "title": "partial derivative",
       "keywords": "several variables, gradient"
     }
+  },
+  "share": {
+    "button": "share",
+    "title": "share this",
+    "picture": "share as a picture",
+    "text": "share as text",
+    "hint": "the picture carries the calcCalc mark.",
+    "failed": "couldn't make the picture. try share as text.",
+    "noSheet": "sharing isn't available here. take a screenshot of the card instead."
   }
 }

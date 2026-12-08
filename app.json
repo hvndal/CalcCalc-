@@ -40,7 +40,8 @@
       ["expo-splash-screen", { "backgroundColor": "#F9F8F4", "image": "./assets/brand/mark.png", "imageWidth": 200, "dark": { "backgroundColor": "#141413", "image": "./assets/brand/mark.png" } }],
       ["expo-localization", { "supportedLocales": ["en", "en-GB", "en-AU", "en-CA", "pt-BR", "de", "fr", "es", "ja", "ar", "he", "zh-Hans"] }],
       "expo-font",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-sharing"
     ],
     "experiments": { "typedRoutes": true, "reactCompiler": true }
   }

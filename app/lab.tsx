@@ -15,7 +15,7 @@ import { useSettings } from '../src/state/settings';
 import { usePro } from '../src/state/pro';
 import { i18n } from '../src/i18n';
 import { shotEnum, shotNum, shotStr } from '../src/shot/params';
-import { Card, Field, Key, Pill, Row, Screen, Text, useTheme } from '../src/ui';
+import { Card, Field, Key, Pill, Row, Screen, Text, useTheme, withTool } from '../src/ui';
 import { ExactView } from '../src/ui/Fraction';
 
 const DIG = { fontFamily: 'CourierPrime_700Bold' } as const;
@@ -245,7 +245,7 @@ function Locked() {
   );
 }
 
-export default function Lab() {
+function Lab() {
   const { t } = useTranslation();
   const isPro = usePro((s) => s.isPro);
   const [section, setSection] = useState<Section>(shotEnum('section', ['calculus', 'primes', 'digits', 'matrix'] as const, 'calculus'));
@@ -266,3 +266,5 @@ export default function Lab() {
     </Screen>
   );
 }
+
+export default withTool('lab', Lab);

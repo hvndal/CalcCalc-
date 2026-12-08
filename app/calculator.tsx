@@ -9,13 +9,14 @@ import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
 import { shotStr } from '../src/shot/params';
 import { ModuleHeader } from '../src/modules/switcher/ModuleHeader';
-import { Card, DecimalView, Key, Text, useTheme } from '../src/ui';
+import { Art, Card, DecimalView, Key, ShareLink, Text, useTheme, withTool } from '../src/ui';
+import type { ShareCard } from '../src/features/share';
 import { ExactView } from '../src/ui/Fraction';
 
 /** `tw`: set the label in the typewriter face (in the pixel face "AC" reads as "A0" and "( )" as "{ }"). */
 type KeyDef = { l: string; ins?: string; kind?: 'num' | 'op' | 'primary' | 'ghost'; fn?: 'ac' | 'del' | 'eq' | 'mixed'; tw?: boolean };
 
-export default function Calculator() {
+function Calculator() {
   const { t } = useTranslation();
   const { fill } = useTheme();
   const lang = useSettings((s) => s.language) ?? i18n.language;
@@ -26,6 +27,16 @@ export default function Calculator() {
 
   const res = useMemo(() => calculate(expr, { syntax }), [expr, syntax]);
   const shown = res.ok ? formatValue(res.value, syntax, { mixed }) : null;
+
+  // the share card shows what the display shows: the sum as typed, the exact answer, its decimal
+  const share: ShareCard | null = shown && expr.trim() ? {
+    tool: 'calculator',
+    title: t('tools.calculator.name'),
+    lines: [
+      ...(committed ? [] : [{ value: expr }]),
+      { label: committed ? undefined : t('calc.answer'), value: shown.plain, big: true },
+    ],
+  } : null;
 
   const dec = syntax.decimal;
   const rows: KeyDef[][] = [
@@ -59,6 +70,9 @@ export default function Calculator() {
       </View>
       <View style={{ padding: 20, flex: 1 }}>
         <Card fill={fill} style={{ padding: 16, minHeight: 190, justifyContent: 'space-between' }}>
+          <View pointerEvents="none" style={{ position: 'absolute', left: 10, bottom: 8, opacity: 0.55 }}>
+            <Art kind="calculator" size={62} />
+          </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}>
             <Text variant="digitsSmall" style={{ fontFamily: 'CourierPrime_400Regular' }} accessibilityLabel={expr}>{expr || '0'}</Text>
           </ScrollView>
@@ -75,7 +89,9 @@ export default function Calculator() {
             ) : null}
           </View>
         </Card>
-        <View style={{ flexDirection: 'row', justifyContent: 'flex-end', marginTop: 8 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
+          {/* an empty View keeps the fraction switch at the end when there is nothing to share yet */}
+          {share ? <ShareLink card={share} hero={shown ? <ExactView form={shown.exact} size={34} /> : undefined} /> : <View />}
           <Text variant="small" tone="accent" accessibilityRole="button" onPress={() => setMixed((m) => !m)}>
             {mixed ? '1 ½ → 3/2' : '3/2 → 1 ½'}
           </Text>
@@ -93,3 +109,5 @@ export default function Calculator() {
     </SafeAreaView>
   );
 }
+
+export default withTool('calculator', Calculator);

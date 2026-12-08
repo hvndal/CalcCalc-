@@ -34,7 +34,46 @@ export const palette = {
   wood: '#BD7848',
   tan: '#D1A85B',
   dotInactive: '#DBDFE4',
+  // tool colours: one pastel per tool, so a tool is recognisable by colour before its name is read.
+  // All sit at the same lightness as the trio above (ink >= 11:1, soft ink >= 5:1 on each).
+  sky: '#C5E3F6',
+  lilac: '#DDD0F5',
+  peach: '#FAD4B4',
+  butter: '#F7E08A',
+  sage: '#CFE3B4',
+  aqua: '#BFE8DF',
+  blush: '#F9C9C0',
+  orchid: '#EFCDEF',
+  sand: '#E8DCC3',
+  lime: '#E4EDA6',
 } as const;
+
+/**
+ * One fixed fill per tool. The same colour is used on the tool's home tile, its row chip, its own
+ * screen and its share card, so colour works as a landmark ("money is the green one").
+ *
+ * `null` = the brand fill of the chosen colourway (pink by default). The calculator is the app's
+ * home tool, so it is the one tool that follows the colourway; a colourway also sets the accent
+ * (links, the selected pill, the = key) and the fill of everything that is not a tool (the Pro
+ * card, settings). No tool colour here is also a colourway fill, so the calculator never ends up
+ * the same colour as its neighbour, whichever colourway is on.
+ *
+ * Keys are module ids (see registry.ts); tests check every module has an entry and that all tools
+ * differ in every colourway.
+ */
+export const toolFills: Record<string, string | null> = {
+  calculator: null,
+  cooking: palette.peach,
+  build: palette.sky,
+  money: palette.sage,
+  school: palette.butter,
+  fractions: palette.lilac,
+  lab: palette.aqua,
+  discrete: palette.orchid,
+  calc101: palette.blush,
+  calc102: palette.sand,
+  calc103: palette.lime,
+};
 
 /** Surface themes (light "paper", dark "carbon"). */
 export const themes = {
@@ -151,6 +190,10 @@ export const contrastPairs: Array<{ name: string; fg: string; bg: string; min: n
   { name: 'carbon ink on bg', fg: themes.carbon.ink, bg: themes.carbon.bg, min: 7 },
   { name: 'carbon inkSoft on bg', fg: themes.carbon.inkSoft, bg: themes.carbon.bg, min: 4.5 },
   { name: 'carbon ink on surface', fg: themes.carbon.ink, bg: themes.carbon.surface, min: 7 },
+  ...[...new Set(Object.values(toolFills).filter((f): f is string => f !== null))].flatMap((bg) => [
+    { name: `tool fill ${bg}: ink`, fg: palette.ink, bg, min: 7 },
+    { name: `tool fill ${bg}: soft ink`, fg: palette.inkSoft, bg, min: 4.5 },
+  ]),
   ...Object.values(colorways).map((c) => ({
     name: `colorway ${c.id}: accentInk on paper`,
     fg: c.accentInk,

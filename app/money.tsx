@@ -9,7 +9,7 @@ import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
 import { shotEnum, shotNum, shotStr } from '../src/shot/params';
 import type { ModuleExample } from '../src/modules/examples';
-import { Card, Field, Pill, Row, Rule, Screen, Stepper, Text, useTheme } from '../src/ui';
+import { Card, Field, Pill, Row, Rule, Screen, ShareLink, Stepper, Text, useTheme, withTool } from '../src/ui';
 
 const DIG = { fontFamily: 'CourierPrime_700Bold' } as const;
 const TIPS = ['10', '15', '18', '20'];
@@ -62,15 +62,33 @@ function Split({ seed }: { seed?: SplitSeed }) {
         <Stepper label={t('money.people')} value={people} onChange={setPeople} />
       </View>
       {out ? (
-        <Card fill={fill} style={{ padding: 16 }}>
-          <Line label={t('money.tip')} value={m(out.tip)} />
-          <Line label={t('money.total')} value={m(out.total)} />
-          <Rule />
-          <Line big label={t('money.each')} value={m(out.shares[0])} />
-          {uneven ? (
-            <Text variant="small" tone="soft">{t('money.uneven', { count: uneven.loCount, amount: m(uneven.lo) })}</Text>
-          ) : null}
-        </Card>
+        <>
+          <Card fill={fill} style={{ padding: 16 }}>
+            <Line label={t('money.tip')} value={m(out.tip)} />
+            <Line label={t('money.total')} value={m(out.total)} />
+            <Rule />
+            <Line big label={t('money.each')} value={m(out.shares[0])} />
+            {uneven ? (
+              <Text variant="small" tone="soft">{t('money.uneven', { count: uneven.loCount, amount: m(uneven.lo) })}</Text>
+            ) : null}
+          </Card>
+          <View style={{ alignItems: 'flex-end', marginTop: 4 }}>
+            <ShareLink
+              card={{
+                tool: 'money',
+                title: t('money.split'),
+                lines: [
+                  { label: t('money.bill'), value: m(b!) },
+                  { label: `${t('money.tip')} ${tipText.trim()}%`, value: m(out.tip) },
+                  { label: t('money.total'), value: m(out.total) },
+                  { label: `${t('money.each')} (×${people})`, value: m(out.shares[0]), big: true },
+                ],
+                // shares that differ by a cent: the card must say so, or "each × people" would not add up to the total
+                note: uneven ? t('money.uneven', { count: uneven.loCount, amount: m(uneven.lo) }) : undefined,
+              }}
+            />
+          </View>
+        </>
       ) : (
         <Card fill={fill} style={{ padding: 16 }}>
           <Text variant="body" tone={bill.trim() || tipText.trim() ? 'danger' : 'soft'}>{bill.trim() || tipText.trim() ? t('money.bad') : t('money.error')}</Text>
@@ -103,12 +121,28 @@ function Discount({ seed }: { seed?: DiscountSeed }) {
         <Field flex={1} label={t('money.taxPct')} value={tax} onChangeText={setTax} keyboardType="decimal-pad" digits invalid={!!tax.trim() && !x} />
       </View>
       {out ? (
-        <Card fill={fill} style={{ padding: 16 }}>
-          <Line label={t('money.saved')} value={m(out.saved)} />
-          <Line label={t('money.after')} value={m(out.discounted)} />
-          <Rule />
-          <Line big label={t('money.final')} value={m(out.final)} />
-        </Card>
+        <>
+          <Card fill={fill} style={{ padding: 16 }}>
+            <Line label={t('money.saved')} value={m(out.saved)} />
+            <Line label={t('money.after')} value={m(out.discounted)} />
+            <Rule />
+            <Line big label={t('money.final')} value={m(out.final)} />
+          </Card>
+          <View style={{ alignItems: 'flex-end', marginTop: 4 }}>
+            <ShareLink
+              card={{
+                tool: 'money',
+                title: t('money.discount'),
+                lines: [
+                  { label: t('money.price'), value: m(p!) },
+                  { label: `${t('money.saved')} (${off.trim()}%)`, value: m(out.saved) },
+                  { label: t('money.after'), value: m(out.discounted) },
+                  { label: t('money.final'), value: m(out.final), big: true },
+                ],
+              }}
+            />
+          </View>
+        </>
       ) : (
         <Card fill={fill} style={{ padding: 16 }}>
           <Text variant="body" tone={price.trim() || off.trim() ? 'danger' : 'soft'}>{price.trim() || off.trim() ? t('money.bad') : t('money.error')}</Text>
@@ -118,7 +152,7 @@ function Discount({ seed }: { seed?: DiscountSeed }) {
   );
 }
 
-export default function Money() {
+function Money() {
   const { t } = useTranslation();
   const [mode, setMode] = useState<'split' | 'discount'>(shotEnum('mode', ['split', 'discount'] as const, 'split'));
   // a tapped example remounts the form (new key) with that example's numbers
@@ -141,3 +175,5 @@ export default function Money() {
     </Screen>
   );
 }
+
+export default withTool('money', Money);

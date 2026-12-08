@@ -11,9 +11,7 @@ import { availableTasks, search, type TaskDef } from '../src/modules/tasks';
 import { exampleIndexOf, setPendingExample } from '../src/modules/pending';
 import { calmTasks, featured, isAnswered, trackOf } from '../src/features/profile';
 import { shotStr } from '../src/shot/params';
-import { Art, ArtChip, Card, Text, useTheme } from '../src/ui';
-
-const FILLS = ['rose', 'cream', 'mint'] as const;
+import { Art, ArtChip, Card, Text, toolFillOf, useTheme } from '../src/ui';
 
 export default function Home() {
   const { t } = useTranslation();
@@ -30,7 +28,6 @@ export default function Home() {
   const hits = useMemo(() => (query.trim() ? search(query, t) : []), [query, t]);
   if (!onboarded) return <Redirect href="/onboarding" />;
 
-  const fills = { rose: fill, cream: '#F9F2D3', mint: '#D4E7D9' };
   const answered = isAnswered(profile);
   // nothing answered and no calm view: the full toolbox, exactly as before
   const everything = showAll || (!answered && !assist);
@@ -42,11 +39,11 @@ export default function Home() {
     openModule(getModule(task.module));
   };
 
-  const tile = (m: ModuleDef, i: number) => (
+  const tile = (m: ModuleDef) => (
     <Pressable key={m.id} accessibilityRole="button" accessibilityLabel={`${t(m.titleKey)}, ${t(m.blurbKey)}`} onPress={() => openModule(m)} style={{ width: '50%', padding: 6 }}>
-      <Card fill={fills[FILLS[i % 3]]} style={{ padding: 14, minHeight: 156, justifyContent: 'space-between' }}>
+      <Card fill={toolFillOf(m.id, fill)} style={{ padding: 14, minHeight: 172, justifyContent: 'space-between' }}>
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-          <Art kind={m.id} size={58} />
+          <Art kind={m.id} size={76} />
           {m.pro && !isPro ? <Text variant="micro" tone="soft">{t('home.proTag')}</Text> : null}
         </View>
         <View>
@@ -57,12 +54,11 @@ export default function Home() {
     </Pressable>
   );
 
-  /** A wide row: a task in plain words, with the tool it opens underneath. */
-  const CHIP = ['#ECC7D1', '#F9F2D3', '#D4E7D9'];
-  const row = (key: string, kind: string, title: string, sub: string, onPress: () => void, big: boolean, i: number) => (
+  /** A wide row: a task in plain words, with the tool it opens underneath, on that tool's colour. */
+  const row = (key: string, kind: string, title: string, sub: string, onPress: () => void, big: boolean) => (
     <Pressable key={key} accessibilityRole="button" accessibilityLabel={`${title}, ${sub}`} onPress={onPress} style={{ marginBottom: 10 }}>
       <Card style={{ paddingHorizontal: 12, paddingVertical: big ? 12 : 8, minHeight: big ? 76 : 56, flexDirection: 'row', alignItems: 'center' }}>
-        <ArtChip kind={kind} fill={CHIP[i % 3]} size={big ? 52 : 40} />
+        <ArtChip kind={kind} fill={toolFillOf(kind, fill)} size={big ? 56 : 44} />
         <View style={{ flex: 1, marginStart: 12 }}>
           <Text variant="bodyBold" style={big ? { fontSize: 18, lineHeight: 24 } : undefined}>{title}</Text>
           <Text variant="small" tone="soft">{sub}</Text>
@@ -71,16 +67,14 @@ export default function Home() {
     </Pressable>
   );
 
-  let n = 0;
-  const groups = availableByGroup().map((g) => ({ ...g, modules: g.modules.map((m) => ({ m, i: n++ })) }));
-  const allTools = groups.map((g) => (
+  const allTools = availableByGroup().map((g) => (
     <View key={g.group} style={{ marginBottom: 8 }}>
       {/* the row keeps the heading at the start edge even when its text falls back to English in a right-to-left page */}
       <View style={{ flexDirection: 'row', marginBottom: 2 }}>
         <Text variant="small" tone="soft" accessibilityRole="header">{t(g.titleKey)}</Text>
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 }}>
-        {g.modules.map(({ m, i }) => tile(m, i))}
+        {g.modules.map(tile)}
       </View>
     </View>
   ));
@@ -88,9 +82,9 @@ export default function Home() {
   let main: React.ReactNode;
   if (query.trim()) {
     main = hits.length ? (
-      hits.map((h, i) => (h.kind === 'task'
-        ? row(`t-${h.task.id}`, h.module.id, h.title, t(h.module.titleKey), () => openTask(h.task), false, i)
-        : row(`m-${h.module.id}`, h.module.id, h.title, t(h.module.blurbKey), () => openModule(h.module), false, i)))
+      hits.map((h) => (h.kind === 'task'
+        ? row(`t-${h.task.id}`, h.module.id, h.title, t(h.module.titleKey), () => openTask(h.task), false)
+        : row(`m-${h.module.id}`, h.module.id, h.title, t(h.module.blurbKey), () => openModule(h.module), false)))
     ) : (
       <Text variant="body" tone="soft" style={{ marginVertical: 12 }}>{t('home.noMatch')}</Text>
     );
@@ -100,16 +94,16 @@ export default function Home() {
     const byId = new Map(availableTasks().map((x) => [x.id, x] as const));
     main = (
       <>
-        {calmTasks(profile, [...byId.keys()]).map((id, i) => {
+        {calmTasks(profile, [...byId.keys()]).map((id) => {
           const task = byId.get(id)!;
-          return row(id, task.module, t(task.titleKey), t(getModule(task.module).titleKey), () => openTask(task), true, i);
+          return row(id, task.module, t(task.titleKey), t(getModule(task.module).titleKey), () => openTask(task), true);
         })}
         <Text variant="script" tone="accent" style={{ textAlign: 'center', marginBottom: 8 }}>{t('home.calmHint')}</Text>
       </>
     );
   } else {
     const ids = featured(profile, availableModules().map((m) => m.id));
-    main = <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6, marginBottom: 8 }}>{ids.map((id, i) => tile(getModule(id), i))}</View>;
+    main = <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6, marginBottom: 8 }}>{ids.map((id) => tile(getModule(id)))}</View>;
   }
 
   const chip = assist ? t('home.calmOn') : answered ? t(`home.track.${trackOf(profile)}`) : null;

@@ -8,7 +8,7 @@ import { parseWhole } from '../src/features/school';
 import { geometry } from '../src/design/tokens';
 import { shotEnum, shotFraction } from '../src/shot/params';
 import { parseBinaryExample, parseFractionText, type ModuleExample } from '../src/modules/examples';
-import { Card, DecimalView, Pill, Row, Screen, Text, useTheme } from '../src/ui';
+import { Card, DecimalView, Pill, Row, Screen, Text, useTheme, withTool } from '../src/ui';
 import { ExactView, FracStack } from '../src/ui/Fraction';
 
 const DIG = { fontFamily: 'CourierPrime_700Bold' } as const;
@@ -94,7 +94,7 @@ function StepRow({ i, step }: { i: number; step: FracStep }) {
   );
 }
 
-export default function School() {
+function School() {
   const { t } = useTranslation();
   const { fill, t: th } = useTheme();
   const [an, setAn] = useState(shotFraction('a', ['3', '4'])[0]);
@@ -166,3 +166,5 @@ export default function School() {
     </Screen>
   );
 }
+
+export default withTool('school', School);

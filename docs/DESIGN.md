@@ -14,6 +14,24 @@ Geometry: border **2 pt**, pill border 1.5 pt, hard shadow **5 pt** cards / **3 
 Type: **Pixelify Sans** (display, keys) · **Courier Prime** (body, numerals) · **Caveat** (script hints). Numerals on the calculator display are a *fixed-width* face (checked in `docs/font-coverage.md`).
 Themes: `paper` (light) and `carbon` (night). Colourways: **zine** (default, free: pink fill + blue accent) · blueprint · strawberry · mint · butter · slate (Pro). `scripts/contrast.mjs` checks every pair (WCAG AA).
 
+### 2a. Tool colours (added 2026-12-08)
+
+Each tool has one fixed pastel, `toolFills` in `src/design/tokens.ts`. The same colour is on the tool's home tile, its row chip, its own screen (cards, pills, the title drawing) and its share card. This is on purpose: colour is a landmark that needs no reading and no recall ("money is the green one").
+
+| tool | colour | | tool | colour |
+|---|---|---|---|---|
+| calculator | the colourway's fill (pink by default) | | lab | aqua `#BFE8DF` |
+| cooking | peach `#FAD4B4` | | fractions (planned) | lilac `#DDD0F5` |
+| build | sky `#C5E3F6` | | discrete (planned) | orchid `#EFCDEF` |
+| money | sage `#CFE3B4` | | calc 1 / 2 / 3 (planned) | blush `#F9C9C0` / sand `#E8DCC3` / lime `#E4EDA6` |
+| school | butter `#F7E08A` | | | |
+
+Rules:
+- A tool screen gets its colour from `withTool('<id>', Screen)` at the bottom of its route file; inside it `useTheme().fill` is the tool's colour, so cards and pills need no extra code. New tools: add the id to `toolFills` and wrap the route.
+- **Paid colourways** change the accent (links, selected pill, the = key), the calculator's colour and everything that is not a tool (Pro card, settings). They do not repaint the other tools. No tool colour is also a colourway fill, so the calculator never matches its neighbour (tested for every colourway in `src/modules/__tests__/toolColors.test.ts`).
+- Every tool colour passes ink at 7:1 and soft ink at 4.5:1 (`npm run contrast`). In Night the pastels stay as they are and their text stays dark ink.
+- Colour is never the only signal: each tile also has its name and its drawing.
+
 ## 3. Illustration rules (all art)
 1. **Pure functions returning SVG strings** (see `src/design/illustrations/common.ts`): `fn({ ...params, colors: ArtColors }) => string`. No React imports, no external images, no fonts inside SVG (labels are drawn by the app as text; if text is unavoidable use `font-family="monospace"`).
 2. Default artboard **240×240** (or an explicit `w×h`); outline width `STROKE = 4`, hard shadow `SHADOW = 8` (down-right, ink, no blur). Use `solid()` for the standard "flat fill + ink outline + hard shadow".

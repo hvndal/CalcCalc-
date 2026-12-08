@@ -9,12 +9,12 @@ import { gramsForLine, kitchenProfile } from '../src/features/cooking';
 import { ModuleHeader } from '../src/modules/switcher/ModuleHeader';
 import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
-import { Card, Key, Pill, Text, useTheme } from '../src/ui';
+import { Card, Key, Pill, Text, useTheme, withTool, ToolTitle } from '../src/ui';
 import { geometry } from '../src/design/tokens';
 import { shotEnum, shotNum, shotStr } from '../src/shot/params';
 
 
-export default function Cooking() {
+function Cooking() {
   const { t } = useTranslation();
   const { t: th, fill } = useTheme();
   const [text, setText] = useState(() => shotStr('recipe', t('cooking.sample')));
@@ -42,7 +42,7 @@ export default function Cooking() {
       <Text variant="small" tone="soft">{label}</Text>
       <View style={{ flexDirection: 'row', alignItems: 'center', height: 56 }}>
         <Key label="−" onPress={() => set(Math.max(1, v - 1))} accessibilityLabel={`${label} −`} />
-        <Text variant="h2" style={{ minWidth: 40, textAlign: 'center' }}>{v}</Text>
+        <Text variant="h2" style={{ minWidth: 40, textAlign: 'center', fontFamily: 'CourierPrime_700Bold' }}>{v}</Text>
         <Key label="+" onPress={() => set(Math.min(99, v + 1))} accessibilityLabel={`${label} +`} />
       </View>
     </View>
@@ -52,7 +52,7 @@ export default function Cooking() {
     <SafeAreaView style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
         <ModuleHeader moduleId="cooking" onExample={(ex) => setText(ex.text)} />
-        <Text variant="h1" style={{ marginVertical: 8 }}>{t('cooking.title')}</Text>
+        <ToolTitle title={t('cooking.title')} moduleId="cooking" />
         <Text variant="small" tone="soft" style={{ marginBottom: 6 }}>{t('cooking.paste')}</Text>
         <TextInput
           multiline
@@ -117,3 +117,5 @@ export default function Cooking() {
     </SafeAreaView>
   );
 }
+
+export default withTool('cooking', Cooking);
