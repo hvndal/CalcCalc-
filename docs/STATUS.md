@@ -45,10 +45,14 @@ Built and checked on the web build (screenshots `docs/screens/p1c-*.png`):
 - **Drawings are bigger on tiles and are now on every tool screen** (beside the title; inside the display on the calculator).
 - **Share**: a "share" link under the result on the calculator and on both money panels opens a sheet that shows the picture first, then "share as a picture" (phone only) or "share as text". The picture is always the light look, in the tool's colour, with the CalcCalc mark, name and tagline along the bottom; the text version ends with the same line. The watermark cannot be turned off. `src/ui/ShareCard.tsx`, `src/features/share.ts` (tested), `src/features/capture.native.ts`.
 - The Cooking servings numbers are now in the typewriter face (the pixel 2 read as 8).
+- **Long answers are no longer cut off on the calculator.** Before, `123456789×98765` lost its first digit off the left edge of the display. Now the digits shrink to fit (`src/ui/fitExact.ts`, tested) and, past the smallest size, the answer scrolls sideways starting from its first digit. The share card sizes its answer the same way.
+- The watermark name on the share card is the logo artwork (`assets/brand/wordmark-name.png`, cut from `wordmark.png`), not live text: at that size the pixel "c" closed up and the name read as "oalcOalc".
 
 Not done / not proven:
 - **Making the picture and opening the share sheet have not been run.** They need a phone build (`react-native-view-shot` and `expo-sharing` are native). In the browser only the sheet, the card and the text path were seen; the browser has no "share as a picture" button at all.
+- The JavaScript for the phone (`npx expo export -p ios`) bundles with the share code in it, so the two native packages resolve. That is the only check the picture path has had.
 - Share is on the calculator and money only. Cooking, build, school and lab do not have it yet; they can reuse the same card.
 - The picture is not saved to the photo library by the app; the person does that from the iOS share sheet ("Save Image"), so no photo permission is asked for.
 - The seven new share strings and `calc.answer` are English only (the other 39 languages fall back).
+- In the paid "blueprint" colourway the calculator turns periwinkle, next to the sky-blue build tile. They are different colours but close cousins (`docs/screens/p1c-home-blueprint-colorway.png`).
 - The "visuals are the reason to stay" goal is only partly met by colour and drawings. The stronger visuals are the picture views designed in `docs/mockups` (fraction bars, number line, place-value colours); none of those is on a screen yet.

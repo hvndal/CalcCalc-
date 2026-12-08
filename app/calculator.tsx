@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { calculate } from '../src/engine/parse';
@@ -12,6 +12,7 @@ import { ModuleHeader } from '../src/modules/switcher/ModuleHeader';
 import { Art, Card, DecimalView, Key, ShareLink, Text, useTheme, withTool } from '../src/ui';
 import type { ShareCard } from '../src/features/share';
 import { ExactView } from '../src/ui/Fraction';
+import { fitExactSize } from '../src/ui/fitExact';
 
 /** `tw`: set the label in the typewriter face (in the pixel face "AC" reads as "A0" and "( )" as "{ }"). */
 type KeyDef = { l: string; ins?: string; kind?: 'num' | 'op' | 'primary' | 'ghost'; fn?: 'ac' | 'del' | 'eq' | 'mixed'; tw?: boolean };
@@ -37,6 +38,14 @@ function Calculator() {
       { label: committed ? undefined : t('calc.answer'), value: shown.plain, big: true },
     ],
   } : null;
+
+  // a long answer gets smaller digits so none are cut off; past the smallest size it scrolls sideways
+  const { width } = useWindowDimensions();
+  const displayWidth = Math.min(width, 520) - 40 - 32 - 9; // screen padding, card padding, border and shadow
+  const exactSize = shown ? fitExactSize(shown.exact, 40, displayWidth) : 40;
+  const shareSize = shown ? fitExactSize(shown.exact, 34, Math.min(360, width - 40) - 65 - (committed ? 0 : 76)) : 34;
+
+  const roomForArt = expr.length <= 14 && (shown?.plain.length ?? 0) <= 9;
 
   const dec = syntax.decimal;
   const rows: KeyDef[][] = [
@@ -70,16 +79,22 @@ function Calculator() {
       </View>
       <View style={{ padding: 20, flex: 1 }}>
         <Card fill={fill} style={{ padding: 16, minHeight: 190, justifyContent: 'space-between' }}>
-          <View pointerEvents="none" style={{ position: 'absolute', left: 10, bottom: 8, opacity: 0.55 }}>
-            <Art kind="calculator" size={62} />
-          </View>
+          {/* decoration only: it goes away as soon as the sum or the answer needs the room */}
+          {roomForArt ? (
+            <View pointerEvents="none" style={{ position: 'absolute', left: 10, bottom: 8, opacity: 0.55 }}>
+              <Art kind="calculator" size={62} />
+            </View>
+          ) : null}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}>
             <Text variant="digitsSmall" style={{ fontFamily: 'CourierPrime_400Regular' }} accessibilityLabel={expr}>{expr || '0'}</Text>
           </ScrollView>
           <View style={{ alignItems: 'flex-end' }}>
             {shown ? (
               <>
-                <ExactView form={shown.exact} />
+                {/* starts at the leading digits; a number too long even at the smallest size scrolls, it is never clipped */}
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ alignSelf: 'stretch' }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}>
+                  <ExactView form={shown.exact} size={exactSize} />
+                </ScrollView>
                 {shown.exact.type !== 'integer' && shown.exact.type !== 'approx' ? (
                   <DecimalView decimal={shown.decimal} />
                 ) : null}
@@ -91,7 +106,7 @@ function Calculator() {
         </Card>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
           {/* an empty View keeps the fraction switch at the end when there is nothing to share yet */}
-          {share ? <ShareLink card={share} hero={shown ? <ExactView form={shown.exact} size={34} /> : undefined} /> : <View />}
+          {share ? <ShareLink card={share} hero={shown ? <ExactView form={shown.exact} size={shareSize} /> : undefined} /> : <View />}
           <Text variant="small" tone="accent" accessibilityRole="button" onPress={() => setMixed((m) => !m)}>
             {mixed ? '1 ½ → 3/2' : '3/2 → 1 ½'}
           </Text>

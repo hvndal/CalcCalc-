@@ -14,7 +14,12 @@ export type PictureResult = 'shared' | 'unavailable';
 export async function sharePicture(view: RefObject<ViewRef | null>, fileName: string, dialogTitle: string): Promise<PictureResult> {
   if (!(await Sharing.isAvailableAsync())) return 'unavailable';
   // a temp file, not the photo library: nothing is saved unless the person chooses "save image" themselves
-  const uri = await captureRef(view, { format: 'png', quality: 1, result: 'tmpfile', fileName });
-  await Sharing.shareAsync(uri, { mimeType: 'image/png', UTI: 'public.png', dialogTitle });
+  const path = await captureRef(view, { format: 'png', quality: 1, result: 'tmpfile', fileName });
+  await Sharing.shareAsync(fileUri(path), { mimeType: 'image/png', UTI: 'public.png', dialogTitle });
   return 'shared';
+}
+
+/** iOS hands back a bare path ("/var/…/x.png"), Android a file:// address; the share sheet is given an address either way. */
+export function fileUri(path: string): string {
+  return path.startsWith('/') ? `file://${path}` : path;
 }

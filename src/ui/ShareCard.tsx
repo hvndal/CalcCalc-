@@ -1,11 +1,12 @@
 import React, { useRef, useState } from 'react';
-import { Image, Pressable, Share, View } from 'react-native';
+import { Image, Pressable, Share, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { geometry, palette } from '../design/tokens';
 import { canSharePicture, sharePicture, type ViewRef } from '../features/capture';
 import { canShare, shareFileName, shareText, type ShareCard } from '../features/share';
 import { Art } from './Art';
 import { Card } from './Card';
+import { fitChars } from './fitExact';
 import { Sheet } from './Sheet';
 import { OnFill, Text } from './Text';
 import { toolFillOf, useBrandFill, useTheme } from './theme';
@@ -26,6 +27,10 @@ export function ShareCardView({ card, hero }: { card: ShareCard; hero?: React.Re
   const lines = card.lines.filter((l) => l.value.trim());
   const small = lines.filter((l) => !l.big);
   const big = lines.find((l) => l.big);
+  // the answer shrinks to fit rather than being cut: card width less its paddings, less the label beside it
+  const { width } = useWindowDimensions();
+  const room = Math.min(360, width - 40) - 65 - (big?.label ? Math.min(140, big.label.length * 9 + 12) : 0);
+  const bigSize = big ? fitChars(big.value.length, 36, room, 14) : 36;
   return (
     <OnFill.Provider value>
       {/* the paper margin is part of the picture, so the hard shadow is not cut off */}
@@ -48,18 +53,20 @@ export function ShareCardView({ card, hero }: { card: ShareCard; hero?: React.Re
                 {small.length ? <View style={{ height: geometry.border, backgroundColor: palette.ink, marginVertical: 8 }} /> : null}
                 <View style={{ flexDirection: 'row', justifyContent: big.label ? 'space-between' : 'flex-end', alignItems: 'center' }}>
                   {big.label ? <Text variant="bodyBold" style={{ flexShrink: 1, marginEnd: 12 }}>{big.label}</Text> : null}
-                  {hero ?? <Text variant="digits" style={[DIGITS, { fontSize: 36, lineHeight: 42 }]} adjustsFontSizeToFit numberOfLines={1}>{big.value}</Text>}
+                  {hero ?? <Text variant="digits" style={[DIGITS, { fontSize: bigSize, lineHeight: Math.round(bigSize * 1.17), flexShrink: 1, textAlign: 'right' }]}>{big.value}</Text>}
                 </View>
               </>
             ) : null}
             {card.note?.trim() ? <Text variant="small" tone="soft" style={{ marginTop: 6, textAlign: 'right' }}>{card.note.trim()}</Text> : null}
           </View>
           {/* the watermark: always on the picture, never optional */}
-          <View style={{ borderTopWidth: geometry.borderThin, borderColor: palette.ink, backgroundColor: palette.cream, paddingHorizontal: 12, paddingVertical: 7, flexDirection: 'row', alignItems: 'center' }}>
-            <Image source={require('../../assets/brand/mark.png')} style={{ width: 28, height: 28 }} resizeMode="contain" accessibilityIgnoresInvertColors />
-            {/* the name is set in the brand's pixel face in every language; the wordmark image has small print that would blur at this size */}
-            <Text variant="h3" style={{ fontFamily: 'PixelifySans_700Bold', fontWeight: undefined, marginStart: 8 }}>{t('app.name')}</Text>
-            <Text variant="micro" tone="soft" style={{ flex: 1, textAlign: 'right', marginStart: 8 }} numberOfLines={1}>{t('app.tagline')}</Text>
+          <View style={{ borderTopWidth: geometry.borderThin, borderColor: palette.ink, backgroundColor: palette.cream, paddingHorizontal: 12, paddingVertical: 8, flexDirection: 'row', alignItems: 'center' }}>
+            <Image source={require('../../assets/brand/mark.png')} style={{ width: 38, height: 38 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+            <View style={{ marginStart: 10, flex: 1 }}>
+              {/* the name is the logo artwork, large enough that the pixel "c" stays open (as live text at this size it read as "o") */}
+              <Image source={require('../../assets/brand/wordmark-name.png')} accessibilityLabel={t('app.name')} style={{ width: 120, height: 20 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+              <Text variant="micro" tone="soft" style={{ marginTop: 3 }} numberOfLines={1}>{t('app.tagline')}</Text>
+            </View>
           </View>
         </View>
       </View>
