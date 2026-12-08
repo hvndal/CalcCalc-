@@ -56,3 +56,35 @@ Not done / not proven:
 - The seven new share strings and `calc.answer` are English only (the other 39 languages fall back).
 - In the paid "blueprint" colourway the calculator turns periwinkle, next to the sky-blue build tile. They are different colours but close cousins (`docs/screens/p1c-home-blueprint-colorway.png`).
 - The "visuals are the reason to stay" goal is only partly met by colour and drawings. The stronger visuals are the picture views designed in `docs/mockups` (fraction bars, number line, place-value colours); none of those is on a screen yet.
+
+## Update 2026-12-08, later (spaces, calm layer on the calculator, logic)
+
+Built and checked on the web build (boards `docs/screens/p2-board-*.png`):
+
+**Two spaces and a calm layer**
+- Home has a two-way switch, **everyday | study**, and a separate **calm** toggle. Calm is a layer over either space, not a third choice (someone can need calm and study logic at once).
+- Everyday: four big colour tiles. Study: a numbered course list with each course's symbols. Calm: four plain-words task rows for the space in use, a larger search box, no Pro card.
+- The first-launch answers choose which space Home opens on; switching on Home is remembered. `src/features/profile.ts` (`spaceOf`, `homeTools`), `src/features/mode.ts`.
+
+**The calculator now differs by mode, and shows its work**
+- Everyone: a "steps" link opens the working, from the same engine that gives the answer (`src/modules/steps/Steps.tsx`). The tile's "shows its work" is now true.
+- Study: the working is written into the display as you type, each line with its rule named.
+- Calm: a word under each operator key, a rough answer beside the exact one, steps one at a time on tap with the reason in plain words, an unfinished line described instead of shown in the error colour, and a long-press "why is this here?" card that opens with a real situation and says the method need not be remembered.
+- Calm only adds to a key (a word, a long press). No key moves, goes away or changes what it does. A test checks the engine imports nothing outside itself, so no mode can change an answer.
+
+**Logic (the first new tool)**
+- `app/discrete.tsx`, engine `src/engine/logic.ts` (30 tests). Check an argument: name your letters, write the starting lines and the last line, see "it follows" or "it does not follow" at the top, the rule or the slip named and explained every time, the case that breaks it in your own sentences, and the truth table with the rows that matter lit. Truth table tab: always / never / sometimes true.
+- Named: modus ponens, modus tollens, hypothetical syllogism, disjunctive syllogism, contraposition; slips: affirming the consequent, denying the antecedent. Anything else is still judged, by trying every case, just without a name.
+- JetBrains Mono Bold is bundled for ¬ ∧ ∨ → ↔ (open licence, `assets/fonts/JetBrainsMono-OFL.txt`); confirmed drawing in the screenshots.
+- **Logic is part of Pro, as the plan decided; the first example (modus ponens) is free to read.** Without Pro the lines are read-only and the truth table tab is hidden. The paywall and the Pro card now mention logic.
+
+Not done / not proven:
+- Nothing has run on a phone. Long-press, the keyboard over the logic lines and the symbol keys were only exercised in Chromium.
+- The symbol keys add to the end of the focused line; they do not insert at the cursor.
+- At most 6 letters and 5 starting lines. Remainder / gcd (planned for this tool) is not built; its task entry was removed until it is.
+- Calm features exist on the calculator and logic only. Money, cooking, build, school and lab look the same in every mode. Place-value colours, the number line, copy check and say-it-back are still not on any screen.
+- The study space changes the calculator and the logic table (T/F). The other tools do not yet differ between everyday and study.
+- Fractions and ratios (engine exists) and Calc 1 to 3 have no screens.
+- All strings added today are English only; the store text and store screenshots do not mention logic, spaces or sharing.
+- Settings has no control for the space (it is on Home only).
+

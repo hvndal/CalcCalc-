@@ -19,6 +19,8 @@ const SPACE_LOOK: Record<Space, { art: string; fill: string }> = {
   study: { art: 'homework', fill: palette.blueFill },
 };
 const MONO = { fontFamily: 'CourierPrime_700Bold' } as const;
+/** Course symbols (∧ → ∫ ...) need the one face that has them all. */
+const SYMBOLS = { fontFamily: 'JetBrainsMono_700Bold' } as const;
 
 export default function Home() {
   const { t } = useTranslation();
@@ -84,7 +86,7 @@ export default function Home() {
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 6 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
               {m.strip.map((s) => (
                 <View key={s} style={{ borderWidth: geometry.borderThin, borderColor: th.border, paddingHorizontal: 6, paddingVertical: 1, marginEnd: 6, marginBottom: 2 }}>
-                  <Text variant="micro" style={MONO}>{s}</Text>
+                  <Text variant="micro" style={SYMBOLS}>{s}</Text>
                 </View>
               ))}
             </View>

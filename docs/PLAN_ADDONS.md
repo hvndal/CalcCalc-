@@ -255,3 +255,14 @@ The owner said the hard parts were memorising and "why does it even matter, why 
 ### 11.12 Open
 - Whether store text may say the app is made by someone with dyscalculia. It is true and it is a real differentiator, but it is the owner's personal information and their call.
 - ElevenLabs: the owner has a Pro plan, which makes bundling the clips plausible. The licence terms have not been read; that check is still open.
+
+## 12. Spaces and the calm layer (decided and built 2026-12-08)
+
+The owner asked for a stronger difference between regular use, school or college work, and dyscalculia support. Resolution:
+
+- **Two spaces, one layer.** `everyday` and `study` are spaces: same tools, same engine, different front door and a different amount of working shown. `calm` (Numeracy Assist) is a layer that can sit on either. It is deliberately not a third space, because the person this app is for may want calm and logic together.
+- **What a space changes.** Home's layout (tiles against a numbered course list) and how much working a tool shows by default (everyday: the answer, steps one tap away; study: the working inline with the rule named).
+- **What calm changes.** How much is on screen at once, words beside symbols, reasons written out every time, steps only on tap, no error colour, no selling. It only adds to keys; it never moves or removes one.
+- **What neither changes.** Answers, the tools that exist, each tool's colour, and the share card (it leaves the phone, and whether calm is on is private).
+- New tools must say what they do in each of the three cases before they ship; "the same in every mode" is allowed but has to be a decision, and is listed in `docs/STATUS.md`.
+

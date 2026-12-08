@@ -12,7 +12,7 @@ import { Card, Key, Text, useTheme } from '../src/ui';
 import { TERMS_URL, PRIVACY_URL } from '../src/config';
 
 /** Only features that actually ship. Keep in sync with the app, not with marketing. */
-const FEATURES = ['paywall.f1', 'paywall.f2'] as const;
+const FEATURES = ['paywall.f1', 'paywall.f3', 'paywall.f2'] as const;
 
 export default function Paywall() {
   const { t } = useTranslation();

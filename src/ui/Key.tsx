@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { geometry, motion } from '../design/tokens';
 import { useTheme } from './theme';
@@ -15,10 +15,12 @@ interface Props {
   /** A word under the symbol ("times" under ×). Only adds to the key: its size, place and action stay the same. */
   sub?: string;
   onLongPress?: () => void;
+  /** For keys whose symbol needs another face (the logic symbols). */
+  labelStyle?: StyleProp<TextStyle>;
 }
 
 /** A keycap: presses into its own hard shadow with a light haptic. */
-export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, digits, sub, onLongPress }: Props) {
+export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, digits, sub, onLongPress, labelStyle }: Props) {
   const { t, fill, accent } = useTheme();
   const [down, setDown] = useState(false);
   const sh = geometry.shadow.key;
@@ -53,7 +55,7 @@ export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, d
         >
           {/* operator keys sit on a pastel fill: keep the dark ink there in the Night theme too */}
           <OnFill.Provider value={kind === 'op'}>
-            <Text variant="key" tone={fg as 'ink' | 'onAccent'} style={digits ? { fontFamily: 'CourierPrime_700Bold' } : undefined}>
+            <Text variant="key" tone={fg as 'ink' | 'onAccent'} style={[digits ? { fontFamily: 'CourierPrime_700Bold' } : undefined, labelStyle]}>
               {label}
             </Text>
             {sub ? <Text variant="micro" tone={fg as 'ink' | 'onAccent'} numberOfLines={1} style={{ marginTop: -2 }}>{sub}</Text> : null}

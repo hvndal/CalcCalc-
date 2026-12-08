@@ -21,6 +21,8 @@ export interface ShareCard {
   /** Heading on the card, in the user's language ("split a bill"). */
   title: string;
   lines: ShareLine[];
+  /** The lines hold logic symbols (¬ ∧ ∨ → ↔): the picture sets them in the face that has them. */
+  symbols?: boolean;
   /** A sentence that belongs with the answer and must travel with it ("2 people pay 33.98"). */
   note?: string;
 }

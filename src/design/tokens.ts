@@ -148,6 +148,8 @@ export const fonts = {
   body: { regular: 'CourierPrime_400Regular', bold: 'CourierPrime_700Bold' },
   script: { regular: 'Caveat_500Medium' },
   mono: { regular: 'CourierPrime_400Regular', bold: 'CourierPrime_700Bold' },
+  /** Logic and calculus symbols (¬ ∧ ∨ → ↔ ∫ ∂): none of the three faces above has them. */
+  symbol: { bold: 'JetBrainsMono_700Bold' },
 } as const;
 
 export const typeScale = {

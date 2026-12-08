@@ -20,6 +20,8 @@ const FONTS = {
   CourierPrime_400Regular: require('../assets/fonts/CourierPrime_400Regular.ttf'),
   CourierPrime_700Bold: require('../assets/fonts/CourierPrime_700Bold.ttf'),
   Caveat_500Medium: require('../assets/fonts/Caveat_500Medium.ttf'),
+  // the only bundled face with the logic symbols ¬ ∧ ∨ → ↔
+  JetBrainsMono_700Bold: require('../assets/fonts/JetBrainsMono_700Bold.ttf'),
 };
 
 function Shell() {

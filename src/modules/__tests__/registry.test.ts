@@ -42,12 +42,13 @@ describe('module registry', () => {
   });
 
   it('lists today\'s modules, in home order, and hides the planned ones', () => {
-    expect(availableModules().map((m) => m.id)).toEqual(['calculator', 'cooking', 'build', 'money', 'school', 'lab']);
+    expect(availableModules().map((m) => m.id)).toEqual(['calculator', 'cooking', 'build', 'money', 'school', 'discrete', 'lab']);
     const byGroup = availableByGroup();
     expect(byGroup.map((g) => g.group)).toEqual(['everyday', 'study']);
     expect(byGroup[0].modules.map((m) => m.id)).toEqual(['calculator', 'cooking', 'build', 'money', 'school']);
-    expect(byGroup[1].modules.map((m) => m.id)).toEqual(['lab']);
-    for (const id of ['fractions', 'discrete', 'calc101', 'calc102', 'calc103'] as const) expect(getModule(id).available).toBe(false);
+    expect(byGroup[1].modules.map((m) => m.id)).toEqual(['discrete', 'lab']);
+    for (const id of ['fractions', 'calc101', 'calc102', 'calc103'] as const) expect(getModule(id).available).toBe(false);
+    expect(getModule('discrete').pro).toBe(true);
     expect(getModule('lab').pro).toBe(true);
     expect(getModule('calculator').pro).toBeUndefined();
   });

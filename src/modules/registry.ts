@@ -70,8 +70,8 @@ export const MODULES: readonly ModuleDef[] = [
   def('school', 'everyday', true, { strip: ['a/b', '+', '−', '×', '÷'] }),
   def('fractions', 'everyday', false, { strip: ['a/b', 'a:b', 'scale'] }),
   // study & classics
+  def('discrete', 'study', true, { pro: true, strip: ['¬', '∧', '∨', '→', '↔'] }),
   def('lab', 'study', true, { pro: true, strip: ['d/dx', '∫', 'n!', 'π'] }),
-  def('discrete', 'study', false, { pro: true, strip: ['∧', '∨', '¬', '→', '↔', 'mod'] }),
   def('calc101', 'study', false, { pro: true, strip: ['d/dx', 'lim', '∫'] }),
   def('calc102', 'study', false, { pro: true, strip: ['d/dx', 'lim', '∫'] }),
   def('calc103', 'study', false, { pro: true, strip: ['∂', '∇', '·', '×'] }),

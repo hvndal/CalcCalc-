@@ -61,7 +61,6 @@ export const TASKS: readonly TaskDef[] = [
     'modus ponens', 'modus tollens', 'syllogism', 'valid argument', 'proof', 'inference',
   ]),
   task('truth-table', 'discrete', 'modules.discrete.ex2', ['tautology', 'contradiction', 'logic']),
-  task('remainder', 'discrete', 'modules.discrete.ex3', ['mod', 'modulo', 'gcd', 'euclid']),
   // calculus (Phase 2)
   task('derivative', 'calc101', 'modules.calc101.ex1', [
     'calc 1', 'calculus 1', 'calc i', 'ap calculus ab', 'differentiation', 'chain rule', 'tangent', 'slope', 'limit',

@@ -26,6 +26,7 @@ export function ShareCardView({ card, hero }: { card: ShareCard; hero?: React.Re
   const fill = toolFillOf(card.tool, useBrandFill());
   const lines = card.lines.filter((l) => l.value.trim());
   const small = lines.filter((l) => !l.big);
+  const face = card.symbols ? ({ fontFamily: 'JetBrainsMono_700Bold' } as const) : DIGITS;
   const big = lines.find((l) => l.big);
   // the answer shrinks to fit rather than being cut: card width less its paddings, less the label beside it
   const { width } = useWindowDimensions();
@@ -45,7 +46,7 @@ export function ShareCardView({ card, hero }: { card: ShareCard; hero?: React.Re
             {small.map((l, i) => (
               <View key={i} style={{ flexDirection: 'row', justifyContent: l.label ? 'space-between' : 'flex-end', alignItems: 'baseline', paddingVertical: 3 }}>
                 {l.label ? <Text variant="body" tone="soft" style={{ flexShrink: 1, marginEnd: 12 }}>{l.label}</Text> : null}
-                <Text variant="bodyBold" style={[DIGITS, l.label ? null : { fontSize: 18, lineHeight: 24 }]}>{l.value}</Text>
+                <Text variant="bodyBold" style={[face, l.label ? null : { fontSize: 18, lineHeight: 24 }]}>{l.value}</Text>
               </View>
             ))}
             {big ? (

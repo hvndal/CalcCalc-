@@ -10,6 +10,8 @@ import type { ModuleExample } from '../examples';
 import { getModule, type ModuleId } from '../registry';
 
 const MONO = { fontFamily: 'CourierPrime_700Bold' } as const;
+/** Logic examples use the face that has ¬ ∧ ∨ → ↔. */
+const SYMBOLS = { fontFamily: 'JetBrainsMono_700Bold' } as const;
 
 interface Props {
   moduleId: ModuleId;
@@ -67,7 +69,7 @@ export function HowItWorks({ moduleId, onExample }: Props) {
           const label = ex.text.split('\n').join(' · ');
           const row = (
             <Card fill={onExample ? fill : undefined} shadow={geometry.shadow.key} style={{ paddingHorizontal: 12, paddingVertical: 10, marginTop: 8 }}>
-              <Text variant="body" style={MONO}>{label}</Text>
+              <Text variant="body" style={m.id === 'discrete' ? SYMBOLS : MONO}>{label}</Text>
             </Card>
           );
           return onExample ? (
