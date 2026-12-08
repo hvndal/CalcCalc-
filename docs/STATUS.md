@@ -73,7 +73,7 @@ Built and checked on the web build (boards `docs/screens/p2-board-*.png`):
 - Calm only adds to a key (a word, a long press). No key moves, goes away or changes what it does. A test checks the engine imports nothing outside itself, so no mode can change an answer.
 
 **Logic (the first new tool)**
-- `app/discrete.tsx`, engine `src/engine/logic.ts` (30 tests). Check an argument: name your letters, write the starting lines and the last line, see "it follows" or "it does not follow" at the top, the rule or the slip named and explained every time, the case that breaks it in your own sentences, and the truth table with the rows that matter lit. Truth table tab: always / never / sometimes true.
+- `app/discrete.tsx`, engine `src/engine/logic.ts` (28 tests). Check an argument: name your letters, write the starting lines and the last line, see "it follows" or "it does not follow" at the top, the rule or the slip named and explained every time, the case that breaks it in your own sentences, and the truth table with the rows that matter lit. Truth table tab: always / never / sometimes true.
 - Named: modus ponens, modus tollens, hypothetical syllogism, disjunctive syllogism, contraposition; slips: affirming the consequent, denying the antecedent. Anything else is still judged, by trying every case, just without a name.
 - JetBrains Mono Bold is bundled for ¬ ∧ ∨ → ↔ (open licence, `assets/fonts/JetBrainsMono-OFL.txt`); confirmed drawing in the screenshots.
 - **Logic is part of Pro, as the plan decided; the first example (modus ponens) is free to read.** Without Pro the lines are read-only and the truth table tab is hidden. The paywall and the Pro card now mention logic.
@@ -88,3 +88,11 @@ Not done / not proven:
 - All strings added today are English only; the store text and store screenshots do not mention logic, spaces or sharing.
 - Settings has no control for the space (it is on Home only).
 
+
+### Follow-up the same day: what a person without Pro sees
+
+- **Calm Home never leads to a locked screen.** Its four rows are built only from tasks that open for this person: free tools, plus a paid tool's free example (`freeExample` on the task; only "is this argument right?" has it). `openTasks` / `canOpenTask` in `src/modules/tasks.ts`, with tests.
+- **Search rows carry the "pro" tag** when they open a locked tool, like tiles and course lines already did.
+- **The free logic screen says what it is.** A short "this example is free / unlock" strip sits right under the verdict, and the example's lines are drawn as text in dashed boxes instead of fields that will not type. Naming the letters still works without Pro.
+- **A task picked on Home is always used up** by the logic screen, so it cannot fire on a later visit.
+- **Small phones.** Home's everyday | study tabs shrink their drawing and word under 400pt wide and drop the drawing under 350pt. Checked in the browser at 375×667 (calculator with calm words under keys, logic, Home) and 320×568 (Home). On the web the word ends in "…" at 320; on a phone it should shrink instead (not seen on a phone).

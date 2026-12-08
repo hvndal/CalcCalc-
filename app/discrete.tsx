@@ -48,6 +48,12 @@ function LineField({ label, value, parsed, words, onChange, onFocus, focused, lo
   const note = parsed.ok ? words : parsed.code === 'empty' ? t('logic.empty') : parsed.code === 'too-many-letters' ? t('logic.tooMany') : t('logic.unfinished');
   return (
     <View style={{ marginBottom: 8 }}>
+      {locked ? (
+        // the free example is something to read, so it is drawn as text on a dashed box, not as a field that will not type
+        <View accessibilityLabel={`${label}: ${value}`} style={{ minHeight: geometry.hit, justifyContent: 'center', borderWidth: geometry.borderThin, borderStyle: 'dashed', borderColor: th.border, paddingHorizontal: 10, paddingVertical: 6 }}>
+          <Text style={[SYM, { fontSize: 20, color: th.ink }]}>{value}</Text>
+        </View>
+      ) : (
       <TextInput
         value={value}
         onChangeText={(x) => onChange(prettify(x))}
@@ -63,6 +69,7 @@ function LineField({ label, value, parsed, words, onChange, onFocus, focused, lo
           paddingHorizontal: 10, paddingVertical: 6,
         }]}
       />
+      )}
       {note ? <Text variant={mode.calm ? 'body' : 'small'} tone="soft" style={{ marginTop: 3 }}>{note}</Text> : null}
     </View>
   );
@@ -130,15 +137,18 @@ function SymbolStrip({ onKey, onErase }: { onKey: (s: string) => void; onErase: 
   );
 }
 
+/** Shown right under the verdict when logic is not unlocked: what this is, and the one way to get more. */
 function Locked() {
   const { t } = useTranslation();
   const { fill } = useTheme();
   return (
-    <Card fill={fill} style={{ padding: 16, marginBottom: 12 }}>
-      <Text variant="h3">{t('logic.locked.title')}</Text>
-      <Text variant="body" tone="soft" style={{ marginVertical: 8 }}>{t('logic.locked.body')}</Text>
-      <View style={{ height: 52, flexDirection: 'row' }}>
-        <Key kind="primary" label={t('logic.locked.cta')} onPress={() => router.push('/paywall')} />
+    <Card fill={fill} style={{ paddingHorizontal: 12, paddingVertical: 10, marginBottom: 12, flexDirection: 'row', alignItems: 'center' }}>
+      <View style={{ flex: 1, marginEnd: 10 }}>
+        <Text variant="bodyBold">{t('logic.locked.title')}</Text>
+        <Text variant="small" tone="soft">{t('logic.locked.body')}</Text>
+      </View>
+      <View style={{ width: 96, height: 48 }}>
+        <Key kind="primary" label={t('logic.locked.cta')} onPress={() => router.push('/paywall')} style={{ margin: 0 }} />
       </View>
     </Card>
   );
@@ -199,6 +209,7 @@ function Argument({ seed, locked }: { seed: Seed; locked: boolean }) {
           <Text variant="body" tone="soft">{t(complete ? 'logic.tooMany' : 'logic.waiting')}</Text>
         )}
       </Card>
+      {locked ? <Locked /> : null}
       {letters.length ? (
         <Card fill={palette.cream} style={{ padding: 12, marginBottom: 12 }}>
           <Text variant="micro" tone="soft" style={{ marginBottom: 6 }}>{t('logic.letters')}</Text>
@@ -278,7 +289,6 @@ function Argument({ seed, locked }: { seed: Seed; locked: boolean }) {
           <Text variant="micro" tone="soft" style={{ textAlign: 'center', marginBottom: 12 }}>{t('logic.checked', { n: result.rows.length })}</Text>
         </>
       ) : null}
-      {locked ? <Locked /> : null}
     </>
   );
 }
@@ -332,6 +342,7 @@ function Discrete() {
   const [tab, setTab] = useState<Tab>(() => shotEnum('tab', ['argument', 'table'] as const, seed.tab));
   // without Pro the screen stays on its first example, which is fully worked and free to read
   const locked = !isPro;
+  // always handed to the header, so a task chosen on Home is used up here and cannot fire on a later visit
   const applyExample = (e: ModuleExample) => {
     if (locked) return;
     const next = seedOf(e.index, seed.n + 1);
@@ -342,7 +353,7 @@ function Discrete() {
   const forArgument = seed.tab === 'argument' ? seed : { ...first, n: seed.n };
   const forTable = seed.tab === 'table' ? seed : { ...seedOf(1, seed.n), n: seed.n };
   return (
-    <Screen title={t('logic.title')} moduleId="discrete" onExample={locked ? undefined : applyExample}>
+    <Screen title={t('logic.title')} moduleId="discrete" onExample={applyExample}>
       {locked ? null : (
         <Row style={{ marginBottom: 8 }}>
           <Pill label={t('logic.argument')} selected={tab === 'argument'} onPress={() => setTab('argument')} />

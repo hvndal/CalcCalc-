@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +7,7 @@ import { useSettings } from '../src/state/settings';
 import { usePro } from '../src/state/pro';
 import { geometry, palette } from '../src/design/tokens';
 import { availableByGroup, availableModules, getModule, type ModuleDef } from '../src/modules/registry';
-import { availableTasks, search, type TaskDef } from '../src/modules/tasks';
+import { canOpenTask, openTasks, search, type TaskDef } from '../src/modules/tasks';
 import { exampleIndexOf, setPendingExample } from '../src/modules/pending';
 import { calmTasks, homeTools, spaceOf, SPACES, type Space } from '../src/features/profile';
 import { shotStr } from '../src/shot/params';
@@ -24,6 +24,9 @@ const SYMBOLS = { fontFamily: 'JetBrainsMono_700Bold' } as const;
 
 export default function Home() {
   const { t } = useTranslation();
+  const { width } = useWindowDimensions();
+  const narrow = width < 400;
+  const tiny = width < 350; // a zoomed small phone: the word matters more than the drawing
   const { t: th, fill } = useTheme();
   const onboarded = useSettings((s) => s.onboarded);
   const who = useSettings((s) => s.who);
@@ -97,7 +100,7 @@ export default function Home() {
   );
 
   /** A wide row: a task in plain words, with the tool it opens underneath, on that tool's colour. */
-  const row = (key: string, kind: string, title: string, sub: string, onPress: () => void, big: boolean) => (
+  const row = (key: string, kind: string, title: string, sub: string, onPress: () => void, big: boolean, locked = false) => (
     <Pressable key={key} accessibilityRole="button" accessibilityLabel={`${title}, ${sub}`} onPress={onPress} style={{ marginBottom: 10 }}>
       <Card style={{ paddingHorizontal: 12, paddingVertical: big ? 12 : 8, minHeight: big ? 76 : 56, flexDirection: 'row', alignItems: 'center' }}>
         <ArtChip kind={kind} fill={toolFillOf(kind, fill)} size={big ? 56 : 44} />
@@ -105,6 +108,7 @@ export default function Home() {
           <Text variant="bodyBold" style={big ? { fontSize: 18, lineHeight: 24 } : undefined}>{title}</Text>
           <Text variant="small" tone="soft">{sub}</Text>
         </View>
+        {locked ? <Text variant="micro" tone="soft" style={{ marginStart: 8 }}>{t('home.proTag')}</Text> : null}
       </Card>
     </Pressable>
   );
@@ -126,16 +130,17 @@ export default function Home() {
   if (searching) {
     main = hits.length ? (
       hits.map((h) => (h.kind === 'task'
-        ? row(`t-${h.task.id}`, h.module.id, h.title, t(h.module.titleKey), () => openTask(h.task), false)
-        : row(`m-${h.module.id}`, h.module.id, h.title, t(h.module.blurbKey), () => openModule(h.module), false)))
+        ? row(`t-${h.task.id}`, h.module.id, h.title, t(h.module.titleKey), () => openTask(h.task), false, !canOpenTask(h.task, isPro))
+        : row(`m-${h.module.id}`, h.module.id, h.title, t(h.module.blurbKey), () => openModule(h.module), false, !!h.module.pro && !isPro)))
     ) : (
       <Text variant="body" tone="soft" style={{ marginVertical: 12 }}>{t('home.noMatch')}</Text>
     );
   } else if (showAll) {
     main = allTools;
   } else if (assist) {
-    // calm view: a layer over whichever space is chosen. Four plain-words rows, nothing else.
-    const byId = new Map(availableTasks().map((x) => [x.id, x] as const));
+    // calm view: a layer over whichever space is chosen. Four plain-words rows, nothing else,
+    // and only rows that work for this person: the calm view never leads to a locked screen.
+    const byId = new Map(openTasks(isPro).map((x) => [x.id, x] as const));
     main = calmTasks(profile, [...byId.keys()], space).map((id) => {
       const task = byId.get(id)!;
       return row(id, task.module, t(task.titleKey), t(getModule(task.module).titleKey), () => openTask(task), true);
@@ -159,11 +164,12 @@ export default function Home() {
         accessibilityState={{ selected: on }}
         accessibilityLabel={t(`home.space.${s}`)}
         accessibilityHint={t(`home.spaceHint.${s}`)}
-        style={{ flex: 1, minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8, backgroundColor: on ? look.fill : th.surface, borderBottomWidth: on ? 5 : 0, borderColor: th.border }}
+        style={{ flex: 1, minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: narrow ? 4 : 8, backgroundColor: on ? look.fill : th.surface, borderBottomWidth: on ? 5 : 0, borderColor: th.border }}
       >
         <OnFill.Provider value={on}>
-          <View style={{ opacity: on ? 1 : 0.45 }}><Art kind={look.art} size={30} /></View>
-          <Text variant="h3" tone={on ? 'ink' : 'soft'} style={{ marginStart: 6 }}>{t(`home.space.${s}`)}</Text>
+          {tiny ? null : <View style={{ opacity: on ? 1 : 0.45 }}><Art kind={look.art} size={narrow ? 22 : 30} /></View>}
+          {/* one line, and it shrinks before it clips: small phones and longer words in other languages */}
+          <Text variant="h3" tone={on ? 'ink' : 'soft'} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[{ marginStart: tiny ? 0 : narrow ? 4 : 6, flexShrink: 1 }, narrow ? { fontSize: 16 } : null]}>{t(`home.space.${s}`)}</Text>
         </OnFill.Provider>
       </Pressable>
     );

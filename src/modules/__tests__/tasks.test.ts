@@ -1,5 +1,5 @@
 import { MODULES } from '../registry';
-import { TASKS, availableTasks, normalize, scoreEntry, search } from '../tasks';
+import { TASKS, availableTasks, normalize, scoreEntry, search, canOpenTask, openTasks } from '../tasks';
 
 const STRINGS: Record<string, string> = {
   'tools.calculator.name': 'calculator',
@@ -62,5 +62,26 @@ describe('search', () => {
     expect(hits.filter((h) => h.kind === 'task')).toHaveLength(availableTasks().length);
     expect(hits.filter((h) => h.kind === 'module')).toHaveLength(MODULES.filter((m) => m.available).length);
     expect(hits[0].kind).toBe('task');
+  });
+});
+
+describe('tasks a person can open', () => {
+  const pro = new Set(MODULES.filter((m) => m.pro).map((m) => m.id));
+  it('with Pro, every available task opens', () => {
+    expect(openTasks(true)).toEqual(availableTasks());
+  });
+  it('without Pro, only free tools and the free example of a paid tool', () => {
+    const open = openTasks(false);
+    for (const task of open) expect(!pro.has(task.module) || task.freeExample === true).toBe(true);
+    expect(open.map((x) => x.id)).toContain('check-argument'); // modus ponens is free to read
+    expect(open.map((x) => x.id)).not.toContain('truth-table');
+    expect(open.map((x) => x.id)).not.toContain('polynomial-derivative');
+    expect(open.map((x) => x.id)).toContain('split-bill');
+  });
+  it('the free example of a paid tool is that tool\'s first example', () => {
+    for (const task of TASKS.filter((x) => x.freeExample)) expect(task.exampleKey.endsWith('.ex1')).toBe(true);
+  });
+  it('canOpenTask agrees with openTasks', () => {
+    for (const task of availableTasks()) expect(canOpenTask(task, false)).toBe(openTasks(false).includes(task));
   });
 });

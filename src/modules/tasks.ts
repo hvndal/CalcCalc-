@@ -22,15 +22,18 @@ export interface TaskDef {
    * English or Latin whatever their UI language (modus ponens, gcd, AP calculus).
    */
   terms: readonly string[];
+  /** The task's example is the free one of a paid tool, so it works without Pro. */
+  freeExample?: boolean;
 }
 
-const task = (id: string, module: ModuleId, exampleKey: string, terms: readonly string[] = []): TaskDef => ({
+const task = (id: string, module: ModuleId, exampleKey: string, terms: readonly string[] = [], freeExample = false): TaskDef => ({
   id,
   module,
   titleKey: `tasks.${id}.title`,
   keywordsKey: `tasks.${id}.keywords`,
   exampleKey,
   terms,
+  ...(freeExample ? { freeExample } : {}),
 });
 
 export const TASKS: readonly TaskDef[] = [
@@ -59,7 +62,7 @@ export const TASKS: readonly TaskDef[] = [
   // discrete (Phase 2)
   task('check-argument', 'discrete', 'modules.discrete.ex1', [
     'modus ponens', 'modus tollens', 'syllogism', 'valid argument', 'proof', 'inference',
-  ]),
+  ], true),
   task('truth-table', 'discrete', 'modules.discrete.ex2', ['tautology', 'contradiction', 'logic']),
   // calculus (Phase 2)
   task('derivative', 'calc101', 'modules.calc101.ex1', [
@@ -77,6 +80,17 @@ export const TASKS: readonly TaskDef[] = [
 export function availableTasks(): TaskDef[] {
   const open = new Set(MODULES.filter((m) => m.available).map((m) => m.id));
   return TASKS.filter((t) => open.has(t.module));
+}
+
+/** Whether choosing this task lands on something that works: a free tool, Pro, or a paid tool's free example. */
+export function canOpenTask(t: TaskDef, isPro: boolean): boolean {
+  if (isPro || t.freeExample) return true;
+  return !MODULES.find((m) => m.id === t.module)?.pro;
+}
+
+/** Available tasks that work for this person. The calm Home is built only from these: it never leads to a locked screen. */
+export function openTasks(isPro: boolean): TaskDef[] {
+  return availableTasks().filter((t) => canOpenTask(t, isPro));
 }
 
 // ---------------------------------------------------------------------------------------------
