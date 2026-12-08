@@ -31,7 +31,6 @@
   },
   "home": {
     "title": "toolbox",
-    "hint": "pick a tool",
     "settings": "settings",
     "pro": "calcCalc Pro",
     "proBlurb": "more colors and the lab",
@@ -39,15 +38,23 @@
     "search": "what do you want to do?",
     "allTools": "all tools",
     "fewerTools": "fewer tools",
-    "calmOn": "calm view on",
-    "calmHint": "four things at a time. the rest is still here.",
+    "calmHint": "fewer things at once, plain words, nothing timed. works in both spaces.",
     "noMatch": "nothing matches that yet. try other words, or open all tools.",
     "clear": "clear",
-    "track": {
+    "calm": "calm",
+    "space": {
       "everyday": "everyday",
-      "school": "school",
-      "college": "college",
-      "homeschool": "homeschool"
+      "study": "study"
+    },
+    "spaceHint": {
+      "everyday": "cooking, money, DIY and quick sums",
+      "study": "courses, with the working shown"
+    },
+    "about": {
+      "everyday": "quick tools. just the answer.",
+      "study": "courses. the working is shown, with the rule named.",
+      "calm": "four things at a time. the rest is still here.",
+      "all": "everything, in one place."
     }
   },
   "onboarding": {
@@ -467,5 +474,130 @@
     "hint": "the picture carries the calcCalc mark.",
     "failed": "couldn't make the picture. try share as text.",
     "noSheet": "sharing isn't available here. take a screenshot of the card instead."
+  },
+  "steps": {
+    "link": "steps",
+    "title": "the working",
+    "start": "you typed",
+    "answer": "answer",
+    "next": "next step",
+    "count": "step {{n}} of {{total}}",
+    "more_one": "{{count}} more step",
+    "more_other": "{{count}} more steps",
+    "rule": {
+      "brackets": {
+        "name": "brackets first",
+        "why": "what is inside brackets is done before anything outside them. brackets are how you say: do this part first."
+      },
+      "function": {
+        "name": "functions next",
+        "why": "a root or a function works on the number right beside it, so it is finished before the sums around it."
+      },
+      "percent": {
+        "name": "percent into a number",
+        "why": "a percent is turned into its number first: 15% means 15 out of every 100."
+      },
+      "power": {
+        "name": "powers before × ÷",
+        "why": "a power is times, repeated, so it is done before times, divide, plus and minus."
+      },
+      "unary": {
+        "name": "the minus sign",
+        "why": "a minus sign in front flips the number before the number is used."
+      },
+      "times-divide": {
+        "name": "× ÷ before + −",
+        "why": "times and divide are done before plus and minus. it is an agreed rule, so everyone reads the same line the same way."
+      },
+      "plus-minus": {
+        "name": "+ − last",
+        "why": "plus and minus come last, once everything else is a plain number."
+      },
+      "left-to-right": {
+        "name": "left to right",
+        "why": "two steps of the same kind are waiting: the one on the left goes first."
+      }
+    }
+  },
+  "assist": {
+    "about": "about {{n}}",
+    "key": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "times",
+      "divide": "divide",
+      "over": "over",
+      "percent": "percent",
+      "brackets": "brackets",
+      "equals": "equals",
+      "clear": "clear"
+    },
+    "why": {
+      "title": "why is this here?",
+      "try": "try it",
+      "hold": "hold a key to see what it is for",
+      "noMemo": "you don't need to remember how. the calculator does the method. you choose when.",
+      "plus": {
+        "name": "plus",
+        "when": "two bags of shopping, one total.",
+        "does": "puts amounts together into one."
+      },
+      "minus": {
+        "name": "minus",
+        "when": "you had 50 and paid 18. what is left?",
+        "does": "takes one amount away from another."
+      },
+      "times": {
+        "name": "times",
+        "when": "4 boxes with 25 in each.",
+        "does": "the same amount, several times over."
+      },
+      "divide": {
+        "name": "divide",
+        "when": "4 friends, one bill.",
+        "does": "shares an amount out equally."
+      },
+      "fraction": {
+        "name": "over (a fraction)",
+        "when": "three quarters of a cup, plus an eighth.",
+        "does": "a part of a whole. the top says how many parts you have, the bottom how many make one whole."
+      },
+      "brackets": {
+        "name": "brackets",
+        "when": "add first, then double the lot.",
+        "does": "says: work out this part first."
+      },
+      "power": {
+        "name": "power",
+        "when": "doubling, five times in a row.",
+        "does": "times, repeated: 2^5 is 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "percent",
+        "when": "15% off a price tag of 80.",
+        "does": "so many out of every hundred."
+      },
+      "root": {
+        "name": "square root",
+        "when": "a square floor of 144 tiles: how many along one side?",
+        "does": "the number that, times itself, gives this one."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "how far is it around a round table?",
+        "does": "how many times the width of a circle fits around its edge: a little more than 3."
+      },
+      "equals": {
+        "name": "equals",
+        "when": "the sum is typed and you want to keep the answer.",
+        "does": "works it out and keeps the answer, so you can carry on from it."
+      },
+      "ratio": {
+        "name": "to (a ratio)",
+        "when": "3 parts paint to 5 parts water.",
+        "does": "compares amounts: so much of this for so much of that."
+      }
+    },
+    "unfinished": "not finished yet. keep typing."
   }
 }

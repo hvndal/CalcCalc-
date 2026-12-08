@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { ColorwayId, ThemeId } from '../design/tokens';
-import type { Level, Purpose, Who } from '../features/profile';
+import type { Level, Purpose, Space, Who } from '../features/profile';
 import { kvStorage } from './storage';
 
 export type ThemeChoice = ThemeId | 'system';
@@ -21,9 +21,10 @@ export interface SettingsState {
   who: Who | null;
   level: Level | null;
   purposes: Purpose[];
+  /** The space Home was last switched to. null = follow the answers (see `spaceOf`). */
+  space: Space | null;
   /** "numbers are hard for me": the calm view (Numeracy Assist). Off unless the user turns it on. */
   assist: boolean;
-  /** Which tool tiles the user pinned first on Home. */
   hydrated: boolean;
   set: (patch: Partial<Omit<SettingsState, 'set' | 'hydrated'>>) => void;
 }
@@ -39,6 +40,7 @@ export const useSettings = create<SettingsState>()(
       who: null,
       level: null,
       purposes: [],
+      space: null,
       assist: false,
       hydrated: false,
       set: (patch) => set(patch),
@@ -55,6 +57,7 @@ export const useSettings = create<SettingsState>()(
         who: s.who,
         level: s.level,
         purposes: s.purposes,
+        space: s.space,
         assist: s.assist,
       }),
       onRehydrateStorage: () => () => {

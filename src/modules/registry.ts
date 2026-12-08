@@ -29,7 +29,7 @@ export interface ModuleDef {
   howKey: string;
   /** i18n keys of three concrete, tappable examples for the "?" sheet. */
   examples: [string, string, string];
-  /** Secondary symbol strip shown only inside this module (never keys from other modules). */
+  /** A few symbols that say what the tool is about: shown on its row in the study list and, for some, as its extra key strip. */
   strip?: string[];
   /** Part of Pro: home and the switcher show the "pro" tag until it is unlocked. */
   pro?: boolean;
@@ -63,14 +63,14 @@ const def = (
 /** Order here is the order on screen (within each group). */
 export const MODULES: readonly ModuleDef[] = [
   // everyday
-  def('calculator', 'everyday', true),
+  def('calculator', 'everyday', true, { strip: ['( )', '^', '√', '%'] }),
   def('cooking', 'everyday', true),
   def('build', 'everyday', true),
   def('money', 'everyday', true),
-  def('school', 'everyday', true),
+  def('school', 'everyday', true, { strip: ['a/b', '+', '−', '×', '÷'] }),
   def('fractions', 'everyday', false, { strip: ['a/b', 'a:b', 'scale'] }),
   // study & classics
-  def('lab', 'study', true, { pro: true }),
+  def('lab', 'study', true, { pro: true, strip: ['d/dx', '∫', 'n!', 'π'] }),
   def('discrete', 'study', false, { pro: true, strip: ['∧', '∨', '¬', '→', '↔', 'mod'] }),
   def('calc101', 'study', false, { pro: true, strip: ['d/dx', 'lim', '∫'] }),
   def('calc102', 'study', false, { pro: true, strip: ['d/dx', 'lim', '∫'] }),

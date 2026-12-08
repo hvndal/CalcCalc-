@@ -12,10 +12,13 @@ interface Props {
   accessibilityLabel?: string;
   style?: StyleProp<ViewStyle>;
   digits?: boolean;
+  /** A word under the symbol ("times" under ×). Only adds to the key: its size, place and action stay the same. */
+  sub?: string;
+  onLongPress?: () => void;
 }
 
 /** A keycap: presses into its own hard shadow with a light haptic. */
-export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, digits }: Props) {
+export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, digits, sub, onLongPress }: Props) {
   const { t, fill, accent } = useTheme();
   const [down, setDown] = useState(false);
   const sh = geometry.shadow.key;
@@ -32,6 +35,7 @@ export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, d
       }}
       onPressOut={() => setDown(false)}
       onPress={onPress}
+      onLongPress={onLongPress}
       style={[{ minHeight: geometry.hit, flex: 1, margin: 4 }, style]}
     >
       <View style={{ flex: 1, marginRight: sh, marginBottom: sh }}>
@@ -52,6 +56,7 @@ export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, d
             <Text variant="key" tone={fg as 'ink' | 'onAccent'} style={digits ? { fontFamily: 'CourierPrime_700Bold' } : undefined}>
               {label}
             </Text>
+            {sub ? <Text variant="micro" tone={fg as 'ink' | 'onAccent'} numberOfLines={1} style={{ marginTop: -2 }}>{sub}</Text> : null}
           </OnFill.Provider>
         </View>
       </View>

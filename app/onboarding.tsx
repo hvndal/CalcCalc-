@@ -7,7 +7,7 @@ import { useSettings } from '../src/state/settings';
 import { geometry, palette } from '../src/design/tokens';
 import { languageLabel } from '../src/i18n/languageNames';
 import { availableModules, getModule } from '../src/modules/registry';
-import { featured, LEVELS, PURPOSES, WHO, type Level, type Purpose, type Who } from '../src/features/profile';
+import { defaultSpace, homeTools, LEVELS, PURPOSES, WHO, type Level, type Purpose, type Who } from '../src/features/profile';
 import { shotNum } from '../src/shot/params';
 import { Art, ArtChip, Card, Key, Text, useTheme } from '../src/ui';
 
@@ -73,7 +73,8 @@ export default function Onboarding() {
   }, [step]);
 
   const finish = () => {
-    set({ onboarded: true });
+    // new answers choose the space again; a space picked on Home before no longer applies
+    set({ onboarded: true, space: null });
     router.replace('/');
   };
 
@@ -156,7 +157,9 @@ export default function Onboarding() {
       </>
     );
   } else {
-    const shown = featured({ who, level, purposes }, availableModules().map((m) => m.id)).map(getModule);
+    const profile = { who, level, purposes };
+    const opensOn = defaultSpace(profile);
+    const shown = homeTools(opensOn, profile, availableModules().map((m) => m.id)).slice(0, 4).map(getModule);
     const row = (a: string, b: string) => (
       <View key={a} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 2 }}>
         <Text variant="bodyBold" style={{ color: palette.ink, flexShrink: 1 }}>{a}</Text>
@@ -167,7 +170,7 @@ export default function Onboarding() {
       <>
         <Text variant="h1" accessibilityRole="header" style={{ marginBottom: 14 }}>{t('onboarding.setup.title')}</Text>
         <Card fill={palette.cream} style={{ padding: 12, marginBottom: 12 }}>
-          <Text variant="micro" style={{ color: palette.inkSoft, marginBottom: 4 }}>{t('onboarding.setup.home')}</Text>
+          <Text variant="micro" style={{ color: palette.inkSoft, marginBottom: 4 }}>{t('onboarding.setup.home')} · {t(`home.space.${opensOn}`)}</Text>
           {shown.map((m) => (
             <View key={m.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 3 }}>
               <Art kind={m.id} size={30} />

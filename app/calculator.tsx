@@ -13,6 +13,13 @@ import { Art, Card, DecimalView, Key, ShareLink, Text, useTheme, withTool } from
 import type { ShareCard } from '../src/features/share';
 import { ExactView } from '../src/ui/Fraction';
 import { fitExactSize } from '../src/ui/fitExact';
+import { useMode } from '../src/features/mode';
+import { StepsLink, useSteps, WorkingLines } from '../src/modules/steps/Steps';
+import { ballparkText, whyCardFor, type WhyCard } from '../src/modules/assist';
+import { WhySheet } from '../src/modules/assist/WhySheet';
+
+/** Calm view: the word printed under each of these keys (assist.key.*). Keys not listed get no word. */
+const KEY_WORD: Record<string, string> = { '+': 'plus', '−': 'minus', '×': 'times', '÷': 'divide', '/': 'over', '%': 'percent', '( )': 'brackets', '=': 'equals', AC: 'clear' };
 
 /** `tw`: set the label in the typewriter face (in the pixel face "AC" reads as "A0" and "( )" as "{ }"). */
 type KeyDef = { l: string; ins?: string; kind?: 'num' | 'op' | 'primary' | 'ghost'; fn?: 'ac' | 'del' | 'eq' | 'mixed'; tw?: boolean };
@@ -25,9 +32,17 @@ function Calculator() {
   const [expr, setExpr] = useState(shotStr('expr', '1/3 + 1/6'));
   const [mixed, setMixed] = useState(false);
   const [committed, setCommitted] = useState(false);
+  // the sum behind the answer on screen, kept after "=" so its working can still be shown
+  const [lastSum, setLastSum] = useState('');
+  const [why, setWhy] = useState<{ symbol: string; why: WhyCard } | null>(null);
+  const mode = useMode();
 
   const res = useMemo(() => calculate(expr, { syntax }), [expr, syntax]);
   const shown = res.ok ? formatValue(res.value, syntax, { mixed }) : null;
+  const steps = useSteps(committed ? lastSum : expr, syntax);
+  // study writes the working into the display; calm adds a rough answer beside the exact one
+  const working = mode.space === 'study' && steps && !committed ? steps : null;
+  const rough = mode.calm && res.ok ? ballparkText(res.value, syntax) : null;
 
   // the share card shows what the display shows: the sum as typed, the exact answer, its decimal
   const share: ShareCard | null = shown && expr.trim() ? {
@@ -45,7 +60,7 @@ function Calculator() {
   const exactSize = shown ? fitExactSize(shown.exact, 40, displayWidth) : 40;
   const shareSize = shown ? fitExactSize(shown.exact, 34, Math.min(360, width - 40) - 65 - (committed ? 0 : 76)) : 34;
 
-  const roomForArt = expr.length <= 14 && (shown?.plain.length ?? 0) <= 9;
+  const roomForArt = !working && expr.length <= 14 && (shown?.plain.length ?? 0) <= 9;
 
   const dec = syntax.decimal;
   const rows: KeyDef[][] = [
@@ -59,7 +74,7 @@ function Calculator() {
   const press = (k: KeyDef) => {
     if (k.fn === 'ac') { setExpr(''); setCommitted(false); return; }
     if (k.fn === 'eq') {
-      if (res.ok && shown) { setExpr(shown.plain); setCommitted(true); }
+      if (res.ok && shown) { if (!committed) setLastSum(expr); setExpr(shown.plain); setCommitted(true); }
       return;
     }
     let ins = k.ins ?? k.l;
@@ -76,6 +91,7 @@ function Calculator() {
     <SafeAreaView style={{ flex: 1 }}>
       <View style={{ paddingHorizontal: 20, paddingTop: 8 }}>
         <ModuleHeader moduleId="calculator" onExample={(ex) => { setExpr(ex.text); setCommitted(false); }} />
+        <WhySheet card={why} onClose={() => setWhy(null)} onTry={(example) => { setExpr(example); setCommitted(false); }} />
       </View>
       <View style={{ padding: 20, flex: 1 }}>
         <Card fill={fill} style={{ padding: 16, minHeight: 190, justifyContent: 'space-between' }}>
@@ -88,6 +104,7 @@ function Calculator() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}>
             <Text variant="digitsSmall" style={{ fontFamily: 'CourierPrime_400Regular' }} accessibilityLabel={expr}>{expr || '0'}</Text>
           </ScrollView>
+          {working ? <WorkingLines steps={working} /> : null}
           <View style={{ alignItems: 'flex-end' }}>
             {shown ? (
               <>
@@ -98,25 +115,47 @@ function Calculator() {
                 {shown.exact.type !== 'integer' && shown.exact.type !== 'approx' ? (
                   <DecimalView decimal={shown.decimal} />
                 ) : null}
+                {rough ? <Text variant="small" tone="soft">{t('assist.about', { n: rough })}</Text> : null}
               </>
             ) : expr ? (
-              <Text variant="small" tone="danger">{t('calc.error.syntax')}</Text>
+              // calm view: an unfinished line is described, not marked wrong, and never in the error colour
+              mode.calm
+                ? <Text variant="small" tone="soft">{t('assist.unfinished')}</Text>
+                : <Text variant="small" tone="danger">{t('calc.error.syntax')}</Text>
             ) : null}
           </View>
         </Card>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
           {/* an empty View keeps the fraction switch at the end when there is nothing to share yet */}
-          {share ? <ShareLink card={share} hero={shown ? <ExactView form={shown.exact} size={shareSize} /> : undefined} /> : <View />}
+          <View style={{ flexDirection: 'row', alignItems: 'center', columnGap: 16 }}>
+            {share ? <ShareLink card={share} hero={shown ? <ExactView form={shown.exact} size={shareSize} /> : undefined} /> : null}
+            <StepsLink steps={steps} answer={committed ? expr : shown?.plain ?? ''} mode={mode} />
+          </View>
           <Text variant="small" tone="accent" accessibilityRole="button" onPress={() => setMixed((m) => !m)}>
             {mixed ? '1 ½ → 3/2' : '3/2 → 1 ½'}
           </Text>
         </View>
-        <View style={{ flex: 1, marginTop: 8 }}>
+        {mode.calm ? <Text variant="micro" tone="soft" style={{ textAlign: 'center' }}>{t('assist.why.hold')}</Text> : null}
+        <View style={{ flex: 1, marginTop: mode.calm ? 2 : 8 }}>
           {rows.map((r, i) => (
             <View key={i} style={{ flex: 1, flexDirection: 'row' }}>
-              {r.map((k) => (
-                <Key key={k.l} label={k.l} kind={k.kind} digits={k.tw || /\d/.test(k.l)} onPress={() => press(k)} />
-              ))}
+              {r.map((k) => {
+                // calm view only adds to a key (a word, a long press); it never moves, removes or changes one
+                const word = mode.calm && KEY_WORD[k.l] ? t(`assist.key.${KEY_WORD[k.l]}`) : undefined;
+                const card = mode.calm ? whyCardFor(k.l) : null;
+                return (
+                  <Key
+                    key={k.l}
+                    label={k.l}
+                    kind={k.kind}
+                    digits={k.tw || /\d/.test(k.l)}
+                    sub={word}
+                    accessibilityLabel={word}
+                    onLongPress={card ? () => setWhy({ symbol: k.l, why: card }) : undefined}
+                    onPress={() => press(k)}
+                  />
+                );
+              })}
             </View>
           ))}
         </View>

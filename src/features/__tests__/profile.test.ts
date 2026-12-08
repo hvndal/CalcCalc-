@@ -1,6 +1,6 @@
 import { MODULES, type ModuleId } from '../../modules/registry';
 import { TASKS, availableTasks } from '../../modules/tasks';
-import { calmTasks, featured, isAnswered, trackOf, FEATURED_MAX, LEVELS, PURPOSES, WHO, type Profile } from '../profile';
+import { calmTasks, defaultSpace, homeTools, isAnswered, spaceOf, trackOf, FEATURED_MAX, LEVELS, PURPOSES, SPACES, WHO, type Profile } from '../profile';
 
 const ALL = MODULES.map((m) => m.id);
 const TODAY = MODULES.filter((m) => m.available).map((m) => m.id);
@@ -20,33 +20,43 @@ describe('trackOf', () => {
   });
 });
 
-describe('featured', () => {
-  it('shows at most four tools, all of them available, no repeats', () => {
-    for (const who of [null, ...WHO]) for (const level of [null, ...LEVELS]) for (const purpose of PURPOSES) {
+describe('spaces', () => {
+  it('everyday answers open on everyday; school, college and teaching open on study', () => {
+    expect(defaultSpace(p({}))).toBe('everyday');
+    expect(defaultSpace(p({ level: 'adult', purposes: ['everyday'] }))).toBe('everyday');
+    expect(defaultSpace(p({ purposes: ['homework'] }))).toBe('study');
+    expect(defaultSpace(p({ level: 'college', purposes: ['college'] }))).toBe('study');
+    expect(defaultSpace(p({ who: 'students' }))).toBe('study');
+  });
+  it('a space the person switched to wins over the answers', () => {
+    expect(spaceOf(p({ purposes: ['college'] }), 'everyday')).toBe('everyday');
+    expect(spaceOf(p({}), 'study')).toBe('study');
+    expect(spaceOf(p({ purposes: ['college'] }), null)).toBe('study');
+  });
+});
+
+describe('homeTools', () => {
+  it('never repeats a tool and only names tools from the pool, in every space', () => {
+    for (const space of SPACES) for (const who of [null, ...WHO]) for (const level of [null, ...LEVELS]) for (const purpose of PURPOSES) {
       for (const pool of [ALL, TODAY]) {
-        const out = featured(p({ who, level, purposes: [purpose] }), pool);
-        expect(out.length).toBeLessThanOrEqual(FEATURED_MAX);
+        const out = homeTools(space, p({ who, level, purposes: [purpose] }), pool);
         expect(out.length).toBeGreaterThan(0);
         expect(new Set(out).size).toBe(out.length);
         for (const id of out) expect(pool).toContain(id);
       }
     }
   });
-  it('college leads with logic and calculus once they exist', () => {
-    expect(featured(p({ level: 'college', purposes: ['college'] }), ALL)).toEqual(['discrete', 'calc101', 'calc102', 'calculator']);
+  it('everyday shows four tiles, led by the calculator', () => {
+    expect(homeTools('everyday', p({}), TODAY)).toEqual(['calculator', 'cooking', 'money', 'build']);
+    expect(homeTools('everyday', p({ purposes: ['college'] }), ALL)).toHaveLength(FEATURED_MAX);
   });
-  it('college today falls back to what is built', () => {
-    const out = featured(p({ level: 'college', purposes: ['college'] }), TODAY);
-    expect(out[0]).toBe('calculator');
-    expect(out).toContain('lab');
-    expect(out).toHaveLength(FEATURED_MAX); // topped up with everyday tools
+  it('study lists every course there is, logic and calculus first for college', () => {
+    expect(homeTools('study', p({ level: 'college', purposes: ['college'] }), ALL).slice(0, 3)).toEqual(['discrete', 'calc101', 'calc102']);
+    expect(homeTools('study', p({ who: 'students' }), ALL)[0]).toBe('school');
+    expect(homeTools('study', p({}), ALL).length).toBeGreaterThan(FEATURED_MAX);
   });
-  it('homeschool leads with fractions with steps', () => {
-    expect(featured(p({ who: 'students' }), ALL)).toEqual(['school', 'fractions', 'calculator', 'money']);
-  });
-  it('a second purpose keeps one of its tools on the first screen', () => {
-    expect(featured(p({ level: 'college', purposes: ['college', 'everyday'] }), ALL)).toContain('cooking');
-    expect(featured(p({ who: 'child', purposes: ['homework', 'college'] }), ALL)).toContain('discrete');
+  it('the two spaces lead with different tools today', () => {
+    expect(homeTools('study', p({}), TODAY)[0]).not.toBe(homeTools('everyday', p({}), TODAY)[0]);
   });
 });
 
@@ -57,11 +67,18 @@ describe('calm tasks', () => {
   });
   it('gives four rows from what is available today, whatever the answers', () => {
     const today = availableTasks().map((t) => t.id);
-    for (const who of [null, ...WHO]) for (const purpose of PURPOSES) {
-      const out = calmTasks(p({ who, purposes: [purpose] }), today);
+    for (const space of SPACES) for (const who of [null, ...WHO]) for (const purpose of PURPOSES) {
+      const out = calmTasks(p({ who, purposes: [purpose] }), today, space);
       expect(out).toHaveLength(FEATURED_MAX);
+      expect(new Set(out).size).toBe(FEATURED_MAX);
       for (const id of out) expect(today).toContain(id);
     }
+  });
+  it('the rows differ between the two spaces', () => {
+    const today = availableTasks().map((t) => t.id);
+    expect(calmTasks(p({}), today, 'study')).not.toEqual(calmTasks(p({}), today, 'everyday'));
+    expect(calmTasks(p({}), today, 'everyday')[0]).toBe('order-of-operations');
+    expect(calmTasks(p({}), today, 'study')[0]).toBe('fraction-steps');
   });
   it('college starts with checking an argument once logic exists', () => {
     expect(calmTasks(p({ purposes: ['college'] }), ids)[0]).toBe('check-argument');
@@ -76,5 +93,5 @@ describe('isAnswered', () => {
 });
 
 // keeps the unused-import lint quiet and documents the id type the helpers return
-const _typecheck: ModuleId[] = featured(p({}), TODAY);
+const _typecheck: ModuleId[] = homeTools('everyday', p({}), TODAY);
 void _typecheck;

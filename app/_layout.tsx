@@ -60,6 +60,7 @@ export default function RootLayout() {
     patch.level = q.get('level');
     patch.purposes = q.get('purposes') ? q.get('purposes')!.split(',') : [];
     patch.assist = q.get('assist') === '1';
+    patch.space = q.get('space') === 'study' || q.get('space') === 'everyday' ? q.get('space') : null;
     useSettings.getState().set(patch);
     initI18n(useSettings.getState().language);
     if (q.get('pro') === '1') usePro.getState().setPro(true);

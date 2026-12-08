@@ -1,9 +1,10 @@
 /**
  * What Home shows first, worked out from the three first-launch answers.
  *
- * Pure (no React, no storage). The answers narrow the first screen only: every tool stays
- * reachable under "all tools", and "numbers are hard for me" is a separate switch that changes
- * how things look, never which tools exist.
+ * Pure (no React, no storage). The answers choose the space Home opens on and the order of its
+ * tools; every tool stays reachable under "all tools" and the other space is one tap away.
+ * "Numbers are hard for me" is a separate switch (calm view) that changes how things look and how
+ * much is on screen at once, never which tools exist.
  */
 import type { ModuleId } from '../modules/registry';
 
@@ -33,45 +34,51 @@ export function trackOf(p: Profile): Track {
   return 'everyday';
 }
 
-/** Wanted order per track. Modules that are not built yet are simply skipped by `featured`. */
-const ORDER: Record<Track, readonly ModuleId[]> = {
-  homeschool: ['school', 'fractions', 'calculator', 'money', 'cooking', 'build'],
-  school: ['school', 'fractions', 'calculator', 'money', 'cooking', 'build'],
-  college: ['discrete', 'calc101', 'calc102', 'calculator', 'lab', 'fractions', 'calc103'],
-  everyday: ['calculator', 'cooking', 'money', 'build', 'fractions', 'school'],
+/**
+ * The two spaces of the app. They hold the same tools and the same engine; a space decides which
+ * tools Home leads with and how much working the tools show (everyday: the answer; study: the
+ * working with the rule named). Calm view is not a third space: it is a layer over either one.
+ */
+export type Space = 'everyday' | 'study';
+export const SPACES: readonly Space[] = ['everyday', 'study'];
+
+/** The space the answers point to. School, college and teaching all open on study. */
+export function defaultSpace(p: Profile): Space {
+  return trackOf(p) === 'everyday' ? 'everyday' : 'study';
+}
+
+/** The space in use: the one the person switched to, else the one their answers point to. */
+export function spaceOf(p: Profile, chosen: Space | null): Space {
+  return chosen ?? defaultSpace(p);
+}
+
+/** Everyday leads with these, in this order. Modules that are not built yet are skipped. */
+const EVERYDAY_TOOLS: readonly ModuleId[] = ['calculator', 'cooking', 'money', 'build', 'fractions', 'school'];
+
+/** Study lists its courses in the order that suits the answers. */
+const SCHOOL_COURSES: readonly ModuleId[] = ['school', 'fractions', 'calculator', 'discrete', 'lab', 'calc101', 'calc102', 'calc103'];
+const COURSES: Record<Track, readonly ModuleId[]> = {
+  college: ['discrete', 'calc101', 'calc102', 'calc103', 'lab', 'fractions', 'school', 'calculator'],
+  school: SCHOOL_COURSES,
+  homeschool: SCHOOL_COURSES,
+  everyday: SCHOOL_COURSES,
 };
 
 export const FEATURED_MAX = 4;
 
-/** Has the person answered anything? If not, Home shows every tool as before. */
+/** Has the person answered anything? */
 export function isAnswered(p: Profile): boolean {
   return p.who !== null || p.level !== null || p.purposes.length > 0;
 }
 
 /**
- * Up to four tools for the first screen, in order, from the modules that exist today.
- * Extra purposes add their first tool, so "college + everyday" still shows cooking.
+ * What Home leads with in a space, from the modules that exist today.
+ * Everyday: four tiles. Study: every course there is, as a list (a syllabus is not a pick of four).
  */
-export function featured(p: Profile, available: readonly ModuleId[]): ModuleId[] {
+export function homeTools(space: Space, p: Profile, available: readonly ModuleId[]): ModuleId[] {
   const open = new Set(available);
-  const out: ModuleId[] = [];
-  const push = (id: ModuleId) => {
-    if (open.has(id) && !out.includes(id) && out.length < FEATURED_MAX) out.push(id);
-  };
-  const track = trackOf(p);
-  const extras: ModuleId[] = [];
-  if (track !== 'everyday' && p.purposes.includes('everyday')) extras.push('cooking');
-  if (track !== 'college' && p.purposes.includes('college')) extras.push('discrete', 'lab');
-  const main = ORDER[track];
-  // leave room for the extras, then top up from the track's own list
-  main.slice(0, FEATURED_MAX).forEach((id) => {
-    if (out.length < FEATURED_MAX - extras.filter((e) => open.has(e)).slice(0, 1).length) push(id);
-  });
-  extras.forEach(push);
-  main.forEach(push);
-  // while a track's own tools are still being built, top the screen up with everyday ones
-  ORDER.everyday.forEach(push);
-  return out;
+  if (space === 'study') return COURSES[trackOf(p)].filter((id) => open.has(id));
+  return EVERYDAY_TOOLS.filter((id) => open.has(id)).slice(0, FEATURED_MAX);
 }
 
 /** Tasks for the calm Home (four big rows), by track. Ids from src/modules/tasks.ts. */
@@ -82,9 +89,13 @@ const CALM_TASKS: Record<Track, readonly string[]> = {
   college: ['check-argument', 'order-of-operations', 'derivative', 'truth-table', 'polynomial-derivative', 'split-bill', 'exact-sum'],
 };
 
-export function calmTasks(p: Profile, availableTaskIds: readonly string[]): string[] {
+/** The four plain-words rows of the calm Home, for the space in use. */
+export function calmTasks(p: Profile, availableTaskIds: readonly string[], space: Space = defaultSpace(p)): string[] {
   const open = new Set(availableTaskIds);
-  const picked = CALM_TASKS[trackOf(p)].filter((id) => open.has(id));
-  for (const id of CALM_TASKS.everyday) if (picked.length < FEATURED_MAX && open.has(id) && !picked.includes(id)) picked.push(id);
+  const track = trackOf(p);
+  const wanted = space === 'everyday' ? CALM_TASKS.everyday : CALM_TASKS[track === 'everyday' ? 'school' : track];
+  const picked = wanted.filter((id) => open.has(id));
+  // while a space's own tasks are still being built, top up from the other lists
+  for (const id of [...CALM_TASKS.school, ...CALM_TASKS.everyday]) if (picked.length < FEATURED_MAX && open.has(id) && !picked.includes(id)) picked.push(id);
   return picked.slice(0, FEATURED_MAX);
 }

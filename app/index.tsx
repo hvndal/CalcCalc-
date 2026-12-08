@@ -5,13 +5,20 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useSettings } from '../src/state/settings';
 import { usePro } from '../src/state/pro';
-import { geometry } from '../src/design/tokens';
+import { geometry, palette } from '../src/design/tokens';
 import { availableByGroup, availableModules, getModule, type ModuleDef } from '../src/modules/registry';
 import { availableTasks, search, type TaskDef } from '../src/modules/tasks';
 import { exampleIndexOf, setPendingExample } from '../src/modules/pending';
-import { calmTasks, featured, isAnswered, trackOf } from '../src/features/profile';
+import { calmTasks, homeTools, spaceOf, SPACES, type Space } from '../src/features/profile';
 import { shotStr } from '../src/shot/params';
-import { Art, ArtChip, Card, Text, toolFillOf, useTheme } from '../src/ui';
+import { Art, ArtChip, Card, OnFill, Text, toolFillOf, useTheme } from '../src/ui';
+
+/** The drawing and the colour that stand for each space on the switch. */
+const SPACE_LOOK: Record<Space, { art: string; fill: string }> = {
+  everyday: { art: 'everyday', fill: palette.cream },
+  study: { art: 'homework', fill: palette.blueFill },
+};
+const MONO = { fontFamily: 'CourierPrime_700Bold' } as const;
 
 export default function Home() {
   const { t } = useTranslation();
@@ -20,6 +27,7 @@ export default function Home() {
   const who = useSettings((s) => s.who);
   const level = useSettings((s) => s.level);
   const purposes = useSettings((s) => s.purposes);
+  const chosenSpace = useSettings((s) => s.space);
   const assist = useSettings((s) => s.assist);
   const isPro = usePro((s) => s.isPro);
   const [query, setQuery] = useState(() => shotStr('q', ''));
@@ -28,9 +36,8 @@ export default function Home() {
   const hits = useMemo(() => (query.trim() ? search(query, t) : []), [query, t]);
   if (!onboarded) return <Redirect href="/onboarding" />;
 
-  const answered = isAnswered(profile);
-  // nothing answered and no calm view: the full toolbox, exactly as before
-  const everything = showAll || (!answered && !assist);
+  const set = useSettings.getState().set;
+  const space = spaceOf(profile, chosenSpace);
 
   const openModule = (m: ModuleDef) => router.push(m.route as never);
   const openTask = (task: TaskDef) => {
@@ -39,16 +46,49 @@ export default function Home() {
     openModule(getModule(task.module));
   };
 
+  const proTag = (m: ModuleDef) => (m.pro && !isPro ? <Text variant="micro" tone="soft">{t('home.proTag')}</Text> : null);
+
+  /** Everyday: a big colourful tile per tool. */
   const tile = (m: ModuleDef) => (
     <Pressable key={m.id} accessibilityRole="button" accessibilityLabel={`${t(m.titleKey)}, ${t(m.blurbKey)}`} onPress={() => openModule(m)} style={{ width: '50%', padding: 6 }}>
       <Card fill={toolFillOf(m.id, fill)} style={{ padding: 14, minHeight: 172, justifyContent: 'space-between' }}>
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' }}>
           <Art kind={m.id} size={76} />
-          {m.pro && !isPro ? <Text variant="micro" tone="soft">{t('home.proTag')}</Text> : null}
+          {proTag(m)}
         </View>
         <View>
           <Text variant="h3">{t(m.titleKey)}</Text>
           <Text variant="small" tone="soft">{t(m.blurbKey)}</Text>
+        </View>
+      </Card>
+    </Pressable>
+  );
+
+  /** Study: a numbered course line, with the symbols the course is about. Denser than a tile on purpose. */
+  const course = (m: ModuleDef, i: number) => (
+    <Pressable key={m.id} accessibilityRole="button" accessibilityLabel={`${t(m.titleKey)}, ${t(m.blurbKey)}`} onPress={() => openModule(m)} style={{ marginBottom: 10 }}>
+      <Card style={{ flexDirection: 'row', minHeight: 84 }}>
+        <View style={{ width: 62, backgroundColor: toolFillOf(m.id, fill), borderEndWidth: geometry.border, borderColor: th.border, alignItems: 'center', justifyContent: 'center', paddingVertical: 6 }}>
+          <OnFill.Provider value>
+            <Text variant="micro" style={MONO}>{String(i + 1).padStart(2, '0')}</Text>
+          </OnFill.Provider>
+          <Art kind={m.id} size={38} />
+        </View>
+        <View style={{ flex: 1, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center' }}>
+          <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' }}>
+            <Text variant="h3" style={{ flexShrink: 1 }}>{t(m.titleKey)}</Text>
+            {proTag(m)}
+          </View>
+          <Text variant="small" tone="soft">{t(m.blurbKey)}</Text>
+          {m.strip?.length ? (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 6 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+              {m.strip.map((s) => (
+                <View key={s} style={{ borderWidth: geometry.borderThin, borderColor: th.border, paddingHorizontal: 6, paddingVertical: 1, marginEnd: 6, marginBottom: 2 }}>
+                  <Text variant="micro" style={MONO}>{s}</Text>
+                </View>
+              ))}
+            </View>
+          ) : null}
         </View>
       </Card>
     </Pressable>
@@ -79,8 +119,9 @@ export default function Home() {
     </View>
   ));
 
+  const searching = !!query.trim();
   let main: React.ReactNode;
-  if (query.trim()) {
+  if (searching) {
     main = hits.length ? (
       hits.map((h) => (h.kind === 'task'
         ? row(`t-${h.task.id}`, h.module.id, h.title, t(h.module.titleKey), () => openTask(h.task), false)
@@ -88,25 +129,45 @@ export default function Home() {
     ) : (
       <Text variant="body" tone="soft" style={{ marginVertical: 12 }}>{t('home.noMatch')}</Text>
     );
-  } else if (everything) {
+  } else if (showAll) {
     main = allTools;
   } else if (assist) {
+    // calm view: a layer over whichever space is chosen. Four plain-words rows, nothing else.
     const byId = new Map(availableTasks().map((x) => [x.id, x] as const));
-    main = (
-      <>
-        {calmTasks(profile, [...byId.keys()]).map((id) => {
-          const task = byId.get(id)!;
-          return row(id, task.module, t(task.titleKey), t(getModule(task.module).titleKey), () => openTask(task), true);
-        })}
-        <Text variant="script" tone="accent" style={{ textAlign: 'center', marginBottom: 8 }}>{t('home.calmHint')}</Text>
-      </>
-    );
+    main = calmTasks(profile, [...byId.keys()], space).map((id) => {
+      const task = byId.get(id)!;
+      return row(id, task.module, t(task.titleKey), t(getModule(task.module).titleKey), () => openTask(task), true);
+    });
   } else {
-    const ids = featured(profile, availableModules().map((m) => m.id));
-    main = <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6, marginBottom: 8 }}>{ids.map((id) => tile(getModule(id)))}</View>;
+    const tools = homeTools(space, profile, availableModules().map((m) => m.id)).map(getModule);
+    main = space === 'study'
+      ? tools.map(course)
+      : <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6, marginBottom: 8 }}>{tools.map(tile)}</View>;
   }
 
-  const chip = assist ? t('home.calmOn') : answered ? t(`home.track.${trackOf(profile)}`) : null;
+  /** The two spaces, side by side. The one in use is filled in its colour and carries a thick underline. */
+  const spaceTab = (s: Space) => {
+    const on = s === space;
+    const look = SPACE_LOOK[s];
+    return (
+      <Pressable
+        key={s}
+        onPress={() => { set({ space: s }); setShowAll(false); }}
+        accessibilityRole="tab"
+        accessibilityState={{ selected: on }}
+        accessibilityLabel={t(`home.space.${s}`)}
+        accessibilityHint={t(`home.spaceHint.${s}`)}
+        style={{ flex: 1, minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8, backgroundColor: on ? look.fill : th.surface, borderBottomWidth: on ? 5 : 0, borderColor: th.border }}
+      >
+        <OnFill.Provider value={on}>
+          <View style={{ opacity: on ? 1 : 0.45 }}><Art kind={look.art} size={30} /></View>
+          <Text variant="h3" tone={on ? 'ink' : 'soft'} style={{ marginStart: 6 }}>{t(`home.space.${s}`)}</Text>
+        </OnFill.Provider>
+      </Pressable>
+    );
+  };
+
+  const about = searching ? null : showAll ? t('home.about.all') : assist ? t('home.about.calm') : t(`home.about.${space}`);
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
@@ -116,14 +177,35 @@ export default function Home() {
             <Text variant="small" tone="accent">{t('home.settings')}</Text>
           </Pressable>
         </View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-          <Text variant="script" tone="accent">{t('home.hint')} →</Text>
-          {chip ? (
-            <View style={{ borderWidth: geometry.borderThin, borderColor: th.border, borderRadius: geometry.radius.pill, paddingHorizontal: 10, paddingVertical: 3, backgroundColor: assist ? '#D4E7D9' : th.surface }}>
-              <Text variant="micro" style={assist ? { color: '#1C1B1A' } : undefined}>{chip}</Text>
-            </View>
-          ) : null}
+
+        {/* which space, and (separately) whether the calm view is laid over it */}
+        <View style={{ flexDirection: 'row', alignItems: 'stretch', marginTop: 4, marginBottom: 6 }}>
+          <View accessibilityRole="tablist" style={{ flex: 1, flexDirection: 'row', borderWidth: geometry.border, borderColor: th.border }}>
+            {SPACES.map((s, i) => (
+              <React.Fragment key={s}>
+                {i ? <View style={{ width: geometry.border, backgroundColor: th.border }} /> : null}
+                {spaceTab(s)}
+              </React.Fragment>
+            ))}
+          </View>
+          <Pressable
+            onPress={() => { set({ assist: !assist }); setShowAll(false); }}
+            accessibilityRole="switch"
+            accessibilityState={{ checked: assist }}
+            accessibilityLabel={t('home.calm')}
+            accessibilityHint={t('home.calmHint')}
+            style={{ marginStart: 10, minWidth: 76, minHeight: 52, alignItems: 'center', justifyContent: 'center', borderWidth: geometry.border, borderColor: th.border, borderRadius: 14, backgroundColor: assist ? palette.mint : th.surface, paddingHorizontal: 8 }}
+          >
+            <OnFill.Provider value={assist}>
+              <Text variant="micro" tone={assist ? 'ink' : 'soft'}>{t('home.calm')}</Text>
+              <View style={{ width: 40, height: 20, borderRadius: 10, borderWidth: geometry.borderThin, borderColor: assist ? palette.ink : th.border, backgroundColor: assist ? palette.ink : 'transparent', justifyContent: 'center', marginTop: 3 }}>
+                <View style={{ width: 12, height: 12, borderRadius: 6, marginStart: assist ? 23 : 3, backgroundColor: assist ? palette.paper : th.ink }} />
+              </View>
+            </OnFill.Provider>
+          </Pressable>
         </View>
+        {about ? <Text variant="script" tone="accent" style={{ marginBottom: 10 }}>{about}</Text> : <View style={{ height: 10 }} />}
+
         {/* same box as a Card; the input sits inside a View so the hard shadow stays behind it on web too */}
         <Card style={{ marginBottom: 12 }}>
           <TextInput
@@ -136,15 +218,16 @@ export default function Home() {
             autoCapitalize="none"
             returnKeyType="search"
             clearButtonMode="while-editing"
-            style={{ minHeight: 46, color: th.ink, paddingHorizontal: 12, paddingVertical: 8, fontFamily: 'CourierPrime_400Regular', fontSize: 16 }}
+            style={{ minHeight: assist ? 52 : 46, color: th.ink, paddingHorizontal: 12, paddingVertical: 8, fontFamily: 'CourierPrime_400Regular', fontSize: assist ? 18 : 16 }}
           />
         </Card>
         {main}
-        {!query.trim() && (answered || assist) ? (
+        {!searching ? (
           <Pressable accessibilityRole="button" accessibilityState={{ expanded: showAll }} onPress={() => setShowAll(!showAll)} style={{ minHeight: geometry.hit, justifyContent: 'center', alignItems: 'center', borderWidth: geometry.border, borderStyle: 'dashed', borderColor: th.border, marginTop: 4, marginBottom: 12 }}>
             <Text variant="bodyBold">{t(showAll ? 'home.fewerTools' : 'home.allTools')}</Text>
           </Pressable>
         ) : null}
+        {/* the calm view never sells: no Pro card there */}
         {!isPro && !assist ? (
           <Pressable accessibilityRole="button" accessibilityLabel={t('home.pro')} onPress={() => router.push('/paywall')} style={{ marginTop: 8, minHeight: geometry.hit }}>
             <Card fill={fill} style={{ padding: 14 }}>
