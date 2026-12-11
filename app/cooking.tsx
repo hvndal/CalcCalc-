@@ -3,6 +3,7 @@ import { ScrollView, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Rat } from '../src/engine/rat';
+import { resolveNumberSyntax } from '../src/engine/numberSyntax';
 import { parseIngredientLine, scaleLine, toKitchenFraction } from '../src/engine/cooking';
 import { formatKitchen } from '../src/ui/kitchenFormat';
 import { gramsForLine, kitchenProfile } from '../src/features/cooking';
@@ -25,11 +26,13 @@ function Cooking() {
   const region = useSettings((s) => s.region);
   const lang = useSettings((s) => s.language) ?? i18n.language;
   const profile = useMemo(() => kitchenProfile(region, lang), [region, lang]);
+  // read amounts the way this language writes them (2,5 dl in Finnish is two and a half)
+  const syntax = useMemo(() => resolveNumberSyntax(lang), [lang]);
 
   const { space, calm } = useMode();
   const factor = useMemo(() => Rat.of(to, from), [to, from]);
   // the recipe as written, kept beside the scaled one so study and calm can show where each amount came from
-  const written = useMemo(() => text.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => parseIngredientLine(l)), [text]);
+  const written = useMemo(() => text.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => parseIngredientLine(syntax.decimal === ',' ? l.replace(/(\d)\.(\d)/g, '$1,$2') : l, syntax)), [text, syntax]); // a pasted 1.5 still reads as one and a half
   const lines = useMemo(() => written.map((l) => scaleLine(l, factor)), [written, factor]);
   const kitchen = (q: Rat) => formatKitchen(toKitchenFraction(q));
   const times = kitchen(factor);
