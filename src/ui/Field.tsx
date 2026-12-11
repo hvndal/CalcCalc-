@@ -16,6 +16,8 @@ interface FieldProps extends Omit<TextInputProps, 'style'> {
 /** Labelled ink-bordered text field (same box as the cooking recipe field). */
 export function Field({ label, digits, invalid, flex, multiline, ...rest }: FieldProps) {
   const { t: th } = useTheme();
+  // An empty box shows its hint in the lighter weight, so a hint never reads as something already typed.
+  const bold = digits && !!rest.value;
   return (
     <View style={{ marginBottom: 12, flex }}>
       <Text variant="small" tone="soft" style={{ marginBottom: 4 }}>{label}</Text>
@@ -34,7 +36,7 @@ export function Field({ label, digits, invalid, flex, multiline, ...rest }: Fiel
           color: th.ink,
           paddingHorizontal: 12,
           paddingVertical: 8,
-          fontFamily: digits ? 'CourierPrime_700Bold' : 'CourierPrime_400Regular',
+          fontFamily: bold ? 'CourierPrime_700Bold' : 'CourierPrime_400Regular',
           fontSize: 18,
           textAlignVertical: multiline ? 'top' : 'center',
         }}

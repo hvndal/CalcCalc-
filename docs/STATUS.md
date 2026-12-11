@@ -118,11 +118,12 @@ Not done / not proven:
 
 ## Update 2026-12-11, evening (bug check, product-page pictures, English screenshots)
 
-**Bug check.** One pass over the whole app in the web build: about 500 taps across 13 screens in three set-ups (everyday, study with calm and night and Pro, study in Hebrew), plus the sheets and the first-launch flow. No page or console errors. Three things found and fixed:
+**Bug check.** One pass over the whole app in the web build: about 500 taps across 13 screens in three set-ups (everyday, study with calm and night and Pro, study in Hebrew), plus the sheets and the first-launch flow. No page or console errors. First launch was also walked in a normal build (not the screenshot build): splash, three questions, summary, start, Home shows the chosen set-up, and a reload stays on Home. Four things found and fixed:
 
 - A tap gave its buzz and click on finger-down, so scrolling a list buzzed. Feedback now fires on a completed tap.
 - The sound package needed `expo-asset`, which was not installed; a phone build could have crashed. Installed.
 - The sound package's Android microphone permission is turned off.
+- An empty number box showed its hint in the same bold as a typed value, so the hint read as an entry (visible in store screenshot 09). Hints are now in the lighter weight; screenshot 09 is re-rendered for en-US and en-GB.
 
 Type check clean, lint 0 errors, 746 tests pass, `expo-doctor` 20/20, web and iOS bundles export.
 
