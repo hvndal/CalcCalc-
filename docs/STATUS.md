@@ -138,3 +138,11 @@ Type check clean, lint 0 errors, 746 tests pass, `expo-doctor` 20/20, web and iO
 - About 310 strings per non-English language are untranslated (English shows instead).
 - Nothing has run on a phone: taps you can feel, sound, long-press and picture sharing are unproven until a device build.
 - The licence for bundling generated pictures and sounds in a paid app is unconfirmed.
+
+## Update 2026-12-11, night (public pages, translations, TestFlight set-up)
+
+- **Public pages.** Overview, privacy, terms and support for calcCalc are live on the owner's site (repo `hvndal/ManderLabs`, `mander-site/lib/apps.js` and `lib/app-docs.js`): `https://www.mander.tech/apps/calccalc` and `/privacy`, `/terms`, `/support`. `src/config.ts` points at them. The privacy page says purchases are checked through RevenueCat; if the app gains any other network service, that page must change in the same release.
+- **Translations.** The 320 strings that were English-only are translated in all 32 other languages (machine translation by a smaller model, checked for missing strings and placeholders, not read by native speakers). Recipe examples stay in English because the recipe reader only knows English ingredient names. `check-locales` passes for every language.
+- **Build set-up.** Bundle id is `tech.mander.calccalc`. The project is registered on the owner's Expo account (`@hermanify/calccalc`), with `eas.json` and `.easignore`.
+- **TestFlight is blocked on two owner steps.** (1) Apple signing: `eas build -p ios --profile production` must be run once interactively so Expo can create the certificate and profile with the owner's Apple sign-in; a non-interactive build stops with "Credentials are not set up". (2) `EXPO_PUBLIC_REVENUECAT_IOS_KEY` is not set, so a build made now would use mock purchases; fine for a first TestFlight look, not for review.
+- **Pricing mismatch to settle before review.** The plan says Pro is a one-time unlock; the paywall and the store description still describe monthly and yearly subscriptions.
