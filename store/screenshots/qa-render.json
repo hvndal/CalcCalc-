@@ -36,18 +36,6 @@
   "problems": []
  },
  {
-  "locale": "ar",
-  "asc": "ar-SA",
-  "size": "6.9",
-  "slot": "01-fractions-exact",
-  "file": "store/screenshots/ar-SA/iphone-6.9/01-fractions-exact.png",
-  "caption": "الكسور تبقى كسورًا",
-  "fontSize": 34,
-  "lines": 1,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "cs",
   "asc": "cs",
   "size": "6.9",
@@ -78,18 +66,6 @@
   "slot": "02-cooking-scale",
   "file": "store/screenshots/da/iphone-6.9/02-cooking-scale.png",
   "caption": "skalér en opskrift, behold brøkerne",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "ar",
-  "asc": "ar-SA",
-  "size": "6.9",
-  "slot": "02-cooking-scale",
-  "file": "store/screenshots/ar-SA/iphone-6.9/02-cooking-scale.png",
-  "caption": "غيّر مقادير الوصفة وأبقِ الكسور",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -132,18 +108,6 @@
   "problems": []
  },
  {
-  "locale": "ar",
-  "asc": "ar-SA",
-  "size": "6.9",
-  "slot": "03-diy-inch-fractions",
-  "file": "store/screenshots/ar-SA/iphone-6.9/03-diy-inch-fractions.png",
-  "caption": "كسور البوصة بلا أرقام عشرية",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "cs",
   "asc": "cs",
   "size": "6.9",
@@ -174,18 +138,6 @@
   "slot": "04-money-tip-split",
   "file": "store/screenshots/da/iphone-6.9/04-money-tip-split.png",
   "caption": "drikkepenge og deling med få tryk",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "ar",
-  "asc": "ar-SA",
-  "size": "6.9",
-  "slot": "04-money-tip-split",
-  "file": "store/screenshots/ar-SA/iphone-6.9/04-money-tip-split.png",
-  "caption": "البقشيش وتقسيم الفاتورة بنقرات",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -228,18 +180,6 @@
   "problems": []
  },
  {
-  "locale": "ar",
-  "asc": "ar-SA",
-  "size": "6.9",
-  "slot": "05-school-steps",
-  "file": "store/screenshots/ar-SA/iphone-6.9/05-school-steps.png",
-  "caption": "شاهد خطوات الحل",
-  "fontSize": 34,
-  "lines": 1,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "cs",
   "asc": "cs",
   "size": "6.9",
@@ -270,18 +210,6 @@
   "slot": "06-lab-derivative",
   "file": "store/screenshots/da/iphone-6.9/06-lab-derivative.png",
   "caption": "mattelaboratoriet",
-  "fontSize": 34,
-  "lines": 1,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "ar",
-  "asc": "ar-SA",
-  "size": "6.9",
-  "slot": "06-lab-derivative",
-  "file": "store/screenshots/ar-SA/iphone-6.9/06-lab-derivative.png",
-  "caption": "مختبر الرياضيات",
   "fontSize": 34,
   "lines": 1,
   "fits": true,
@@ -324,36 +252,12 @@
   "problems": []
  },
  {
-  "locale": "ar",
-  "asc": "ar-SA",
-  "size": "6.9",
-  "slot": "07-private-offline",
-  "file": "store/screenshots/ar-SA/iphone-6.9/07-private-offline.png",
-  "caption": "بلا حساب ولا إعلانات، ويعمل دون اتصال",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "de",
   "asc": "de-DE",
   "size": "6.9",
   "slot": "01-fractions-exact",
   "file": "store/screenshots/de-DE/iphone-6.9/01-fractions-exact.png",
   "caption": "Brüche bleiben Brüche",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "el",
-  "asc": "el",
-  "size": "6.9",
-  "slot": "01-fractions-exact",
-  "file": "store/screenshots/el/iphone-6.9/01-fractions-exact.png",
-  "caption": "τα κλάσματα μένουν κλάσματα",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -396,18 +300,6 @@
   "problems": []
  },
  {
-  "locale": "el",
-  "asc": "el",
-  "size": "6.9",
-  "slot": "02-cooking-scale",
-  "file": "store/screenshots/el/iphone-6.9/02-cooking-scale.png",
-  "caption": "κλιμάκωσε συνταγή, κράτα κλάσματα",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "en",
   "asc": "en-US",
   "size": "6.9",
@@ -438,18 +330,6 @@
   "slot": "03-diy-inch-fractions",
   "file": "store/screenshots/de-DE/iphone-6.9/03-diy-inch-fractions.png",
   "caption": "Zollbrüche ohne Dezimalzahlen",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "el",
-  "asc": "el",
-  "size": "6.9",
-  "slot": "03-diy-inch-fractions",
-  "file": "store/screenshots/el/iphone-6.9/03-diy-inch-fractions.png",
-  "caption": "κλάσματα ίντσας, χωρίς δεκαδικά",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -492,18 +372,6 @@
   "problems": []
  },
  {
-  "locale": "el",
-  "asc": "el",
-  "size": "6.9",
-  "slot": "04-money-tip-split",
-  "file": "store/screenshots/el/iphone-6.9/04-money-tip-split.png",
-  "caption": "φιλοδώρημα και μοίρασμα λογαριασμού",
-  "fontSize": 34,
-  "lines": 3,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "en",
   "asc": "en-US",
   "size": "6.9",
@@ -536,18 +404,6 @@
   "caption": "den Rechenweg sehen",
   "fontSize": 34,
   "lines": 1,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "el",
-  "asc": "el",
-  "size": "6.9",
-  "slot": "05-school-steps",
-  "file": "store/screenshots/el/iphone-6.9/05-school-steps.png",
-  "caption": "δες τα βήματα του υπολογισμού",
-  "fontSize": 34,
-  "lines": 2,
   "fits": true,
   "problems": []
  },
@@ -588,18 +444,6 @@
   "problems": []
  },
  {
-  "locale": "el",
-  "asc": "el",
-  "size": "6.9",
-  "slot": "06-lab-derivative",
-  "file": "store/screenshots/el/iphone-6.9/06-lab-derivative.png",
-  "caption": "το εργαστήριο μαθηματικών",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "en",
   "asc": "en-US",
   "size": "6.9",
@@ -630,18 +474,6 @@
   "slot": "07-private-offline",
   "file": "store/screenshots/de-DE/iphone-6.9/07-private-offline.png",
   "caption": "kein Konto, keine Werbung, offline",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "el",
-  "asc": "el",
-  "size": "6.9",
-  "slot": "07-private-offline",
-  "file": "store/screenshots/el/iphone-6.9/07-private-offline.png",
-  "caption": "χωρίς λογαριασμό & διαφημίσεις, offline",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -1572,18 +1404,6 @@
   "problems": []
  },
  {
-  "locale": "hi",
-  "asc": "hi",
-  "size": "6.9",
-  "slot": "01-fractions-exact",
-  "file": "store/screenshots/hi/iphone-6.9/01-fractions-exact.png",
-  "caption": "भिन्न भिन्न ही रहते हैं",
-  "fontSize": 34,
-  "lines": 1,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "he",
   "asc": "he",
   "size": "6.9",
@@ -1616,18 +1436,6 @@
   "caption": "sans compte, sans pub, hors ligne",
   "fontSize": 34,
   "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "hi",
-  "asc": "hi",
-  "size": "6.9",
-  "slot": "02-cooking-scale",
-  "file": "store/screenshots/hi/iphone-6.9/02-cooking-scale.png",
-  "caption": "रेसिपी बदलें, भिन्न वैसे ही रखें",
-  "fontSize": 34,
-  "lines": 1,
   "fits": true,
   "problems": []
  },
@@ -1668,18 +1476,6 @@
   "problems": []
  },
  {
-  "locale": "hi",
-  "asc": "hi",
-  "size": "6.9",
-  "slot": "03-diy-inch-fractions",
-  "file": "store/screenshots/hi/iphone-6.9/03-diy-inch-fractions.png",
-  "caption": "इंच के भिन्न, बिना दशमलव",
-  "fontSize": 34,
-  "lines": 1,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "hu",
   "asc": "hu",
   "size": "6.9",
@@ -1712,18 +1508,6 @@
   "caption": "prilagodi recept, zadrži razlomke",
   "fontSize": 34,
   "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "hi",
-  "asc": "hi",
-  "size": "6.9",
-  "slot": "04-money-tip-split",
-  "file": "store/screenshots/hi/iphone-6.9/04-money-tip-split.png",
-  "caption": "टिप और बिल बाँटना, चंद टैप में",
-  "fontSize": 34,
-  "lines": 1,
   "fits": true,
   "problems": []
  },
@@ -1764,18 +1548,6 @@
   "problems": []
  },
  {
-  "locale": "hi",
-  "asc": "hi",
-  "size": "6.9",
-  "slot": "05-school-steps",
-  "file": "store/screenshots/hi/iphone-6.9/05-school-steps.png",
-  "caption": "हल के चरण देखें",
-  "fontSize": 34,
-  "lines": 1,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "hu",
   "asc": "hu",
   "size": "6.9",
@@ -1812,18 +1584,6 @@
   "problems": []
  },
  {
-  "locale": "hi",
-  "asc": "hi",
-  "size": "6.9",
-  "slot": "06-lab-derivative",
-  "file": "store/screenshots/hi/iphone-6.9/06-lab-derivative.png",
-  "caption": "गणित प्रयोगशाला",
-  "fontSize": 34,
-  "lines": 1,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "hu",
   "asc": "hu",
   "size": "6.9",
@@ -1854,18 +1614,6 @@
   "slot": "05-school-steps",
   "file": "store/screenshots/hr/iphone-6.9/05-school-steps.png",
   "caption": "vidi postupak izračuna",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "hi",
-  "asc": "hi",
-  "size": "6.9",
-  "slot": "07-private-offline",
-  "file": "store/screenshots/hi/iphone-6.9/07-private-offline.png",
-  "caption": "बिना खाता, बिना विज्ञापन, ऑफ़लाइन",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -2952,18 +2700,6 @@
   "problems": []
  },
  {
-  "locale": "ru",
-  "asc": "ru",
-  "size": "6.9",
-  "slot": "01-fractions-exact",
-  "file": "store/screenshots/ru/iphone-6.9/01-fractions-exact.png",
-  "caption": "дроби остаются дробями",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "ro",
   "asc": "ro",
   "size": "6.9",
@@ -2994,18 +2730,6 @@
   "slot": "03-diy-inch-fractions",
   "file": "store/screenshots/pt-PT/iphone-6.9/03-diy-inch-fractions.png",
   "caption": "frações de polegada, sem decimais",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "ru",
-  "asc": "ru",
-  "size": "6.9",
-  "slot": "02-cooking-scale",
-  "file": "store/screenshots/ru/iphone-6.9/02-cooking-scale.png",
-  "caption": "масштабируйте рецепт, храня дроби",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -3048,18 +2772,6 @@
   "problems": []
  },
  {
-  "locale": "ru",
-  "asc": "ru",
-  "size": "6.9",
-  "slot": "03-diy-inch-fractions",
-  "file": "store/screenshots/ru/iphone-6.9/03-diy-inch-fractions.png",
-  "caption": "дюймовые дроби без десятичных",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "ro",
   "asc": "ro",
   "size": "6.9",
@@ -3090,18 +2802,6 @@
   "slot": "05-school-steps",
   "file": "store/screenshots/pt-PT/iphone-6.9/05-school-steps.png",
   "caption": "veja o cálculo passo a passo",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "ru",
-  "asc": "ru",
-  "size": "6.9",
-  "slot": "04-money-tip-split",
-  "file": "store/screenshots/ru/iphone-6.9/04-money-tip-split.png",
-  "caption": "чаевые и счёт на всех за пару касаний",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -3144,18 +2844,6 @@
   "problems": []
  },
  {
-  "locale": "ru",
-  "asc": "ru",
-  "size": "6.9",
-  "slot": "05-school-steps",
-  "file": "store/screenshots/ru/iphone-6.9/05-school-steps.png",
-  "caption": "смотрите ход решения",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "ro",
   "asc": "ro",
   "size": "6.9",
@@ -3186,18 +2874,6 @@
   "slot": "07-private-offline",
   "file": "store/screenshots/pt-PT/iphone-6.9/07-private-offline.png",
   "caption": "sem conta, sem anúncios, offline",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "ru",
-  "asc": "ru",
-  "size": "6.9",
-  "slot": "06-lab-derivative",
-  "file": "store/screenshots/ru/iphone-6.9/06-lab-derivative.png",
-  "caption": "математическая лаборатория",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -3240,18 +2916,6 @@
   "problems": []
  },
  {
-  "locale": "ru",
-  "asc": "ru",
-  "size": "6.9",
-  "slot": "07-private-offline",
-  "file": "store/screenshots/ru/iphone-6.9/07-private-offline.png",
-  "caption": "без аккаунта и рекламы, работает офлайн",
-  "fontSize": 34,
-  "lines": 3,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "sv",
   "asc": "sv",
   "size": "6.9",
@@ -3264,36 +2928,12 @@
   "problems": []
  },
  {
-  "locale": "th",
-  "asc": "th",
-  "size": "6.9",
-  "slot": "01-fractions-exact",
-  "file": "store/screenshots/th/iphone-6.9/01-fractions-exact.png",
-  "caption": "เศษส่วนยังคงเป็นเศษส่วน",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "sk",
   "asc": "sk",
   "size": "6.9",
   "slot": "02-cooking-scale",
   "file": "store/screenshots/sk/iphone-6.9/02-cooking-scale.png",
   "caption": "uprav recept, zachovaj zlomky",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "ru",
-  "asc": "ru",
-  "size": "6.9",
-  "slot": "08-cooking-cups-grams",
-  "file": "store/screenshots/ru/iphone-6.9/08-cooking-cups-grams.png",
-  "caption": "половина или вдвое, с дробями",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -3312,36 +2952,12 @@
   "problems": []
  },
  {
-  "locale": "th",
-  "asc": "th",
-  "size": "6.9",
-  "slot": "02-cooking-scale",
-  "file": "store/screenshots/th/iphone-6.9/02-cooking-scale.png",
-  "caption": "ปรับสูตรอาหาร คงเศษส่วนไว้",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "sk",
   "asc": "sk",
   "size": "6.9",
   "slot": "03-diy-inch-fractions",
   "file": "store/screenshots/sk/iphone-6.9/03-diy-inch-fractions.png",
   "caption": "palcové zlomky bez desatinných čísel",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "ru",
-  "asc": "ru",
-  "size": "6.9",
-  "slot": "09-diy-round-1-16",
-  "file": "store/screenshots/ru/iphone-6.9/09-diy-round-1-16.png",
-  "caption": "округление до ближайших 1/16",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -3360,18 +2976,6 @@
   "problems": []
  },
  {
-  "locale": "th",
-  "asc": "th",
-  "size": "6.9",
-  "slot": "03-diy-inch-fractions",
-  "file": "store/screenshots/th/iphone-6.9/03-diy-inch-fractions.png",
-  "caption": "เศษส่วนนิ้ว ไม่ต้องใช้ทศนิยม",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "sk",
   "asc": "sk",
   "size": "6.9",
@@ -3384,48 +2988,12 @@
   "problems": []
  },
  {
-  "locale": "ru",
-  "asc": "ru",
-  "size": "6.9",
-  "slot": "10-school-common-denominator",
-  "file": "store/screenshots/ru/iphone-6.9/10-school-common-denominator.png",
-  "caption": "общий знаменатель по шагам",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "sv",
   "asc": "sv",
   "size": "6.9",
   "slot": "04-money-tip-split",
   "file": "store/screenshots/sv/iphone-6.9/04-money-tip-split.png",
   "caption": "dricks och delning med få tryck",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "th",
-  "asc": "th",
-  "size": "6.9",
-  "slot": "04-money-tip-split",
-  "file": "store/screenshots/th/iphone-6.9/04-money-tip-split.png",
-  "caption": "คิดทิปและหารบิลในไม่กี่ครั้ง",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "ru",
-  "asc": "ru",
-  "size": "6.9",
-  "slot": "11-money-discount",
-  "file": "store/screenshots/ru/iphone-6.9/11-money-discount.png",
-  "caption": "узнайте, сколько реально даёт скидка",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -3456,36 +3024,12 @@
   "problems": []
  },
  {
-  "locale": "th",
-  "asc": "th",
-  "size": "6.9",
-  "slot": "05-school-steps",
-  "file": "store/screenshots/th/iphone-6.9/05-school-steps.png",
-  "caption": "ดูขั้นตอนการคำนวณ",
-  "fontSize": 34,
-  "lines": 1,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "sk",
   "asc": "sk",
   "size": "6.9",
   "slot": "06-lab-derivative",
   "file": "store/screenshots/sk/iphone-6.9/06-lab-derivative.png",
   "caption": "matematické laboratórium",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "ru",
-  "asc": "ru",
-  "size": "6.9",
-  "slot": "12-lab-primes-digits",
-  "file": "store/screenshots/ru/iphone-6.9/12-lab-primes-digits.png",
-  "caption": "цифры корней, точно",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -3500,30 +3044,6 @@
   "caption": "mattelabbet",
   "fontSize": 34,
   "lines": 1,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "th",
-  "asc": "th",
-  "size": "6.9",
-  "slot": "06-lab-derivative",
-  "file": "store/screenshots/th/iphone-6.9/06-lab-derivative.png",
-  "caption": "ห้องทดลองคณิตศาสตร์",
-  "fontSize": 34,
-  "lines": 1,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "ru",
-  "asc": "ru",
-  "size": "6.9",
-  "slot": "13-lab-matrices",
-  "file": "store/screenshots/ru/iphone-6.9/13-lab-matrices.png",
-  "caption": "точные матрицы: det и обратная",
-  "fontSize": 34,
-  "lines": 2,
   "fits": true,
   "problems": []
  },
@@ -3552,36 +3072,12 @@
   "problems": []
  },
  {
-  "locale": "th",
-  "asc": "th",
-  "size": "6.9",
-  "slot": "07-private-offline",
-  "file": "store/screenshots/th/iphone-6.9/07-private-offline.png",
-  "caption": "ไม่มีบัญชี ไม่มีโฆษณา ใช้ออฟไลน์ได้",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "tr",
   "asc": "tr",
   "size": "6.9",
   "slot": "01-fractions-exact",
   "file": "store/screenshots/tr/iphone-6.9/01-fractions-exact.png",
   "caption": "kesirler kesir kalır",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "uk",
-  "asc": "uk",
-  "size": "6.9",
-  "slot": "01-fractions-exact",
-  "file": "store/screenshots/uk/iphone-6.9/01-fractions-exact.png",
-  "caption": "дроби залишаються дробами",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -3624,18 +3120,6 @@
   "problems": []
  },
  {
-  "locale": "uk",
-  "asc": "uk",
-  "size": "6.9",
-  "slot": "02-cooking-scale",
-  "file": "store/screenshots/uk/iphone-6.9/02-cooking-scale.png",
-  "caption": "масштабуйте рецепт, зберігайте дроби",
-  "fontSize": 34,
-  "lines": 3,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "vi",
   "asc": "vi",
   "size": "6.9",
@@ -3666,18 +3150,6 @@
   "slot": "03-diy-inch-fractions",
   "file": "store/screenshots/tr/iphone-6.9/03-diy-inch-fractions.png",
   "caption": "inç kesirleri, ondalık yok",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "uk",
-  "asc": "uk",
-  "size": "6.9",
-  "slot": "03-diy-inch-fractions",
-  "file": "store/screenshots/uk/iphone-6.9/03-diy-inch-fractions.png",
-  "caption": "дюймові дроби без десяткових",
   "fontSize": 34,
   "lines": 2,
   "fits": true,
@@ -3720,18 +3192,6 @@
   "problems": []
  },
  {
-  "locale": "uk",
-  "asc": "uk",
-  "size": "6.9",
-  "slot": "04-money-tip-split",
-  "file": "store/screenshots/uk/iphone-6.9/04-money-tip-split.png",
-  "caption": "чайові та поділ за кілька дотиків",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "vi",
   "asc": "vi",
   "size": "6.9",
@@ -3764,18 +3224,6 @@
   "caption": "işlem adımlarını gör",
   "fontSize": 34,
   "lines": 1,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "uk",
-  "asc": "uk",
-  "size": "6.9",
-  "slot": "05-school-steps",
-  "file": "store/screenshots/uk/iphone-6.9/05-school-steps.png",
-  "caption": "дивіться хід розв’язання",
-  "fontSize": 34,
-  "lines": 2,
   "fits": true,
   "problems": []
  },
@@ -3816,18 +3264,6 @@
   "problems": []
  },
  {
-  "locale": "uk",
-  "asc": "uk",
-  "size": "6.9",
-  "slot": "06-lab-derivative",
-  "file": "store/screenshots/uk/iphone-6.9/06-lab-derivative.png",
-  "caption": "математична лабораторія",
-  "fontSize": 34,
-  "lines": 2,
-  "fits": true,
-  "problems": []
- },
- {
   "locale": "vi",
   "asc": "vi",
   "size": "6.9",
@@ -3848,18 +3284,6 @@
   "caption": "数学实验室",
   "fontSize": 38,
   "lines": 1,
-  "fits": true,
-  "problems": []
- },
- {
-  "locale": "uk",
-  "asc": "uk",
-  "size": "6.9",
-  "slot": "07-private-offline",
-  "file": "store/screenshots/uk/iphone-6.9/07-private-offline.png",
-  "caption": "без акаунта й реклами, працює офлайн",
-  "fontSize": 34,
-  "lines": 3,
   "fits": true,
   "problems": []
  },

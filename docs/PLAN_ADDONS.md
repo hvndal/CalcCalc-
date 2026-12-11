@@ -148,6 +148,13 @@ The four-way review recommended narrowing the product. The owner has chosen brea
 2. **ElevenLabs is used for sounds only, for now.** Seven UI and notification clips are in `assets/sounds/` (key, equals, error, toggle, correct, try again, reminder). Sounds are off by default, follow the silent switch and get a Settings toggle. Spoken readback uses the on-device voice. No ElevenLabs voice clips yet.
 3. **Device build: yes, one simulator build at the end of Phase 1.** A simulator build needs no Apple signing and lets the app be checked on a real iOS runtime (fonts, speech, layout, purchase mock). It creates the project on the owner's Expo account and uses one build from the plan's quota. A signed device build and Siri wait for the real bundle id and Apple account.
 
+### Owner's answers, 2026-12-11
+
+- **Languages.** Ship Latin-script languages, plus non-Latin ones only where people pay and want it: Japanese, Korean, Chinese (both), Hebrew. Dropped: Hindi (people there use English; a Hindi phone now gets English (India)), Russian, Ukrainian, Bulgarian, Greek, Thai, Arabic. Arabic was the one judgement call (Gulf stores do pay); it is out because non-Latin is opt-in under this rule. 33 in-app languages, 34 store listings.
+- **Money.** $1,000 to $2,000 a year is plenty. So: one simple unlock, no new paywall surfaces, no growth machinery.
+- **Details are delegated.** "It should just make sense." Logic stays in Pro with the first example free.
+- **Translation waits until the wording stops changing.** Each kept language lacks about 300 strings; this blocks release, not building. When it is done, regional files (es-MX, fr-CA, pt-PT, en-*) should hold only their differences and fall back to their parent.
+
 ## 10. Onboarding, language and "what is this?" (added to Phase 1)
 
 The owner's rule: nobody should be confused about what a mode does, and everyone should be able to use it.

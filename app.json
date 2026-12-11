@@ -38,7 +38,7 @@
     "plugins": [
       "expo-router",
       ["expo-splash-screen", { "backgroundColor": "#F9F8F4", "image": "./assets/brand/mark.png", "imageWidth": 200, "dark": { "backgroundColor": "#141413", "image": "./assets/brand/mark.png" } }],
-      ["expo-localization", { "supportedLocales": ["en", "en-GB", "en-AU", "en-CA", "pt-BR", "de", "fr", "es", "ja", "ar", "he", "zh-Hans"] }],
+      ["expo-localization", { "supportedLocales": ["en", "en-GB", "en-AU", "en-IN", "ca", "cs", "da", "de", "es", "es-MX", "fi", "fr", "fr-CA", "he", "hr", "hu", "id", "it", "ja", "ko", "ms", "nb", "nl", "pl", "pt-BR", "pt-PT", "ro", "sk", "sv", "tr", "vi", "zh-Hans", "zh-Hant"] }],
       "expo-font",
       "expo-sqlite",
       "expo-sharing"

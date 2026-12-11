@@ -46,15 +46,15 @@ export const BAND = ['#ECC7D1', '#F9F2D3', '#D4E7D9'];
 
 /** In-app locale -> App Store Connect locale code (docs/STORE_UPLOAD.md section 1.4). null = no ASC locale. */
 export const ASC = {
-  ar: 'ar-SA', bg: null, ca: 'ca', cs: 'cs', da: 'da', de: 'de-DE', el: 'el', en: 'en-US', 'en-AU': 'en-AU',
+  ca: 'ca', cs: 'cs', da: 'da', de: 'de-DE', en: 'en-US', 'en-AU': 'en-AU',
   'en-GB': 'en-GB', 'en-IN': null, es: 'es-ES', 'es-MX': 'es-MX', fi: 'fi', fr: 'fr-FR', 'fr-CA': 'fr-CA',
-  he: 'he', hi: 'hi', hr: 'hr', hu: 'hu', id: 'id', it: 'it', ja: 'ja', ko: 'ko', ms: 'ms', nb: 'no',
-  nl: 'nl-NL', pl: 'pl', 'pt-BR': 'pt-BR', 'pt-PT': 'pt-PT', ro: 'ro', ru: 'ru', sk: 'sk', sv: 'sv',
-  th: 'th', tr: 'tr', uk: 'uk', vi: 'vi', 'zh-Hans': 'zh-Hans', 'zh-Hant': 'zh-Hant',
+  he: 'he', hr: 'hr', hu: 'hu', id: 'id', it: 'it', ja: 'ja', ko: 'ko', ms: 'ms', nb: 'no',
+  nl: 'nl-NL', pl: 'pl', 'pt-BR': 'pt-BR', 'pt-PT': 'pt-PT', ro: 'ro', sk: 'sk', sv: 'sv',
+  tr: 'tr', vi: 'vi', 'zh-Hans': 'zh-Hans', 'zh-Hant': 'zh-Hant',
 };
 export const APP_LOCALES = Object.keys(ASC);
 /** ASC locales that have CPP-localised copy -> they also get extra slots 08-13. */
-export const EXTRA_ASC = ['en-US', 'en-GB', 'de-DE', 'fr-FR', 'es-ES', 'es-MX', 'pt-BR', 'it', 'ja', 'ko', 'zh-Hans', 'ru'];
+export const EXTRA_ASC = ['en-US', 'en-GB', 'de-DE', 'fr-FR', 'es-ES', 'es-MX', 'pt-BR', 'it', 'ja', 'ko', 'zh-Hans'];
 
 /** Same sets as src/i18n/fontPolicy.ts. */
 const SYSTEM_HEADING = new Set(['ru', 'uk', 'bg', 'el', 'ja', 'ko', 'zh', 'ar', 'he', 'hi', 'th', 'vi']);

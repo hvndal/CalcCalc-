@@ -14,7 +14,7 @@ const resources: Record<string, { translation: Record<string, unknown> }> = Obje
   Object.entries(LOCALES).map(([k, v]) => [k, { translation: v }]),
 );
 
-const ALIASES: Record<string, string> = { no: 'nb', nn: 'nb', iw: 'he', in: 'id', 'zh-TW': 'zh-Hant', 'zh-HK': 'zh-Hant', 'zh-MO': 'zh-Hant', zh: 'zh-Hans', 'zh-CN': 'zh-Hans', 'zh-SG': 'zh-Hans', fil: 'en' };
+const ALIASES: Record<string, string> = { no: 'nb', nn: 'nb', iw: 'he', in: 'id', 'zh-TW': 'zh-Hant', 'zh-HK': 'zh-Hant', 'zh-MO': 'zh-Hant', zh: 'zh-Hans', 'zh-CN': 'zh-Hans', 'zh-SG': 'zh-Hans', fil: 'en', hi: 'en-IN' };
 
 /** Map a BCP-47 tag (device or user pick) to a shipped locale: exact → script/region → base language. */
 export function matchLocale(tag: string): string | null {

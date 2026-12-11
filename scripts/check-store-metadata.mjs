@@ -15,14 +15,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const META = join(ROOT, 'store', 'metadata');
 const CPP = join(ROOT, 'store', 'cpp');
 
-// All 50 shortcodes from Apple's "Managing metadata in your app by using locale shortcodes".
+// The store listings we keep (Latin-script languages plus ja, ko, zh, he), from Apple's "Managing metadata in your app by using locale shortcodes".
 export const APPLE_LOCALES = [
-  'ar-SA', 'bn-BD', 'ca', 'zh-Hans', 'zh-Hant', 'hr', 'cs', 'da', 'nl-NL', 'en-AU', 'en-CA', 'en-GB', 'en-US',
-  'fi', 'fr-FR', 'fr-CA', 'de-DE', 'el', 'gu-IN', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'kn-IN', 'ko', 'ms',
-  'ml-IN', 'mr-IN', 'no', 'or-IN', 'pl', 'pt-BR', 'pt-PT', 'pa-IN', 'ro', 'ru', 'sk', 'sl-SI', 'es-MX', 'es-ES',
-  'sv', 'ta-IN', 'te-IN', 'th', 'tr', 'uk', 'ur-PK', 'vi',
+  'ca', 'zh-Hans', 'zh-Hant', 'hr', 'cs', 'da', 'nl-NL', 'en-AU', 'en-CA', 'en-GB', 'en-US',
+  'fi', 'fr-FR', 'fr-CA', 'de-DE', 'he', 'hu', 'id', 'it', 'ja', 'ko', 'ms',
+  'no', 'pl', 'pt-BR', 'pt-PT', 'ro', 'sk', 'sl-SI', 'es-MX', 'es-ES',
+  'sv', 'tr', 'vi',
 ];
-const CPP_LOCALES = ['en-US', 'en-GB', 'de-DE', 'fr-FR', 'es-ES', 'es-MX', 'pt-BR', 'it', 'ja', 'ko', 'zh-Hans', 'ru'];
+const CPP_LOCALES = ['en-US', 'en-GB', 'de-DE', 'fr-FR', 'es-ES', 'es-MX', 'pt-BR', 'it', 'ja', 'ko', 'zh-Hans'];
 const EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
 const FILES = ['name', 'subtitle', 'promotional_text', 'description', 'keywords', 'whats_new'];

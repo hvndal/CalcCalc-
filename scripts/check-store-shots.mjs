@@ -18,7 +18,7 @@ if (!fs.existsSync(manifestPath)) {
 }
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 const DIMS = { '6.9': [1320, 2868], '6.3': [1206, 2622] };
-const FULL = new Set(['en-US', 'en-GB', 'de-DE', 'fr-FR', 'es-ES', 'es-MX', 'pt-BR', 'it', 'ja', 'ko', 'zh-Hans', 'ru']);
+const FULL = new Set(['en-US', 'en-GB', 'de-DE', 'fr-FR', 'es-ES', 'es-MX', 'pt-BR', 'it', 'ja', 'ko', 'zh-Hans']);
 
 /** Reads the IHDR colour type of a PNG: 4 and 6 carry alpha; 3 may carry a tRNS chunk. */
 function pngInfo(buf) {

@@ -1,6 +1,6 @@
 # Screenshot captions
 
-One file per in-app locale (`src/i18n/locales/*.json`, 40 locales): `<in-app-locale>.json`, a flat object with 14 keys:
+One file per in-app locale (`src/i18n/locales/*.json`, 33 locales): `<in-app-locale>.json`, a flat object with 14 keys:
 `shot.<name>.caption` for the 13 slots plus `shot.lab.pro` (the "needs calcCalc Pro" line shown on Lab slots 06, 12, 13).
 
 Key to slot map (the first seven keys are fixed by `store/screenshots/PLAN.md`; 08-13 are new, because PLAN's `shot.cooking.caption` etc. cannot be shared with a second slot):
