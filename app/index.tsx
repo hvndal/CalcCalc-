@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
+import { Image, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +21,9 @@ const SPACE_LOOK: Record<Space, { art: string; fill: string }> = {
 const MONO = { fontFamily: 'CourierPrime_700Bold' } as const;
 /** Course symbols (∧ → ∫ ...) need the one face that has them all. */
 const SYMBOLS = { fontFamily: 'JetBrainsMono_700Bold' } as const;
+
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const DESK = require('../assets/art/desk.jpg');
 
 export default function Home() {
   const { t } = useTranslation();
@@ -236,6 +239,14 @@ export default function Home() {
           />
         </Card>
         {main}
+        {/* a generated print-style picture of the tools; decoration, so only where the screen is otherwise empty */}
+        {!searching && !showAll && !assist && space === 'everyday' ? (
+          <Enter index={5}>
+            <Card style={{ marginBottom: 12 }}>
+              <Image source={DESK} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" resizeMode="cover" style={{ width: '100%', height: Math.round((Math.min(width, 520) - 48) * 9 / 16) }} />
+            </Card>
+          </Enter>
+        ) : null}
         {!searching ? (
           <Press kind="select" accessibilityRole="button" accessibilityState={{ expanded: showAll }} onPress={() => setShowAll(!showAll)} style={{ minHeight: geometry.hit, justifyContent: 'center', alignItems: 'center', borderWidth: geometry.border, borderStyle: 'dashed', borderColor: th.border, marginTop: 4, marginBottom: 12 }}>
             <Text variant="bodyBold">{t(showAll ? 'home.fewerTools' : 'home.allTools')}</Text>
