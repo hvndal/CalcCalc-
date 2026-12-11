@@ -13,7 +13,7 @@ Updated on every push. "Done" = exists, checked, pushed.
 - `npm run check-release` gate for the placeholders below
 
 ## Not done / needs the owner
-- **Bundle id** is `com.example.calccalc`; **Terms / Privacy / Support URLs** and the **RevenueCat iOS key** are placeholders. `check-release` fails until you set them (env: `EXPO_PUBLIC_TERMS_URL`, `EXPO_PUBLIC_PRIVACY_URL`, `EXPO_PUBLIC_SUPPORT_URL`, `EXPO_PUBLIC_REVENUECAT_IOS_KEY`; bundle id in `app.json`)
+- **RevenueCat iOS key** is not set (bundle id is now `tech.mander.calccalc`, and terms / privacy / support point at mander.tech). `check-release` fails until you set them (env: `EXPO_PUBLIC_TERMS_URL`, `EXPO_PUBLIC_PRIVACY_URL`, `EXPO_PUBLIC_SUPPORT_URL`, `EXPO_PUBLIC_REVENUECAT_IOS_KEY`; bundle id in `app.json`)
 - Apple Developer / App Store Connect record, subscriptions, EAS build: not touched (needs your go-ahead)
 - Nothing run on a native device; screenshots are web renders composed into store frames
 - Translations (app, store text, captions) are machine-written and unreviewed by native speakers

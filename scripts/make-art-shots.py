@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Product-page pictures: a generated print-style scene of someone holding a phone, with a real app
 screenshot placed on the phone's blank screen and a caption above. See store/screenshots-art/README.md."""
-import sys
+import sys, os, json
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 
@@ -54,16 +54,26 @@ def place(name, shot):
     print(name, 'screen', (x0, y0, x1, y1))
     return big, (x0 + x1) / 2 * k * f, (y0 + y1) / 2 * k * f
 
-def main():
-    title = ImageFont.truetype('assets/fonts/PixelifySans_700Bold.ttf', 118)
-    sub = ImageFont.truetype('assets/fonts/Caveat_500Medium.ttf', 84)
+# Other languages: captions from store/screenshots-art/captions.json, app screenshots from screens/<locale>/<scene>.png,
+# pictures written as JPEG to store/screenshots-art/<App Store locale>/<scene>.jpg (PNG would be about 1.3 MB each).
+LOCALES = {'de': 'de-DE', 'fr': 'fr-FR', 'es': 'es-ES', 'es-MX': 'es-MX', 'pt-BR': 'pt-BR', 'it': 'it', 'ja': 'ja', 'ko': 'ko', 'zh-Hans': 'zh-Hans'}
+CJK = '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc'
+
+def fit(d, text, path, size, room):
+    """The font at the largest size, up to `size`, at which the text fits the room."""
+    while True:
+        f = ImageFont.truetype(path, size)
+        if d.textlength(text, font=f) <= room or size <= 48: return f
+        size -= 4
+
+def compose(jobs, placed, out_of, fonts, pro_word='pro'):
+    tpath, tsize, spath, ssize = fonts
     tag = ImageFont.truetype('assets/fonts/PixelifySans_700Bold.ttf', 56)
-    placed = [place(name, shot) for name, shot, *_ in JOBS]
     # every card is the same size: as tall as the shortest scene allows, at the bottom, caption in the space above
     cw = W - 160
     ch = min([H - 750] + [big.height for big, _, _ in placed])
     card = (70, H - 110 - ch, 70 + cw, H - 110)
-    for (name, _, head, line, pro), (big, pcx, pcy) in zip(JOBS, placed):
+    for (name, _, head, line, pro), (big, pcx, pcy) in zip(jobs, placed):
         left = round(min(max(pcx - cw / 2, 0), big.width - cw))
         top = round(min(max(pcy - ch / 2, 0), big.height - ch))
         crop = big.crop((left, top, left + cw, top + ch))
@@ -71,17 +81,31 @@ def main():
         d.rectangle((card[0] + 20, card[1] + 20, card[2] + 20, card[3] + 20), fill=INK)
         out.paste(crop, card[:2]); d.rectangle(card, outline=INK, width=8)
         mid = card[1] / 2
-        room = W - 140 - (190 if pro else 0)
-        assert d.textlength(head, font=title) <= room and d.textlength(line, font=sub) <= W - 140, f'{name}: caption too wide'
+        title = fit(d, head, tpath, tsize, W - 140 - (190 if pro else 0))
+        sub = fit(d, line, spath, ssize, W - 140)
         d.text((70, mid - 150), head, font=title, fill=INK)
         d.text((76, mid + 10), line, font=sub, fill=(58, 77, 224))
         if pro:  # same "pro" tag the app shows on Home
             x = 70 + d.textlength(head, font=title) + 36; y = mid - 150 + 34
-            w = d.textlength('pro', font=tag) + 56
+            w = d.textlength(pro_word, font=tag) + 56
             d.rectangle((x + 8, y + 8, x + w + 8, y + 92 + 8), fill=INK)
             d.rectangle((x, y, x + w, y + 92), fill=(236, 199, 209), outline=INK, width=6)
-            d.text((x + 28, y + 10), 'pro', font=tag, fill=INK)
-        out.save(f'store/screenshots-art/{name}.png', optimize=True)
+            d.text((x + 28, y + 10), pro_word, font=tag, fill=INK)
+        path = out_of(name); os.makedirs(os.path.dirname(path), exist_ok=True)
+        out.save(path, optimize=True, quality=88) if path.endswith('.jpg') else out.save(path, optimize=True)
+
+def main():
+    latin = ('assets/fonts/PixelifySans_700Bold.ttf', 118, 'assets/fonts/Caveat_500Medium.ttf', 84)
+    only = sys.argv[1:]
+    if not only or 'en' in only:
+        compose(JOBS, [place(n, shot) for n, shot, *_ in JOBS], lambda n: f'store/screenshots-art/{n}.png', latin)
+    if not os.path.exists('store/screenshots-art/captions.json'): return
+    caps = json.load(open('store/screenshots-art/captions.json'))
+    for loc, asc in LOCALES.items():
+        if only and loc not in only: continue
+        jobs = [(n, f'store/screenshots-art/screens/{loc}/{n}.png', caps[loc][n]['head'], caps[loc][n]['line'], pro) for n, _, _, _, pro in JOBS]
+        fonts = (CJK, 104, CJK, 64) if loc in ('ja', 'ko', 'zh-Hans') else latin
+        compose(jobs, [place(n, shot) for n, shot, *_ in jobs], lambda n, asc=asc: f'store/screenshots-art/{asc}/{n}.jpg', fonts)
 
 if __name__ == '__main__':
     sys.exit(main())

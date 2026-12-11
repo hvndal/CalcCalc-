@@ -8,7 +8,7 @@
     "userInterfaceStyle": "automatic",
     "icon": "./assets/brand/icon-1024.png",
     "ios": {
-      "bundleIdentifier": "com.example.calccalc",
+      "bundleIdentifier": "tech.mander.calccalc",
       "buildNumber": "1",
       "supportsTablet": false,
       "icon": {
@@ -46,6 +46,8 @@
       "expo-asset",
       "expo-status-bar"
     ],
-    "experiments": { "typedRoutes": true, "reactCompiler": true }
+    "experiments": { "typedRoutes": true, "reactCompiler": true },
+    "extra": { "eas": { "projectId": "090fcd75-d67a-4a88-b614-636bca9f862d" } },
+    "owner": "hermanify"
   }
 }
