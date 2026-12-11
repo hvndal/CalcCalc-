@@ -786,9 +786,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57770,
+  "bytes": 80866,
   "caption": "fractions stay fractions",
-  "sha256": "f329d831f7188e62d3354f6ca611a2761de139973ef5f72afbfc6fdc2e6e6f4b"
+  "sha256": "f899edb53ba6d5dd14693fc4130d10507e1311325b0c2006e7ad1eaeed51c0c2"
  },
  {
   "asc_locale": "en-AU",
@@ -802,9 +802,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 111966,
+  "bytes": 134796,
   "caption": "scale a recipe, keep the fractions",
-  "sha256": "775d6137cf784e2b5b68966b978a0e2677d5a47e547ea80f722b758cec9515c4"
+  "sha256": "6e8c08ad741678f6b6f63576061fd7151b3b1f7ba3b3cd917a1eca29a98f33b0"
  },
  {
   "asc_locale": "en-AU",
@@ -818,9 +818,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 122310,
+  "bytes": 136164,
   "caption": "inch fractions, no decimals",
-  "sha256": "55ececb16b418b246ab202a11fc72729e80cea914961d33c030d0372dae628d3"
+  "sha256": "f4a7ae5492123fc1a21e622f836e179d763d9d89754ec86773c9e7d92319a990"
  },
  {
   "asc_locale": "en-AU",
@@ -834,9 +834,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 112641,
+  "bytes": 128308,
   "caption": "tip and split in a few taps",
-  "sha256": "aaefc0012a6bcda4944dd508dffbdad1f9bef7bd9df907776a8cd00f88577e94"
+  "sha256": "a6fda05e7992c398cd5b0e513263f390b3b6e9fd9cbe39d44f1dd1cb2519323d"
  },
  {
   "asc_locale": "en-AU",
@@ -850,9 +850,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 111723,
+  "bytes": 124165,
   "caption": "see the working",
-  "sha256": "6155804f45c54bc3d14596078d988445e916198720036c4c3af98507091026d2"
+  "sha256": "d9f41c5addfada56305575935c695aae42af7cf0fdc5842f7c168c81dd4b1e00"
  },
  {
   "asc_locale": "en-AU",
@@ -866,10 +866,10 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 102749,
+  "bytes": 114826,
   "caption": "the maths lab",
   "pro_note": "needs calcCalc Pro",
-  "sha256": "c7cc8880a04c8b0ba7b30f98c755782655bf6346dc9d0888dafee09be99072da"
+  "sha256": "224ba9959262d8e8e9d29c75fdcc068d5d603da8e7845e8176ec88fd8cef23c2"
  },
  {
   "asc_locale": "en-AU",
@@ -883,9 +883,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57314,
+  "bytes": 80397,
   "caption": "no account, no ads, works offline",
-  "sha256": "2aa2bac671549aec19f6f0b9e2d6125458bc80051988a54c3b4a3c05884a976c"
+  "sha256": "fd0a7d702fa925aeaa424b96be7fc36755f4f4d840edc6a5a8ebc4a7de020064"
  },
  {
   "asc_locale": "en-GB",
@@ -899,9 +899,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57770,
+  "bytes": 80866,
   "caption": "fractions stay fractions",
-  "sha256": "f329d831f7188e62d3354f6ca611a2761de139973ef5f72afbfc6fdc2e6e6f4b"
+  "sha256": "f899edb53ba6d5dd14693fc4130d10507e1311325b0c2006e7ad1eaeed51c0c2"
  },
  {
   "asc_locale": "en-GB",
@@ -915,9 +915,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 111966,
+  "bytes": 134796,
   "caption": "scale a recipe, keep the fractions",
-  "sha256": "775d6137cf784e2b5b68966b978a0e2677d5a47e547ea80f722b758cec9515c4"
+  "sha256": "6e8c08ad741678f6b6f63576061fd7151b3b1f7ba3b3cd917a1eca29a98f33b0"
  },
  {
   "asc_locale": "en-GB",
@@ -931,9 +931,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 122310,
+  "bytes": 136164,
   "caption": "inch fractions, no decimals",
-  "sha256": "55ececb16b418b246ab202a11fc72729e80cea914961d33c030d0372dae628d3"
+  "sha256": "f4a7ae5492123fc1a21e622f836e179d763d9d89754ec86773c9e7d92319a990"
  },
  {
   "asc_locale": "en-GB",
@@ -947,9 +947,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 112641,
+  "bytes": 128308,
   "caption": "tip and split in a few taps",
-  "sha256": "aaefc0012a6bcda4944dd508dffbdad1f9bef7bd9df907776a8cd00f88577e94"
+  "sha256": "a6fda05e7992c398cd5b0e513263f390b3b6e9fd9cbe39d44f1dd1cb2519323d"
  },
  {
   "asc_locale": "en-GB",
@@ -963,9 +963,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 111723,
+  "bytes": 124165,
   "caption": "see the working",
-  "sha256": "6155804f45c54bc3d14596078d988445e916198720036c4c3af98507091026d2"
+  "sha256": "d9f41c5addfada56305575935c695aae42af7cf0fdc5842f7c168c81dd4b1e00"
  },
  {
   "asc_locale": "en-GB",
@@ -979,10 +979,10 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 102749,
+  "bytes": 114826,
   "caption": "the maths lab",
   "pro_note": "needs calcCalc Pro",
-  "sha256": "c7cc8880a04c8b0ba7b30f98c755782655bf6346dc9d0888dafee09be99072da"
+  "sha256": "224ba9959262d8e8e9d29c75fdcc068d5d603da8e7845e8176ec88fd8cef23c2"
  },
  {
   "asc_locale": "en-GB",
@@ -996,9 +996,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57314,
+  "bytes": 80397,
   "caption": "no account, no ads, works offline",
-  "sha256": "2aa2bac671549aec19f6f0b9e2d6125458bc80051988a54c3b4a3c05884a976c"
+  "sha256": "fd0a7d702fa925aeaa424b96be7fc36755f4f4d840edc6a5a8ebc4a7de020064"
  },
  {
   "asc_locale": "en-GB",
@@ -1012,9 +1012,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 111966,
+  "bytes": 134796,
   "caption": "scale a recipe, keep the fractions",
-  "sha256": "775d6137cf784e2b5b68966b978a0e2677d5a47e547ea80f722b758cec9515c4"
+  "sha256": "6e8c08ad741678f6b6f63576061fd7151b3b1f7ba3b3cd917a1eca29a98f33b0"
  },
  {
   "asc_locale": "en-GB",
@@ -1028,9 +1028,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 111146,
+  "bytes": 133723,
   "caption": "halve or double, keep the fractions",
-  "sha256": "87bc68ce5231daef040b1c8ae02c0974f482a0c81adc5e76afba5b185ceb2c90"
+  "sha256": "c899e15af2a77dd4d51f35950d854629642dfd453d378d9191723758b7bcccd5"
  },
  {
   "asc_locale": "en-GB",
@@ -1044,9 +1044,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57770,
+  "bytes": 80866,
   "caption": "fractions stay fractions",
-  "sha256": "f329d831f7188e62d3354f6ca611a2761de139973ef5f72afbfc6fdc2e6e6f4b"
+  "sha256": "f899edb53ba6d5dd14693fc4130d10507e1311325b0c2006e7ad1eaeed51c0c2"
  },
  {
   "asc_locale": "en-GB",
@@ -1060,9 +1060,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57314,
+  "bytes": 80397,
   "caption": "no account, no ads, works offline",
-  "sha256": "2aa2bac671549aec19f6f0b9e2d6125458bc80051988a54c3b4a3c05884a976c"
+  "sha256": "fd0a7d702fa925aeaa424b96be7fc36755f4f4d840edc6a5a8ebc4a7de020064"
  },
  {
   "asc_locale": "en-GB",
@@ -1076,9 +1076,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 122310,
+  "bytes": 136164,
   "caption": "inch fractions, no decimals",
-  "sha256": "55ececb16b418b246ab202a11fc72729e80cea914961d33c030d0372dae628d3"
+  "sha256": "f4a7ae5492123fc1a21e622f836e179d763d9d89754ec86773c9e7d92319a990"
  },
  {
   "asc_locale": "en-GB",
@@ -1092,9 +1092,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 127441,
+  "bytes": 140675,
   "caption": "round to the nearest 1/16",
-  "sha256": "2ef7bf45a2b8226d5ee2a09e8654e7e7ac00d70c1afdd0f13985de064a722c7f"
+  "sha256": "b7ccc8f85897b513fbff258b9b5dd28ff131a2b3cf3a8df05ac5ae648f2724c2"
  },
  {
   "asc_locale": "en-GB",
@@ -1108,9 +1108,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57770,
+  "bytes": 80866,
   "caption": "fractions stay fractions",
-  "sha256": "f329d831f7188e62d3354f6ca611a2761de139973ef5f72afbfc6fdc2e6e6f4b"
+  "sha256": "f899edb53ba6d5dd14693fc4130d10507e1311325b0c2006e7ad1eaeed51c0c2"
  },
  {
   "asc_locale": "en-GB",
@@ -1124,9 +1124,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57314,
+  "bytes": 80397,
   "caption": "no account, no ads, works offline",
-  "sha256": "2aa2bac671549aec19f6f0b9e2d6125458bc80051988a54c3b4a3c05884a976c"
+  "sha256": "fd0a7d702fa925aeaa424b96be7fc36755f4f4d840edc6a5a8ebc4a7de020064"
  },
  {
   "asc_locale": "en-GB",
@@ -1140,10 +1140,10 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 102749,
+  "bytes": 114826,
   "caption": "the maths lab",
   "pro_note": "needs calcCalc Pro",
-  "sha256": "c7cc8880a04c8b0ba7b30f98c755782655bf6346dc9d0888dafee09be99072da"
+  "sha256": "224ba9959262d8e8e9d29c75fdcc068d5d603da8e7845e8176ec88fd8cef23c2"
  },
  {
   "asc_locale": "en-GB",
@@ -1157,10 +1157,10 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 139788,
+  "bytes": 150697,
   "caption": "square-root digits, exactly",
   "pro_note": "needs calcCalc Pro",
-  "sha256": "54d5cef9c2fe7064db541fb7088a5acc579e417c92faf9c37f5df4433c5d4390"
+  "sha256": "3c42c664b19d25b94e093208dc5b433bc1642f8e56e01548aa89e4bcedb9ca23"
  },
  {
   "asc_locale": "en-GB",
@@ -1174,10 +1174,10 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 101009,
+  "bytes": 113001,
   "caption": "exact matrices: det and inverse",
   "pro_note": "needs calcCalc Pro",
-  "sha256": "c8801d6e433e1011f727627ddf0a402835ec8b753352f145c5da682cb5190280"
+  "sha256": "cd052022395cc27cc5ba67359272c76da3b14a146db15f7d712b2e982d4a7634"
  },
  {
   "asc_locale": "en-GB",
@@ -1191,9 +1191,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57314,
+  "bytes": 80397,
   "caption": "no account, no ads, works offline",
-  "sha256": "2aa2bac671549aec19f6f0b9e2d6125458bc80051988a54c3b4a3c05884a976c"
+  "sha256": "fd0a7d702fa925aeaa424b96be7fc36755f4f4d840edc6a5a8ebc4a7de020064"
  },
  {
   "asc_locale": "en-GB",
@@ -1207,9 +1207,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 112641,
+  "bytes": 128308,
   "caption": "tip and split in a few taps",
-  "sha256": "aaefc0012a6bcda4944dd508dffbdad1f9bef7bd9df907776a8cd00f88577e94"
+  "sha256": "a6fda05e7992c398cd5b0e513263f390b3b6e9fd9cbe39d44f1dd1cb2519323d"
  },
  {
   "asc_locale": "en-GB",
@@ -1223,9 +1223,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 86461,
+  "bytes": 101542,
   "caption": "see what a discount really saves",
-  "sha256": "75824665f7e816b48bca3527c29f4d040a453a6c8449e8de8672f90d7bd2e126"
+  "sha256": "bd5cc9d990e97e3a71625558ea0a43e0e18ff0b3eafd5850b0c182ef30c7b8b7"
  },
  {
   "asc_locale": "en-GB",
@@ -1239,9 +1239,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57770,
+  "bytes": 80866,
   "caption": "fractions stay fractions",
-  "sha256": "f329d831f7188e62d3354f6ca611a2761de139973ef5f72afbfc6fdc2e6e6f4b"
+  "sha256": "f899edb53ba6d5dd14693fc4130d10507e1311325b0c2006e7ad1eaeed51c0c2"
  },
  {
   "asc_locale": "en-GB",
@@ -1255,9 +1255,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57314,
+  "bytes": 80397,
   "caption": "no account, no ads, works offline",
-  "sha256": "2aa2bac671549aec19f6f0b9e2d6125458bc80051988a54c3b4a3c05884a976c"
+  "sha256": "fd0a7d702fa925aeaa424b96be7fc36755f4f4d840edc6a5a8ebc4a7de020064"
  },
  {
   "asc_locale": "en-GB",
@@ -1271,9 +1271,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 111723,
+  "bytes": 124165,
   "caption": "see the working",
-  "sha256": "6155804f45c54bc3d14596078d988445e916198720036c4c3af98507091026d2"
+  "sha256": "d9f41c5addfada56305575935c695aae42af7cf0fdc5842f7c168c81dd4b1e00"
  },
  {
   "asc_locale": "en-GB",
@@ -1287,9 +1287,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 122359,
+  "bytes": 133988,
   "caption": "common denominators, step by step",
-  "sha256": "0121758da5d60fca30630e45e8679335974a48f5e5362ad7a858bc08803c4832"
+  "sha256": "839748f137611e4d3ed97e0e18a5d236472bca79cee1c79d54902b2e1062c14c"
  },
  {
   "asc_locale": "en-GB",
@@ -1303,9 +1303,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57770,
+  "bytes": 80866,
   "caption": "fractions stay fractions",
-  "sha256": "f329d831f7188e62d3354f6ca611a2761de139973ef5f72afbfc6fdc2e6e6f4b"
+  "sha256": "f899edb53ba6d5dd14693fc4130d10507e1311325b0c2006e7ad1eaeed51c0c2"
  },
  {
   "asc_locale": "en-GB",
@@ -1319,9 +1319,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57314,
+  "bytes": 80397,
   "caption": "no account, no ads, works offline",
-  "sha256": "2aa2bac671549aec19f6f0b9e2d6125458bc80051988a54c3b4a3c05884a976c"
+  "sha256": "fd0a7d702fa925aeaa424b96be7fc36755f4f4d840edc6a5a8ebc4a7de020064"
  },
  {
   "asc_locale": "en-US",
@@ -1335,9 +1335,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57770,
+  "bytes": 80866,
   "caption": "fractions stay fractions",
-  "sha256": "f329d831f7188e62d3354f6ca611a2761de139973ef5f72afbfc6fdc2e6e6f4b"
+  "sha256": "f899edb53ba6d5dd14693fc4130d10507e1311325b0c2006e7ad1eaeed51c0c2"
  },
  {
   "asc_locale": "en-US",
@@ -1351,9 +1351,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 111966,
+  "bytes": 134796,
   "caption": "scale a recipe, keep the fractions",
-  "sha256": "775d6137cf784e2b5b68966b978a0e2677d5a47e547ea80f722b758cec9515c4"
+  "sha256": "6e8c08ad741678f6b6f63576061fd7151b3b1f7ba3b3cd917a1eca29a98f33b0"
  },
  {
   "asc_locale": "en-US",
@@ -1367,9 +1367,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 122310,
+  "bytes": 136164,
   "caption": "inch fractions, no decimals",
-  "sha256": "55ececb16b418b246ab202a11fc72729e80cea914961d33c030d0372dae628d3"
+  "sha256": "f4a7ae5492123fc1a21e622f836e179d763d9d89754ec86773c9e7d92319a990"
  },
  {
   "asc_locale": "en-US",
@@ -1383,9 +1383,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 112641,
+  "bytes": 128308,
   "caption": "tip and split in a few taps",
-  "sha256": "aaefc0012a6bcda4944dd508dffbdad1f9bef7bd9df907776a8cd00f88577e94"
+  "sha256": "a6fda05e7992c398cd5b0e513263f390b3b6e9fd9cbe39d44f1dd1cb2519323d"
  },
  {
   "asc_locale": "en-US",
@@ -1399,9 +1399,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 111723,
+  "bytes": 124165,
   "caption": "see the working",
-  "sha256": "6155804f45c54bc3d14596078d988445e916198720036c4c3af98507091026d2"
+  "sha256": "d9f41c5addfada56305575935c695aae42af7cf0fdc5842f7c168c81dd4b1e00"
  },
  {
   "asc_locale": "en-US",
@@ -1415,10 +1415,10 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 102556,
+  "bytes": 114637,
   "caption": "the math lab",
   "pro_note": "needs calcCalc Pro",
-  "sha256": "c114e90ae8d3a24573bc5715f69a1a23a92da536863456750d0db08b570fd58c"
+  "sha256": "5e2e3dcdce84dd2892445cbf91ec2fdceca21aa5b373b6bac96f256ab85d3661"
  },
  {
   "asc_locale": "en-US",
@@ -1432,9 +1432,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57314,
+  "bytes": 80397,
   "caption": "no account, no ads, works offline",
-  "sha256": "2aa2bac671549aec19f6f0b9e2d6125458bc80051988a54c3b4a3c05884a976c"
+  "sha256": "fd0a7d702fa925aeaa424b96be7fc36755f4f4d840edc6a5a8ebc4a7de020064"
  },
  {
   "asc_locale": "en-US",
@@ -1448,9 +1448,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 111966,
+  "bytes": 134796,
   "caption": "scale a recipe, keep the fractions",
-  "sha256": "775d6137cf784e2b5b68966b978a0e2677d5a47e547ea80f722b758cec9515c4"
+  "sha256": "6e8c08ad741678f6b6f63576061fd7151b3b1f7ba3b3cd917a1eca29a98f33b0"
  },
  {
   "asc_locale": "en-US",
@@ -1464,9 +1464,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 111146,
+  "bytes": 133723,
   "caption": "halve or double, keep the fractions",
-  "sha256": "87bc68ce5231daef040b1c8ae02c0974f482a0c81adc5e76afba5b185ceb2c90"
+  "sha256": "c899e15af2a77dd4d51f35950d854629642dfd453d378d9191723758b7bcccd5"
  },
  {
   "asc_locale": "en-US",
@@ -1480,9 +1480,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57770,
+  "bytes": 80866,
   "caption": "fractions stay fractions",
-  "sha256": "f329d831f7188e62d3354f6ca611a2761de139973ef5f72afbfc6fdc2e6e6f4b"
+  "sha256": "f899edb53ba6d5dd14693fc4130d10507e1311325b0c2006e7ad1eaeed51c0c2"
  },
  {
   "asc_locale": "en-US",
@@ -1496,9 +1496,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57314,
+  "bytes": 80397,
   "caption": "no account, no ads, works offline",
-  "sha256": "2aa2bac671549aec19f6f0b9e2d6125458bc80051988a54c3b4a3c05884a976c"
+  "sha256": "fd0a7d702fa925aeaa424b96be7fc36755f4f4d840edc6a5a8ebc4a7de020064"
  },
  {
   "asc_locale": "en-US",
@@ -1512,9 +1512,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 122310,
+  "bytes": 136164,
   "caption": "inch fractions, no decimals",
-  "sha256": "55ececb16b418b246ab202a11fc72729e80cea914961d33c030d0372dae628d3"
+  "sha256": "f4a7ae5492123fc1a21e622f836e179d763d9d89754ec86773c9e7d92319a990"
  },
  {
   "asc_locale": "en-US",
@@ -1528,9 +1528,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 127441,
+  "bytes": 140675,
   "caption": "round to the nearest 1/16",
-  "sha256": "2ef7bf45a2b8226d5ee2a09e8654e7e7ac00d70c1afdd0f13985de064a722c7f"
+  "sha256": "b7ccc8f85897b513fbff258b9b5dd28ff131a2b3cf3a8df05ac5ae648f2724c2"
  },
  {
   "asc_locale": "en-US",
@@ -1544,9 +1544,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57770,
+  "bytes": 80866,
   "caption": "fractions stay fractions",
-  "sha256": "f329d831f7188e62d3354f6ca611a2761de139973ef5f72afbfc6fdc2e6e6f4b"
+  "sha256": "f899edb53ba6d5dd14693fc4130d10507e1311325b0c2006e7ad1eaeed51c0c2"
  },
  {
   "asc_locale": "en-US",
@@ -1560,9 +1560,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57314,
+  "bytes": 80397,
   "caption": "no account, no ads, works offline",
-  "sha256": "2aa2bac671549aec19f6f0b9e2d6125458bc80051988a54c3b4a3c05884a976c"
+  "sha256": "fd0a7d702fa925aeaa424b96be7fc36755f4f4d840edc6a5a8ebc4a7de020064"
  },
  {
   "asc_locale": "en-US",
@@ -1576,10 +1576,10 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 102556,
+  "bytes": 114637,
   "caption": "the math lab",
   "pro_note": "needs calcCalc Pro",
-  "sha256": "c114e90ae8d3a24573bc5715f69a1a23a92da536863456750d0db08b570fd58c"
+  "sha256": "5e2e3dcdce84dd2892445cbf91ec2fdceca21aa5b373b6bac96f256ab85d3661"
  },
  {
   "asc_locale": "en-US",
@@ -1593,10 +1593,10 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 139788,
+  "bytes": 150697,
   "caption": "square-root digits, exactly",
   "pro_note": "needs calcCalc Pro",
-  "sha256": "54d5cef9c2fe7064db541fb7088a5acc579e417c92faf9c37f5df4433c5d4390"
+  "sha256": "3c42c664b19d25b94e093208dc5b433bc1642f8e56e01548aa89e4bcedb9ca23"
  },
  {
   "asc_locale": "en-US",
@@ -1610,10 +1610,10 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 101009,
+  "bytes": 113001,
   "caption": "exact matrices: det and inverse",
   "pro_note": "needs calcCalc Pro",
-  "sha256": "c8801d6e433e1011f727627ddf0a402835ec8b753352f145c5da682cb5190280"
+  "sha256": "cd052022395cc27cc5ba67359272c76da3b14a146db15f7d712b2e982d4a7634"
  },
  {
   "asc_locale": "en-US",
@@ -1627,9 +1627,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57314,
+  "bytes": 80397,
   "caption": "no account, no ads, works offline",
-  "sha256": "2aa2bac671549aec19f6f0b9e2d6125458bc80051988a54c3b4a3c05884a976c"
+  "sha256": "fd0a7d702fa925aeaa424b96be7fc36755f4f4d840edc6a5a8ebc4a7de020064"
  },
  {
   "asc_locale": "en-US",
@@ -1643,9 +1643,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 112641,
+  "bytes": 128308,
   "caption": "tip and split in a few taps",
-  "sha256": "aaefc0012a6bcda4944dd508dffbdad1f9bef7bd9df907776a8cd00f88577e94"
+  "sha256": "a6fda05e7992c398cd5b0e513263f390b3b6e9fd9cbe39d44f1dd1cb2519323d"
  },
  {
   "asc_locale": "en-US",
@@ -1659,9 +1659,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 86461,
+  "bytes": 101542,
   "caption": "see what a discount really saves",
-  "sha256": "75824665f7e816b48bca3527c29f4d040a453a6c8449e8de8672f90d7bd2e126"
+  "sha256": "bd5cc9d990e97e3a71625558ea0a43e0e18ff0b3eafd5850b0c182ef30c7b8b7"
  },
  {
   "asc_locale": "en-US",
@@ -1675,9 +1675,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57770,
+  "bytes": 80866,
   "caption": "fractions stay fractions",
-  "sha256": "f329d831f7188e62d3354f6ca611a2761de139973ef5f72afbfc6fdc2e6e6f4b"
+  "sha256": "f899edb53ba6d5dd14693fc4130d10507e1311325b0c2006e7ad1eaeed51c0c2"
  },
  {
   "asc_locale": "en-US",
@@ -1691,9 +1691,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57314,
+  "bytes": 80397,
   "caption": "no account, no ads, works offline",
-  "sha256": "2aa2bac671549aec19f6f0b9e2d6125458bc80051988a54c3b4a3c05884a976c"
+  "sha256": "fd0a7d702fa925aeaa424b96be7fc36755f4f4d840edc6a5a8ebc4a7de020064"
  },
  {
   "asc_locale": "en-US",
@@ -1707,9 +1707,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 111723,
+  "bytes": 124165,
   "caption": "see the working",
-  "sha256": "6155804f45c54bc3d14596078d988445e916198720036c4c3af98507091026d2"
+  "sha256": "d9f41c5addfada56305575935c695aae42af7cf0fdc5842f7c168c81dd4b1e00"
  },
  {
   "asc_locale": "en-US",
@@ -1723,9 +1723,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 122359,
+  "bytes": 133988,
   "caption": "common denominators, step by step",
-  "sha256": "0121758da5d60fca30630e45e8679335974a48f5e5362ad7a858bc08803c4832"
+  "sha256": "839748f137611e4d3ed97e0e18a5d236472bca79cee1c79d54902b2e1062c14c"
  },
  {
   "asc_locale": "en-US",
@@ -1739,9 +1739,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57770,
+  "bytes": 80866,
   "caption": "fractions stay fractions",
-  "sha256": "f329d831f7188e62d3354f6ca611a2761de139973ef5f72afbfc6fdc2e6e6f4b"
+  "sha256": "f899edb53ba6d5dd14693fc4130d10507e1311325b0c2006e7ad1eaeed51c0c2"
  },
  {
   "asc_locale": "en-US",
@@ -1755,9 +1755,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 57314,
+  "bytes": 80397,
   "caption": "no account, no ads, works offline",
-  "sha256": "2aa2bac671549aec19f6f0b9e2d6125458bc80051988a54c3b4a3c05884a976c"
+  "sha256": "fd0a7d702fa925aeaa424b96be7fc36755f4f4d840edc6a5a8ebc4a7de020064"
  },
  {
   "asc_locale": "es-ES",

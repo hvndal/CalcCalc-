@@ -115,3 +115,25 @@ Not done / not proven:
 - **Touch** (`src/feel/feel.ts`): one haptic scale: key, select, open, equals, land.
 - **Sound** (`src/feel/sound.native.ts`, package `expo-audio`): the `key`, `equals`, `toggle` clips play quietly under touches. On by default, silent-switch obeyed, mixes with music. Settings has switches for sounds and taps. `error` and `tryagain` are never played.
 - **Unproven:** haptics and sound cannot run in a browser, and nobody has heard the clips. Motion was recorded in a browser (`docs/screens/p4-motion.gif`). `expo-audio` needs a new native build.
+
+## Update 2026-12-11, evening (bug check, product-page pictures, English screenshots)
+
+**Bug check.** One pass over the whole app in the web build: about 500 taps across 13 screens in three set-ups (everyday, study with calm and night and Pro, study in Hebrew), plus the sheets and the first-launch flow. No page or console errors. Three things found and fixed:
+
+- A tap gave its buzz and click on finger-down, so scrolling a list buzzed. Feedback now fires on a completed tap.
+- The sound package needed `expo-asset`, which was not installed; a phone build could have crashed. Installed.
+- The sound package's Android microphone permission is turned off.
+
+Type check clean, lint 0 errors, 746 tests pass, `expo-doctor` 20/20, web and iOS bundles export.
+
+**Product-page pictures.** `store/screenshots-art/` now holds six pictures (sofa, kitchen, café, workshop, homework, desk), each with a fresh screenshot on the phone. Board: `docs/screens/p6-board-store-art.png`. The logic picture carries a "pro" tag.
+
+**English store screenshots.** en-US, en-GB and en-AU in `store/screenshots/` are re-rendered from the current app (33 pictures). `check-store-shots`, `check-captions` and `check-store-metadata` pass.
+
+**Still open.**
+
+- `npm run check-release` says NOT READY: placeholder bundle id, no terms / privacy / support links, no RevenueCat key. These need the owner.
+- Store screenshots in the other 29 languages still show the older interface.
+- About 310 strings per non-English language are untranslated (English shows instead).
+- Nothing has run on a phone: taps you can feel, sound, long-press and picture sharing are unproven until a device build.
+- The licence for bundling generated pictures and sounds in a paid app is unconfirmed.
