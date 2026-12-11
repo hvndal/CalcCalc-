@@ -1,0 +1,155 @@
+/**
+ * Small line drawings for tiles, task rows and first-launch answers. Original art, drawn in the
+ * app's own look (ink outline, flat pastel fills). Pure functions returning SVG strings:
+ * the app renders them with react-native-svg's SvgXml, scripts can drop them into HTML.
+ *
+ * Every drawing sits on a pastel tile or chip in both themes, so the outline is always the
+ * dark ink and never follows the Night theme's light ink.
+ */
+import { palette as P } from '../tokens';
+
+const K = P.ink;
+const W = 2.5;
+
+const art = (body: string): string =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 100" fill="none" stroke-linejoin="round" stroke-linecap="round">${body}</svg>`;
+
+/** Measuring cup, half full. */
+const cup = (): string => {
+  const fill = 0.6;
+  const y = 90 - 74 * fill;
+  const xl = 14 + ((y - 16) / 74) * 6;
+  const xr = 84 - ((y - 16) / 74) * 6;
+  return art(
+    `<path d="M14 16H84L78 90H20Z" fill="${P.paper}" stroke="${K}" stroke-width="${W}"/>` +
+    `<path d="M${xl} ${y}H${xr}L78 90H20Z" fill="${P.blueFill}" stroke="${K}" stroke-width="${W}"/>` +
+    `<path d="M83 28C106 28 106 68 80 70" stroke="${K}" stroke-width="${W}"/>` +
+    `<path d="M22 34h10M23 53h14M24 72h10" stroke="${K}" stroke-width="2"/>`,
+  );
+};
+
+/** Curve with a tangent line touching it at one point. */
+const tangent = (): string => art(
+  `<path d="M16 10V86H100" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M16 78C46 78 54 22 98 18" stroke="${P.wood}" stroke-width="${W}"/>` +
+  `<path d="M30 76L84 8" stroke="${P.blue}" stroke-width="${W}"/>` +
+  `<circle cx="55" cy="45" r="4.5" fill="${P.paper}" stroke="${K}" stroke-width="${W}"/>`,
+);
+
+/** Ruler lying across a set square. */
+const ruler = (): string => art(
+  `<g transform="translate(58 44) rotate(-32)"><rect x="-50" y="-11" width="100" height="22" fill="${P.cream}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M-40 -11v6M-30 -11v9M-20 -11v6M-10 -11v9M0 -11v6M10 -11v9M20 -11v6M30 -11v9M40 -11v6" stroke="${K}" stroke-width="1.8"/></g>` +
+  `<path d="M18 94V50L62 94Z" fill="${P.tan}" stroke="${K}" stroke-width="${W}"/>`,
+);
+
+/** Till receipt with a percent sign. */
+const receipt = (): string => art(
+  `<path d="M28 8H82V92L73 85 64 92 55 85 46 92 37 85 28 92Z" fill="${P.paper}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M38 26H72M38 40H72M38 54H58" stroke="${K}" stroke-width="2"/>` +
+  `<path d="M62 70l10-12" stroke="${P.blue}" stroke-width="${W}"/>` +
+  `<circle cx="62" cy="59" r="2.5" stroke="${P.blue}" stroke-width="2"/><circle cx="72" cy="69" r="2.5" stroke="${P.blue}" stroke-width="2"/>`,
+);
+
+/** Pie with one third shaded. */
+const pie = (): string => art(
+  `<circle cx="55" cy="50" r="36" fill="${P.paper}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M55 50V14A36 36 0 0 1 86.2 68Z" fill="${P.brandRose}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M55 50L23.8 68" stroke="${K}" stroke-width="${W}"/>`,
+);
+
+/** Pocket calculator. */
+const keys = (): string => {
+  let grid = '';
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    grid += `<rect x="${32 + c * 17}" y="${42 + r * 15}" width="12" height="10" fill="${c === 2 ? P.brandRose : P.cream}" stroke="${K}" stroke-width="1.8"/>`;
+  }
+  return art(
+    `<rect x="24" y="8" width="62" height="84" fill="${P.paper}" stroke="${K}" stroke-width="${W}"/>` +
+    `<rect x="32" y="16" width="46" height="18" fill="${P.blueFill}" stroke="${K}" stroke-width="2"/>${grid}`,
+  );
+};
+
+/** Area under a curve, with an integral sign. */
+const area = (): string => art(
+  `<path d="M44 86V40C58 28 74 22 92 20V86Z" fill="${P.blueFill}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M14 10V86H100" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M14 80C46 80 50 26 92 20" stroke="${P.wood}" stroke-width="${W}"/>` +
+  `<path d="M36 12c-5-5-10-2-10 5v22c0 7-5 10-10 5" transform="translate(8 2)" stroke="${K}" stroke-width="${W}"/>`,
+);
+
+/** A bar cut in four, three parts filled. */
+const bar = (): string => art(
+  `<rect x="12" y="34" width="86" height="32" fill="${P.paper}" stroke="${K}" stroke-width="${W}"/>` +
+  `<rect x="12" y="34" width="64.5" height="32" fill="${P.blue}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M33.5 34V66M55 34V66M76.5 34V66" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M12 78H76.5" stroke="${K}" stroke-width="2"/><path d="M12 74v8M76.5 74v8" stroke="${K}" stroke-width="2"/>`,
+);
+
+/** "If this, then that": two boxes joined by an arrow, the second one ticked. */
+const follows = (): string => art(
+  `<rect x="8" y="30" width="34" height="34" fill="${P.cream}" stroke="${K}" stroke-width="${W}"/>` +
+  `<rect x="68" y="30" width="34" height="34" fill="${P.blueFill}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M46 47H62M56 41l7 6-7 6" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M17 47h16" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M76 48l6 6 12-14" stroke="${P.blue}" stroke-width="3"/>` +
+  `<path d="M8 80H102" stroke="${K}" stroke-width="2" stroke-dasharray="1 7"/>`,
+);
+
+/** Hill drawn as contour rings, with an arrow pointing uphill. */
+const contours = (): string => art(
+  `<ellipse cx="52" cy="54" rx="42" ry="32" fill="${P.paper}" stroke="${K}" stroke-width="${W}"/>` +
+  `<ellipse cx="56" cy="50" rx="27" ry="20" fill="${P.cream}" stroke="${K}" stroke-width="${W}"/>` +
+  `<ellipse cx="60" cy="46" rx="12" ry="9" fill="${P.brandRose}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M18 82L46 58M46 58l-10 1M46 58l-1 10" stroke="${P.blue}" stroke-width="3"/>`,
+);
+
+/** Flask, part full. */
+const flask = (): string => art(
+  `<path d="M46 10H64M49 10V38L24 82a5 5 0 0 0 4 8H82a5 5 0 0 0 4-8L61 38V10" fill="${P.paper}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M36 61H74L86 82a5 5 0 0 1-4 8H28a5 5 0 0 1-4-8Z" fill="${P.blueFill}" stroke="${K}" stroke-width="${W}"/>` +
+  `<circle cx="48" cy="76" r="3" stroke="${K}" stroke-width="2"/><circle cx="62" cy="70" r="2" stroke="${K}" stroke-width="2"/>`,
+);
+
+/** Open exercise book. */
+const book = (): string => art(
+  `<path d="M55 22C44 14 26 14 12 18V84C26 80 44 80 55 88C66 80 84 80 98 84V18C84 14 66 14 55 22Z" fill="${P.paper}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M55 22V88" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M22 34C30 32 38 32 46 35M22 48C30 46 38 46 46 49M22 62C30 60 38 60 46 63" stroke="${K}" stroke-width="2"/>` +
+  `<path d="M66 40l8 8 14-16" stroke="${P.blue}" stroke-width="3"/>`,
+);
+
+/** Shopping basket: everyday sums. */
+const basket = (): string => art(
+  `<path d="M14 40H96L88 88H22Z" fill="${P.cream}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M34 40L48 14M76 40L62 14" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M36 52V76M55 52V76M74 52V76" stroke="${K}" stroke-width="2"/>` +
+  `<circle cx="80" cy="30" r="9" fill="${P.brandRose}" stroke="${K}" stroke-width="${W}"/>`,
+);
+
+const ART = {
+  calculator: keys,
+  cooking: cup,
+  build: ruler,
+  money: receipt,
+  school: pie,
+  fractions: bar,
+  lab: flask,
+  discrete: follows,
+  calc101: tangent,
+  calc102: area,
+  calc103: contours,
+  // first-launch answers
+  everyday: basket,
+  homework: book,
+  college: follows,
+  teaching: pie,
+} as const;
+
+export type ArtKind = keyof typeof ART;
+export const ART_KINDS = Object.keys(ART) as ArtKind[];
+
+/** SVG string for a tool, course or first-launch answer. Unknown kinds get the calculator. */
+export function tileArt(kind: string): string {
+  return (ART[kind as ArtKind] ?? keys)();
+}

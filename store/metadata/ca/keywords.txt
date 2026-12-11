@@ -1,0 +1,1 @@
+percentatge,descompte,recepta,convertidor,dividir,compte,decimal,tasses,grams,polzades,unitats,pas

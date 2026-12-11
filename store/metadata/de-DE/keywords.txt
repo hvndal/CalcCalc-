@@ -1,0 +1,1 @@
+rechner,umrechner,rabatt,rezept,portionen,tassen,gramm,zoll,dezimal,brüche,mathe,primfaktor,teilen

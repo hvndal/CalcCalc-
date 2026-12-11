@@ -1,0 +1,1 @@
+recept,skodelice,grami,palci,napitnina,popust,decimalno,odstotek,pretvornik,enote,delitev,račun

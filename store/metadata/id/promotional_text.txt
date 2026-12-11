@@ -1,0 +1,1 @@
+Pecahan tetap pecahan: 1 ÷ 3 adalah 1/3, bukan 0,33. Skalakan resep, jumlahkan inci, bagi tagihan, dan lihat langkah PR.

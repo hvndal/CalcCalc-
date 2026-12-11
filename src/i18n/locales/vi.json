@@ -1,0 +1,733 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "phân số vẫn là phân số."
+  },
+  "tools": {
+    "calculator": {
+      "name": "máy tính",
+      "blurb": "kết quả chính xác, có các bước giải"
+    },
+    "cooking": {
+      "name": "nấu ăn",
+      "blurb": "chia tỉ lệ công thức, cốc sang gam"
+    },
+    "build": {
+      "name": "tự làm",
+      "blurb": "inch và phân số, đồ DIY"
+    },
+    "money": {
+      "name": "tiền bạc",
+      "blurb": "tiền boa, chia hóa đơn, giảm giá"
+    },
+    "school": {
+      "name": "học tập",
+      "blurb": "phân số kèm các bước giải"
+    },
+    "lab": {
+      "name": "phòng lab",
+      "blurb": "giải tích, số nguyên tố, ma trận, chữ số"
+    },
+    "discrete": {
+      "name": "logic",
+      "blurb": "kiểm tra lập luận, bảng chân trị"
+    }
+  },
+  "home": {
+    "title": "hộp công cụ",
+    "settings": "cài đặt",
+    "pro": "calcCalc Pro",
+    "proBlurb": "thêm màu sắc và phòng lab",
+    "proTag": "pro",
+    "search": "bạn muốn làm gì?",
+    "allTools": "tất cả công cụ",
+    "fewerTools": "ít công cụ hơn",
+    "calmHint": "ít thứ cùng lúc hơn, từ ngữ đơn giản, không tính giờ. dùng được ở cả hai không gian.",
+    "noMatch": "chưa có gì khớp. thử từ khác, hoặc mở tất cả công cụ.",
+    "clear": "xóa",
+    "calm": "nhẹ nhàng",
+    "space": {
+      "everyday": "hằng ngày",
+      "study": "việc học"
+    },
+    "spaceHint": {
+      "everyday": "nấu ăn, tiền bạc, tự làm và tính nhanh",
+      "study": "các môn học, có hiện các bước giải"
+    },
+    "about": {
+      "everyday": "công cụ nhanh. chỉ có kết quả.",
+      "study": "các môn học. có hiện các bước giải, kèm tên quy tắc.",
+      "calm": "bốn thứ mỗi lần. phần còn lại vẫn ở đây.",
+      "all": "mọi thứ, ở một nơi."
+    }
+  },
+  "onboarding": {
+    "s1": {
+      "title": "phân số vẫn là phân số",
+      "body": "1/3 + 1/6 bằng 1/2, không phải 0,5000000001. Mọi thứ đều chính xác."
+    },
+    "s2": {
+      "title": "làm cho việc thật",
+      "body": "Chia lại công thức nấu ăn, cộng inch trên thước cuộn, chia hóa đơn, kiểm tra bài tập."
+    },
+    "s3": {
+      "title": "luôn dùng được khi offline",
+      "body": "Không cần tài khoản. Không quảng cáo. Không có gì rời khỏi điện thoại của bạn."
+    },
+    "next": "tiếp",
+    "start": "bắt đầu thôi",
+    "skip": "bỏ qua",
+    "back": "quay lại",
+    "tapToSkip": "chạm để bỏ qua",
+    "change": "đổi",
+    "private": "câu trả lời của bạn chỉ ở trong điện thoại này.",
+    "who": {
+      "title": "dùng cho ai?",
+      "me": "tôi",
+      "child": "con tôi",
+      "students": "học sinh của tôi",
+      "studentsSub": "tôi dạy ở nhà"
+    },
+    "level": {
+      "title": "bạn đang học lớp mấy?",
+      "titleOther": "các em đang học lớp mấy?",
+      "primary": "tiểu học",
+      "primarySub": "khoảng 5 đến 10 tuổi",
+      "middle": "trung học cơ sở",
+      "middleSub": "khoảng 11 đến 13 tuổi",
+      "high": "trung học phổ thông",
+      "highSub": "khoảng 14 đến 18 tuổi",
+      "college": "cao đẳng hoặc đại học",
+      "adult": "người lớn, cuộc sống hằng ngày"
+    },
+    "purpose": {
+      "title": "bạn đến đây vì điều gì?",
+      "any": "chọn tùy ý",
+      "everyday": "tính toán hằng ngày",
+      "everydaySub": "nấu ăn, tiền bạc, tự làm",
+      "homework": "bài tập ở trường",
+      "college": "các môn đại học",
+      "collegeSub": "giải tích, logic",
+      "teaching": "dạy ở nhà"
+    },
+    "assist": {
+      "title": "tôi thấy các con số khó",
+      "body": "màn hình nhẹ nhàng hơn: ít thứ cùng lúc hơn, từ ngữ đơn giản, không tính giờ. dùng được cùng mọi lựa chọn ở trên."
+    },
+    "setup": {
+      "title": "thiết lập của bạn",
+      "home": "màn hình chính sẽ hiện",
+      "rest": "mọi thứ còn lại chỉ cách một lần chạm, trong \"tất cả công cụ\".",
+      "look": "giao diện",
+      "calm": "chế độ nhẹ nhàng",
+      "on": "bật",
+      "off": "tắt",
+      "calmBody": "bốn thứ mỗi lần · từ ngữ đơn giản · không tính giờ",
+      "language": "ngôn ngữ",
+      "later": "đổi bất cứ lúc nào trong cài đặt",
+      "edit": "sửa"
+    }
+  },
+  "settings": {
+    "title": "cài đặt",
+    "language": "ngôn ngữ",
+    "region": "khu vực",
+    "regionAuto": "theo ngôn ngữ của tôi",
+    "theme": "giao diện",
+    "themeSystem": "theo hệ thống",
+    "themePaper": "giấy",
+    "themeCarbon": "đêm",
+    "colorway": "màu sắc",
+    "pro": "calcCalc Pro",
+    "machineNote": "Bản dịch do máy viết và chưa được kiểm duyệt.",
+    "languageAuto": "ngôn ngữ thiết bị",
+    "search": "tìm ngôn ngữ",
+    "noMatch": "không có ngôn ngữ phù hợp",
+    "regionUs": "Hoa Kỳ",
+    "regionUk": "Vương quốc Anh",
+    "regionAu": "Úc",
+    "regionCa": "Canada",
+    "regionNz": "New Zealand",
+    "regionMetric": "hệ mét",
+    "regionJp": "Nhật Bản",
+    "cw_zine": "zine",
+    "cw_blueprint": "bản vẽ xanh",
+    "cw_strawberry": "dâu tây",
+    "cw_mint": "bạc hà",
+    "cw_butter": "bơ",
+    "cw_slate": "đá phiến",
+    "proTag": "pro",
+    "proActive": "đang bật, cảm ơn bạn",
+    "proGet": "mở khóa mọi màu sắc và phòng lab",
+    "about": "giới thiệu",
+    "version": "phiên bản {{v}}",
+    "selected": "đã chọn",
+    "setup": "thiết lập của bạn",
+    "calmOn": "chế độ nhẹ nhàng đang bật",
+    "calmOff": "chế độ nhẹ nhàng đang tắt",
+    "calmBody": "bốn thứ mỗi lần ở màn hình đầu, bằng từ ngữ đơn giản.",
+    "setupChange": "đổi câu trả lời của tôi",
+    "feel": "cảm ứng",
+    "sound": "âm thanh",
+    "haptics": "rung khi chạm",
+    "feelBody": "tiếng tách nhỏ và một cú rung dưới ngón tay. âm thanh vẫn tắt khi điện thoại ở chế độ im lặng.",
+    "appIcon": "biểu tượng ứng dụng"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "lịch sử",
+    "exact": "chính xác",
+    "approx": "xấp xỉ",
+    "error": {
+      "syntax": "không đọc được",
+      "divZero": "không thể chia cho 0",
+      "overflow": "quá lớn"
+    },
+    "repeating": "{{value}} lặp lại",
+    "repeatingPart": "{{value}}, rồi {{digits}} lặp lại",
+    "answer": "đáp án"
+  },
+  "cooking": {
+    "title": "nấu ăn",
+    "scale": "chia tỉ lệ công thức",
+    "servings": "khẩu phần",
+    "paste": "dán công thức, mỗi dòng một nguyên liệu",
+    "grams": "gam",
+    "from": "từ",
+    "sample": "250 g bột mì\n2 tbsp đường\n¾ tsp muối\n1 quả trứng\n1/4 l sữa, ấm",
+    "noDensity": "không có khối lượng riêng cho thứ này, nên giữ nguyên như đã viết",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. mỗi lượng × {{times}}.",
+    "sayFactor": "công thức này cho {{from}}. bạn muốn {{to}}. nên mỗi lượng to gấp {{times}} lần.",
+    "was": "trước là {{was}}"
+  },
+  "build": {
+    "title": "tự làm",
+    "enter": "nhập như 5 3/8 hoặc 2' 4 1/2\"",
+    "nearest": "gần nhất 1/{{den}}",
+    "first": "chiều dài thứ nhất",
+    "second": "chiều dài thứ hai",
+    "add": "cộng",
+    "subtract": "trừ",
+    "precision": "làm tròn đến",
+    "result": "kết quả",
+    "exact": "chính xác",
+    "off": "lệch {{err}} inch",
+    "decimal": "inch",
+    "metric": "hệ mét",
+    "error": "không đọc được chiều dài",
+    "empty": "nhập một chiều dài ở trên để bắt đầu",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "phép tính",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "tiền bạc",
+    "bill": "hóa đơn",
+    "tip": "tiền boa",
+    "people": "số người",
+    "total": "tổng",
+    "each": "mỗi người",
+    "split": "chia hóa đơn",
+    "discount": "giảm giá",
+    "tipPct": "tiền boa %",
+    "roundUp": "làm tròn tổng lên",
+    "price": "giá",
+    "discountPct": "giảm giá %",
+    "taxPct": "thuế %",
+    "saved": "bạn tiết kiệm",
+    "after": "sau giảm giá",
+    "final": "giá cuối",
+    "error": "nhập một số tiền để bắt đầu",
+    "uneven_one": "{{count}} người trả {{amount}}",
+    "uneven_other": "{{count}} người trả {{amount}}",
+    "bad": "không đọc được số tiền",
+    "mode": "chế độ",
+    "working": "các bước giải",
+    "inWords": "bằng lời",
+    "badCalm": "một trong số này chưa phải là số. cứ tiếp tục.",
+    "say": {
+      "bill": "hóa đơn là {{bill}}.",
+      "tip": "tiền boa {{pct}}% thêm {{tip}}.",
+      "total": "vậy là phải trả {{total}}.",
+      "each_one": "một người trả hết: {{each}}.",
+      "each_other": "chia cho {{count}} người, mỗi người {{each}}.",
+      "price": "giá là {{price}}.",
+      "off": "giảm {{pct}}% bớt đi {{saved}}.",
+      "after": "nên giá còn {{after}}.",
+      "tax": "thuế {{pct}}% cộng thêm thành {{final}}."
+    }
+  },
+  "school": {
+    "title": "học tập",
+    "steps": "các bước",
+    "first": "phân số thứ nhất",
+    "second": "phân số thứ hai",
+    "top": "tử số",
+    "bottom": "mẫu số",
+    "operator": "phép tính",
+    "answer": "đáp án",
+    "simplified": "rút gọn",
+    "mixed": "hỗn số",
+    "decimal": "số thập phân",
+    "badWhole": "hãy dùng số nguyên",
+    "zeroDen": "mẫu số không thể bằng 0",
+    "divZero": "không thể chia cho 0",
+    "step": {
+      "lcd": "mẫu số chung của {{a}} và {{b}}: {{lcd}}",
+      "convert": "nhân cả tử và mẫu với {{factor}}",
+      "flip": "đảo ngược phân số thứ hai",
+      "add": "cộng các tử số",
+      "sub": "trừ các tử số",
+      "mul": "nhân các tử số và các mẫu số",
+      "simplify": "chia cả tử và mẫu cho {{gcd}}",
+      "mixed": "viết dưới dạng hỗn số"
+    }
+  },
+  "lab": {
+    "title": "phòng lab",
+    "derivative": "đạo hàm",
+    "integral": "tích phân",
+    "digits": "chữ số",
+    "tangent": "tiếp tuyến",
+    "definite": "xác định",
+    "calculus": "giải tích",
+    "primes": "số nguyên tố",
+    "matrix": "ma trận",
+    "locked": "phòng lab nằm trong gói Pro",
+    "lockedBody": "giải tích, số nguyên tố, ma trận và chữ số, tất cả đều chính xác.",
+    "unlock": "mở khóa với Pro",
+    "poly": "đa thức theo x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "không đọc được đa thức",
+    "at": "tại x =",
+    "from": "từ",
+    "to": "đến",
+    "slope": "hệ số góc",
+    "line": "đường tiếp tuyến",
+    "value": "giá trị",
+    "plusC": "+ C",
+    "number": "số nguyên, từ 2 trở lên",
+    "badNumber": "nhập một số nguyên, từ 2 đến 9 tỉ tỉ",
+    "isPrime": "nguyên tố",
+    "factors": "thừa số nguyên tố",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "căn bậc hai của",
+    "count": "chữ số thập phân",
+    "badRadicand": "nhập một số, từ 0 trở lên",
+    "digitsCount_one": "{{count}} chữ số",
+    "digitsCount_other": "{{count}} chữ số",
+    "size": "kích thước",
+    "cell": "hàng {{r}}, cột {{c}}",
+    "det": "định thức",
+    "inverse": "nghịch đảo",
+    "singular": "không có nghịch đảo: định thức bằng 0",
+    "badMatrix": "điền số vào mọi ô",
+    "mode": "chế độ",
+    "kind": "phần"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "khôi phục giao dịch mua",
+    "terms": "điều khoản sử dụng",
+    "privacy": "chính sách quyền riêng tư",
+    "monthly": "theo tháng",
+    "yearly": "theo năm",
+    "lifetime": "một lần",
+    "perMonth": "mỗi tháng",
+    "perYear": "mỗi năm",
+    "once": "trả một lần, dùng mãi",
+    "continue": "tiếp tục",
+    "notNow": "để sau",
+    "f1": "tất cả bảng màu",
+    "f2": "phòng lab: giải tích, số nguyên tố, ma trận, chữ số",
+    "offline": "không tải được giá",
+    "failed": "giao dịch mua không thành công",
+    "nothingToRestore": "không có gì để khôi phục",
+    "save": "tiết kiệm {{pct}}% so với gói tháng",
+    "f3": "logic: kiểm tra mọi lập luận, bảng chân trị",
+    "f4": "thêm năm biểu tượng ứng dụng"
+  },
+  "modules": {
+    "group": {
+      "everyday": "hằng ngày",
+      "study": "việc học & kinh điển"
+    },
+    "switch": "đổi công cụ",
+    "current": "{{name}}, đổi công cụ",
+    "close": "đóng",
+    "how": {
+      "title": "{{name}} hoạt động thế nào",
+      "try": "chạm vào một ví dụ để thử",
+      "examples": "ví dụ"
+    },
+    "calculator": {
+      "how": "Gõ một phép tính. Kết quả giữ nguyên chính xác, kèm số thập phân ở dưới.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "tính, cộng, máy tính, chính xác, phân số"
+    },
+    "cooking": {
+      "how": "Dán một công thức và chọn số khẩu phần: mọi lượng đều được tính lại. Bật gam để cân thay vì đong.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "bếp, nướng bánh, công thức, cốc, gam"
+    },
+    "build": {
+      "how": "Cộng hoặc trừ các chiều dài trên thước cuộn. Kết quả được làm tròn theo phân số mà thước hiển thị.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "tự làm, gỗ, thước cuộn, feet, inch"
+    },
+    "money": {
+      "how": "Chia hóa đơn có tiền boa, hoặc tính giá giảm có thuế.",
+      "ex1": "hóa đơn 86,40, tiền boa 18%, 3 người",
+      "ex2": "hóa đơn 120, tiền boa 20%, 4 người, tổng làm tròn lên",
+      "ex3": "49,99 giảm 25% và thuế 8%",
+      "keywords": "hóa đơn, tiền boa, giảm giá, thuế, phần trăm"
+    },
+    "school": {
+      "how": "Cộng, trừ, nhân hoặc chia hai phân số và xem từng bước.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "bài tập, phân số, các bước"
+    },
+    "lab": {
+      "how": "Giải tích chính xác cho đa thức, thừa số nguyên tố, nhiều chữ số của π, e và căn, cùng các ma trận nhỏ.",
+      "ex1": "đạo hàm của 3x^2 − x/2 + 5",
+      "ex2": "thừa số nguyên tố của 360",
+      "ex3": "50 chữ số thập phân đầu của π",
+      "keywords": "giải tích, số nguyên tố, ma trận, chữ số, pi"
+    },
+    "discrete": {
+      "how": "Viết một lập luận bằng chữ cái và xem dòng cuối có thật sự suy ra được không. Mọi trường hợp đều được thử, nên kết quả chắc chắn.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "logic, lập luận, chứng minh, bảng chân trị, suy luận"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "tính một phép tính chính xác",
+      "keywords": "cộng, phân số, chính xác, tính"
+    },
+    "fraction-to-decimal": {
+      "title": "đổi phân số thành số thập phân",
+      "keywords": "số thập phân, chia, lặp lại"
+    },
+    "order-of-operations": {
+      "title": "tính một phép tính, và xem vì sao",
+      "keywords": "thứ tự phép tính, ngoặc trước, các bước, vì sao"
+    },
+    "scale-recipe": {
+      "title": "gấp đôi hoặc giảm nửa công thức",
+      "keywords": "khẩu phần, phần ăn, chia tỉ lệ, mẻ lớn hơn, một nửa"
+    },
+    "cups-to-grams": {
+      "title": "cốc sang gam",
+      "keywords": "cân, đổi, bột mì, đường, bơ, ounce"
+    },
+    "add-lengths": {
+      "title": "cộng feet và inch",
+      "keywords": "đo, chiều dài, gỗ, cắt, tự làm"
+    },
+    "split-bill": {
+      "title": "chia hóa đơn",
+      "keywords": "tiền boa, nhà hàng, chia, mỗi người, hóa đơn"
+    },
+    "sale-price": {
+      "title": "giá sau giảm là bao nhiêu",
+      "keywords": "giảm giá, phần trăm giảm, thuế, khuyến mãi"
+    },
+    "fraction-steps": {
+      "title": "cộng phân số kèm các bước",
+      "keywords": "bài tập, trừ, nhân, chia, hiện các bước giải"
+    },
+    "simplify-fraction": {
+      "title": "rút gọn phân số",
+      "keywords": "rút gọn, số nhỏ hơn, hỗn số"
+    },
+    "simplify-ratio": {
+      "title": "rút gọn tỉ số",
+      "keywords": "tỉ số, phần, chia"
+    },
+    "scale-ratio": {
+      "title": "giữ nguyên tỉ số, đổi một vế",
+      "keywords": "tỉ lệ, trộn, tỉ lệ thức, phần"
+    },
+    "polynomial-derivative": {
+      "title": "đạo hàm của đa thức",
+      "keywords": "giải tích, hệ số góc, lấy đạo hàm, tiếp tuyến"
+    },
+    "prime-factors": {
+      "title": "thừa số nguyên tố của một số",
+      "keywords": "số nguyên tố, phân tích, ước số"
+    },
+    "digits-of-pi": {
+      "title": "nhiều chữ số của pi",
+      "keywords": "pi, e, căn bậc hai, chữ số"
+    },
+    "check-argument": {
+      "title": "lập luận này có đúng không?",
+      "keywords": "logic, lập luận, suy ra, hợp lệ, tiền đề"
+    },
+    "truth-table": {
+      "title": "có luôn đúng không (bảng chân trị)",
+      "keywords": "bảng chân trị, luôn đúng, logic"
+    },
+    "derivative": {
+      "title": "tìm đạo hàm",
+      "keywords": "hệ số góc, tốc độ thay đổi, lấy đạo hàm"
+    },
+    "integral": {
+      "title": "tìm tích phân",
+      "keywords": "diện tích, nguyên hàm, lấy tích phân"
+    },
+    "partial-derivative": {
+      "title": "đạo hàm riêng",
+      "keywords": "nhiều biến, gradient"
+    }
+  },
+  "share": {
+    "button": "chia sẻ",
+    "title": "chia sẻ cái này",
+    "picture": "chia sẻ dạng ảnh",
+    "text": "chia sẻ dạng văn bản",
+    "hint": "ảnh có kèm dấu calcCalc.",
+    "failed": "không tạo được ảnh. hãy thử chia sẻ dạng văn bản.",
+    "noSheet": "không chia sẻ được ở đây. hãy chụp màn hình tấm thẻ thay thế."
+  },
+  "steps": {
+    "link": "các bước",
+    "title": "các bước giải",
+    "start": "bạn đã gõ",
+    "answer": "đáp án",
+    "next": "bước tiếp theo",
+    "count": "bước {{n}} trên {{total}}",
+    "more_one": "còn {{count}} bước nữa",
+    "more_other": "còn {{count}} bước nữa",
+    "rule": {
+      "brackets": {
+        "name": "ngoặc trước",
+        "why": "phần trong ngoặc được tính trước mọi thứ bên ngoài. ngoặc có nghĩa là: làm phần này trước."
+      },
+      "function": {
+        "name": "hàm tiếp theo",
+        "why": "căn hay hàm tác động lên số ngay bên cạnh, nên làm xong nó trước các phép tính xung quanh."
+      },
+      "percent": {
+        "name": "phần trăm thành số",
+        "why": "phần trăm được đổi thành số trước: 15% nghĩa là 15 trên mỗi 100."
+      },
+      "power": {
+        "name": "lũy thừa trước × ÷",
+        "why": "lũy thừa là phép nhân lặp lại, nên làm trước nhân, chia, cộng và trừ."
+      },
+      "unary": {
+        "name": "dấu trừ",
+        "why": "dấu trừ đứng trước làm đổi dấu của số trước khi dùng số đó."
+      },
+      "times-divide": {
+        "name": "× ÷ trước + −",
+        "why": "nhân và chia làm trước cộng và trừ. đây là quy ước chung, nên ai đọc cùng một dòng cũng hiểu như nhau."
+      },
+      "plus-minus": {
+        "name": "+ − sau cùng",
+        "why": "cộng và trừ làm sau cùng, khi mọi thứ khác đã là số bình thường."
+      },
+      "left-to-right": {
+        "name": "từ trái sang phải",
+        "why": "có hai bước cùng loại đang chờ: bước bên trái làm trước."
+      }
+    }
+  },
+  "assist": {
+    "about": "khoảng {{n}}",
+    "key": {
+      "plus": "cộng",
+      "minus": "trừ",
+      "times": "nhân",
+      "divide": "chia",
+      "over": "trên",
+      "percent": "phần trăm",
+      "brackets": "ngoặc",
+      "equals": "bằng",
+      "clear": "xóa"
+    },
+    "why": {
+      "title": "vì sao có cái này?",
+      "try": "thử",
+      "hold": "giữ một phím để xem nó dùng để làm gì",
+      "noMemo": "bạn không cần nhớ cách làm. máy tính lo phần cách làm. bạn chọn khi nào dùng.",
+      "plus": {
+        "name": "cộng",
+        "when": "hai túi đồ đi chợ, một tổng.",
+        "does": "gộp các lượng lại thành một."
+      },
+      "minus": {
+        "name": "trừ",
+        "when": "bạn có 50 và đã trả 18. còn lại bao nhiêu?",
+        "does": "lấy bớt một lượng khỏi một lượng khác."
+      },
+      "times": {
+        "name": "nhân",
+        "when": "4 hộp, mỗi hộp có 25.",
+        "does": "cùng một lượng, lặp lại vài lần."
+      },
+      "divide": {
+        "name": "chia",
+        "when": "4 người bạn, một hóa đơn.",
+        "does": "chia đều một lượng."
+      },
+      "fraction": {
+        "name": "trên (phân số)",
+        "when": "ba phần tư cốc, thêm một phần tám.",
+        "does": "một phần của một cái nguyên. số trên cho biết bạn có mấy phần, số dưới cho biết mấy phần thì thành một cái nguyên."
+      },
+      "brackets": {
+        "name": "ngoặc",
+        "when": "cộng trước, rồi nhân đôi tất cả.",
+        "does": "có nghĩa là: tính phần này trước."
+      },
+      "power": {
+        "name": "lũy thừa",
+        "when": "nhân đôi, năm lần liên tiếp.",
+        "does": "nhân lặp lại: 2^5 là 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "phần trăm",
+        "when": "giảm 15% cho món có giá 80.",
+        "does": "bao nhiêu trên mỗi một trăm."
+      },
+      "root": {
+        "name": "căn bậc hai",
+        "when": "một sàn vuông có 144 viên gạch: một cạnh có bao nhiêu viên?",
+        "does": "số mà nhân với chính nó thì ra số này."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "vòng quanh một cái bàn tròn dài bao nhiêu?",
+        "does": "bề rộng của hình tròn nằm vừa quanh mép nó bao nhiêu lần: hơn 3 một chút."
+      },
+      "equals": {
+        "name": "bằng",
+        "when": "phép tính đã gõ xong và bạn muốn giữ đáp án.",
+        "does": "tính ra và giữ đáp án, để bạn làm tiếp từ đó."
+      },
+      "ratio": {
+        "name": "tỉ số",
+        "when": "3 phần sơn với 5 phần nước.",
+        "does": "so sánh các lượng: bao nhiêu cái này cho bao nhiêu cái kia."
+      }
+    },
+    "unfinished": "chưa xong. cứ gõ tiếp."
+  },
+  "logic": {
+    "title": "logic",
+    "argument": "kiểm tra lập luận",
+    "table": "bảng chân trị",
+    "letters": "đặt tên cho các chữ cái",
+    "letterHint": "{{letter}} là gì",
+    "premises": "các dòng đầu",
+    "so": "vậy",
+    "line": "dòng {{n}}",
+    "lastLine": "dòng cuối",
+    "addLine": "thêm dòng",
+    "removeLine": "xóa dòng {{n}}",
+    "formula": "công thức",
+    "erase": "xóa",
+    "follows": "suy ra được.",
+    "notFollows": "không suy ra được.",
+    "rule": "quy tắc",
+    "slip": "tên của lỗi này",
+    "whyOne": "vì sao: có một trường hợp mà mọi dòng đầu đều đúng, và trong đó dòng cuối cũng đúng.",
+    "whyMany": "vì sao: trong mọi trường hợp mà mọi dòng đầu đều đúng, dòng cuối cũng đúng.",
+    "whyNone": "các dòng đầu không bao giờ cùng đúng được, nên không trường hợp nào làm sai nó. nó suy ra được, nhưng là suy ra một cách rỗng.",
+    "checked": "mọi trường hợp đã được thử: tổng cộng {{n}}.",
+    "broken": "mọi dòng đầu đúng, dòng cuối sai:",
+    "case": "\"{{name}}\" là {{value}}",
+    "true": "đúng",
+    "false": "sai",
+    "t": "Đ",
+    "f": "S",
+    "litOne": "dòng được sáng lên là dòng duy nhất quan trọng",
+    "litMany": "các dòng được sáng lên là những dòng duy nhất quan trọng",
+    "litBreak": "dòng được sáng lên là dòng làm nó sai",
+    "litNone": "không dòng nào có mọi dòng đầu đúng",
+    "showAll": "hiện mọi trường hợp",
+    "showLit": "chỉ hiện các dòng sáng",
+    "kind": {
+      "always": "luôn đúng",
+      "never": "không bao giờ đúng",
+      "sometimes": "đôi khi đúng"
+    },
+    "kindSub": {
+      "always": "đúng trong mọi trường hợp. tên gọi là hằng đúng.",
+      "never": "sai trong mọi trường hợp. tên gọi là mâu thuẫn.",
+      "sometimes": "đúng trong {{n}} trên {{total}} trường hợp."
+    },
+    "unfinished": "dòng này chưa xong",
+    "empty": "gõ một dòng, hoặc chạm các phím bên dưới",
+    "tooMany": "đó là hơn 6 chữ cái. tối đa là 6.",
+    "say": {
+      "not": "không đúng là {{a}}",
+      "and": "{{a}} và {{b}}",
+      "or": "{{a}} hoặc {{b}}",
+      "imp": "nếu {{a}}, thì {{b}}",
+      "iff": "{{a}} khi và chỉ khi {{b}}"
+    },
+    "sample": {
+      "p": "trời mưa",
+      "q": "đường ướt",
+      "r": "tôi mang ô"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "nếu điều thứ nhất kéo theo điều thứ hai, và điều thứ nhất đúng, thì điều thứ hai đúng."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "nếu điều thứ nhất kéo theo điều thứ hai, và điều thứ hai không đúng, thì điều thứ nhất không thể đúng."
+      },
+      "hypothetical-syllogism": {
+        "name": "tam đoạn luận giả định",
+        "plain": "một chuỗi: điều thứ nhất kéo theo điều thứ hai, điều thứ hai kéo theo điều thứ ba, nên điều thứ nhất kéo theo điều thứ ba."
+      },
+      "disjunctive-syllogism": {
+        "name": "tam đoạn luận tuyển",
+        "plain": "một trong hai điều là đúng. nó không phải điều này, nên là điều kia."
+      },
+      "contraposition": {
+        "name": "phản đảo",
+        "plain": "đảo một câu nếu-thì và thêm \"không\" vào cả hai vế: nó nói cùng một ý."
+      },
+      "affirming-the-consequent": {
+        "name": "khẳng định vế sau",
+        "plain": "vế thì đúng, nhưng có thể có điều khác làm nó đúng."
+      },
+      "denying-the-antecedent": {
+        "name": "phủ định vế trước",
+        "plain": "vế nếu không đúng, nhưng vế thì vẫn có thể đúng vì một lý do khác."
+      }
+    },
+    "locked": {
+      "title": "ví dụ này miễn phí",
+      "body": "mở khóa logic để tự viết.",
+      "cta": "mở khóa"
+    },
+    "waiting": "hoàn thành các dòng để xem có suy ra được không.",
+    "result": "kết quả"
+  }
+}

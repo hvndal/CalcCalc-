@@ -1,0 +1,15 @@
+calcCalc ohrani ulomke kot ulomke. Vpiši 1 ÷ 3 in videl boš 1/3 ob decimalnem zapisu, z označenim periodičnim delom, ne zaokroženih 0,33.
+
+KAJ VSEBUJE
+• Kalkulator: točni ulomki in decimalna števila drug ob drugem.
+• Kuhanje: prilagodi recept, pretvori skodelice, žlice, grame in mililitre (ameriške, britanske, avstralske in metrične skodelice).
+• Naredi sam: seštevaj, odštevaj in razpolovi ulomke palca, zaokroži na 1/16, pretvori palce v milimetre.
+• Denar: napitnina, delitev računa, popusti, odstotna sprememba.
+• Šola: ulomki s prikazanim postopkom korak za korakom.
+• Laboratorij: odvodi in integrali polinomov, praštevilski faktorji, števke števila pi in korenov, točne matrike.
+
+Brez računa in brez oglasov. Vse deluje na tvoji napravi, tudi brez povezave.
+
+calcCalc Pro doda logiko, laboratorij, dodatne barvne teme in ikone aplikacije; ostala orodja delujejo tudi brez njega. Kupiš ga lahko enkrat in ga obdržiš ali pa se naročiš mesečno ali letno. Naročnine se zaračunavajo na tvoj račun Apple in se samodejno podaljšajo, razen če jih odpoveš vsaj 24 ur pred koncem obdobja. Upravljaj ali odpovej v nastavitvah računa Apple.
+
+Pogoji uporabe (standardni EULA družbe Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

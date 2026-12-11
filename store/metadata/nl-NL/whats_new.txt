@@ -1,0 +1,1 @@
+Eerste versie: rekenmachine met exacte breuken, koken, inches, geld, stappen voor school en het lab.

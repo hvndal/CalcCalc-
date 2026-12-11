@@ -1,0 +1,733 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "分数，还是分数。"
+  },
+  "tools": {
+    "calculator": {
+      "name": "计算器",
+      "blurb": "结果精确，附带过程"
+    },
+    "cooking": {
+      "name": "烹饪",
+      "blurb": "食谱按比例缩放，杯换算成克"
+    },
+    "build": {
+      "name": "动手做",
+      "blurb": "英寸和分数，DIY 必备"
+    },
+    "money": {
+      "name": "账单",
+      "blurb": "小费、AA 分账、折扣"
+    },
+    "school": {
+      "name": "学习",
+      "blurb": "分数运算，一步一步来"
+    },
+    "lab": {
+      "name": "实验室",
+      "blurb": "微积分、质数、矩阵、小数位"
+    },
+    "discrete": {
+      "name": "逻辑",
+      "blurb": "检查推理，真值表"
+    }
+  },
+  "home": {
+    "title": "工具箱",
+    "settings": "设置",
+    "pro": "calcCalc Pro",
+    "proBlurb": "更多配色和实验室",
+    "proTag": "pro",
+    "search": "你想做什么？",
+    "allTools": "全部工具",
+    "fewerTools": "精简工具",
+    "calmHint": "一次少看一点，用简单的话，不计时。两个空间都能用。",
+    "noMatch": "还没有匹配的。换个说法，或打开全部工具。",
+    "clear": "清除",
+    "calm": "安静",
+    "space": {
+      "everyday": "日常",
+      "study": "学习"
+    },
+    "spaceHint": {
+      "everyday": "烹饪、账单、动手做和快速算数",
+      "study": "课程内容，附带过程"
+    },
+    "about": {
+      "everyday": "快捷工具，只给结果。",
+      "study": "课程内容。显示过程，并写出用到的规则。",
+      "calm": "一次只显示四个。其余的都还在。",
+      "all": "全部都在这里。"
+    }
+  },
+  "onboarding": {
+    "s1": {
+      "title": "分数，还是分数",
+      "body": "1/3 + 1/6 等于 1/2，而不是 0.5000000001。一切都精确无误。"
+    },
+    "s2": {
+      "title": "为日常小事而生",
+      "body": "调整食谱用量、把卷尺上的英寸相加、AA 分账、检查作业。"
+    },
+    "s3": {
+      "title": "随时离线可用",
+      "body": "无需账号，没有广告，数据不会离开你的手机。"
+    },
+    "next": "下一步",
+    "start": "开始吧",
+    "skip": "跳过",
+    "back": "返回",
+    "tapToSkip": "点按跳过",
+    "change": "修改",
+    "private": "你的回答只保存在这部手机上。",
+    "who": {
+      "title": "给谁用？",
+      "me": "我自己",
+      "child": "我的孩子",
+      "students": "我的学生",
+      "studentsSub": "我在家里教"
+    },
+    "level": {
+      "title": "你现在在哪个阶段？",
+      "titleOther": "他们现在在哪个阶段？",
+      "primary": "小学",
+      "primarySub": "大约 5 到 10 岁",
+      "middle": "初中",
+      "middleSub": "大约 11 到 13 岁",
+      "high": "高中",
+      "highSub": "大约 14 到 18 岁",
+      "college": "大学",
+      "adult": "成年人，日常生活"
+    },
+    "purpose": {
+      "title": "你想用它做什么？",
+      "any": "可多选",
+      "everyday": "日常算数",
+      "everydaySub": "烹饪、账单、动手做",
+      "homework": "学校作业",
+      "college": "大学课程",
+      "collegeSub": "微积分、逻辑",
+      "teaching": "在家教学"
+    },
+    "assist": {
+      "title": "我觉得数字很难",
+      "body": "更安静的界面：一次少看一点，用简单的话，不计时。可以和上面的任何选择一起用。"
+    },
+    "setup": {
+      "title": "你的设置",
+      "home": "主页会显示",
+      "rest": "其余的都在“全部工具”里，点一下就能打开。",
+      "look": "外观",
+      "calm": "安静视图",
+      "on": "开",
+      "off": "关",
+      "calmBody": "一次四个 · 简单的话 · 不计时",
+      "language": "语言",
+      "later": "这些以后都可以在设置里修改",
+      "edit": "编辑"
+    }
+  },
+  "settings": {
+    "title": "设置",
+    "language": "语言",
+    "region": "地区",
+    "regionAuto": "跟随语言",
+    "theme": "外观",
+    "themeSystem": "跟随系统",
+    "themePaper": "纸张",
+    "themeCarbon": "夜间",
+    "colorway": "配色",
+    "pro": "calcCalc Pro",
+    "machineNote": "翻译由机器生成，尚未经过人工审校。",
+    "languageAuto": "设备语言",
+    "search": "搜索语言",
+    "noMatch": "没有匹配的语言",
+    "regionUs": "美国",
+    "regionUk": "英国",
+    "regionAu": "澳大利亚",
+    "regionCa": "加拿大",
+    "regionNz": "新西兰",
+    "regionMetric": "公制",
+    "regionJp": "日本",
+    "cw_zine": "杂志",
+    "cw_blueprint": "蓝图",
+    "cw_strawberry": "草莓",
+    "cw_mint": "薄荷",
+    "cw_butter": "黄油",
+    "cw_slate": "石板",
+    "proTag": "pro",
+    "proActive": "已开通，谢谢支持",
+    "proGet": "解锁全部配色和实验室",
+    "about": "关于",
+    "version": "版本 {{v}}",
+    "selected": "已选择",
+    "setup": "你的设置",
+    "calmOn": "安静视图已开",
+    "calmOff": "安静视图已关",
+    "calmBody": "首页一次只显示四个，用简单的话。",
+    "setupChange": "修改我的回答",
+    "feel": "手感",
+    "sound": "声音",
+    "haptics": "点按反馈",
+    "feelBody": "轻轻的点击声，指尖也能感觉到震动。手机静音时没有声音。",
+    "appIcon": "App 图标"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "历史记录",
+    "exact": "精确",
+    "approx": "约",
+    "error": {
+      "syntax": "无法识别",
+      "divZero": "不能除以零",
+      "overflow": "数值太大"
+    },
+    "repeating": "{{value}} 循环",
+    "repeatingPart": "{{value}}，然后 {{digits}} 循环",
+    "answer": "结果"
+  },
+  "cooking": {
+    "title": "烹饪",
+    "scale": "缩放食谱",
+    "servings": "份数",
+    "paste": "粘贴食谱，每行一种食材",
+    "grams": "克",
+    "from": "从",
+    "sample": "1 1/2 cups 面粉\n2 tbsp 白糖\n¾ tsp 盐\n1 个 鸡蛋\n1/3 cup 黄油, 软化",
+    "noDensity": "这一项没有密度数据，所以保持原样",
+    "factor": "{{to}} ÷ {{from}} = {{times}}。每个用量 × {{times}}。",
+    "sayFactor": "这份食谱是 {{from}}。你想要 {{to}}。所以每个用量都是原来的 {{times}} 倍。",
+    "was": "原来是 {{was}}"
+  },
+  "build": {
+    "title": "动手做",
+    "enter": "输入格式如 5 3/8 或 2' 4 1/2\"",
+    "nearest": "最接近 1/{{den}}",
+    "first": "第一个长度",
+    "second": "第二个长度",
+    "add": "相加",
+    "subtract": "相减",
+    "precision": "精确到",
+    "result": "结果",
+    "exact": "精确值",
+    "off": "误差 {{err}} 英寸",
+    "decimal": "英寸",
+    "metric": "公制",
+    "error": "无法识别这个长度",
+    "empty": "在上方输入长度即可开始",
+    "ft": "英尺",
+    "in": "英寸",
+    "mm": "毫米",
+    "cm": "厘米",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "运算",
+    "zero": "0 英寸"
+  },
+  "money": {
+    "title": "账单",
+    "bill": "账单金额",
+    "tip": "小费",
+    "people": "人数",
+    "total": "合计",
+    "each": "每人",
+    "split": "AA 分账",
+    "discount": "折扣",
+    "tipPct": "小费 %",
+    "roundUp": "合计向上取整",
+    "price": "价格",
+    "discountPct": "折扣 %",
+    "taxPct": "税率 %",
+    "saved": "为你省下",
+    "after": "折后价",
+    "final": "最终价格",
+    "error": "输入金额即可开始",
+    "uneven_one": "{{count}} 人付 {{amount}}",
+    "uneven_other": "{{count}} 人各付 {{amount}}",
+    "bad": "无法识别这个金额",
+    "mode": "模式",
+    "working": "计算过程",
+    "inWords": "用文字说",
+    "badCalm": "有一项还不是数字。接着输入吧。",
+    "say": {
+      "bill": "账单是 {{bill}}。",
+      "tip": "{{pct}}% 的小费是 {{tip}}。",
+      "total": "一共要付 {{total}}。",
+      "each_one": "一个人全付：{{each}}。",
+      "each_other": "{{count}} 人分摊，每人 {{each}}。",
+      "price": "价格是 {{price}}。",
+      "off": "打折 {{pct}}% 能省 {{saved}}。",
+      "after": "所以要付 {{after}}。",
+      "tax": "再加 {{pct}}% 的税，是 {{final}}。"
+    }
+  },
+  "school": {
+    "title": "学习",
+    "steps": "步骤",
+    "first": "第一个分数",
+    "second": "第二个分数",
+    "top": "分子",
+    "bottom": "分母",
+    "operator": "运算",
+    "answer": "答案",
+    "simplified": "约分后",
+    "mixed": "带分数",
+    "decimal": "小数",
+    "badWhole": "请使用整数",
+    "zeroDen": "分母不能为零",
+    "divZero": "不能除以零",
+    "step": {
+      "lcd": "{{a}} 和 {{b}} 的公分母：{{lcd}}",
+      "convert": "分子分母同时乘以 {{factor}}",
+      "flip": "把第二个分数倒过来",
+      "add": "分子相加",
+      "sub": "分子相减",
+      "mul": "分子乘分子，分母乘分母",
+      "simplify": "分子分母同时除以 {{gcd}}",
+      "mixed": "写成带分数"
+    }
+  },
+  "lab": {
+    "title": "实验室",
+    "derivative": "导数",
+    "integral": "积分",
+    "digits": "小数位",
+    "tangent": "切线",
+    "definite": "定积分",
+    "calculus": "微积分",
+    "primes": "质数",
+    "matrix": "矩阵",
+    "locked": "实验室属于 Pro 功能",
+    "lockedBody": "微积分、质数、矩阵和小数位，全部精确计算。",
+    "unlock": "开通 Pro 解锁",
+    "poly": "关于 x 的多项式",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "无法识别这个多项式",
+    "at": "当 x =",
+    "from": "从",
+    "to": "到",
+    "slope": "斜率",
+    "line": "切线方程",
+    "value": "值",
+    "plusC": "+ C",
+    "number": "整数，不小于 2",
+    "badNumber": "请输入整数，范围从 2 到 900 亿亿",
+    "isPrime": "是质数",
+    "factors": "质因数",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "平方根：",
+    "count": "小数位数",
+    "badRadicand": "请输入不小于 0 的数",
+    "digitsCount_one": "{{count}} 位数字",
+    "digitsCount_other": "{{count}} 位数字",
+    "size": "大小",
+    "cell": "第 {{r}} 行，第 {{c}} 列",
+    "det": "行列式",
+    "inverse": "逆矩阵",
+    "singular": "没有逆矩阵：行列式为 0",
+    "badMatrix": "每个格子都要填上数字",
+    "mode": "模式",
+    "kind": "类别"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "恢复购买",
+    "terms": "使用条款",
+    "privacy": "隐私政策",
+    "monthly": "按月",
+    "yearly": "按年",
+    "lifetime": "一次买断",
+    "perMonth": "每月",
+    "perYear": "每年",
+    "once": "付一次，永久使用",
+    "continue": "继续",
+    "notNow": "以后再说",
+    "f1": "全部配色",
+    "f2": "实验室：微积分、质数、矩阵、小数位",
+    "offline": "无法加载价格",
+    "failed": "购买未成功",
+    "nothingToRestore": "没有可恢复的购买",
+    "save": "比按月付费省 {{pct}}%",
+    "f3": "逻辑：检查推理，真值表",
+    "f4": "另外五款 App 图标"
+  },
+  "modules": {
+    "group": {
+      "everyday": "日常",
+      "study": "学习与经典"
+    },
+    "switch": "切换工具",
+    "current": "{{name}}，切换工具",
+    "close": "关闭",
+    "how": {
+      "title": "{{name}}怎么用",
+      "try": "点一个例子试试",
+      "examples": "例子"
+    },
+    "calculator": {
+      "how": "输入算式。结果保持精确，下面还有小数。",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "算数, 加法, 计算, 精确, 分数"
+    },
+    "cooking": {
+      "how": "粘贴食谱并选好份数，每个用量都会按比例变化。打开克，就可以称重，不用量杯。",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "厨房, 烘焙, 食谱, 杯, 克"
+    },
+    "build": {
+      "how": "把卷尺量出的长度相加或相减。结果会取整到卷尺上能读到的分数。",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "DIY, 木工, 卷尺, 英尺, 英寸"
+    },
+    "money": {
+      "how": "带小费分摊账单，或算出含税的折后价。",
+      "ex1": "账单 86.40，小费 18%，3 人",
+      "ex2": "账单 120，小费 20%，4 人，总额向上取整",
+      "ex3": "49.99，减 25%，税 8%",
+      "keywords": "账单, 小费, 折扣, 税, 百分比"
+    },
+    "school": {
+      "how": "两个分数相加、相减、相乘或相除，每一步都能看到。",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "作业, 分数, 步骤"
+    },
+    "lab": {
+      "how": "精确计算多项式的微积分、质因数、π、e 和平方根的很多位数，还有小矩阵。",
+      "ex1": "3x^2 − x/2 + 5 的导数",
+      "ex2": "360 的质因数",
+      "ex3": "π 的前 50 位小数",
+      "keywords": "微积分, 质数, 矩阵, 小数位, 圆周率"
+    },
+    "discrete": {
+      "how": "用字母写出一个推理，看最后一行是不是真的成立。每种情况都试过，所以结果是确定的。",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "逻辑, 推理, 证明, 真值表, 推导"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "精确地算出结果",
+      "keywords": "加法, 分数, 精确, 计算"
+    },
+    "fraction-to-decimal": {
+      "title": "把分数变成小数",
+      "keywords": "小数, 除法, 循环"
+    },
+    "order-of-operations": {
+      "title": "算出结果，并看懂为什么",
+      "keywords": "运算顺序, 先算括号, 步骤, 为什么"
+    },
+    "scale-recipe": {
+      "title": "食谱加倍或减半",
+      "keywords": "份数, 分量, 缩放, 多做一点, 一半"
+    },
+    "cups-to-grams": {
+      "title": "杯换算成克",
+      "keywords": "称重, 换算, 面粉, 糖, 黄油, 盎司"
+    },
+    "add-lengths": {
+      "title": "英尺和英寸相加",
+      "keywords": "测量, 长度, 木头, 切割, DIY"
+    },
+    "split-bill": {
+      "title": "AA 分账",
+      "keywords": "小费, 餐厅, 分摊, 每人, 结账"
+    },
+    "sale-price": {
+      "title": "折后价是多少",
+      "keywords": "折扣, 打折, 税, 促销"
+    },
+    "fraction-steps": {
+      "title": "分数相加，附步骤",
+      "keywords": "作业, 减法, 乘法, 除法, 显示过程"
+    },
+    "simplify-fraction": {
+      "title": "约分",
+      "keywords": "约分, 更小的数, 带分数"
+    },
+    "simplify-ratio": {
+      "title": "化简比",
+      "keywords": "比, 份, 分配"
+    },
+    "scale-ratio": {
+      "title": "比不变，改变一边",
+      "keywords": "缩放, 混合, 比例, 份"
+    },
+    "polynomial-derivative": {
+      "title": "多项式的导数",
+      "keywords": "微积分, 斜率, 求导, 切线"
+    },
+    "prime-factors": {
+      "title": "一个数的质因数",
+      "keywords": "质数, 因数, 约数"
+    },
+    "digits-of-pi": {
+      "title": "π 的很多位",
+      "keywords": "π, e, 平方根, 小数位"
+    },
+    "check-argument": {
+      "title": "这个推理对吗？",
+      "keywords": "逻辑, 推理, 推出, 有效, 前提"
+    },
+    "truth-table": {
+      "title": "是不是永远成立（真值表）",
+      "keywords": "真值表, 永真, 逻辑"
+    },
+    "derivative": {
+      "title": "求导数",
+      "keywords": "斜率, 变化率, 求导"
+    },
+    "integral": {
+      "title": "求积分",
+      "keywords": "面积, 原函数, 积分"
+    },
+    "partial-derivative": {
+      "title": "偏导数",
+      "keywords": "多个变量, 梯度"
+    }
+  },
+  "share": {
+    "button": "分享",
+    "title": "分享这个",
+    "picture": "分享为图片",
+    "text": "分享为文字",
+    "hint": "图片上带有 calcCalc 标记。",
+    "failed": "没能生成图片。请试试分享为文字。",
+    "noSheet": "这里不能分享。请改为给这张卡片截图。"
+  },
+  "steps": {
+    "link": "步骤",
+    "title": "计算过程",
+    "start": "你输入的",
+    "answer": "结果",
+    "next": "下一步",
+    "count": "第 {{n}} 步，共 {{total}} 步",
+    "more_one": "还有 {{count}} 步",
+    "more_other": "还有 {{count}} 步",
+    "rule": {
+      "brackets": {
+        "name": "先算括号",
+        "why": "括号里面的，比外面的先算。括号的意思就是：这一部分先做。"
+      },
+      "function": {
+        "name": "再算函数",
+        "why": "根号或函数只管紧挨着的那个数，所以比周围的加减乘除先算完。"
+      },
+      "percent": {
+        "name": "百分数变成数",
+        "why": "百分数先变成数：15% 就是每 100 里有 15。"
+      },
+      "power": {
+        "name": "乘方比 × ÷ 先算",
+        "why": "乘方就是重复地乘，所以比乘、除、加、减都先算。"
+      },
+      "unary": {
+        "name": "负号",
+        "why": "数前面的负号，会在用这个数之前把它变成相反数。"
+      },
+      "times-divide": {
+        "name": "× ÷ 比 + − 先算",
+        "why": "乘和除比加和减先算。这是大家说好的规则，所以同一行算式，每个人读出来都一样。"
+      },
+      "plus-minus": {
+        "name": "+ − 最后算",
+        "why": "加和减放在最后，等其他部分都变成普通的数以后再算。"
+      },
+      "left-to-right": {
+        "name": "从左到右",
+        "why": "有两个同一类的运算在等着：左边的先算。"
+      }
+    }
+  },
+  "assist": {
+    "about": "约 {{n}}",
+    "key": {
+      "plus": "加",
+      "minus": "减",
+      "times": "乘",
+      "divide": "除",
+      "over": "分之",
+      "percent": "百分号",
+      "brackets": "括号",
+      "equals": "等于",
+      "clear": "清除"
+    },
+    "why": {
+      "title": "这个为什么在这里？",
+      "try": "试试看",
+      "hold": "长按一个键，看看它有什么用",
+      "noMemo": "你不用记方法。计算器会用方法算。什么时候用，由你决定。",
+      "plus": {
+        "name": "加",
+        "when": "两袋东西，一个总数。",
+        "does": "把几份数量合在一起。"
+      },
+      "minus": {
+        "name": "减",
+        "when": "你有 50，付了 18。还剩多少？",
+        "does": "从一个数量里拿走另一个数量。"
+      },
+      "times": {
+        "name": "乘",
+        "when": "4 个盒子，每盒 25 个。",
+        "does": "同样的数量，重复好几份。"
+      },
+      "divide": {
+        "name": "除",
+        "when": "4 个朋友，一张账单。",
+        "does": "把一个数量平均分开。"
+      },
+      "fraction": {
+        "name": "分之（分数）",
+        "when": "四分之三杯，再加八分之一。",
+        "does": "整体的一部分。上面是你有几份，下面是几份合成一个整体。"
+      },
+      "brackets": {
+        "name": "括号",
+        "when": "先加起来，再全部翻倍。",
+        "does": "意思是：这一部分先算。"
+      },
+      "power": {
+        "name": "乘方",
+        "when": "连着翻倍，翻五次。",
+        "does": "重复地乘：2^5 就是 2 × 2 × 2 × 2 × 2。"
+      },
+      "percent": {
+        "name": "百分数",
+        "when": "标价 80，打 15% 的折。",
+        "does": "每一百里有多少。"
+      },
+      "root": {
+        "name": "平方根",
+        "when": "一块正方形地面铺了 144 块砖：一条边有几块？",
+        "does": "一个数自己乘自己，得到这个数，它就是这个数的平方根。"
+      },
+      "pi": {
+        "name": "π",
+        "when": "一张圆桌绕一圈有多长？",
+        "does": "圆的宽度绕着边能放几次：比 3 多一点。"
+      },
+      "equals": {
+        "name": "等于",
+        "when": "算式输好了，想留下结果。",
+        "does": "算出结果并留下来，你可以接着往下算。"
+      },
+      "ratio": {
+        "name": "比",
+        "when": "3 份颜料配 5 份水。",
+        "does": "比较数量：这个有多少，那个有多少。"
+      }
+    },
+    "unfinished": "还没写完。请继续输入。"
+  },
+  "logic": {
+    "title": "逻辑",
+    "argument": "检查推理",
+    "table": "真值表",
+    "letters": "给字母起名",
+    "letterHint": "{{letter}} 代表什么",
+    "premises": "前提",
+    "so": "所以",
+    "line": "第 {{n}} 行",
+    "lastLine": "结论",
+    "addLine": "加一行",
+    "removeLine": "删除第 {{n}} 行",
+    "formula": "公式",
+    "erase": "擦除",
+    "follows": "能推出。",
+    "notFollows": "推不出。",
+    "rule": "规则",
+    "slip": "这个错误的名字",
+    "whyOne": "原因：有一种情况，所有前提都为真，而这时结论也为真。",
+    "whyMany": "原因：每一种所有前提都为真的情况，结论也为真。",
+    "whyNone": "所有前提不可能同时为真，所以没有情况能推翻它。结论能推出，但只是空的。",
+    "checked": "每种情况都试过了：一共 {{n}} 种。",
+    "broken": "所有前提为真，结论为假：",
+    "case": "“{{name}}”是{{value}}",
+    "true": "真",
+    "false": "假",
+    "t": "真",
+    "f": "假",
+    "litOne": "亮着的这一行才是关键",
+    "litMany": "亮着的这些行才是关键",
+    "litBreak": "亮着的这一行把它推翻了",
+    "litNone": "没有哪一行的所有前提都为真",
+    "showAll": "显示所有情况",
+    "showLit": "只显示亮着的行",
+    "kind": {
+      "always": "永远为真",
+      "never": "永远为假",
+      "sometimes": "有时为真"
+    },
+    "kindSub": {
+      "always": "每种情况都为真。这种叫重言式。",
+      "never": "每种情况都为假。这种叫矛盾式。",
+      "sometimes": "{{total}} 种情况里，有 {{n}} 种为真。"
+    },
+    "unfinished": "这一行还没写完",
+    "empty": "输入一行，或点下面的键",
+    "tooMany": "超过 6 个字母了。最多只能放 6 个。",
+    "say": {
+      "not": "并非 {{a}}",
+      "and": "{{a}} 并且 {{b}}",
+      "or": "{{a}} 或者 {{b}}",
+      "imp": "如果 {{a}}，那么 {{b}}",
+      "iff": "{{a}} 当且仅当 {{b}}"
+    },
+    "sample": {
+      "p": "下雨",
+      "q": "街道是湿的",
+      "r": "我带伞"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "肯定前件",
+        "plain": "如果第一件事能带来第二件事，而第一件事成立，那么第二件事也成立。"
+      },
+      "modus-tollens": {
+        "name": "否定后件",
+        "plain": "如果第一件事能带来第二件事，而第二件事不成立，那么第一件事也不可能成立。"
+      },
+      "hypothetical-syllogism": {
+        "name": "假言三段论",
+        "plain": "一环扣一环：第一件带来第二件，第二件带来第三件，所以第一件带来第三件。"
+      },
+      "disjunctive-syllogism": {
+        "name": "选言三段论",
+        "plain": "两件事里有一件成立。不是这一件，那就是另一件。"
+      },
+      "contraposition": {
+        "name": "逆否命题",
+        "plain": "把“如果……那么……”前后对调，两边都加上“不”：意思不变。"
+      },
+      "affirming-the-consequent": {
+        "name": "肯定后件",
+        "plain": "“那么”后面的部分是真的，但也可能是别的原因让它成真。"
+      },
+      "denying-the-antecedent": {
+        "name": "否定前件",
+        "plain": "“如果”后面的部分不成立，但“那么”的部分仍可能因为别的原因成立。"
+      }
+    },
+    "locked": {
+      "title": "这个例子是免费的",
+      "body": "解锁逻辑，就能写你自己的。",
+      "cta": "解锁"
+    },
+    "waiting": "把这几行写完，就能看到能不能推出。",
+    "result": "结果"
+  }
+}

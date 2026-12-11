@@ -1,0 +1,733 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "murtoluvut pysyvät murtolukuina."
+  },
+  "tools": {
+    "calculator": {
+      "name": "laskin",
+      "blurb": "tarkat vastaukset, näyttää laskun kulun"
+    },
+    "cooking": {
+      "name": "ruoanlaitto",
+      "blurb": "skaalaa reseptit, kupit grammoiksi"
+    },
+    "build": {
+      "name": "rakennus",
+      "blurb": "tuumat ja murtoluvut, tee-se-itse"
+    },
+    "money": {
+      "name": "raha",
+      "blurb": "tippi, jako, alennus"
+    },
+    "school": {
+      "name": "koulu",
+      "blurb": "murtoluvut vaiheittain"
+    },
+    "lab": {
+      "name": "laboratorio",
+      "blurb": "analyysi, alkuluvut, matriisit, desimaalit"
+    },
+    "discrete": {
+      "name": "logiikka",
+      "blurb": "tarkista päättely, totuustaulut"
+    }
+  },
+  "home": {
+    "title": "työkalupakki",
+    "settings": "asetukset",
+    "pro": "calcCalc Pro",
+    "proBlurb": "lisää värejä ja laboratorio",
+    "proTag": "pro",
+    "search": "mitä haluat tehdä?",
+    "allTools": "kaikki työkalut",
+    "fewerTools": "vähemmän työkaluja",
+    "calmHint": "vähemmän asioita kerrallaan, selkeät sanat, ei ajastimia. toimii molemmissa osissa.",
+    "noMatch": "mikään ei vastaa vielä. kokeile muita sanoja tai avaa kaikki työkalut.",
+    "clear": "tyhjennä",
+    "calm": "rauhallinen",
+    "space": {
+      "everyday": "arki",
+      "study": "opiskelu"
+    },
+    "spaceHint": {
+      "everyday": "ruoanlaitto, raha, rakennus ja nopeat laskut",
+      "study": "kurssit, laskun kulku näkyvissä"
+    },
+    "about": {
+      "everyday": "nopeat työkalut. vain vastaus.",
+      "study": "kurssit. laskun kulku näkyy, ja sääntö nimetään.",
+      "calm": "neljä asiaa kerrallaan. loput ovat edelleen täällä.",
+      "all": "kaikki yhdessä paikassa."
+    }
+  },
+  "onboarding": {
+    "s1": {
+      "title": "murtoluvut pysyvät murtolukuina",
+      "body": "1/3 + 1/6 on 1/2, ei 0,5000000001. Kaikki on tarkkaa."
+    },
+    "s2": {
+      "title": "tehty oikeisiin hommiin",
+      "body": "Skaalaa resepti, laske mittanauhan tuumia yhteen, jaa lasku, tarkista läksyt."
+    },
+    "s3": {
+      "title": "toimii aina ilman nettiä",
+      "body": "Ei tiliä. Ei mainoksia. Mikään ei lähde puhelimestasi."
+    },
+    "next": "seuraava",
+    "start": "aloitetaan",
+    "skip": "ohita",
+    "back": "takaisin",
+    "tapToSkip": "ohita napauttamalla",
+    "change": "muuta",
+    "private": "vastauksesi pysyvät tässä puhelimessa.",
+    "who": {
+      "title": "kenelle tämä on?",
+      "me": "minulle",
+      "child": "lapselleni",
+      "students": "oppilailleni",
+      "studentsSub": "opetan kotona"
+    },
+    "level": {
+      "title": "missä vaiheessa olet?",
+      "titleOther": "missä vaiheessa hän on?",
+      "primary": "alakoulu",
+      "primarySub": "noin 5–10",
+      "middle": "yläkoulu",
+      "middleSub": "noin 11–13",
+      "high": "lukio",
+      "highSub": "noin 14–18",
+      "college": "korkeakoulu tai yliopisto",
+      "adult": "aikuinen, arkielämä"
+    },
+    "purpose": {
+      "title": "mikä tuo sinut tänne?",
+      "any": "valitse mitä vain",
+      "everyday": "arjen laskut",
+      "everydaySub": "ruoanlaitto, raha, rakennus",
+      "homework": "koulun läksyt",
+      "college": "korkeakoulun kurssit",
+      "collegeSub": "analyysi, logiikka",
+      "teaching": "opetus kotona"
+    },
+    "assist": {
+      "title": "numerot ovat minulle vaikeita",
+      "body": "rauhallisemmat näytöt: vähemmän asioita kerrallaan, selkeät sanat, ei ajastimia. toimii kaiken yllä olevan kanssa."
+    },
+    "setup": {
+      "title": "sinun valintasi",
+      "home": "etusivulla näkyy",
+      "rest": "kaikki muu on yhden napautuksen päässä kohdasta \"kaikki työkalut\".",
+      "look": "miltä se näyttää",
+      "calm": "rauhallinen näkymä",
+      "on": "päällä",
+      "off": "pois",
+      "calmBody": "neljä asiaa kerrallaan · selkeät sanat · ei ajastimia",
+      "language": "kieli",
+      "later": "voit muuttaa nämä myöhemmin asetuksissa",
+      "edit": "muokkaa"
+    }
+  },
+  "settings": {
+    "title": "asetukset",
+    "language": "kieli",
+    "region": "alue",
+    "regionAuto": "seuraa kieltäni",
+    "theme": "teema",
+    "themeSystem": "järjestelmä",
+    "themePaper": "paperi",
+    "themeCarbon": "yö",
+    "colorway": "värit",
+    "pro": "calcCalc Pro",
+    "machineNote": "Käännökset on tehty koneellisesti, eikä niitä ole vielä tarkistettu.",
+    "languageAuto": "laitteen kieli",
+    "search": "hae kieliä",
+    "noMatch": "ei vastaavaa kieltä",
+    "regionUs": "Yhdysvallat",
+    "regionUk": "Iso-Britannia",
+    "regionAu": "Australia",
+    "regionCa": "Kanada",
+    "regionNz": "Uusi-Seelanti",
+    "regionMetric": "metrinen",
+    "regionJp": "Japani",
+    "cw_zine": "zine",
+    "cw_blueprint": "sinikopio",
+    "cw_strawberry": "mansikka",
+    "cw_mint": "minttu",
+    "cw_butter": "voi",
+    "cw_slate": "liuskekivi",
+    "proTag": "pro",
+    "proActive": "käytössä, kiitos",
+    "proGet": "avaa kaikki värit ja laboratorio",
+    "about": "tietoja",
+    "version": "versio {{v}}",
+    "selected": "valittu",
+    "setup": "sinun valintasi",
+    "calmOn": "rauhallinen näkymä päällä",
+    "calmOff": "rauhallinen näkymä pois",
+    "calmBody": "neljä asiaa kerrallaan ensimmäisellä näytöllä, selkein sanoin.",
+    "setupChange": "muuta vastauksiani",
+    "feel": "kosketus",
+    "sound": "äänet",
+    "haptics": "napautukset, jotka tuntee",
+    "feelBody": "pieniä napsahduksia ja napautus sormen alla. äänet ovat pois, kun puhelin on äänettömällä.",
+    "appIcon": "sovelluskuvake"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "historia",
+    "exact": "tarkka",
+    "approx": "likim.",
+    "error": {
+      "syntax": "en ymmärrä tuota",
+      "divZero": "nollalla ei voi jakaa",
+      "overflow": "liian suuri"
+    },
+    "repeating": "{{value}} toistuu",
+    "repeatingPart": "{{value}}, sitten {{digits}} toistuu",
+    "answer": "vastaus"
+  },
+  "cooking": {
+    "title": "ruoanlaitto",
+    "scale": "skaalaa resepti",
+    "servings": "annokset",
+    "paste": "liitä resepti, yksi ainesosa per rivi",
+    "grams": "grammat",
+    "from": "mistä",
+    "sample": "2,5 dl vehnäjauhoja\n2 tbsp sokeria\n¾ tl suolaa\n1 muna\n1/2 dl voita, pehmeää",
+    "noDensity": "tälle ei ole painoa, joten se pysyy kirjoitettuna",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. jokainen määrä × {{times}}.",
+    "sayFactor": "resepti riittää {{from}}. haluat {{to}}. joten jokainen määrä on {{times}} kertaa niin suuri.",
+    "was": "oli {{was}}"
+  },
+  "build": {
+    "title": "rakennus",
+    "enter": "kirjoita esim. 5 3/8 tai 2' 4 1/2\"",
+    "nearest": "lähin 1/{{den}}",
+    "first": "ensimmäinen pituus",
+    "second": "toinen pituus",
+    "add": "lisää",
+    "subtract": "vähennä",
+    "precision": "pyöristä",
+    "result": "tulos",
+    "exact": "tarkka",
+    "off": "heittoa {{err}} in",
+    "decimal": "tuumaa",
+    "metric": "metrinen",
+    "error": "en ymmärrä tuota pituutta",
+    "empty": "kirjoita pituus yläpuolelle aloittaaksesi",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "laskutoimitus",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "raha",
+    "bill": "lasku",
+    "tip": "tippi",
+    "people": "henkilöt",
+    "total": "yhteensä",
+    "each": "per henkilö",
+    "split": "jaa lasku",
+    "discount": "alennus",
+    "tipPct": "tippi %",
+    "roundUp": "pyöristä summa ylös",
+    "price": "hinta",
+    "discountPct": "alennus %",
+    "taxPct": "vero %",
+    "saved": "säästät",
+    "after": "alennuksen jälkeen",
+    "final": "lopullinen hinta",
+    "error": "syötä summa aloittaaksesi",
+    "uneven_one": "{{count}} henkilö maksaa {{amount}}",
+    "uneven_other": "{{count}} henkilöä maksaa {{amount}}",
+    "bad": "en ymmärrä tuota summaa",
+    "mode": "tila",
+    "working": "laskun kulku",
+    "inWords": "sanoin",
+    "badCalm": "yksi näistä ei ole vielä luku. jatka.",
+    "say": {
+      "bill": "lasku on {{bill}}.",
+      "tip": "{{pct}} % tippi lisää {{tip}}.",
+      "total": "maksettavaa tulee {{total}}.",
+      "each_one": "yksi henkilö maksaa kaiken: {{each}}.",
+      "each_other": "{{count}} henkilön kesken se on {{each}} per henkilö.",
+      "price": "hinta on {{price}}.",
+      "off": "{{pct}} % alennus vie pois {{saved}}.",
+      "after": "joten se maksaa {{after}}.",
+      "tax": "{{pct}} % vero päälle tekee {{final}}."
+    }
+  },
+  "school": {
+    "title": "koulu",
+    "steps": "vaiheet",
+    "first": "ensimmäinen murtoluku",
+    "second": "toinen murtoluku",
+    "top": "osoittaja",
+    "bottom": "nimittäjä",
+    "operator": "laskutoimitus",
+    "answer": "vastaus",
+    "simplified": "sievennetty",
+    "mixed": "sekaluku",
+    "decimal": "desimaaliluku",
+    "badWhole": "käytä kokonaislukuja",
+    "zeroDen": "nimittäjä ei voi olla nolla",
+    "divZero": "nollalla ei voi jakaa",
+    "step": {
+      "lcd": "lukujen {{a}} ja {{b}} yhteinen nimittäjä: {{lcd}}",
+      "convert": "kerro osoittaja ja nimittäjä luvulla {{factor}}",
+      "flip": "käännä toinen murtoluku ylösalaisin",
+      "add": "laske osoittajat yhteen",
+      "sub": "vähennä osoittajat",
+      "mul": "kerro osoittajat ja nimittäjät keskenään",
+      "simplify": "jaa osoittaja ja nimittäjä luvulla {{gcd}}",
+      "mixed": "kirjoita sekalukuna"
+    }
+  },
+  "lab": {
+    "title": "laboratorio",
+    "derivative": "derivaatta",
+    "integral": "integraali",
+    "digits": "desimaalit",
+    "tangent": "tangentti",
+    "definite": "määrätty",
+    "calculus": "analyysi",
+    "primes": "alkuluvut",
+    "matrix": "matriisi",
+    "locked": "laboratorio kuuluu Pro-versioon",
+    "lockedBody": "analyysi, alkuluvut, matriisit ja desimaalit, kaikki tarkasti.",
+    "unlock": "avaa Prolla",
+    "poly": "polynomi muuttujalle x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "en ymmärrä tuota polynomia",
+    "at": "kun x =",
+    "from": "alaraja",
+    "to": "yläraja",
+    "slope": "kulmakerroin",
+    "line": "tangenttisuora",
+    "value": "arvo",
+    "plusC": "+ C",
+    "number": "kokonaisluku, vähintään 2",
+    "badNumber": "syötä kokonaisluku, 2 – 9 kvintiljoonaa",
+    "isPrime": "alkuluku",
+    "factors": "alkutekijät",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "neliöjuuri luvusta",
+    "count": "desimaalit",
+    "badRadicand": "syötä luku, vähintään 0",
+    "digitsCount_one": "{{count}} numero",
+    "digitsCount_other": "{{count}} numeroa",
+    "size": "koko",
+    "cell": "rivi {{r}}, sarake {{c}}",
+    "det": "determinantti",
+    "inverse": "käänteismatriisi",
+    "singular": "ei käänteismatriisia: determinantti on 0",
+    "badMatrix": "täytä jokainen ruutu luvulla",
+    "mode": "tila",
+    "kind": "osio"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "palauta ostokset",
+    "terms": "käyttöehdot",
+    "privacy": "tietosuojaseloste",
+    "monthly": "kuukausittain",
+    "yearly": "vuosittain",
+    "lifetime": "kertaosto",
+    "perMonth": "kuukaudessa",
+    "perYear": "vuodessa",
+    "once": "maksa kerran, pidä aina",
+    "continue": "jatka",
+    "notNow": "ei nyt",
+    "f1": "kaikki värit",
+    "f2": "laboratorio: analyysi, alkuluvut, matriisit, desimaalit",
+    "offline": "hintoja ei voitu ladata",
+    "failed": "osto ei onnistunut",
+    "nothingToRestore": "ei palautettavaa",
+    "save": "säästä {{pct}} % kuukausihintaan verrattuna",
+    "f3": "logiikka: tarkista mikä tahansa päättely, totuustaulut",
+    "f4": "viisi uutta sovelluskuvaketta"
+  },
+  "modules": {
+    "group": {
+      "everyday": "arki",
+      "study": "opiskelu & klassikot"
+    },
+    "switch": "vaihda työkalua",
+    "current": "{{name}}, vaihda työkalua",
+    "close": "sulje",
+    "how": {
+      "title": "näin {{name}} toimii",
+      "try": "kokeile napauttamalla esimerkkiä",
+      "examples": "esimerkit"
+    },
+    "calculator": {
+      "how": "Kirjoita lasku. Vastaus pysyy tarkkana, ja desimaaliluku näkyy sen alla.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "summa, lisää, laske, tarkka, murtoluku, laskin"
+    },
+    "cooking": {
+      "how": "Liitä resepti ja valitse annosmäärä: kaikki määrät lasketaan uudelleen. Laita grammat päälle, niin punnitset mittaamisen sijaan.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "keittiö, leivonta, resepti, desilitra, grammat, annokset"
+    },
+    "build": {
+      "how": "Laske yhteen tai vähennä mittanauhan pituuksia. Vastaus pyöristetään murtolukuun, jonka mittanauhasi näyttää.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "rakennus, puu, mittanauha, jalat, tuumat, tee-se-itse"
+    },
+    "money": {
+      "how": "Jaa lasku tipin kanssa tai laske alennushinta verolla.",
+      "ex1": "lasku 86,40, 18 % tippi, 3 henkilöä",
+      "ex2": "lasku 120, 20 % tippi, 4 henkilöä, summa pyöristettynä ylös",
+      "ex3": "49,99 25 % alennuksella ja 8 % verolla",
+      "keywords": "lasku, tippi, alennus, vero, prosentti"
+    },
+    "school": {
+      "how": "Laske kahden murtoluvun summa, erotus, tulo tai osamäärä ja näe jokainen vaihe.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "läksyt, murtoluvut, vaiheet"
+    },
+    "lab": {
+      "how": "Tarkkaa analyysia polynomeille, alkutekijöille, π:n, e:n ja juurten pitkille desimaaleille sekä pienille matriiseille.",
+      "ex1": "polynomin 3x^2 − x/2 + 5 derivaatta",
+      "ex2": "luvun 360 alkutekijät",
+      "ex3": "π:n 50 ensimmäistä desimaalia",
+      "keywords": "analyysi, alkuluvut, matriisi, desimaalit, pii"
+    },
+    "discrete": {
+      "how": "Kirjoita päättely kirjaimilla ja katso, seuraako viimeinen rivi todella. Jokainen tapaus kokeillaan, joten vastaus on varma.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "logiikka, päättely, todistus, totuustaulu, päätelmä"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "laske summa tarkasti",
+      "keywords": "lisää, murtoluvut, tarkka, laske"
+    },
+    "fraction-to-decimal": {
+      "title": "muuta murtoluku desimaaliluvuksi",
+      "keywords": "desimaali, jaa, toistuu"
+    },
+    "order-of-operations": {
+      "title": "laske lasku ja näe miksi",
+      "keywords": "laskujärjestys, sulut ensin, vaiheet, miksi"
+    },
+    "scale-recipe": {
+      "title": "kaksinkertaista tai puolita resepti",
+      "keywords": "annokset, skaalaa, isompi satsi, puoli"
+    },
+    "cups-to-grams": {
+      "title": "kupit grammoiksi",
+      "keywords": "punnitse, muunna, jauhot, sokeri, voi, unssit"
+    },
+    "add-lengths": {
+      "title": "laske jalat ja tuumat yhteen",
+      "keywords": "mittaa, pituus, puu, sahaa, tee-se-itse"
+    },
+    "split-bill": {
+      "title": "jaa lasku",
+      "keywords": "tippi, ravintola, jaa, kullekin, kuitti"
+    },
+    "sale-price": {
+      "title": "mikä on alennushinta",
+      "keywords": "alennus, prosenttia pois, vero, ale"
+    },
+    "fraction-steps": {
+      "title": "laske murtoluvut vaiheittain",
+      "keywords": "läksyt, vähennä, kerro, jaa, näytä laskun kulku"
+    },
+    "simplify-fraction": {
+      "title": "sievennä murtoluku",
+      "keywords": "supista, pienemmät luvut, sekaluku"
+    },
+    "simplify-ratio": {
+      "title": "sievennä suhde",
+      "keywords": "suhde, osat, jako"
+    },
+    "scale-ratio": {
+      "title": "säilytä suhde, muuta toista puolta",
+      "keywords": "skaalaa, sekoita, verrannollisuus, osat"
+    },
+    "polynomial-derivative": {
+      "title": "polynomin derivaatta",
+      "keywords": "analyysi, kulmakerroin, derivoi, tangentti"
+    },
+    "prime-factors": {
+      "title": "luvun alkutekijät",
+      "keywords": "alkuluvut, tekijä, jakajat"
+    },
+    "digits-of-pi": {
+      "title": "monta desimaalia piistä",
+      "keywords": "pii, e, neliöjuuri, desimaalit"
+    },
+    "check-argument": {
+      "title": "pitääkö tämä päättely paikkansa?",
+      "keywords": "logiikka, päättely, seuraa, pätevä, premissit"
+    },
+    "truth-table": {
+      "title": "onko se aina tosi (totuustaulu)",
+      "keywords": "totuustaulu, aina tosi, logiikka"
+    },
+    "derivative": {
+      "title": "etsi derivaatta",
+      "keywords": "kulmakerroin, muutosnopeus, derivoi"
+    },
+    "integral": {
+      "title": "etsi integraali",
+      "keywords": "pinta-ala, integraalifunktio, integroi"
+    },
+    "partial-derivative": {
+      "title": "osittaisderivaatta",
+      "keywords": "useita muuttujia, gradientti"
+    }
+  },
+  "share": {
+    "button": "jaa",
+    "title": "jaa tämä",
+    "picture": "jaa kuvana",
+    "text": "jaa tekstinä",
+    "hint": "kuvassa on calcCalc-merkki.",
+    "failed": "kuvaa ei voitu tehdä. kokeile jakaa tekstinä.",
+    "noSheet": "jakaminen ei ole täällä käytettävissä. ota kortista kuvakaappaus."
+  },
+  "steps": {
+    "link": "vaiheet",
+    "title": "laskun kulku",
+    "start": "kirjoitit",
+    "answer": "vastaus",
+    "next": "seuraava vaihe",
+    "count": "vaihe {{n}} / {{total}}",
+    "more_one": "vielä {{count}} vaihe",
+    "more_other": "vielä {{count}} vaihetta",
+    "rule": {
+      "brackets": {
+        "name": "sulut ensin",
+        "why": "sulkujen sisällä oleva lasketaan ennen kaikkea sen ulkopuolella olevaa. sulut ovat tapa sanoa: tee tämä osa ensin."
+      },
+      "function": {
+        "name": "funktiot seuraavaksi",
+        "why": "juuri tai funktio vaikuttaa vieressä olevaan lukuun, joten se on valmis ennen ympärillä olevaa laskua."
+      },
+      "percent": {
+        "name": "prosentti luvuksi",
+        "why": "prosentti muutetaan ensin luvukseen: 15 % tarkoittaa 15:tä sadasta."
+      },
+      "power": {
+        "name": "potenssit ennen × ÷",
+        "why": "potenssi on kertolasku toistettuna, joten se lasketaan ennen kerto-, jako-, yhteen- ja vähennyslaskua."
+      },
+      "unary": {
+        "name": "miinusmerkki",
+        "why": "edessä oleva miinusmerkki kääntää luvun ennen kuin lukua käytetään."
+      },
+      "times-divide": {
+        "name": "× ÷ ennen + −",
+        "why": "kerto- ja jakolasku lasketaan ennen yhteen- ja vähennyslaskua. se on sovittu sääntö, jotta kaikki lukevat saman rivin samalla tavalla."
+      },
+      "plus-minus": {
+        "name": "+ − viimeisenä",
+        "why": "yhteen- ja vähennyslasku tulevat viimeisenä, kun kaikki muu on tavallinen luku."
+      },
+      "left-to-right": {
+        "name": "vasemmalta oikealle",
+        "why": "kaksi samanlaista vaihetta odottaa: vasemmalla oleva tehdään ensin."
+      }
+    }
+  },
+  "assist": {
+    "about": "noin {{n}}",
+    "key": {
+      "plus": "plus",
+      "minus": "miinus",
+      "times": "kertaa",
+      "divide": "jaettuna",
+      "over": "murtoviiva",
+      "percent": "prosentti",
+      "brackets": "sulut",
+      "equals": "yhtä kuin",
+      "clear": "tyhjennä"
+    },
+    "why": {
+      "title": "miksi tämä on tässä?",
+      "try": "kokeile",
+      "hold": "pidä näppäintä painettuna nähdäksesi, mihin se on",
+      "noMemo": "sinun ei tarvitse muistaa miten. laskin tekee menetelmän. sinä valitset milloin.",
+      "plus": {
+        "name": "plus",
+        "when": "kaksi ostoskassia, yksi summa.",
+        "does": "panee määrät yhteen."
+      },
+      "minus": {
+        "name": "miinus",
+        "when": "sinulla oli 50 ja maksoit 18. paljonko jäi?",
+        "does": "ottaa yhden määrän pois toisesta."
+      },
+      "times": {
+        "name": "kertaa",
+        "when": "4 laatikkoa, joissa kussakin on 25.",
+        "does": "sama määrä monta kertaa."
+      },
+      "divide": {
+        "name": "jaettuna",
+        "when": "4 ystävää, yksi lasku.",
+        "does": "jakaa määrän tasan."
+      },
+      "fraction": {
+        "name": "murtoviiva (murtoluku)",
+        "when": "kolme neljännestä kupillista plus yksi kahdeksasosa.",
+        "does": "osa kokonaisuudesta. ylhäällä oleva luku kertoo, montako osaa sinulla on, alhaalla oleva montako tekee kokonaisen."
+      },
+      "brackets": {
+        "name": "sulut",
+        "when": "lisää ensin, kaksinkertaista sitten kaikki.",
+        "does": "sanoo: laske tämä osa ensin."
+      },
+      "power": {
+        "name": "potenssi",
+        "when": "kaksinkertaistaminen viisi kertaa peräkkäin.",
+        "does": "kertolasku toistettuna: 2^5 on 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "prosentti",
+        "when": "15 % alennus hintalapusta, jossa lukee 80.",
+        "does": "niin monta sadasta."
+      },
+      "root": {
+        "name": "neliöjuuri",
+        "when": "neliön muotoinen lattia, jossa on 144 laattaa: montako on yhtä sivua pitkin?",
+        "does": "luku, joka itsellään kerrottuna antaa tämän."
+      },
+      "pi": {
+        "name": "pii",
+        "when": "kuinka pitkä matka on pyöreän pöydän ympäri?",
+        "does": "montako kertaa ympyrän leveys mahtuu sen reunan ympäri: hieman yli 3."
+      },
+      "equals": {
+        "name": "yhtä kuin",
+        "when": "lasku on kirjoitettu ja haluat pitää vastauksen.",
+        "does": "laskee ja säilyttää vastauksen, jotta voit jatkaa siitä."
+      },
+      "ratio": {
+        "name": "suhde",
+        "when": "3 osaa maalia 5 osaan vettä.",
+        "does": "vertaa määriä: näin paljon tätä näin paljon tuota kohti."
+      }
+    },
+    "unfinished": "ei valmis vielä. jatka kirjoittamista."
+  },
+  "logic": {
+    "title": "logiikka",
+    "argument": "tarkista päättely",
+    "table": "totuustaulu",
+    "letters": "nimeä kirjaimesi",
+    "letterHint": "mitä {{letter}} tarkoittaa",
+    "premises": "lähtörivit",
+    "so": "siis",
+    "line": "rivi {{n}}",
+    "lastLine": "viimeinen rivi",
+    "addLine": "lisää rivi",
+    "removeLine": "poista rivi {{n}}",
+    "formula": "kaava",
+    "erase": "pyyhi",
+    "follows": "se seuraa.",
+    "notFollows": "se ei seuraa.",
+    "rule": "sääntö",
+    "slip": "virheen nimi",
+    "whyOne": "miksi: on yksi tapaus, jossa kaikki lähtörivit ovat tosia, ja siinä myös viimeinen rivi on tosi.",
+    "whyMany": "miksi: jokaisessa tapauksessa, jossa kaikki lähtörivit ovat tosia, myös viimeinen rivi on tosi.",
+    "whyNone": "lähtörivit eivät voi koskaan olla kaikki tosia yhtä aikaa, joten mikään tapaus ei voi rikkoa sitä. se seuraa, mutta tyhjällä tavalla.",
+    "checked": "kaikki tapaukset kokeiltiin: {{n}} yhteensä.",
+    "broken": "kaikki lähtörivit tosia, viimeinen rivi epätosi:",
+    "case": "\"{{name}}\" on {{value}}",
+    "true": "tosi",
+    "false": "epätosi",
+    "t": "T",
+    "f": "E",
+    "litOne": "korostettu rivi on ainoa, jolla on väliä",
+    "litMany": "korostetut rivit ovat ainoat, joilla on väliä",
+    "litBreak": "korostettu rivi on se, joka rikkoo sen",
+    "litNone": "missään rivissä kaikki lähtörivit eivät ole tosia",
+    "showAll": "näytä kaikki tapaukset",
+    "showLit": "näytä vain korostetut rivit",
+    "kind": {
+      "always": "aina tosi",
+      "never": "ei koskaan tosi",
+      "sometimes": "joskus tosi"
+    },
+    "kindSub": {
+      "always": "tosi jokaisessa tapauksessa. tämän nimi on tautologia.",
+      "never": "epätosi jokaisessa tapauksessa. tämän nimi on ristiriita.",
+      "sometimes": "tosi {{n}} / {{total}} tapauksessa."
+    },
+    "unfinished": "tämä rivi ei ole vielä valmis",
+    "empty": "kirjoita rivi tai napauta alla olevia näppäimiä",
+    "tooMany": "se on yli 6 kirjainta. 6 on enimmäismäärä, joka mahtuu.",
+    "say": {
+      "not": "ei ole niin, että {{a}}",
+      "and": "{{a}} ja {{b}}",
+      "or": "{{a}} tai {{b}}",
+      "imp": "jos {{a}}, niin {{b}}",
+      "iff": "{{a}} täsmälleen silloin, kun {{b}}"
+    },
+    "sample": {
+      "p": "sataa",
+      "q": "katu on märkä",
+      "r": "otan sateenvarjon"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "jos ensimmäinen tuo mukanaan toisen, ja ensimmäinen pitää paikkansa, niin toinenkin pitää paikkansa."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "jos ensimmäinen tuo mukanaan toisen, eikä toinen pidä paikkaansa, niin ensimmäinenkään ei voi pitää paikkaansa."
+      },
+      "hypothetical-syllogism": {
+        "name": "hypoteettinen syllogismi",
+        "plain": "ketju: ensimmäinen tuo toisen, toinen tuo kolmannen, joten ensimmäinen tuo kolmannen."
+      },
+      "disjunctive-syllogism": {
+        "name": "disjunktiivinen syllogismi",
+        "plain": "toinen kahdesta asiasta pitää paikkansa. se ei ole tämä, joten se on toinen."
+      },
+      "contraposition": {
+        "name": "kontrapositio",
+        "plain": "käännä jos-niin toisinpäin ja laita molempiin osiin \"ei\": se sanoo saman asian."
+      },
+      "affirming-the-consequent": {
+        "name": "seurauksen vahvistaminen",
+        "plain": "niin-osa on tosi, mutta joku muu asia on voinut tehdä sen todeksi."
+      },
+      "denying-the-antecedent": {
+        "name": "edellytyksen kieltäminen",
+        "plain": "jos-osa ei pidä paikkaansa, mutta niin-osa voi silti olla tosi jostain muusta syystä."
+      }
+    },
+    "locked": {
+      "title": "tämä esimerkki on ilmainen",
+      "body": "avaa logiikka kirjoittaaksesi omia.",
+      "cta": "avaa"
+    },
+    "waiting": "viimeistele rivit nähdäksesi, seuraako se.",
+    "result": "tulos"
+  }
+}

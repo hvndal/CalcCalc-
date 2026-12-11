@@ -1,0 +1,733 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "pecahan tetap jadi pecahan."
+  },
+  "tools": {
+    "calculator": {
+      "name": "kalkulator",
+      "blurb": "jawaban pasti, lengkap dengan langkahnya"
+    },
+    "cooking": {
+      "name": "memasak",
+      "blurb": "skala resep, cup ke gram"
+    },
+    "build": {
+      "name": "pertukangan",
+      "blurb": "inci dan pecahan, proyek DIY"
+    },
+    "money": {
+      "name": "uang",
+      "blurb": "tip, patungan, diskon"
+    },
+    "school": {
+      "name": "sekolah",
+      "blurb": "pecahan dengan langkah-langkah"
+    },
+    "lab": {
+      "name": "lab",
+      "blurb": "kalkulus, bilangan prima, matriks, digit"
+    },
+    "discrete": {
+      "name": "logika",
+      "blurb": "cek argumen, tabel kebenaran"
+    }
+  },
+  "home": {
+    "title": "kotak alat",
+    "settings": "pengaturan",
+    "pro": "calcCalc Pro",
+    "proBlurb": "lebih banyak warna dan lab",
+    "proTag": "pro",
+    "search": "kamu mau apa?",
+    "allTools": "semua alat",
+    "fewerTools": "lebih sedikit alat",
+    "calmHint": "lebih sedikit hal sekaligus, kata-kata sederhana, tanpa waktu. berlaku di kedua ruang.",
+    "noMatch": "belum ada yang cocok. coba kata lain, atau buka semua alat.",
+    "clear": "hapus",
+    "calm": "tenang",
+    "space": {
+      "everyday": "sehari-hari",
+      "study": "belajar"
+    },
+    "spaceHint": {
+      "everyday": "memasak, uang, DIY, dan hitungan cepat",
+      "study": "pelajaran, dengan langkah-langkahnya"
+    },
+    "about": {
+      "everyday": "alat cepat. hanya jawabannya.",
+      "study": "pelajaran. langkahnya ditampilkan, lengkap dengan nama aturannya.",
+      "calm": "empat hal sekaligus. sisanya tetap ada.",
+      "all": "semuanya, di satu tempat."
+    }
+  },
+  "onboarding": {
+    "s1": {
+      "title": "pecahan tetap pecahan",
+      "body": "1/3 + 1/6 itu 1/2, bukan 0,5000000001. Semuanya pasti."
+    },
+    "s2": {
+      "title": "dibuat untuk kerjaan nyata",
+      "body": "Skala resep, jumlahkan inci di meteran, patungan bayar, cek PR."
+    },
+    "s3": {
+      "title": "selalu jalan tanpa internet",
+      "body": "Tanpa akun. Tanpa iklan. Tidak ada yang keluar dari ponselmu."
+    },
+    "next": "lanjut",
+    "start": "yuk mulai",
+    "skip": "lewati",
+    "back": "kembali",
+    "tapToSkip": "ketuk untuk lewati",
+    "change": "ubah",
+    "private": "jawabanmu tetap ada di ponsel ini.",
+    "who": {
+      "title": "untuk siapa?",
+      "me": "saya",
+      "child": "anak saya",
+      "students": "murid saya",
+      "studentsSub": "saya mengajar di rumah"
+    },
+    "level": {
+      "title": "kamu di tingkat mana?",
+      "titleOther": "mereka di tingkat mana?",
+      "primary": "sekolah dasar",
+      "primarySub": "sekitar 5 sampai 10 tahun",
+      "middle": "sekolah menengah pertama",
+      "middleSub": "sekitar 11 sampai 13 tahun",
+      "high": "sekolah menengah atas",
+      "highSub": "sekitar 14 sampai 18 tahun",
+      "college": "kuliah atau universitas",
+      "adult": "dewasa, kehidupan sehari-hari"
+    },
+    "purpose": {
+      "title": "apa yang membawamu ke sini?",
+      "any": "pilih yang mana saja",
+      "everyday": "hitungan sehari-hari",
+      "everydaySub": "memasak, uang, DIY",
+      "homework": "PR sekolah",
+      "college": "mata kuliah",
+      "collegeSub": "kalkulus, logika",
+      "teaching": "mengajar di rumah"
+    },
+    "assist": {
+      "title": "angka itu sulit buat saya",
+      "body": "layar yang lebih tenang: lebih sedikit hal sekaligus, kata-kata sederhana, tanpa waktu. bisa dipakai bersama pilihan di atas."
+    },
+    "setup": {
+      "title": "pengaturanmu",
+      "home": "beranda akan menampilkan",
+      "rest": "yang lain hanya satu ketukan lagi di \"semua alat\".",
+      "look": "tampilan",
+      "calm": "tampilan tenang",
+      "on": "nyala",
+      "off": "mati",
+      "calmBody": "empat hal sekaligus · kata-kata sederhana · tanpa waktu",
+      "language": "bahasa",
+      "later": "ubah semua ini nanti di pengaturan",
+      "edit": "ubah"
+    }
+  },
+  "settings": {
+    "title": "pengaturan",
+    "language": "bahasa",
+    "region": "wilayah",
+    "regionAuto": "ikuti bahasaku",
+    "theme": "tema",
+    "themeSystem": "sistem",
+    "themePaper": "kertas",
+    "themeCarbon": "malam",
+    "colorway": "warna",
+    "pro": "calcCalc Pro",
+    "machineNote": "Terjemahan ditulis mesin dan belum ditinjau.",
+    "languageAuto": "bahasa perangkat",
+    "search": "cari bahasa",
+    "noMatch": "tidak ada bahasa yang cocok",
+    "regionUs": "Amerika Serikat",
+    "regionUk": "Inggris Raya",
+    "regionAu": "Australia",
+    "regionCa": "Kanada",
+    "regionNz": "Selandia Baru",
+    "regionMetric": "metrik",
+    "regionJp": "Jepang",
+    "cw_zine": "zine",
+    "cw_blueprint": "cetak biru",
+    "cw_strawberry": "stroberi",
+    "cw_mint": "mint",
+    "cw_butter": "mentega",
+    "cw_slate": "batu tulis",
+    "proTag": "pro",
+    "proActive": "aktif, terima kasih",
+    "proGet": "buka semua warna dan lab",
+    "about": "tentang",
+    "version": "versi {{v}}",
+    "selected": "dipilih",
+    "setup": "pengaturanmu",
+    "calmOn": "tampilan tenang nyala",
+    "calmOff": "tampilan tenang mati",
+    "calmBody": "empat hal sekaligus di layar pertama, dengan kata-kata sederhana.",
+    "setupChange": "ubah jawabanku",
+    "feel": "sentuhan",
+    "sound": "suara",
+    "haptics": "ketukan yang terasa",
+    "feelBody": "klik kecil dan ketukan di bawah jarimu. suara tetap mati saat ponsel dalam mode senyap.",
+    "appIcon": "ikon aplikasi"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "riwayat",
+    "exact": "pasti",
+    "approx": "perkiraan",
+    "error": {
+      "syntax": "tidak bisa dibaca",
+      "divZero": "tidak bisa dibagi nol",
+      "overflow": "terlalu besar"
+    },
+    "repeating": "{{value}} berulang",
+    "repeatingPart": "{{value}}, lalu {{digits}} berulang",
+    "answer": "jawaban"
+  },
+  "cooking": {
+    "title": "memasak",
+    "scale": "skala resep",
+    "servings": "porsi",
+    "paste": "tempel resep, satu bahan per baris",
+    "grams": "gram",
+    "from": "dari",
+    "sample": "250 g tepung\n2 tbsp gula\n¾ tsp garam\n1 telur\n1/4 l susu, hangat",
+    "noDensity": "tidak ada massa jenis untuk ini, jadi tetap seperti tertulis",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. setiap takaran × {{times}}.",
+    "sayFactor": "resepnya untuk {{from}}. kamu mau {{to}}. jadi setiap takaran menjadi {{times}} kali lipat.",
+    "was": "tadinya {{was}}"
+  },
+  "build": {
+    "title": "pertukangan",
+    "enter": "ketik seperti 5 3/8 atau 2' 4 1/2\"",
+    "nearest": "terdekat 1/{{den}}",
+    "first": "panjang pertama",
+    "second": "panjang kedua",
+    "add": "tambah",
+    "subtract": "kurang",
+    "precision": "bulatkan ke",
+    "result": "hasil",
+    "exact": "pasti",
+    "off": "selisih {{err}} in",
+    "decimal": "inci",
+    "metric": "metrik",
+    "error": "panjang tidak bisa dibaca",
+    "empty": "ketik panjang di atas untuk mulai",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "operator",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "uang",
+    "bill": "tagihan",
+    "tip": "tip",
+    "people": "orang",
+    "total": "total",
+    "each": "per orang",
+    "split": "bagi tagihan",
+    "discount": "diskon",
+    "tipPct": "tip %",
+    "roundUp": "bulatkan total ke atas",
+    "price": "harga",
+    "discountPct": "diskon %",
+    "taxPct": "pajak %",
+    "saved": "kamu hemat",
+    "after": "setelah diskon",
+    "final": "harga akhir",
+    "error": "masukkan jumlah untuk mulai",
+    "uneven_one": "{{count}} orang bayar {{amount}}",
+    "uneven_other": "{{count}} orang bayar {{amount}}",
+    "bad": "jumlah tidak bisa dibaca",
+    "mode": "mode",
+    "working": "langkahnya",
+    "inWords": "dengan kata-kata",
+    "badCalm": "salah satu ini belum berupa angka. lanjutkan.",
+    "say": {
+      "bill": "tagihannya {{bill}}.",
+      "tip": "tip {{pct}}% menambah {{tip}}.",
+      "total": "jadi totalnya {{total}}.",
+      "each_one": "satu orang membayar semuanya: {{each}}.",
+      "each_other": "dibagi {{count}} orang, jadi {{each}} per orang.",
+      "price": "harganya {{price}}.",
+      "off": "diskon {{pct}}% mengurangi {{saved}}.",
+      "after": "jadi harganya {{after}}.",
+      "tax": "pajak {{pct}}% di atasnya jadi {{final}}."
+    }
+  },
+  "school": {
+    "title": "sekolah",
+    "steps": "langkah",
+    "first": "pecahan pertama",
+    "second": "pecahan kedua",
+    "top": "pembilang",
+    "bottom": "penyebut",
+    "operator": "operator",
+    "answer": "jawaban",
+    "simplified": "disederhanakan",
+    "mixed": "bilangan campuran",
+    "decimal": "desimal",
+    "badWhole": "pakai bilangan bulat",
+    "zeroDen": "penyebut tidak boleh nol",
+    "divZero": "tidak bisa dibagi nol",
+    "step": {
+      "lcd": "penyebut sama untuk {{a}} dan {{b}}: {{lcd}}",
+      "convert": "kalikan pembilang dan penyebut dengan {{factor}}",
+      "flip": "balik pecahan kedua",
+      "add": "jumlahkan pembilangnya",
+      "sub": "kurangkan pembilangnya",
+      "mul": "kalikan pembilang dan penyebutnya",
+      "simplify": "bagi pembilang dan penyebut dengan {{gcd}}",
+      "mixed": "tulis sebagai bilangan campuran"
+    }
+  },
+  "lab": {
+    "title": "lab",
+    "derivative": "turunan",
+    "integral": "integral",
+    "digits": "digit",
+    "tangent": "singgung",
+    "definite": "tentu",
+    "calculus": "kalkulus",
+    "primes": "prima",
+    "matrix": "matriks",
+    "locked": "lab adalah bagian dari Pro",
+    "lockedBody": "kalkulus, bilangan prima, matriks, dan digit, semuanya pasti.",
+    "unlock": "buka dengan Pro",
+    "poly": "polinomial dalam x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "polinomial tidak bisa dibaca",
+    "at": "di x =",
+    "from": "dari",
+    "to": "sampai",
+    "slope": "gradien",
+    "line": "persamaan garis singgung",
+    "value": "nilai",
+    "plusC": "+ C",
+    "number": "bilangan bulat, 2 atau lebih",
+    "badNumber": "masukkan bilangan bulat, 2 sampai 9 kuintiliun",
+    "isPrime": "prima",
+    "factors": "faktor prima",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "akar kuadrat dari",
+    "count": "desimal",
+    "badRadicand": "masukkan angka, 0 atau lebih",
+    "digitsCount_one": "{{count}} digit",
+    "digitsCount_other": "{{count}} digit",
+    "size": "ukuran",
+    "cell": "baris {{r}}, kolom {{c}}",
+    "det": "determinan",
+    "inverse": "invers",
+    "singular": "tidak ada invers: determinannya 0",
+    "badMatrix": "isi setiap sel dengan angka",
+    "mode": "mode",
+    "kind": "bagian"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "pulihkan pembelian",
+    "terms": "ketentuan penggunaan",
+    "privacy": "kebijakan privasi",
+    "monthly": "bulanan",
+    "yearly": "tahunan",
+    "lifetime": "sekali bayar",
+    "perMonth": "per bulan",
+    "perYear": "per tahun",
+    "once": "bayar sekali, milikmu selamanya",
+    "continue": "lanjutkan",
+    "notNow": "nanti saja",
+    "f1": "semua pilihan warna",
+    "f2": "lab: kalkulus, bilangan prima, matriks, digit",
+    "offline": "harga gagal dimuat",
+    "failed": "pembelian gagal",
+    "nothingToRestore": "tidak ada yang dipulihkan",
+    "save": "hemat {{pct}}% dibanding bulanan",
+    "f3": "logika: cek argumen apa saja, tabel kebenaran",
+    "f4": "lima ikon aplikasi tambahan"
+  },
+  "modules": {
+    "group": {
+      "everyday": "sehari-hari",
+      "study": "belajar & klasik"
+    },
+    "switch": "ganti alat",
+    "current": "{{name}}, ganti alat",
+    "close": "tutup",
+    "how": {
+      "title": "cara kerja {{name}}",
+      "try": "ketuk contoh untuk mencoba",
+      "examples": "contoh"
+    },
+    "calculator": {
+      "how": "Ketik hitungan. Jawabannya tetap pasti, dengan desimalnya di bawah.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "hitung, tambah, kalkulator, pasti, pecahan"
+    },
+    "cooking": {
+      "how": "Tempel resep dan pilih jumlah porsi: semua takaran disesuaikan. Nyalakan gram untuk menimbang, bukan menakar.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "dapur, kue, resep, cup, gram"
+    },
+    "build": {
+      "how": "Jumlahkan atau kurangkan panjang dari meteran. Jawabannya dibulatkan ke pecahan yang ada di meteran.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "DIY, kayu, meteran, kaki, inci"
+    },
+    "money": {
+      "how": "Bagi tagihan dengan tip, atau hitung harga diskon dengan pajak.",
+      "ex1": "tagihan 86,40, tip 18%, 3 orang",
+      "ex2": "tagihan 120, tip 20%, 4 orang, total dibulatkan ke atas",
+      "ex3": "49,99 dengan diskon 25% dan pajak 8%",
+      "keywords": "tagihan, tip, diskon, pajak, persen"
+    },
+    "school": {
+      "how": "Jumlahkan, kurangkan, kalikan, atau bagi dua pecahan dan lihat setiap langkahnya.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "PR, pecahan, langkah"
+    },
+    "lab": {
+      "how": "Kalkulus pasti untuk polinomial, faktor prima, digit panjang π, e dan akar, serta matriks kecil.",
+      "ex1": "turunan dari 3x^2 − x/2 + 5",
+      "ex2": "faktor prima dari 360",
+      "ex3": "50 desimal pertama π",
+      "keywords": "kalkulus, prima, matriks, digit, pi"
+    },
+    "discrete": {
+      "how": "Tulis argumen dengan huruf dan lihat apakah baris terakhir benar-benar mengikuti. Semua kasus dicoba, jadi jawabannya pasti.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "logika, argumen, bukti, tabel kebenaran, penalaran"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "hitung penjumlahan dengan pasti",
+      "keywords": "tambah, pecahan, pasti, hitung"
+    },
+    "fraction-to-decimal": {
+      "title": "ubah pecahan jadi desimal",
+      "keywords": "desimal, bagi, berulang"
+    },
+    "order-of-operations": {
+      "title": "hitung soal, dan lihat alasannya",
+      "keywords": "urutan operasi, kurung dulu, langkah, alasan"
+    },
+    "scale-recipe": {
+      "title": "gandakan atau separuhkan resep",
+      "keywords": "porsi, takaran, skala, adonan lebih banyak, setengah"
+    },
+    "cups-to-grams": {
+      "title": "cup ke gram",
+      "keywords": "timbang, ubah, tepung, gula, mentega, ons"
+    },
+    "add-lengths": {
+      "title": "jumlahkan kaki dan inci",
+      "keywords": "ukur, panjang, kayu, potong, DIY"
+    },
+    "split-bill": {
+      "title": "bagi tagihan",
+      "keywords": "tip, restoran, patungan, per orang, bon"
+    },
+    "sale-price": {
+      "title": "berapa harga diskonnya",
+      "keywords": "diskon, persen potongan, pajak, obral"
+    },
+    "fraction-steps": {
+      "title": "jumlahkan pecahan dengan langkah",
+      "keywords": "PR, kurang, kali, bagi, tunjukkan langkah"
+    },
+    "simplify-fraction": {
+      "title": "sederhanakan pecahan",
+      "keywords": "sederhanakan, angka lebih kecil, bilangan campuran"
+    },
+    "simplify-ratio": {
+      "title": "sederhanakan perbandingan",
+      "keywords": "perbandingan, bagian, bagi"
+    },
+    "scale-ratio": {
+      "title": "jaga perbandingan, ubah satu sisi",
+      "keywords": "skala, campuran, proporsi, bagian"
+    },
+    "polynomial-derivative": {
+      "title": "turunan polinomial",
+      "keywords": "kalkulus, gradien, turunkan, garis singgung"
+    },
+    "prime-factors": {
+      "title": "faktor prima suatu bilangan",
+      "keywords": "prima, faktor, pembagi"
+    },
+    "digits-of-pi": {
+      "title": "banyak digit pi",
+      "keywords": "pi, e, akar kuadrat, digit"
+    },
+    "check-argument": {
+      "title": "apakah argumen ini benar?",
+      "keywords": "logika, argumen, mengikuti, valid, premis"
+    },
+    "truth-table": {
+      "title": "apakah selalu benar (tabel kebenaran)",
+      "keywords": "tabel kebenaran, selalu benar, logika"
+    },
+    "derivative": {
+      "title": "cari turunan",
+      "keywords": "gradien, laju perubahan, turunkan"
+    },
+    "integral": {
+      "title": "cari integral",
+      "keywords": "luas, antiturunan, integralkan"
+    },
+    "partial-derivative": {
+      "title": "turunan parsial",
+      "keywords": "beberapa variabel, gradien"
+    }
+  },
+  "share": {
+    "button": "bagikan",
+    "title": "bagikan ini",
+    "picture": "bagikan sebagai gambar",
+    "text": "bagikan sebagai teks",
+    "hint": "gambarnya memuat tanda calcCalc.",
+    "failed": "gambar gagal dibuat. coba bagikan sebagai teks.",
+    "noSheet": "berbagi tidak tersedia di sini. ambil tangkapan layar kartunya saja."
+  },
+  "steps": {
+    "link": "langkah",
+    "title": "langkahnya",
+    "start": "yang kamu ketik",
+    "answer": "jawaban",
+    "next": "langkah berikutnya",
+    "count": "langkah {{n}} dari {{total}}",
+    "more_one": "{{count}} langkah lagi",
+    "more_other": "{{count}} langkah lagi",
+    "rule": {
+      "brackets": {
+        "name": "kurung dulu",
+        "why": "yang ada di dalam kurung dikerjakan sebelum yang di luarnya. kurung berarti: kerjakan bagian ini dulu."
+      },
+      "function": {
+        "name": "fungsi berikutnya",
+        "why": "akar atau fungsi bekerja pada angka di sebelahnya, jadi selesai dulu sebelum hitungan di sekitarnya."
+      },
+      "percent": {
+        "name": "persen jadi angka",
+        "why": "persen diubah dulu menjadi angkanya: 15% berarti 15 dari setiap 100."
+      },
+      "power": {
+        "name": "pangkat sebelum × ÷",
+        "why": "pangkat adalah kali yang diulang, jadi dikerjakan sebelum kali, bagi, tambah, dan kurang."
+      },
+      "unary": {
+        "name": "tanda minus",
+        "why": "tanda minus di depan membalik angkanya sebelum angka itu dipakai."
+      },
+      "times-divide": {
+        "name": "× ÷ sebelum + −",
+        "why": "kali dan bagi dikerjakan sebelum tambah dan kurang. ini aturan yang disepakati, jadi semua orang membaca baris yang sama dengan cara yang sama."
+      },
+      "plus-minus": {
+        "name": "+ − terakhir",
+        "why": "tambah dan kurang paling akhir, setelah yang lain sudah jadi angka biasa."
+      },
+      "left-to-right": {
+        "name": "dari kiri ke kanan",
+        "why": "ada dua langkah yang sejenis: yang di kiri dikerjakan dulu."
+      }
+    }
+  },
+  "assist": {
+    "about": "sekitar {{n}}",
+    "key": {
+      "plus": "tambah",
+      "minus": "kurang",
+      "times": "kali",
+      "divide": "bagi",
+      "over": "per",
+      "percent": "persen",
+      "brackets": "kurung",
+      "equals": "sama dengan",
+      "clear": "hapus"
+    },
+    "why": {
+      "title": "kenapa ini ada di sini?",
+      "try": "coba",
+      "hold": "tahan sebuah tombol untuk melihat kegunaannya",
+      "noMemo": "kamu tidak perlu mengingat caranya. kalkulator yang mengerjakan caranya. kamu yang memilih kapan.",
+      "plus": {
+        "name": "tambah",
+        "when": "dua tas belanja, satu total.",
+        "does": "menyatukan jumlah menjadi satu."
+      },
+      "minus": {
+        "name": "kurang",
+        "when": "kamu punya 50 dan membayar 18. berapa sisanya?",
+        "does": "mengambil satu jumlah dari jumlah lain."
+      },
+      "times": {
+        "name": "kali",
+        "when": "4 kotak, isinya 25 masing-masing.",
+        "does": "jumlah yang sama, beberapa kali."
+      },
+      "divide": {
+        "name": "bagi",
+        "when": "4 teman, satu tagihan.",
+        "does": "membagi jumlah sama rata."
+      },
+      "fraction": {
+        "name": "per (pecahan)",
+        "when": "tiga perempat cup, ditambah seperdelapan.",
+        "does": "bagian dari satu keseluruhan. angka atas menunjukkan berapa bagian yang kamu punya, angka bawah berapa bagian yang membuat satu keseluruhan."
+      },
+      "brackets": {
+        "name": "kurung",
+        "when": "tambah dulu, lalu gandakan semuanya.",
+        "does": "artinya: hitung bagian ini dulu."
+      },
+      "power": {
+        "name": "pangkat",
+        "when": "digandakan, lima kali berturut-turut.",
+        "does": "kali yang diulang: 2^5 adalah 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "persen",
+        "when": "diskon 15% dari label harga 80.",
+        "does": "sekian dari setiap seratus."
+      },
+      "root": {
+        "name": "akar kuadrat",
+        "when": "lantai persegi dengan 144 ubin: berapa ubin di satu sisinya?",
+        "does": "angka yang, dikali dirinya sendiri, menghasilkan angka ini."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "berapa keliling meja bundar?",
+        "does": "berapa kali lebar lingkaran muat di kelilingnya: sedikit lebih dari 3."
+      },
+      "equals": {
+        "name": "sama dengan",
+        "when": "hitungan sudah diketik dan kamu ingin menyimpan jawabannya.",
+        "does": "menghitungnya dan menyimpan jawabannya, jadi kamu bisa lanjut dari situ."
+      },
+      "ratio": {
+        "name": "banding (perbandingan)",
+        "when": "3 bagian cat banding 5 bagian air.",
+        "does": "membandingkan jumlah: sekian ini untuk sekian itu."
+      }
+    },
+    "unfinished": "belum selesai. terus ketik."
+  },
+  "logic": {
+    "title": "logika",
+    "argument": "cek argumen",
+    "table": "tabel kebenaran",
+    "letters": "beri nama hurufmu",
+    "letterHint": "arti {{letter}}",
+    "premises": "baris awal",
+    "so": "jadi",
+    "line": "baris {{n}}",
+    "lastLine": "baris terakhir",
+    "addLine": "tambah baris",
+    "removeLine": "hapus baris {{n}}",
+    "formula": "rumus",
+    "erase": "hapus",
+    "follows": "kesimpulannya mengikuti.",
+    "notFollows": "kesimpulannya tidak mengikuti.",
+    "rule": "aturan",
+    "slip": "nama kekeliruan ini",
+    "whyOne": "alasan: ada satu kasus di mana semua baris awal benar, dan di situ baris terakhir juga benar.",
+    "whyMany": "alasan: di setiap kasus di mana semua baris awal benar, baris terakhir juga benar.",
+    "whyNone": "semua baris awal tidak mungkin benar bersamaan, jadi tidak ada kasus yang bisa mematahkannya. kesimpulannya mengikuti, tetapi secara kosong.",
+    "checked": "semua kasus sudah dicoba: {{n}} semuanya.",
+    "broken": "semua baris awal benar, baris terakhir salah:",
+    "case": "\"{{name}}\" adalah {{value}}",
+    "true": "benar",
+    "false": "salah",
+    "t": "B",
+    "f": "S",
+    "litOne": "baris yang menyala adalah satu-satunya yang penting",
+    "litMany": "baris yang menyala adalah satu-satunya yang penting",
+    "litBreak": "baris yang menyala adalah yang mematahkannya",
+    "litNone": "tidak ada baris yang semua baris awalnya benar",
+    "showAll": "tampilkan semua kasus",
+    "showLit": "tampilkan baris yang menyala saja",
+    "kind": {
+      "always": "selalu benar",
+      "never": "tidak pernah benar",
+      "sometimes": "kadang benar"
+    },
+    "kindSub": {
+      "always": "benar di setiap kasus. namanya tautologi.",
+      "never": "salah di setiap kasus. namanya kontradiksi.",
+      "sometimes": "benar di {{n}} dari {{total}} kasus."
+    },
+    "unfinished": "baris ini belum selesai",
+    "empty": "ketik satu baris, atau ketuk tombol di bawah",
+    "tooMany": "itu lebih dari 6 huruf. 6 adalah batas terbanyak.",
+    "say": {
+      "not": "tidak benar bahwa {{a}}",
+      "and": "{{a}} dan {{b}}",
+      "or": "{{a}} atau {{b}}",
+      "imp": "jika {{a}}, maka {{b}}",
+      "iff": "{{a}} jika dan hanya jika {{b}}"
+    },
+    "sample": {
+      "p": "hujan turun",
+      "q": "jalanan basah",
+      "r": "saya bawa payung"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "jika hal pertama membawa hal kedua, dan hal pertama benar, maka hal kedua benar."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "jika hal pertama membawa hal kedua, dan hal kedua tidak benar, maka hal pertama tidak mungkin benar."
+      },
+      "hypothetical-syllogism": {
+        "name": "silogisme hipotetik",
+        "plain": "sebuah rantai: yang pertama membawa yang kedua, yang kedua membawa yang ketiga, jadi yang pertama membawa yang ketiga."
+      },
+      "disjunctive-syllogism": {
+        "name": "silogisme disjungtif",
+        "plain": "salah satu dari dua hal benar. yang ini bukan, jadi yang lainnya benar."
+      },
+      "contraposition": {
+        "name": "kontraposisi",
+        "plain": "balik sebuah jika-maka dan beri \"tidak\" pada kedua bagian: artinya sama."
+      },
+      "affirming-the-consequent": {
+        "name": "menegaskan konsekuen",
+        "plain": "bagian maka-nya benar, tetapi hal lain bisa saja membuatnya benar."
+      },
+      "denying-the-antecedent": {
+        "name": "menyangkal anteseden",
+        "plain": "bagian jika-nya tidak benar, tetapi bagian maka-nya masih bisa benar karena alasan lain."
+      }
+    },
+    "locked": {
+      "title": "contoh ini gratis",
+      "body": "buka logika untuk menulis sendiri.",
+      "cta": "buka"
+    },
+    "waiting": "selesaikan barisnya untuk melihat apakah kesimpulannya mengikuti.",
+    "result": "hasil"
+  }
+}

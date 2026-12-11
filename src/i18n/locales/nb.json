@@ -1,0 +1,733 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "brøker forblir brøker."
+  },
+  "tools": {
+    "calculator": {
+      "name": "kalkulator",
+      "blurb": "eksakte svar, viser utregningen"
+    },
+    "cooking": {
+      "name": "matlaging",
+      "blurb": "skaler oppskrifter, kopper til gram"
+    },
+    "build": {
+      "name": "bygg",
+      "blurb": "tommer og brøker, gjør-det-selv"
+    },
+    "money": {
+      "name": "penger",
+      "blurb": "driks, deling, rabatt"
+    },
+    "school": {
+      "name": "skole",
+      "blurb": "brøker med utregning"
+    },
+    "lab": {
+      "name": "labben",
+      "blurb": "derivasjon, primtall, matriser, sifre"
+    },
+    "discrete": {
+      "name": "logikk",
+      "blurb": "sjekk et argument, sannhetstabeller"
+    }
+  },
+  "home": {
+    "title": "verktøykasse",
+    "settings": "innstillinger",
+    "pro": "calcCalc Pro",
+    "proBlurb": "flere farger og labben",
+    "proTag": "pro",
+    "search": "hva vil du gjøre?",
+    "allTools": "alle verktøy",
+    "fewerTools": "færre verktøy",
+    "calmHint": "færre ting om gangen, enkle ord, ingenting på tid. virker i begge deler.",
+    "noMatch": "ingenting passer ennå. prøv andre ord, eller åpne alle verktøy.",
+    "clear": "tøm",
+    "calm": "rolig",
+    "space": {
+      "everyday": "hverdag",
+      "study": "studier"
+    },
+    "spaceHint": {
+      "everyday": "matlaging, penger, bygg og raske regnestykker",
+      "study": "kurs, med utregningen vist"
+    },
+    "about": {
+      "everyday": "raske verktøy. bare svaret.",
+      "study": "kurs. utregningen vises, og regelen får et navn.",
+      "calm": "fire ting om gangen. resten er fortsatt her.",
+      "all": "alt på ett sted."
+    }
+  },
+  "onboarding": {
+    "s1": {
+      "title": "brøker forblir brøker",
+      "body": "1/3 + 1/6 er 1/2, ikke 0,5000000001. Alt er eksakt."
+    },
+    "s2": {
+      "title": "laget for ekte oppgaver",
+      "body": "Skaler en oppskrift, legg sammen tommer på målebåndet, del regningen, sjekk lekser."
+    },
+    "s3": {
+      "title": "fungerer alltid uten nett",
+      "body": "Ingen konto. Ingen reklame. Ingenting forlater telefonen din."
+    },
+    "next": "neste",
+    "start": "kom i gang",
+    "skip": "hopp over",
+    "back": "tilbake",
+    "tapToSkip": "trykk for å hoppe over",
+    "change": "endre",
+    "private": "svarene dine blir på denne telefonen.",
+    "who": {
+      "title": "hvem er det til?",
+      "me": "meg",
+      "child": "barnet mitt",
+      "students": "elevene mine",
+      "studentsSub": "jeg underviser hjemme"
+    },
+    "level": {
+      "title": "hvor er du nå?",
+      "titleOther": "hvor er de nå?",
+      "primary": "barnetrinnet",
+      "primarySub": "omtrent 5 til 10",
+      "middle": "ungdomsskolen",
+      "middleSub": "omtrent 11 til 13",
+      "high": "videregående skole",
+      "highSub": "omtrent 14 til 18",
+      "college": "høyskole eller universitet",
+      "adult": "voksen, hverdagen"
+    },
+    "purpose": {
+      "title": "hva fører deg hit?",
+      "any": "velg fritt",
+      "everyday": "hverdagsregning",
+      "everydaySub": "matlaging, penger, bygg",
+      "homework": "lekser",
+      "college": "kurs på høyskole",
+      "collegeSub": "kalkulus, logikk",
+      "teaching": "undervise hjemme"
+    },
+    "assist": {
+      "title": "tall er vanskelige for meg",
+      "body": "roligere skjermer: færre ting om gangen, enkle ord, ingenting på tid. virker sammen med alt over."
+    },
+    "setup": {
+      "title": "dine valg",
+      "home": "startsiden viser",
+      "rest": "alt annet er ett trykk unna under \"alle verktøy\".",
+      "look": "hvordan det ser ut",
+      "calm": "rolig visning",
+      "on": "på",
+      "off": "av",
+      "calmBody": "fire ting om gangen · enkle ord · ingen tid",
+      "language": "språk",
+      "later": "endre alt dette senere i innstillinger",
+      "edit": "rediger"
+    }
+  },
+  "settings": {
+    "title": "innstillinger",
+    "language": "språk",
+    "region": "region",
+    "regionAuto": "følg språket mitt",
+    "theme": "tema",
+    "themeSystem": "system",
+    "themePaper": "papir",
+    "themeCarbon": "natt",
+    "colorway": "farger",
+    "pro": "calcCalc Pro",
+    "machineNote": "Oversettelsene er maskinskrevet og ikke gjennomgått ennå.",
+    "languageAuto": "enhetens språk",
+    "search": "søk etter språk",
+    "noMatch": "ingen språk samsvarer",
+    "regionUs": "USA",
+    "regionUk": "Storbritannia",
+    "regionAu": "Australia",
+    "regionCa": "Canada",
+    "regionNz": "New Zealand",
+    "regionMetric": "metrisk",
+    "regionJp": "Japan",
+    "cw_zine": "zine",
+    "cw_blueprint": "blåkopi",
+    "cw_strawberry": "jordbær",
+    "cw_mint": "mynte",
+    "cw_butter": "smør",
+    "cw_slate": "skifer",
+    "proTag": "pro",
+    "proActive": "aktiv, takk",
+    "proGet": "lås opp alle farger og labben",
+    "about": "om",
+    "version": "versjon {{v}}",
+    "selected": "valgt",
+    "setup": "dine valg",
+    "calmOn": "rolig visning på",
+    "calmOff": "rolig visning av",
+    "calmBody": "fire ting om gangen på første skjerm, med enkle ord.",
+    "setupChange": "endre svarene mine",
+    "feel": "berøring",
+    "sound": "lyder",
+    "haptics": "små trykk du kan kjenne",
+    "feelBody": "små klikk og et lite trykk under fingeren. lyder er av når telefonen er på lydløs.",
+    "appIcon": "appikon"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "historikk",
+    "exact": "eksakt",
+    "approx": "omtrent",
+    "error": {
+      "syntax": "kan ikke lese det",
+      "divZero": "kan ikke dele på null",
+      "overflow": "for stort"
+    },
+    "repeating": "{{value}} gjentas",
+    "repeatingPart": "{{value}}, så gjentas {{digits}}",
+    "answer": "svar"
+  },
+  "cooking": {
+    "title": "matlaging",
+    "scale": "skaler oppskrift",
+    "servings": "porsjoner",
+    "paste": "lim inn en oppskrift, én ingrediens per linje",
+    "grams": "gram",
+    "from": "fra",
+    "sample": "2,5 dl hvetemel\n2 tbsp sukker\n¾ tsp salt\n1 egg\n1/2 dl smør, myknet",
+    "noDensity": "ingen vekt finnes for denne, så den står som skrevet",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. hver mengde × {{times}}.",
+    "sayFactor": "oppskriften gir {{from}}. du vil ha {{to}}. så hver mengde er {{times}} ganger så stor.",
+    "was": "var {{was}}"
+  },
+  "build": {
+    "title": "bygg",
+    "enter": "skriv som 5 3/8 eller 2' 4 1/2\"",
+    "nearest": "nærmeste 1/{{den}}",
+    "first": "første lengde",
+    "second": "andre lengde",
+    "add": "legg til",
+    "subtract": "trekk fra",
+    "precision": "avrund til",
+    "result": "resultat",
+    "exact": "eksakt",
+    "off": "avvik {{err}} in",
+    "decimal": "tommer",
+    "metric": "metrisk",
+    "error": "kan ikke lese lengden",
+    "empty": "skriv inn en lengde over for å starte",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "operator",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "penger",
+    "bill": "regning",
+    "tip": "driks",
+    "people": "personer",
+    "total": "totalt",
+    "each": "per person",
+    "split": "del regningen",
+    "discount": "rabatt",
+    "tipPct": "driks %",
+    "roundUp": "rund opp totalen",
+    "price": "pris",
+    "discountPct": "rabatt %",
+    "taxPct": "mva %",
+    "saved": "du sparer",
+    "after": "etter rabatt",
+    "final": "sluttpris",
+    "error": "skriv inn et beløp for å starte",
+    "uneven_one": "{{count}} person betaler {{amount}}",
+    "uneven_other": "{{count}} personer betaler {{amount}}",
+    "bad": "kan ikke lese beløpet",
+    "mode": "modus",
+    "working": "utregningen",
+    "inWords": "med ord",
+    "badCalm": "ett av disse er ikke et tall ennå. fortsett.",
+    "say": {
+      "bill": "regningen er {{bill}}.",
+      "tip": "{{pct}} % driks legger til {{tip}}.",
+      "total": "det blir {{total}} å betale.",
+      "each_one": "én person betaler alt: {{each}}.",
+      "each_other": "delt på {{count}} blir det {{each}} hver.",
+      "price": "prisen er {{price}}.",
+      "off": "{{pct}} % rabatt tar bort {{saved}}.",
+      "after": "så det koster {{after}}.",
+      "tax": "{{pct}} % mva oppå gir {{final}}."
+    }
+  },
+  "school": {
+    "title": "skole",
+    "steps": "trinn",
+    "first": "første brøk",
+    "second": "andre brøk",
+    "top": "teller",
+    "bottom": "nevner",
+    "operator": "operator",
+    "answer": "svar",
+    "simplified": "forkortet",
+    "mixed": "blandet tall",
+    "decimal": "desimal",
+    "badWhole": "bruk hele tall",
+    "zeroDen": "nevneren kan ikke være null",
+    "divZero": "kan ikke dele på null",
+    "step": {
+      "lcd": "felles nevner for {{a}} og {{b}}: {{lcd}}",
+      "convert": "gang teller og nevner med {{factor}}",
+      "flip": "snu den andre brøken",
+      "add": "legg sammen tellerne",
+      "sub": "trekk fra tellerne",
+      "mul": "gang tellere og nevnere",
+      "simplify": "del teller og nevner på {{gcd}}",
+      "mixed": "skriv det som et blandet tall"
+    }
+  },
+  "lab": {
+    "title": "labben",
+    "derivative": "derivert",
+    "integral": "integral",
+    "digits": "sifre",
+    "tangent": "tangent",
+    "definite": "bestemt",
+    "calculus": "kalkulus",
+    "primes": "primtall",
+    "matrix": "matrise",
+    "locked": "labben er en del av Pro",
+    "lockedBody": "kalkulus, primtall, matriser og sifre, alt eksakt.",
+    "unlock": "lås opp med Pro",
+    "poly": "polynom i x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "kan ikke lese polynomet",
+    "at": "ved x =",
+    "from": "fra",
+    "to": "til",
+    "slope": "stigning",
+    "line": "tangentlinje",
+    "value": "verdi",
+    "plusC": "+ C",
+    "number": "helt tall, 2 eller større",
+    "badNumber": "skriv inn et helt tall, fra 2 til 9 trillioner",
+    "isPrime": "primtall",
+    "factors": "primfaktorer",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "kvadratrot av",
+    "count": "desimaler",
+    "badRadicand": "skriv inn et tall, 0 eller større",
+    "digitsCount_one": "{{count}} siffer",
+    "digitsCount_other": "{{count}} sifre",
+    "size": "størrelse",
+    "cell": "rad {{r}}, kolonne {{c}}",
+    "det": "determinant",
+    "inverse": "invers",
+    "singular": "ingen invers: determinanten er 0",
+    "badMatrix": "fyll alle cellene med et tall",
+    "mode": "modus",
+    "kind": "del"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "gjenopprett kjøp",
+    "terms": "vilkår for bruk",
+    "privacy": "personvernerklæring",
+    "monthly": "månedlig",
+    "yearly": "årlig",
+    "lifetime": "engangskjøp",
+    "perMonth": "per måned",
+    "perYear": "per år",
+    "once": "betal én gang, behold det",
+    "continue": "fortsett",
+    "notNow": "ikke nå",
+    "f1": "alle fargepaletter",
+    "f2": "labben: kalkulus, primtall, matriser, sifre",
+    "offline": "kunne ikke laste priser",
+    "failed": "kjøpet gikk ikke gjennom",
+    "nothingToRestore": "ingenting å gjenopprette",
+    "save": "spar {{pct}} % mot månedlig",
+    "f3": "logikk: sjekk alle argumenter, sannhetstabeller",
+    "f4": "fem ekstra appikoner"
+  },
+  "modules": {
+    "group": {
+      "everyday": "hverdag",
+      "study": "studier & klassikere"
+    },
+    "switch": "bytt verktøy",
+    "current": "{{name}}, bytt verktøy",
+    "close": "lukk",
+    "how": {
+      "title": "slik virker {{name}}",
+      "try": "trykk på et eksempel for å prøve det",
+      "examples": "eksempler"
+    },
+    "calculator": {
+      "how": "Skriv et regnestykke. Svaret er eksakt, med desimalene under.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "sum, legg til, regn, eksakt, brøk, kalkulator"
+    },
+    "cooking": {
+      "how": "Lim inn en oppskrift og velg antall porsjoner: alle mengder regnes om. Slå på gram for å veie i stedet for å måle.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "kjøkken, baking, oppskrift, dl, gram, porsjoner"
+    },
+    "build": {
+      "how": "Legg sammen eller trekk fra lengder fra et målebånd. Svaret rundes av til brøken målebåndet ditt viser.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "bygg, tre, målebånd, fot, tommer, gjør-det-selv"
+    },
+    "money": {
+      "how": "Del en regning med driks, eller finn en salgspris med mva.",
+      "ex1": "regning 86,40, 18 % driks, 3 personer",
+      "ex2": "regning 120, 20 % driks, 4 personer, totalen rundet opp",
+      "ex3": "49,99 med 25 % rabatt og 8 % mva",
+      "keywords": "regning, driks, rabatt, mva, prosent"
+    },
+    "school": {
+      "how": "Legg sammen, trekk fra, gang eller del to brøker og se hvert trinn.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "lekser, brøker, trinn"
+    },
+    "lab": {
+      "how": "Eksakt kalkulus for polynomer, primfaktorer, mange siffer av π, e og røtter, og små matriser.",
+      "ex1": "derivert av 3x^2 − x/2 + 5",
+      "ex2": "primfaktorer av 360",
+      "ex3": "de første 50 desimalene av π",
+      "keywords": "kalkulus, primtall, matrise, sifre, pi"
+    },
+    "discrete": {
+      "how": "Skriv et argument med bokstaver og se om den siste linjen virkelig følger. Alle tilfeller prøves, så svaret er sikkert.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "logikk, argument, bevis, sannhetstabell, resonnement"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "regn ut et stykke eksakt",
+      "keywords": "legg til, brøker, eksakt, regn"
+    },
+    "fraction-to-decimal": {
+      "title": "gjør en brøk om til et desimaltall",
+      "keywords": "desimal, del, gjentas"
+    },
+    "order-of-operations": {
+      "title": "regn ut et stykke, og se hvorfor",
+      "keywords": "regnerekkefølge, parenteser først, trinn, hvorfor"
+    },
+    "scale-recipe": {
+      "title": "doble eller halver en oppskrift",
+      "keywords": "porsjoner, skaler, større porsjon, halv"
+    },
+    "cups-to-grams": {
+      "title": "kopper til gram",
+      "keywords": "vei, regn om, mel, sukker, smør, unser"
+    },
+    "add-lengths": {
+      "title": "legg sammen fot og tommer",
+      "keywords": "mål, lengde, tre, sag, gjør-det-selv"
+    },
+    "split-bill": {
+      "title": "del en regning",
+      "keywords": "driks, restaurant, del, hver, kvittering"
+    },
+    "sale-price": {
+      "title": "hva er salgsprisen",
+      "keywords": "rabatt, prosent rabatt, mva, salg"
+    },
+    "fraction-steps": {
+      "title": "legg sammen brøker med trinn",
+      "keywords": "lekser, trekk fra, gang, del, vis utregning"
+    },
+    "simplify-fraction": {
+      "title": "forkort en brøk",
+      "keywords": "forkort, mindre tall, blandet tall"
+    },
+    "simplify-ratio": {
+      "title": "forenkle et forhold",
+      "keywords": "forhold, deler, del"
+    },
+    "scale-ratio": {
+      "title": "behold et forhold, endre den ene siden",
+      "keywords": "skaler, bland, proporsjon, deler"
+    },
+    "polynomial-derivative": {
+      "title": "derivert av et polynom",
+      "keywords": "kalkulus, stigning, derivere, tangent"
+    },
+    "prime-factors": {
+      "title": "primfaktorer av et tall",
+      "keywords": "primtall, faktor, divisorer"
+    },
+    "digits-of-pi": {
+      "title": "mange siffer av pi",
+      "keywords": "pi, e, kvadratrot, sifre"
+    },
+    "check-argument": {
+      "title": "stemmer dette argumentet?",
+      "keywords": "logikk, argument, følger, gyldig, premisser"
+    },
+    "truth-table": {
+      "title": "er det alltid sant (sannhetstabell)",
+      "keywords": "sannhetstabell, alltid sant, logikk"
+    },
+    "derivative": {
+      "title": "finn en derivert",
+      "keywords": "stigning, endringsrate, derivere"
+    },
+    "integral": {
+      "title": "finn et integral",
+      "keywords": "areal, antiderivert, integrere"
+    },
+    "partial-derivative": {
+      "title": "partiell derivert",
+      "keywords": "flere variabler, gradient"
+    }
+  },
+  "share": {
+    "button": "del",
+    "title": "del dette",
+    "picture": "del som bilde",
+    "text": "del som tekst",
+    "hint": "bildet har calcCalc-merket.",
+    "failed": "kunne ikke lage bildet. prøv å dele som tekst.",
+    "noSheet": "deling er ikke mulig her. ta et skjermbilde av kortet i stedet."
+  },
+  "steps": {
+    "link": "trinn",
+    "title": "utregningen",
+    "start": "du skrev",
+    "answer": "svar",
+    "next": "neste trinn",
+    "count": "trinn {{n}} av {{total}}",
+    "more_one": "{{count}} trinn til",
+    "more_other": "{{count}} trinn til",
+    "rule": {
+      "brackets": {
+        "name": "parenteser først",
+        "why": "det som står i parentes, regnes ut før alt utenfor. parenteser er måten å si på: gjør denne delen først."
+      },
+      "function": {
+        "name": "funksjoner deretter",
+        "why": "en rot eller en funksjon virker på tallet like ved siden av, så den er ferdig før regnestykket rundt."
+      },
+      "percent": {
+        "name": "prosent blir til et tall",
+        "why": "en prosent gjøres først om til tallet sitt: 15 % betyr 15 av hver 100."
+      },
+      "power": {
+        "name": "potenser før × ÷",
+        "why": "en potens er ganger, gjentatt, så den regnes ut før ganger, del, pluss og minus."
+      },
+      "unary": {
+        "name": "minustegnet",
+        "why": "et minustegn foran snur tallet før tallet brukes."
+      },
+      "times-divide": {
+        "name": "× ÷ før + −",
+        "why": "ganger og del regnes ut før pluss og minus. det er en avtalt regel, så alle leser den samme linjen på samme måte."
+      },
+      "plus-minus": {
+        "name": "+ − til slutt",
+        "why": "pluss og minus kommer til slutt, når alt annet er et vanlig tall."
+      },
+      "left-to-right": {
+        "name": "fra venstre mot høyre",
+        "why": "to trinn av samme slag venter: det til venstre går først."
+      }
+    }
+  },
+  "assist": {
+    "about": "omtrent {{n}}",
+    "key": {
+      "plus": "pluss",
+      "minus": "minus",
+      "times": "ganger",
+      "divide": "delt på",
+      "over": "brøkstrek",
+      "percent": "prosent",
+      "brackets": "parenteser",
+      "equals": "lik",
+      "clear": "tøm"
+    },
+    "why": {
+      "title": "hvorfor er den her?",
+      "try": "prøv det",
+      "hold": "hold inne en tast for å se hva den er til",
+      "noMemo": "du trenger ikke huske hvordan. kalkulatoren gjør metoden. du velger når.",
+      "plus": {
+        "name": "pluss",
+        "when": "to handleposer, én sum.",
+        "does": "legger mengder sammen til én."
+      },
+      "minus": {
+        "name": "minus",
+        "when": "du hadde 50 og betalte 18. hva er igjen?",
+        "does": "tar en mengde bort fra en annen."
+      },
+      "times": {
+        "name": "ganger",
+        "when": "4 esker med 25 i hver.",
+        "does": "den samme mengden, flere ganger."
+      },
+      "divide": {
+        "name": "delt på",
+        "when": "4 venner, én regning.",
+        "does": "deler en mengde likt."
+      },
+      "fraction": {
+        "name": "brøkstrek (en brøk)",
+        "when": "tre fjerdedels kopp, pluss en åttedel.",
+        "does": "en del av en helhet. tallet øverst sier hvor mange deler du har, tallet nederst hvor mange som blir en helhet."
+      },
+      "brackets": {
+        "name": "parenteser",
+        "when": "legg sammen først, og doble så alt.",
+        "does": "sier: regn ut denne delen først."
+      },
+      "power": {
+        "name": "potens",
+        "when": "dobling, fem ganger på rad.",
+        "does": "ganger, gjentatt: 2^5 er 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "prosent",
+        "when": "15 % rabatt på en pris på 80.",
+        "does": "så mange av hver hundre."
+      },
+      "root": {
+        "name": "kvadratrot",
+        "when": "et kvadratisk gulv med 144 fliser: hvor mange er det langs den ene siden?",
+        "does": "tallet som, ganget med seg selv, gir dette."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "hvor langt er det rundt et rundt bord?",
+        "does": "hvor mange ganger bredden av en sirkel som går rundt kanten: litt mer enn 3."
+      },
+      "equals": {
+        "name": "lik",
+        "when": "stykket er skrevet, og du vil beholde svaret.",
+        "does": "regner ut og beholder svaret, så du kan fortsette fra det."
+      },
+      "ratio": {
+        "name": "til (et forhold)",
+        "when": "3 deler maling til 5 deler vann.",
+        "does": "sammenligner mengder: så mye av dette til så mye av det."
+      }
+    },
+    "unfinished": "ikke ferdig ennå. fortsett å skrive."
+  },
+  "logic": {
+    "title": "logikk",
+    "argument": "sjekk et argument",
+    "table": "sannhetstabell",
+    "letters": "gi bokstavene navn",
+    "letterHint": "hva {{letter}} står for",
+    "premises": "startlinjer",
+    "so": "altså",
+    "line": "linje {{n}}",
+    "lastLine": "siste linje",
+    "addLine": "legg til en linje",
+    "removeLine": "fjern linje {{n}}",
+    "formula": "formel",
+    "erase": "slett",
+    "follows": "det følger.",
+    "notFollows": "det følger ikke.",
+    "rule": "regel",
+    "slip": "navnet på denne feilen",
+    "whyOne": "hvorfor: det finnes ett tilfelle der alle startlinjene er sanne, og der er den siste linjen også sann.",
+    "whyMany": "hvorfor: i hvert tilfelle der alle startlinjene er sanne, er den siste linjen også sann.",
+    "whyNone": "startlinjene kan aldri alle være sanne samtidig, så ingen tilfeller kan bryte det. det følger, men bare på en tom måte.",
+    "checked": "alle tilfeller ble prøvd: {{n}} til sammen.",
+    "broken": "alle startlinjer sanne, siste linje usann:",
+    "case": "\"{{name}}\" er {{value}}",
+    "true": "sann",
+    "false": "usann",
+    "t": "S",
+    "f": "U",
+    "litOne": "den markerte raden er den eneste som teller",
+    "litMany": "de markerte radene er de eneste som teller",
+    "litBreak": "den markerte raden er den som bryter det",
+    "litNone": "ingen rad har alle startlinjer sanne",
+    "showAll": "vis alle tilfeller",
+    "showLit": "vis bare de markerte radene",
+    "kind": {
+      "always": "alltid sann",
+      "never": "aldri sann",
+      "sometimes": "noen ganger sann"
+    },
+    "kindSub": {
+      "always": "sann i alle tilfeller. navnet på dette er en tautologi.",
+      "never": "usann i alle tilfeller. navnet på dette er en selvmotsigelse.",
+      "sometimes": "sann i {{n}} av {{total}} tilfeller."
+    },
+    "unfinished": "denne linjen er ikke ferdig ennå",
+    "empty": "skriv en linje, eller trykk på tastene under",
+    "tooMany": "det er mer enn 6 bokstaver. 6 er det meste det er plass til.",
+    "say": {
+      "not": "det er ikke slik at {{a}}",
+      "and": "{{a}} og {{b}}",
+      "or": "{{a}} eller {{b}}",
+      "imp": "hvis {{a}}, så {{b}}",
+      "iff": "{{a}} nøyaktig når {{b}}"
+    },
+    "sample": {
+      "p": "det regner",
+      "q": "gaten er våt",
+      "r": "jeg tar med en paraply"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "hvis det første gir det andre, og det første er sant, så er det andre sant."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "hvis det første gir det andre, og det andre ikke er sant, så kan det første ikke være sant."
+      },
+      "hypothetical-syllogism": {
+        "name": "hypotetisk syllogisme",
+        "plain": "en kjede: det første gir det andre, det andre gir det tredje, så det første gir det tredje."
+      },
+      "disjunctive-syllogism": {
+        "name": "disjunktiv syllogisme",
+        "plain": "en av to ting er sann. det er ikke denne, så det er den andre."
+      },
+      "contraposition": {
+        "name": "kontraposisjon",
+        "plain": "snu en hvis-så rundt og sett \"ikke\" på begge deler: det sier det samme."
+      },
+      "affirming-the-consequent": {
+        "name": "bekrefte konsekvensen",
+        "plain": "så-delen er sann, men noe annet kan ha gjort den sann."
+      },
+      "denying-the-antecedent": {
+        "name": "benekte antecedenten",
+        "plain": "hvis-delen er ikke sann, men så-delen kan likevel være sann av en annen grunn."
+      }
+    },
+    "locked": {
+      "title": "dette eksemplet er gratis",
+      "body": "lås opp logikk for å skrive dine egne.",
+      "cta": "lås opp"
+    },
+    "waiting": "gjør linjene ferdige for å se om det følger.",
+    "result": "resultat"
+  }
+}

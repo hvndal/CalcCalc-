@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "phân số vẫn là phân số",
+  "shot.cooking.caption": "chia công thức, giữ nguyên phân số",
+  "shot.diy.caption": "phân số inch, không số thập phân",
+  "shot.money.caption": "tính tiền boa và chia hóa đơn nhanh",
+  "shot.school.caption": "xem từng bước tính",
+  "shot.lab.caption": "phòng thí nghiệm toán",
+  "shot.private.caption": "không tài khoản/quảng cáo, chạy offline",
+  "shot.cookingHalve.caption": "chia đôi hoặc gấp đôi, giữ phân số",
+  "shot.diyRound.caption": "làm tròn đến 1/16 gần nhất",
+  "shot.schoolDenominator.caption": "mẫu số chung, từng bước",
+  "shot.moneyDiscount.caption": "xem giảm giá tiết kiệm được bao nhiêu",
+  "shot.labDigits.caption": "chữ số của căn bậc hai, chính xác",
+  "shot.labMatrix.caption": "ma trận chính xác: det và nghịch đảo",
+  "shot.lab.pro": "cần calcCalc Pro"
+}

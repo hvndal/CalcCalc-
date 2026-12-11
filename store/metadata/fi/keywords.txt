@@ -1,0 +1,1 @@
+laskuri,alennus,resepti,muunnin,yksikkömuunnin,kupit,gramma,tuuma,desimaali,matematiikka,alkuluvut

@@ -1,0 +1,1 @@
+porcentaje,pulgadas,receta,tazas,gramos,cocina,conversor,convertidor,unidades,dividir,cuenta,decimal

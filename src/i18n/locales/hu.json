@@ -1,0 +1,733 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "a törtek törtek maradnak."
+  },
+  "tools": {
+    "calculator": {
+      "name": "számológép",
+      "blurb": "pontos eredmény, mutatja a lépéseket"
+    },
+    "cooking": {
+      "name": "főzés",
+      "blurb": "receptek átszámítása, csésze grammba"
+    },
+    "build": {
+      "name": "barkácsolás",
+      "blurb": "hüvelyk és törtek, otthoni munkákhoz"
+    },
+    "money": {
+      "name": "pénz",
+      "blurb": "borravaló, számlaosztás, kedvezmény"
+    },
+    "school": {
+      "name": "iskola",
+      "blurb": "törtek lépésről lépésre"
+    },
+    "lab": {
+      "name": "labor",
+      "blurb": "analízis, prímek, mátrixok, számjegyek"
+    },
+    "discrete": {
+      "name": "logika",
+      "blurb": "érvelés ellenőrzése, igazságtáblázatok"
+    }
+  },
+  "home": {
+    "title": "szerszámosláda",
+    "settings": "beállítások",
+    "pro": "calcCalc Pro",
+    "proBlurb": "több szín és a labor",
+    "proTag": "pro",
+    "search": "mit szeretnél csinálni?",
+    "allTools": "összes eszköz",
+    "fewerTools": "kevesebb eszköz",
+    "calmHint": "egyszerre kevesebb dolog, egyszerű szavak, semmi időre. mindkét részben működik.",
+    "noMatch": "még nincs találat. próbálj más szavakat, vagy nyisd meg az összes eszközt.",
+    "clear": "törlés",
+    "calm": "nyugodt",
+    "space": {
+      "everyday": "hétköznapi",
+      "study": "tanulás"
+    },
+    "spaceHint": {
+      "everyday": "főzés, pénz, barkácsolás és gyors számolás",
+      "study": "tananyagok, a levezetéssel"
+    },
+    "about": {
+      "everyday": "gyors eszközök. csak a válasz.",
+      "study": "tananyagok. a levezetés látszik, a szabálynak neve van.",
+      "calm": "egyszerre négy dolog. a többi is itt van.",
+      "all": "minden egy helyen."
+    }
+  },
+  "onboarding": {
+    "s1": {
+      "title": "a törtek törtek maradnak",
+      "body": "Az 1/3 + 1/6 az 1/2, nem 0,5000000001. Minden pontos."
+    },
+    "s2": {
+      "title": "valódi feladatokra",
+      "body": "Méretezz receptet, adj össze hüvelyket a mérőszalagon, oszd el a számlát, ellenőrizd a leckét."
+    },
+    "s3": {
+      "title": "mindig offline is működik",
+      "body": "Nincs fiók. Nincs hirdetés. Semmi nem hagyja el a telefonod."
+    },
+    "next": "tovább",
+    "start": "kezdjük",
+    "skip": "kihagyás",
+    "back": "vissza",
+    "tapToSkip": "koppints a kihagyáshoz",
+    "change": "módosítás",
+    "private": "a válaszaid ezen a telefonon maradnak.",
+    "who": {
+      "title": "kinek szól?",
+      "me": "nekem",
+      "child": "a gyerekemnek",
+      "students": "a tanulóimnak",
+      "studentsSub": "otthon tanítok"
+    },
+    "level": {
+      "title": "hol tartasz?",
+      "titleOther": "hol tartanak?",
+      "primary": "alsó tagozat",
+      "primarySub": "kb. 5 és 10 között",
+      "middle": "felső tagozat",
+      "middleSub": "kb. 11 és 13 között",
+      "high": "középiskola",
+      "highSub": "kb. 14 és 18 között",
+      "college": "főiskola vagy egyetem",
+      "adult": "felnőtt, mindennapi élet"
+    },
+    "purpose": {
+      "title": "mire lesz rá szükséged?",
+      "any": "válassz bármennyit",
+      "everyday": "hétköznapi számolás",
+      "everydaySub": "főzés, pénz, barkácsolás",
+      "homework": "iskolai házi feladat",
+      "college": "egyetemi kurzusok",
+      "collegeSub": "analízis, logika",
+      "teaching": "otthoni tanítás"
+    },
+    "assist": {
+      "title": "a számok nehezek nekem",
+      "body": "nyugodtabb képernyők: egyszerre kevesebb dolog, egyszerű szavak, semmi időre. bármelyik fenti választással működik."
+    },
+    "setup": {
+      "title": "a beállításaid",
+      "home": "a kezdőlapon ez lesz",
+      "rest": "minden más egy koppintásra van az „összes eszköz” alatt.",
+      "look": "hogyan néz ki",
+      "calm": "nyugodt nézet",
+      "on": "be",
+      "off": "ki",
+      "calmBody": "egyszerre négy dolog · egyszerű szavak · nincs időzítő",
+      "language": "nyelv",
+      "later": "bármelyiket megváltoztathatod később a beállításokban",
+      "edit": "szerkesztés"
+    }
+  },
+  "settings": {
+    "title": "beállítások",
+    "language": "nyelv",
+    "region": "régió",
+    "regionAuto": "a nyelvem szerint",
+    "theme": "téma",
+    "themeSystem": "rendszer",
+    "themePaper": "papír",
+    "themeCarbon": "éj",
+    "colorway": "színek",
+    "pro": "calcCalc Pro",
+    "machineNote": "A fordítások gépiek, és még nem ellenőrizték őket.",
+    "languageAuto": "eszköz nyelve",
+    "search": "nyelvek keresése",
+    "noMatch": "nincs egyező nyelv",
+    "regionUs": "Egyesült Államok",
+    "regionUk": "Egyesült Királyság",
+    "regionAu": "Ausztrália",
+    "regionCa": "Kanada",
+    "regionNz": "Új-Zéland",
+    "regionMetric": "metrikus",
+    "regionJp": "Japán",
+    "cw_zine": "zine",
+    "cw_blueprint": "tervrajz",
+    "cw_strawberry": "eper",
+    "cw_mint": "menta",
+    "cw_butter": "vaj",
+    "cw_slate": "pala",
+    "proTag": "pro",
+    "proActive": "aktív, köszönjük",
+    "proGet": "az összes szín és a labor feloldása",
+    "about": "névjegy",
+    "version": "{{v}} verzió",
+    "selected": "kiválasztva",
+    "setup": "a beállításaid",
+    "calmOn": "nyugodt nézet bekapcsolva",
+    "calmOff": "nyugodt nézet kikapcsolva",
+    "calmBody": "az első képernyőn egyszerre négy dolog, egyszerű szavakkal.",
+    "setupChange": "válaszaim módosítása",
+    "feel": "érintés",
+    "sound": "hangok",
+    "haptics": "érezhető koppintások",
+    "feelBody": "apró kattanások és koppanás az ujjad alatt. a hangok nem szólnak, ha a telefon néma.",
+    "appIcon": "alkalmazásikon"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "előzmények",
+    "exact": "pontos",
+    "approx": "kb.",
+    "error": {
+      "syntax": "ezt nem értem",
+      "divZero": "nullával nem lehet osztani",
+      "overflow": "túl nagy"
+    },
+    "repeating": "{{value}} ismétlődik",
+    "repeatingPart": "{{value}}, utána ismétlődik: {{digits}}",
+    "answer": "válasz"
+  },
+  "cooking": {
+    "title": "főzés",
+    "scale": "recept átszámítása",
+    "servings": "adag",
+    "paste": "illessz be egy receptet, soronként egy hozzávalót",
+    "grams": "gramm",
+    "from": "innen",
+    "sample": "250 g liszt\n2 tbsp cukor\n¾ tsp só\n1 tojás\n1/4 l tej, langyos",
+    "noDensity": "ehhez nincs sűrűség, ezért úgy marad, ahogy írták",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. minden mennyiség × {{times}}.",
+    "sayFactor": "a recept {{from}} adagra szól. te {{to}} adagot szeretnél. ezért minden mennyiséget szorozz meg ezzel: {{times}}.",
+    "was": "volt: {{was}}"
+  },
+  "build": {
+    "title": "barkácsolás",
+    "enter": "írd be pl. 5 3/8 vagy 2' 4 1/2\"",
+    "nearest": "legközelebbi 1/{{den}}",
+    "first": "első hossz",
+    "second": "második hossz",
+    "add": "összeadás",
+    "subtract": "kivonás",
+    "precision": "kerekítés",
+    "result": "eredmény",
+    "exact": "pontos",
+    "off": "eltérés: {{err}} in",
+    "decimal": "hüvelyk",
+    "metric": "metrikus",
+    "error": "ezt a hosszt nem értem",
+    "empty": "a kezdéshez írj be egy hosszt fent",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "művelet",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "pénz",
+    "bill": "számla",
+    "tip": "borravaló",
+    "people": "fő",
+    "total": "összesen",
+    "each": "fejenként",
+    "split": "számla elosztása",
+    "discount": "kedvezmény",
+    "tipPct": "borravaló %",
+    "roundUp": "végösszeg felkerekítése",
+    "price": "ár",
+    "discountPct": "kedvezmény %",
+    "taxPct": "adó %",
+    "saved": "megtakarítás",
+    "after": "kedvezmény után",
+    "final": "végső ár",
+    "error": "a kezdéshez adj meg egy összeget",
+    "uneven_one": "{{count}} ember fizet: {{amount}}",
+    "uneven_other": "{{count}} ember fizet: {{amount}}",
+    "bad": "ezt az összeget nem értem",
+    "mode": "mód",
+    "working": "a levezetés",
+    "inWords": "szavakkal",
+    "badCalm": "az egyik érték még nem szám. folytasd.",
+    "say": {
+      "bill": "a számla {{bill}}.",
+      "tip": "a {{pct}}% borravaló hozzáad: {{tip}}.",
+      "total": "összesen ennyit kell fizetni: {{total}}.",
+      "each_one": "egy ember fizeti az egészet: {{each}}.",
+      "each_other": "{{count}} fő között elosztva fejenként {{each}}.",
+      "price": "az ár {{price}}.",
+      "off": "a {{pct}}% kedvezmény ennyit vesz le: {{saved}}.",
+      "after": "tehát ennyibe kerül: {{after}}.",
+      "tax": "a {{pct}}% adóval együtt ennyi lesz: {{final}}."
+    }
+  },
+  "school": {
+    "title": "iskola",
+    "steps": "lépések",
+    "first": "első tört",
+    "second": "második tört",
+    "top": "számláló",
+    "bottom": "nevező",
+    "operator": "művelet",
+    "answer": "válasz",
+    "simplified": "egyszerűsítve",
+    "mixed": "vegyes szám",
+    "decimal": "tizedes tört",
+    "badWhole": "egész számokat használj",
+    "zeroDen": "a nevező nem lehet nulla",
+    "divZero": "nullával nem lehet osztani",
+    "step": {
+      "lcd": "{{a}} és {{b}} közös nevezője: {{lcd}}",
+      "convert": "szorozd meg a számlálót és a nevezőt ezzel: {{factor}}",
+      "flip": "fordítsd meg a második törtet",
+      "add": "add össze a számlálókat",
+      "sub": "vond ki a számlálókat",
+      "mul": "szorozd össze a számlálókat és a nevezőket",
+      "simplify": "oszd el a számlálót és a nevezőt ezzel: {{gcd}}",
+      "mixed": "írd fel vegyes számként"
+    }
+  },
+  "lab": {
+    "title": "labor",
+    "derivative": "derivált",
+    "integral": "integrál",
+    "digits": "számjegyek",
+    "tangent": "érintő",
+    "definite": "határozott",
+    "calculus": "analízis",
+    "primes": "prímek",
+    "matrix": "mátrix",
+    "locked": "a labor a Pro része",
+    "lockedBody": "analízis, prímek, mátrixok és számjegyek, mind pontosan.",
+    "unlock": "feloldás Pro-val",
+    "poly": "polinom x-ben",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "ezt a polinomot nem értem",
+    "at": "x = esetén",
+    "from": "alsó határ",
+    "to": "felső határ",
+    "slope": "meredekség",
+    "line": "érintőegyenes",
+    "value": "érték",
+    "plusC": "+ C",
+    "number": "egész szám, 2 vagy több",
+    "badNumber": "adj meg egy egész számot, 2-től 9 trillióig",
+    "isPrime": "prím",
+    "factors": "prímtényezők",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "négyzetgyöke ennek:",
+    "count": "tizedesjegyek",
+    "badRadicand": "adj meg egy számot, 0 vagy több",
+    "digitsCount_one": "{{count}} számjegy",
+    "digitsCount_other": "{{count}} számjegy",
+    "size": "méret",
+    "cell": "{{r}}. sor, {{c}}. oszlop",
+    "det": "determináns",
+    "inverse": "inverz",
+    "singular": "nincs inverz: a determináns 0",
+    "badMatrix": "tölts ki minden cellát számmal",
+    "mode": "mód",
+    "kind": "rész"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "vásárlások visszaállítása",
+    "terms": "felhasználási feltételek",
+    "privacy": "adatvédelmi irányelvek",
+    "monthly": "havi",
+    "yearly": "éves",
+    "lifetime": "egyszeri",
+    "perMonth": "havonta",
+    "perYear": "évente",
+    "once": "egyszer fizetsz, megmarad",
+    "continue": "tovább",
+    "notNow": "most nem",
+    "f1": "az összes színvilág",
+    "f2": "labor: analízis, prímek, mátrixok, számjegyek",
+    "offline": "nem sikerült betölteni az árakat",
+    "failed": "a vásárlás nem sikerült",
+    "nothingToRestore": "nincs mit visszaállítani",
+    "save": "{{pct}}% megtakarítás a havihoz képest",
+    "f3": "logika: bármilyen érvelés ellenőrzése, igazságtáblázatok",
+    "f4": "öt további alkalmazásikon"
+  },
+  "modules": {
+    "group": {
+      "everyday": "hétköznapi",
+      "study": "tanulás és klasszikusok"
+    },
+    "switch": "eszköz váltása",
+    "current": "{{name}}, eszköz váltása",
+    "close": "bezárás",
+    "how": {
+      "title": "így működik: {{name}}",
+      "try": "koppints egy példára a kipróbáláshoz",
+      "examples": "példák"
+    },
+    "calculator": {
+      "how": "Írj be egy számolást. A válasz pontos marad, alatta a tizedes alakkal.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "számolás, összeadás, kiszámítás, pontos, tört"
+    },
+    "cooking": {
+      "how": "Illessz be egy receptet, és válaszd ki az adagot: minden mennyiség átszámolódik. Kapcsold be a grammot, ha mérni szeretnél csészézés helyett.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "konyha, sütés, recept, csésze, gramm"
+    },
+    "build": {
+      "how": "Adj össze vagy vonj ki mérőszalag-hosszakat. A válasz arra a törtre kerekítődik, amit a mérőszalagod mutat.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "barkácsolás, fa, mérőszalag, láb, hüvelyk"
+    },
+    "money": {
+      "how": "Oszd el a számlát borravalóval, vagy számold ki a kedvezményes árat adóval.",
+      "ex1": "számla 86,40, 18% borravaló, 3 fő",
+      "ex2": "számla 120, 20% borravaló, 4 fő, végösszeg felkerekítve",
+      "ex3": "49,99, 25% kedvezménnyel és 8% adóval",
+      "keywords": "számla, borravaló, kedvezmény, adó, százalék"
+    },
+    "school": {
+      "how": "Adj össze, vonj ki, szorozz vagy ossz el két törtet, és lásd minden lépést.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "házi feladat, törtek, lépések"
+    },
+    "lab": {
+      "how": "Pontos analízis polinomokhoz, prímtényezők, π, e és gyökök hosszú számjegyei, és kis mátrixok.",
+      "ex1": "3x^2 − x/2 + 5 deriváltja",
+      "ex2": "360 prímtényezői",
+      "ex3": "a π első 50 tizedesjegye",
+      "keywords": "analízis, prímek, mátrix, számjegyek, pi"
+    },
+    "discrete": {
+      "how": "Írj le egy érvelést betűkkel, és nézd meg, hogy az utolsó sor tényleg következik-e. Minden esetet végigpróbál, így a válasz biztos.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "logika, érvelés, bizonyítás, igazságtáblázat, gondolkodás"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "számolj ki egy összeget pontosan",
+      "keywords": "összeadás, törtek, pontos, számolás"
+    },
+    "fraction-to-decimal": {
+      "title": "alakíts törtet tizedes törtté",
+      "keywords": "tizedes tört, osztás, ismétlődő"
+    },
+    "order-of-operations": {
+      "title": "számolj ki egy műveletet, és lásd, miért",
+      "keywords": "műveleti sorrend, zárójel előbb, lépések, miért"
+    },
+    "scale-recipe": {
+      "title": "duplázz vagy felezz meg egy receptet",
+      "keywords": "adag, mennyiség, átszámítás, nagyobb adag, fél"
+    },
+    "cups-to-grams": {
+      "title": "csésze grammba",
+      "keywords": "mérés, átváltás, liszt, cukor, vaj, uncia"
+    },
+    "add-lengths": {
+      "title": "adj össze lábat és hüvelyket",
+      "keywords": "mérés, hossz, fa, vágás, barkácsolás"
+    },
+    "split-bill": {
+      "title": "oszd el a számlát",
+      "keywords": "borravaló, étterem, megosztás, fejenként, számla"
+    },
+    "sale-price": {
+      "title": "mennyi az akciós ár",
+      "keywords": "kedvezmény, százalék, adó, akció"
+    },
+    "fraction-steps": {
+      "title": "adj össze törteket lépésekkel",
+      "keywords": "házi feladat, kivonás, szorzás, osztás, levezetés"
+    },
+    "simplify-fraction": {
+      "title": "egyszerűsíts egy törtet",
+      "keywords": "egyszerűsítés, kisebb számok, vegyes szám"
+    },
+    "simplify-ratio": {
+      "title": "egyszerűsíts egy arányt",
+      "keywords": "arány, részek, osztás"
+    },
+    "scale-ratio": {
+      "title": "tartsd az arányt, változtass egy oldalt",
+      "keywords": "méretezés, keverék, arány, részek"
+    },
+    "polynomial-derivative": {
+      "title": "polinom deriváltja",
+      "keywords": "analízis, meredekség, deriválás, érintő"
+    },
+    "prime-factors": {
+      "title": "egy szám prímtényezői",
+      "keywords": "prímek, tényező, osztók"
+    },
+    "digits-of-pi": {
+      "title": "a pi sok számjegye",
+      "keywords": "pi, e, négyzetgyök, számjegyek"
+    },
+    "check-argument": {
+      "title": "helyes ez az érvelés?",
+      "keywords": "logika, érvelés, következik, érvényes, premisszák"
+    },
+    "truth-table": {
+      "title": "mindig igaz? (igazságtáblázat)",
+      "keywords": "igazságtáblázat, mindig igaz, logika"
+    },
+    "derivative": {
+      "title": "keress egy deriváltat",
+      "keywords": "meredekség, változás üteme, deriválás"
+    },
+    "integral": {
+      "title": "keress egy integrált",
+      "keywords": "terület, primitív függvény, integrálás"
+    },
+    "partial-derivative": {
+      "title": "parciális derivált",
+      "keywords": "több változó, gradiens"
+    }
+  },
+  "share": {
+    "button": "megosztás",
+    "title": "megosztás",
+    "picture": "megosztás képként",
+    "text": "megosztás szövegként",
+    "hint": "a kép tartalmazza a calcCalc jelet.",
+    "failed": "nem sikerült elkészíteni a képet. próbáld szövegként megosztani.",
+    "noSheet": "a megosztás itt nem érhető el. készíts inkább képernyőképet a kártyáról."
+  },
+  "steps": {
+    "link": "lépések",
+    "title": "a levezetés",
+    "start": "ezt írtad be",
+    "answer": "válasz",
+    "next": "következő lépés",
+    "count": "{{n}}. lépés, összesen {{total}}",
+    "more_one": "még {{count}} lépés",
+    "more_other": "még {{count}} lépés",
+    "rule": {
+      "brackets": {
+        "name": "először a zárójel",
+        "why": "ami zárójelben van, azt előbb számoljuk ki, mint bármi mást. a zárójel azt jelenti: ezt a részt előbb."
+      },
+      "function": {
+        "name": "utána a függvények",
+        "why": "a gyök vagy a függvény a mellette álló számmal dolgozik, ezért előbb kész van, mint a körülötte lévő számolás."
+      },
+      "percent": {
+        "name": "százalék számmá",
+        "why": "a százalékot előbb számmá alakítjuk: a 15% száz közül tizenöt."
+      },
+      "power": {
+        "name": "hatvány a × ÷ előtt",
+        "why": "a hatvány ismételt szorzás, ezért előbb számoljuk, mint a szorzást, osztást, összeadást és kivonást."
+      },
+      "unary": {
+        "name": "a mínuszjel",
+        "why": "az előtte álló mínuszjel megfordítja a számot, mielőtt használjuk."
+      },
+      "times-divide": {
+        "name": "× ÷ a + − előtt",
+        "why": "a szorzás és az osztás előbb jön, mint az összeadás és a kivonás. ez megállapodás, így mindenki ugyanúgy olvassa ugyanazt a sort."
+      },
+      "plus-minus": {
+        "name": "+ − a végén",
+        "why": "az összeadás és a kivonás a végén jön, amikor minden más már sima szám."
+      },
+      "left-to-right": {
+        "name": "balról jobbra",
+        "why": "két azonos fajtájú lépés vár: a bal oldali megy előbb."
+      }
+    }
+  },
+  "assist": {
+    "about": "kb. {{n}}",
+    "key": {
+      "plus": "plusz",
+      "minus": "mínusz",
+      "times": "szorozva",
+      "divide": "osztva",
+      "over": "tört",
+      "percent": "százalék",
+      "brackets": "zárójel",
+      "equals": "egyenlő",
+      "clear": "törlés"
+    },
+    "why": {
+      "title": "miért van itt ez?",
+      "try": "próbáld ki",
+      "hold": "tartsd lenyomva a gombot, és megtudod, mire jó",
+      "noMemo": "nem kell megjegyezned, hogyan. a módszert a számológép végzi. te döntöd el, mikor.",
+      "plus": {
+        "name": "plusz",
+        "when": "két szatyor bevásárlás, egy végösszeg.",
+        "does": "több mennyiséget egybe tesz."
+      },
+      "minus": {
+        "name": "mínusz",
+        "when": "volt 50, és fizettél 18-at. mennyi maradt?",
+        "does": "elvesz egy mennyiséget egy másikból."
+      },
+      "times": {
+        "name": "szorozva",
+        "when": "4 doboz, mindegyikben 25.",
+        "does": "ugyanaz a mennyiség, többször."
+      },
+      "divide": {
+        "name": "osztva",
+        "when": "4 barát, egy számla.",
+        "does": "egyenlően szétosztja a mennyiséget."
+      },
+      "fraction": {
+        "name": "tört",
+        "when": "háromnegyed csésze meg egy nyolcad.",
+        "does": "egy egész egy része. a felső szám megmondja, hány részed van, az alsó, hány rész ad ki egy egészet."
+      },
+      "brackets": {
+        "name": "zárójel",
+        "when": "előbb add össze, aztán duplázd meg az egészet.",
+        "does": "azt mondja: ezt a részt számold ki először."
+      },
+      "power": {
+        "name": "hatvány",
+        "when": "duplázás, ötször egymás után.",
+        "does": "ismételt szorzás: a 2^5 jelentése 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "százalék",
+        "when": "15% kedvezmény egy 80-as árcédulából.",
+        "does": "ennyi minden századból."
+      },
+      "root": {
+        "name": "négyzetgyök",
+        "when": "egy négyzet alakú padló 144 csempéből: hány van egy oldal mentén?",
+        "does": "az a szám, ami önmagával szorozva ezt a számot adja."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "milyen hosszú egy kerek asztal kerülete?",
+        "does": "hányszor fér el egy kör szélessége a kerülete mentén: valamivel több, mint 3."
+      },
+      "equals": {
+        "name": "egyenlő",
+        "when": "beírtad a számolást, és meg akarod tartani a választ.",
+        "does": "kiszámolja és megtartja a választ, így folytathatod vele."
+      },
+      "ratio": {
+        "name": "arány",
+        "when": "3 rész festék 5 rész vízhez.",
+        "does": "mennyiségeket hasonlít össze: ennyi ebből annyi abból."
+      }
+    },
+    "unfinished": "még nincs kész. írj tovább."
+  },
+  "logic": {
+    "title": "logika",
+    "argument": "érvelés ellenőrzése",
+    "table": "igazságtáblázat",
+    "letters": "nevezd el a betűket",
+    "letterHint": "mit jelent: {{letter}}",
+    "premises": "premisszák",
+    "so": "tehát",
+    "line": "{{n}}. sor",
+    "lastLine": "következtetés",
+    "addLine": "sor hozzáadása",
+    "removeLine": "{{n}}. sor törlése",
+    "formula": "képlet",
+    "erase": "törlés",
+    "follows": "következik.",
+    "notFollows": "nem következik.",
+    "rule": "szabály",
+    "slip": "e hiba neve",
+    "whyOne": "miért: van egy eset, amikor minden premissza igaz, és abban a következtetés is igaz.",
+    "whyMany": "miért: minden olyan esetben, amikor minden premissza igaz, a következtetés is igaz.",
+    "whyNone": "a premisszák soha nem lehetnek egyszerre mind igazak, így nincs olyan eset, ami megcáfolná. következik, de üresen.",
+    "checked": "minden esetet végigpróbáltunk: összesen {{n}}.",
+    "broken": "minden premissza igaz, a következtetés hamis:",
+    "case": "„{{name}}” értéke: {{value}}",
+    "true": "igaz",
+    "false": "hamis",
+    "t": "I",
+    "f": "H",
+    "litOne": "a kiemelt sor az egyetlen, ami számít",
+    "litMany": "a kiemelt sorok az egyedüliek, amik számítanak",
+    "litBreak": "a kiemelt sor az, ami megcáfolja",
+    "litNone": "egyik sorban sem igaz minden premissza",
+    "showAll": "minden eset mutatása",
+    "showLit": "csak a kiemelt sorok mutatása",
+    "kind": {
+      "always": "mindig igaz",
+      "never": "soha nem igaz",
+      "sometimes": "néha igaz"
+    },
+    "kindSub": {
+      "always": "minden esetben igaz. ennek a neve tautológia.",
+      "never": "minden esetben hamis. ennek a neve ellentmondás.",
+      "sometimes": "igaz {{n}} esetben az összesen {{total}} esetből."
+    },
+    "unfinished": "ez a sor még nincs kész",
+    "empty": "írj be egy sort, vagy koppints az alsó gombokra",
+    "tooMany": "ez több mint 6 betű. legfeljebb 6 fér el.",
+    "say": {
+      "not": "nem igaz, hogy {{a}}",
+      "and": "{{a}} és {{b}}",
+      "or": "{{a}} vagy {{b}}",
+      "imp": "ha {{a}}, akkor {{b}}",
+      "iff": "{{a}} akkor és csak akkor, ha {{b}}"
+    },
+    "sample": {
+      "p": "esik az eső",
+      "q": "az utca vizes",
+      "r": "viszek esernyőt"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "ha az első dolog maga után vonja a másodikat, és az első igaz, akkor a második is igaz."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "ha az első dolog maga után vonja a másodikat, és a második nem igaz, akkor az első sem lehet igaz."
+      },
+      "hypothetical-syllogism": {
+        "name": "hipotetikus szillogizmus",
+        "plain": "egy lánc: az első maga után vonja a másodikat, a második a harmadikat, így az első a harmadikat."
+      },
+      "disjunctive-syllogism": {
+        "name": "diszjunktív szillogizmus",
+        "plain": "két dolog közül az egyik igaz. nem ez az egy, tehát a másik."
+      },
+      "contraposition": {
+        "name": "kontrapozíció",
+        "plain": "fordíts meg egy ha-akkor állítást, és tegyél „nem”-et mindkét részére: ugyanazt mondja."
+      },
+      "affirming-the-consequent": {
+        "name": "a következmény megerősítése",
+        "plain": "az akkor-rész igaz, de valami más is okozhatta."
+      },
+      "denying-the-antecedent": {
+        "name": "az előtag tagadása",
+        "plain": "a ha-rész nem igaz, de az akkor-rész más okból még lehet igaz."
+      }
+    },
+    "locked": {
+      "title": "ez a példa ingyenes",
+      "body": "oldd fel a logikát, hogy saját példát írhass.",
+      "cta": "feloldás"
+    },
+    "waiting": "fejezd be a sorokat, és meglátod, hogy következik-e.",
+    "result": "eredmény"
+  }
+}

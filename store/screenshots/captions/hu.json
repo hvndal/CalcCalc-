@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "a törtek törtek maradnak",
+  "shot.cooking.caption": "skálázz receptet, tartsd a törteket",
+  "shot.diy.caption": "hüvelyktörtek tizedesek nélkül",
+  "shot.money.caption": "borravaló és osztás pár koppintással",
+  "shot.school.caption": "lásd a számolás lépéseit",
+  "shot.lab.caption": "a matek labor",
+  "shot.private.caption": "fiók és hirdetés nélkül, offline is",
+  "shot.cookingHalve.caption": "felezd vagy duplázd, törtekkel",
+  "shot.diyRound.caption": "kerekítés a legközelebbi 1/16-ra",
+  "shot.schoolDenominator.caption": "közös nevező lépésről lépésre",
+  "shot.moneyDiscount.caption": "lásd, mennyit spórol a kedvezmény",
+  "shot.labDigits.caption": "gyökök számjegyei, pontosan",
+  "shot.labMatrix.caption": "pontos mátrixok: det és inverz",
+  "shot.lab.pro": "calcCalc Pro szükséges"
+}

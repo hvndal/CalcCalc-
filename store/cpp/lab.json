@@ -1,0 +1,41 @@
+{
+  "id": "lab",
+  "reference_name": "Maths lab (Pro)",
+  "deep_link": "calccalc://lab",
+  "deep_link_note": "Needs iOS 18+; must be approved with the page; route must exist in the shipped build (see docs/STORE_UPLOAD.md).",
+  "screenshots": [
+    "06-lab-derivative",
+    "12-lab-primes-digits",
+    "13-lab-matrices",
+    "07-private-offline"
+  ],
+  "audience": "Maths students, hobbyists and the curious who want exact calculus on polynomials, primes, digits and matrices.",
+  "search_ads_theme": {
+    "ad_group": "lab",
+    "themes": [
+      "derivative calculator polynomial",
+      "prime factorization calculator",
+      "digits of pi",
+      "matrix determinant inverse calculator",
+      "square root digits"
+    ],
+    "note": "The lab requires Pro; keep ad copy and the page promo explicit about that (Guideline 2.3.2)."
+  },
+  "organic_keywords_en-US": [
+    "prime"
+  ],
+  "organic_keywords_note": "Apple only lets a page use keywords from the latest approved version, per localization, each unique to one page. For other locales pick words from that locale's keywords.txt.",
+  "promotional_text": {
+    "en-US": "A small maths lab for curious people: derivatives and integrals of polynomials, prime factors, digits of pi and square roots, exact matrices. Needs calcCalc Pro.",
+    "en-GB": "A small maths lab for curious people: derivatives and integrals of polynomials, prime factors, digits of pi and square roots, exact matrices. Needs calcCalc Pro.",
+    "de-DE": "Ein kleines Mathe-Labor für Neugierige: Ableitungen und Integrale von Polynomen, Primfaktoren, Stellen von Pi und Wurzeln, exakte Matrizen. Erfordert calcCalc Pro.",
+    "fr-FR": "Un petit labo de maths pour curieux : dérivées et primitives de polynômes, facteurs premiers, décimales de pi et des racines, matrices exactes. Nécessite calcCalc Pro.",
+    "es-ES": "Un pequeño laboratorio de mates para curiosos: derivadas e integrales de polinomios, factores primos, cifras de pi y raíces, matrices exactas. Requiere calcCalc Pro.",
+    "es-MX": "Un pequeño laboratorio de mates para curiosos: derivadas e integrales de polinomios, factores primos, dígitos de pi y raíces, matrices exactas. Requiere calcCalc Pro.",
+    "pt-BR": "Um pequeno laboratório de matemática para curiosos: derivadas e integrais de polinômios, fatores primos, dígitos de pi e raízes, matrizes exatas. Requer o calcCalc Pro.",
+    "it": "Un piccolo laboratorio di matematica per curiosi: derivate e integrali di polinomi, fattori primi, cifre di pi greco e radici, matrici esatte. Richiede calcCalc Pro.",
+    "ja": "好奇心のための小さな数学ラボ。多項式の微分・積分、素因数分解、円周率や平方根の桁、正確な行列。calcCalc Pro が必要です。",
+    "ko": "호기심 많은 사람을 위한 작은 수학 랩. 다항식의 미분과 적분, 소인수분해, 원주율과 제곱근의 자릿수, 정확한 행렬. calcCalc Pro가 필요합니다.",
+    "zh-Hans": "给好奇者的小型数学实验室：多项式的导数与积分、质因数分解、圆周率与平方根的位数、精确矩阵。需要 calcCalc Pro。"
+  }
+}

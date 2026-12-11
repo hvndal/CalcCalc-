@@ -1,0 +1,741 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "zlomky zůstávají zlomky."
+  },
+  "tools": {
+    "calculator": {
+      "name": "kalkulačka",
+      "blurb": "přesné výsledky, ukáže postup"
+    },
+    "cooking": {
+      "name": "vaření",
+      "blurb": "přepočet receptů, hrnky na gramy"
+    },
+    "build": {
+      "name": "kutil",
+      "blurb": "palce a zlomky, pro kutily"
+    },
+    "money": {
+      "name": "peníze",
+      "blurb": "spropitné, rozdělení, sleva"
+    },
+    "school": {
+      "name": "škola",
+      "blurb": "zlomky s postupem"
+    },
+    "lab": {
+      "name": "laboratoř",
+      "blurb": "analýza, prvočísla, matice, číslice"
+    },
+    "discrete": {
+      "name": "logika",
+      "blurb": "ověř úsudek, pravdivostní tabulky"
+    }
+  },
+  "home": {
+    "title": "nástroje",
+    "settings": "nastavení",
+    "pro": "calcCalc Pro",
+    "proBlurb": "víc barev a laboratoř",
+    "proTag": "pro",
+    "search": "co chceš dělat?",
+    "allTools": "všechny nástroje",
+    "fewerTools": "méně nástrojů",
+    "calmHint": "méně věcí najednou, jednoduchá slova, nic na čas. funguje v obou částech.",
+    "noMatch": "zatím nic nenalezeno. zkus jiná slova, nebo otevři všechny nástroje.",
+    "clear": "smazat",
+    "calm": "klid",
+    "space": {
+      "everyday": "každodenní",
+      "study": "učení"
+    },
+    "spaceHint": {
+      "everyday": "vaření, peníze, kutilství a rychlé počty",
+      "study": "kurzy, s ukázaným postupem"
+    },
+    "about": {
+      "everyday": "rychlé nástroje. jen výsledek.",
+      "study": "kurzy. postup je vidět, pravidlo má jméno.",
+      "calm": "čtyři věci najednou. zbytek je pořád tady.",
+      "all": "všechno na jednom místě."
+    }
+  },
+  "onboarding": {
+    "s1": {
+      "title": "zlomky zůstávají zlomky",
+      "body": "1/3 + 1/6 je 1/2, ne 0,5000000001. Všechno je přesné."
+    },
+    "s2": {
+      "title": "pro skutečné práce",
+      "body": "Přepočítej recept, sečti palce na metru, rozděl účet, zkontroluj domácí úkol."
+    },
+    "s3": {
+      "title": "funguje offline, vždycky",
+      "body": "Bez účtu. Bez reklam. Nic neopustí tvůj telefon."
+    },
+    "next": "další",
+    "start": "jdeme na to",
+    "skip": "přeskočit",
+    "back": "zpět",
+    "tapToSkip": "klepni pro přeskočení",
+    "change": "změnit",
+    "private": "tvé odpovědi zůstanou v tomto telefonu.",
+    "who": {
+      "title": "pro koho to je?",
+      "me": "pro mě",
+      "child": "pro mé dítě",
+      "students": "pro mé žáky",
+      "studentsSub": "učím doma"
+    },
+    "level": {
+      "title": "na jaké úrovni jsi?",
+      "titleOther": "na jaké úrovni jsou?",
+      "primary": "první stupeň",
+      "primarySub": "asi 5 až 10",
+      "middle": "druhý stupeň",
+      "middleSub": "asi 11 až 13",
+      "high": "střední škola",
+      "highSub": "asi 14 až 18",
+      "college": "vysoká škola",
+      "adult": "dospělý, běžný život"
+    },
+    "purpose": {
+      "title": "k čemu to potřebuješ?",
+      "any": "vyber cokoli",
+      "everyday": "běžné počty",
+      "everydaySub": "vaření, peníze, kutilství",
+      "homework": "domácí úkoly",
+      "college": "vysokoškolské kurzy",
+      "collegeSub": "analýza, logika",
+      "teaching": "učení doma"
+    },
+    "assist": {
+      "title": "čísla jsou pro mě těžká",
+      "body": "klidnější obrazovky: méně věcí najednou, jednoduchá slova, nic na čas. funguje se vším výše."
+    },
+    "setup": {
+      "title": "tvé nastavení",
+      "home": "domů ukáže",
+      "rest": "všechno ostatní je na jedno klepnutí pod „všechny nástroje“.",
+      "look": "jak to vypadá",
+      "calm": "klidný pohled",
+      "on": "zap",
+      "off": "vyp",
+      "calmBody": "čtyři věci najednou · jednoduchá slova · žádné časovače",
+      "language": "jazyk",
+      "later": "cokoli z toho můžeš později změnit v nastavení",
+      "edit": "upravit"
+    }
+  },
+  "settings": {
+    "title": "nastavení",
+    "language": "jazyk",
+    "region": "region",
+    "regionAuto": "podle mého jazyka",
+    "theme": "vzhled",
+    "themeSystem": "systém",
+    "themePaper": "papír",
+    "themeCarbon": "noc",
+    "colorway": "barvy",
+    "pro": "calcCalc Pro",
+    "machineNote": "Překlady vznikly strojově a zatím nebyly zkontrolovány.",
+    "languageAuto": "jazyk zařízení",
+    "search": "hledat jazyky",
+    "noMatch": "žádný jazyk nenalezen",
+    "regionUs": "Spojené státy",
+    "regionUk": "Spojené království",
+    "regionAu": "Austrálie",
+    "regionCa": "Kanada",
+    "regionNz": "Nový Zéland",
+    "regionMetric": "metrické",
+    "regionJp": "Japonsko",
+    "cw_zine": "fanzin",
+    "cw_blueprint": "modrotisk",
+    "cw_strawberry": "jahoda",
+    "cw_mint": "máta",
+    "cw_butter": "máslo",
+    "cw_slate": "břidlice",
+    "proTag": "pro",
+    "proActive": "aktivní, děkujeme",
+    "proGet": "odemkni všechny barvy a laboratoř",
+    "about": "o aplikaci",
+    "version": "verze {{v}}",
+    "selected": "vybráno",
+    "setup": "tvé nastavení",
+    "calmOn": "klidný pohled zapnutý",
+    "calmOff": "klidný pohled vypnutý",
+    "calmBody": "čtyři věci najednou na první obrazovce, jednoduchými slovy.",
+    "setupChange": "změnit mé odpovědi",
+    "feel": "dotek",
+    "sound": "zvuky",
+    "haptics": "klepnutí, které ucítíš",
+    "feelBody": "malá cvaknutí a ťuknutí pod prstem. zvuky jsou vypnuté, když je telefon ztlumený.",
+    "appIcon": "ikona aplikace"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "historie",
+    "exact": "přesně",
+    "approx": "přibl.",
+    "error": {
+      "syntax": "tomu nerozumím",
+      "divZero": "nulou dělit nelze",
+      "overflow": "příliš velké"
+    },
+    "repeating": "{{value}} se opakuje",
+    "repeatingPart": "{{value}}, pak se opakuje {{digits}}",
+    "answer": "odpověď"
+  },
+  "cooking": {
+    "title": "vaření",
+    "scale": "přepočítat recept",
+    "servings": "porce",
+    "paste": "vlož recept, jedna surovina na řádek",
+    "grams": "gramy",
+    "from": "z",
+    "sample": "250 g mouky\n2 tbsp cukru\n¾ tsp soli\n1 vejce\n1/4 l mléka, vlažného",
+    "noDensity": "pro tohle nemáme hustotu, takže zůstane, jak je napsáno",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. každé množství × {{times}}.",
+    "sayFactor": "recept je na {{from}}. ty chceš {{to}}. takže každé množství vynásobíš číslem {{times}}.",
+    "was": "bylo {{was}}"
+  },
+  "build": {
+    "title": "kutil",
+    "enter": "napiš třeba 5 3/8 nebo 2' 4 1/2\"",
+    "nearest": "nejbližší 1/{{den}}",
+    "first": "první délka",
+    "second": "druhá délka",
+    "add": "sečíst",
+    "subtract": "odečíst",
+    "precision": "zaokrouhlit na",
+    "result": "výsledek",
+    "exact": "přesně",
+    "off": "odchylka {{err}} in",
+    "decimal": "palce",
+    "metric": "metrické",
+    "error": "té délce nerozumím",
+    "empty": "pro start napiš nahoře délku",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "operace",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "peníze",
+    "bill": "účet",
+    "tip": "spropitné",
+    "people": "lidé",
+    "total": "celkem",
+    "each": "každý",
+    "split": "rozdělit účet",
+    "discount": "sleva",
+    "tipPct": "spropitné %",
+    "roundUp": "zaokrouhlit celkem nahoru",
+    "price": "cena",
+    "discountPct": "sleva %",
+    "taxPct": "daň %",
+    "saved": "ušetříš",
+    "after": "po slevě",
+    "final": "konečná cena",
+    "error": "pro start zadej částku",
+    "uneven_one": "{{count}} člověk platí {{amount}}",
+    "uneven_other": "{{count}} lidí platí {{amount}}",
+    "bad": "té částce nerozumím",
+    "mode": "režim",
+    "working": "postup",
+    "inWords": "slovy",
+    "badCalm": "jedna z hodnot ještě není číslo. pokračuj.",
+    "say": {
+      "bill": "účet je {{bill}}.",
+      "tip": "spropitné {{pct}} % přidá {{tip}}.",
+      "total": "celkem se platí {{total}}.",
+      "each_one": "jeden člověk platí všechno: {{each}}.",
+      "each_few": "rozdělené mezi {{count}} je to {{each}} na osobu.",
+      "each_many": "rozdělené mezi {{count}} je to {{each}} na osobu.",
+      "each_other": "rozdělené mezi {{count}} je to {{each}} na osobu.",
+      "price": "cena je {{price}}.",
+      "off": "sleva {{pct}} % ubere {{saved}}.",
+      "after": "takže to stojí {{after}}.",
+      "tax": "daň {{pct}} % navíc dá {{final}}."
+    },
+    "uneven_few": "{{count}} lidé platí {{amount}}",
+    "uneven_many": "{{count}} člověka platí {{amount}}"
+  },
+  "school": {
+    "title": "škola",
+    "steps": "postup",
+    "first": "první zlomek",
+    "second": "druhý zlomek",
+    "top": "čitatel",
+    "bottom": "jmenovatel",
+    "operator": "operace",
+    "answer": "odpověď",
+    "simplified": "zkráceno",
+    "mixed": "smíšené číslo",
+    "decimal": "desetinné číslo",
+    "badWhole": "použij celá čísla",
+    "zeroDen": "jmenovatel nesmí být nula",
+    "divZero": "nulou dělit nelze",
+    "step": {
+      "lcd": "společný jmenovatel pro {{a}} a {{b}}: {{lcd}}",
+      "convert": "vynásob čitatele i jmenovatele číslem {{factor}}",
+      "flip": "otoč druhý zlomek",
+      "add": "sečti čitatele",
+      "sub": "odečti čitatele",
+      "mul": "vynásob čitatele a jmenovatele",
+      "simplify": "vyděl čitatele i jmenovatele číslem {{gcd}}",
+      "mixed": "zapiš jako smíšené číslo"
+    }
+  },
+  "lab": {
+    "title": "laboratoř",
+    "derivative": "derivace",
+    "integral": "integrál",
+    "digits": "číslice",
+    "tangent": "tečna",
+    "definite": "určitý",
+    "calculus": "analýza",
+    "primes": "prvočísla",
+    "matrix": "matice",
+    "locked": "laboratoř je součástí Pro",
+    "lockedBody": "analýza, prvočísla, matice a číslice, vše přesně.",
+    "unlock": "odemknout s Pro",
+    "poly": "polynom v x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "tomu polynomu nerozumím",
+    "at": "v x =",
+    "from": "od",
+    "to": "do",
+    "slope": "směrnice",
+    "line": "rovnice tečny",
+    "value": "hodnota",
+    "plusC": "+ C",
+    "number": "celé číslo, 2 nebo víc",
+    "badNumber": "zadej celé číslo od 2 do 9 trilionů",
+    "isPrime": "prvočíslo",
+    "factors": "prvočinitelé",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "odmocnina z",
+    "count": "desetinná místa",
+    "badRadicand": "zadej číslo, 0 nebo víc",
+    "digitsCount_one": "{{count}} číslice",
+    "digitsCount_other": "{{count}} číslic",
+    "size": "velikost",
+    "cell": "řádek {{r}}, sloupec {{c}}",
+    "det": "determinant",
+    "inverse": "inverzní",
+    "singular": "inverzní matice neexistuje: determinant je 0",
+    "badMatrix": "vyplň každé políčko číslem",
+    "mode": "režim",
+    "kind": "sekce",
+    "digitsCount_few": "{{count}} číslice",
+    "digitsCount_many": "{{count}} číslice"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "obnovit nákupy",
+    "terms": "podmínky použití",
+    "privacy": "zásady ochrany soukromí",
+    "monthly": "měsíčně",
+    "yearly": "ročně",
+    "lifetime": "jednorázově",
+    "perMonth": "za měsíc",
+    "perYear": "za rok",
+    "once": "zaplatíš jednou, zůstane ti",
+    "continue": "pokračovat",
+    "notNow": "teď ne",
+    "f1": "všechny barevné motivy",
+    "f2": "laboratoř: analýza, prvočísla, matice, číslice",
+    "offline": "ceny se nepodařilo načíst",
+    "failed": "nákup se nezdařil",
+    "nothingToRestore": "není co obnovit",
+    "save": "ušetři {{pct}} % oproti měsíčnímu",
+    "f3": "logika: ověř jakýkoli úsudek, pravdivostní tabulky",
+    "f4": "pět dalších ikon aplikace"
+  },
+  "modules": {
+    "group": {
+      "everyday": "každodenní",
+      "study": "učení a klasika"
+    },
+    "switch": "přepnout nástroj",
+    "current": "{{name}}, přepnout nástroj",
+    "close": "zavřít",
+    "how": {
+      "title": "jak funguje {{name}}",
+      "try": "klepni na příklad a vyzkoušej ho",
+      "examples": "příklady"
+    },
+    "calculator": {
+      "how": "Napiš příklad. Výsledek zůstane přesný, s desetinným číslem pod ním.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "příklad, sčítání, počítání, přesně, zlomek"
+    },
+    "cooking": {
+      "how": "Vlož recept a vyber porce: každé množství se přepočítá. Zapni gramy, když chceš vážit, ne odměřovat hrnkem.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "kuchyně, pečení, recept, hrnky, gramy"
+    },
+    "build": {
+      "how": "Sčítej nebo odčítej délky z metru. Výsledek se zaokrouhlí na zlomek, který ukazuje tvůj metr.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "kutilství, dřevo, metr, stopy, palce"
+    },
+    "money": {
+      "how": "Rozděl účet i se spropitným, nebo spočítej cenu po slevě s daní.",
+      "ex1": "účet 86,40, spropitné 18 %, 3 lidé",
+      "ex2": "účet 120, spropitné 20 %, 4 lidé, celkem zaokrouhleno nahoru",
+      "ex3": "49,99 se slevou 25 % a daní 8 %",
+      "keywords": "účet, spropitné, sleva, daň, procenta"
+    },
+    "school": {
+      "how": "Sečti, odečti, vynásob nebo vyděl dva zlomky a uvidíš každý krok.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "úkoly, zlomky, postup"
+    },
+    "lab": {
+      "how": "Přesná analýza polynomů, prvočinitelé, dlouhé řady číslic π, e a odmocnin a malé matice.",
+      "ex1": "derivace 3x^2 − x/2 + 5",
+      "ex2": "prvočinitelé čísla 360",
+      "ex3": "prvních 50 desetinných míst π",
+      "keywords": "analýza, prvočísla, matice, číslice, pí"
+    },
+    "discrete": {
+      "how": "Napiš úsudek pomocí písmen a uvidíš, jestli poslední řádek opravdu vyplývá. Zkusí se každý případ, takže odpověď je jistá.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "logika, úsudek, důkaz, pravdivostní tabulka, myšlení"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "spočítej příklad přesně",
+      "keywords": "sčítání, zlomky, přesně, počítání"
+    },
+    "fraction-to-decimal": {
+      "title": "změň zlomek na desetinné číslo",
+      "keywords": "desetinné číslo, dělení, opakuje se"
+    },
+    "order-of-operations": {
+      "title": "spočítej příklad a uvidíš proč",
+      "keywords": "pořadí operací, nejdřív závorky, postup, proč"
+    },
+    "scale-recipe": {
+      "title": "zdvojnásob nebo zpoloviční recept",
+      "keywords": "porce, množství, přepočet, větší dávka, polovina"
+    },
+    "cups-to-grams": {
+      "title": "hrnky na gramy",
+      "keywords": "vážit, převod, mouka, cukr, máslo, unce"
+    },
+    "add-lengths": {
+      "title": "sečti stopy a palce",
+      "keywords": "měření, délka, dřevo, řezat, kutilství"
+    },
+    "split-bill": {
+      "title": "rozděl účet",
+      "keywords": "spropitné, restaurace, dělit, každý, účtenka"
+    },
+    "sale-price": {
+      "title": "kolik to stojí po slevě",
+      "keywords": "sleva, procenta, daň, výprodej"
+    },
+    "fraction-steps": {
+      "title": "sečti zlomky s postupem",
+      "keywords": "úkoly, odečítání, násobení, dělení, ukaž postup"
+    },
+    "simplify-fraction": {
+      "title": "zkrať zlomek",
+      "keywords": "krácení, menší čísla, smíšené číslo"
+    },
+    "simplify-ratio": {
+      "title": "zkrať poměr",
+      "keywords": "poměr, díly, dělit"
+    },
+    "scale-ratio": {
+      "title": "drž poměr, změň jednu stranu",
+      "keywords": "měřítko, směs, úměra, díly"
+    },
+    "polynomial-derivative": {
+      "title": "derivace polynomu",
+      "keywords": "analýza, sklon, derivovat, tečna"
+    },
+    "prime-factors": {
+      "title": "prvočinitelé čísla",
+      "keywords": "prvočísla, rozklad, dělitelé"
+    },
+    "digits-of-pi": {
+      "title": "hodně číslic pí",
+      "keywords": "pí, e, odmocnina, číslice"
+    },
+    "check-argument": {
+      "title": "je ten úsudek správný?",
+      "keywords": "logika, úsudek, vyplývá, platný, předpoklady"
+    },
+    "truth-table": {
+      "title": "platí to vždy (pravdivostní tabulka)",
+      "keywords": "pravdivostní tabulka, platí vždy, logika"
+    },
+    "derivative": {
+      "title": "najdi derivaci",
+      "keywords": "sklon, rychlost změny, derivovat"
+    },
+    "integral": {
+      "title": "najdi integrál",
+      "keywords": "obsah, primitivní funkce, integrovat"
+    },
+    "partial-derivative": {
+      "title": "parciální derivace",
+      "keywords": "více proměnných, gradient"
+    }
+  },
+  "share": {
+    "button": "sdílet",
+    "title": "sdílet",
+    "picture": "sdílet jako obrázek",
+    "text": "sdílet jako text",
+    "hint": "obrázek nese značku calcCalc.",
+    "failed": "obrázek se nepovedl. zkus sdílet jako text.",
+    "noSheet": "sdílení tu není k dispozici. pořiď místo toho snímek obrazovky s kartou."
+  },
+  "steps": {
+    "link": "postup",
+    "title": "postup",
+    "start": "zadal jsi",
+    "answer": "odpověď",
+    "next": "další krok",
+    "count": "krok {{n}} z {{total}}",
+    "more_one": "ještě {{count}} krok",
+    "more_few": "ještě {{count}} kroky",
+    "more_many": "ještě {{count}} kroku",
+    "more_other": "ještě {{count}} kroků",
+    "rule": {
+      "brackets": {
+        "name": "nejdřív závorky",
+        "why": "co je v závorkách, se počítá dřív než cokoli mimo ně. závorky říkají: tuhle část nejdřív."
+      },
+      "function": {
+        "name": "pak funkce",
+        "why": "odmocnina nebo funkce pracuje s číslem hned vedle sebe, takže je hotová dřív než okolní počty."
+      },
+      "percent": {
+        "name": "procento na číslo",
+        "why": "procento se nejdřív změní na číslo: 15 % je 15 ze 100."
+      },
+      "power": {
+        "name": "mocniny před × ÷",
+        "why": "mocnina je opakované násobení, proto se počítá před krát, děleno, plus a minus."
+      },
+      "unary": {
+        "name": "znaménko mínus",
+        "why": "mínus před číslem obrátí číslo dřív, než se použije."
+      },
+      "times-divide": {
+        "name": "× ÷ před + −",
+        "why": "krát a děleno se počítají před plus a minus. je to dohodnuté pravidlo, takže každý čte stejný řádek stejně."
+      },
+      "plus-minus": {
+        "name": "+ − nakonec",
+        "why": "plus a minus přijdou nakonec, až je všechno ostatní obyčejné číslo."
+      },
+      "left-to-right": {
+        "name": "zleva doprava",
+        "why": "čekají dva kroky stejného druhu: ten vlevo jde první."
+      }
+    }
+  },
+  "assist": {
+    "about": "asi {{n}}",
+    "key": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "krát",
+      "divide": "děleno",
+      "over": "zlomek",
+      "percent": "procento",
+      "brackets": "závorky",
+      "equals": "rovná se",
+      "clear": "smazat"
+    },
+    "why": {
+      "title": "proč tu je tohle?",
+      "try": "zkus to",
+      "hold": "podrž klávesu, uvidíš, k čemu je",
+      "noMemo": "nemusíš si pamatovat jak. postup zná kalkulačka. ty vybíráš kdy.",
+      "plus": {
+        "name": "plus",
+        "when": "dvě tašky nákupu, jeden součet.",
+        "does": "dá množství dohromady do jednoho."
+      },
+      "minus": {
+        "name": "minus",
+        "when": "měl jsi 50 a zaplatil jsi 18. kolik zbývá?",
+        "does": "vezme jedno množství od druhého."
+      },
+      "times": {
+        "name": "krát",
+        "when": "4 krabice, v každé 25.",
+        "does": "stejné množství, několikrát."
+      },
+      "divide": {
+        "name": "děleno",
+        "when": "4 kamarádi, jeden účet.",
+        "does": "rozdělí množství na stejné díly."
+      },
+      "fraction": {
+        "name": "zlomek",
+        "when": "tři čtvrtě hrnku plus osmina.",
+        "does": "část celku. nahoře je, kolik dílů máš, dole kolik dílů dá jeden celek."
+      },
+      "brackets": {
+        "name": "závorky",
+        "when": "nejdřív sečti, pak všechno zdvojnásob.",
+        "does": "říkají: tuhle část spočítej první."
+      },
+      "power": {
+        "name": "mocnina",
+        "when": "zdvojnásobení, pětkrát za sebou.",
+        "does": "opakované krát: 2^5 je 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "procento",
+        "when": "sleva 15 % z cenovky 80.",
+        "does": "tolik ze sta."
+      },
+      "root": {
+        "name": "odmocnina",
+        "when": "čtvercová podlaha ze 144 dlaždic: kolik jich je podél jedné strany?",
+        "does": "číslo, které krát samo sebe dá tohle číslo."
+      },
+      "pi": {
+        "name": "pí",
+        "when": "jak dlouhá je cesta kolem kulatého stolu?",
+        "does": "kolikrát se šířka kruhu vejde kolem jeho okraje: o trochu víc než 3."
+      },
+      "equals": {
+        "name": "rovná se",
+        "when": "příklad je napsaný a chceš si nechat výsledek.",
+        "does": "spočítá to a uloží výsledek, takže můžeš pokračovat od něj."
+      },
+      "ratio": {
+        "name": "ku (poměr)",
+        "when": "3 díly barvy ku 5 dílům vody.",
+        "does": "porovnává množství: tolik tohoto na tolik tamtoho."
+      }
+    },
+    "unfinished": "ještě není hotovo. piš dál."
+  },
+  "logic": {
+    "title": "logika",
+    "argument": "ověř úsudek",
+    "table": "pravdivostní tabulka",
+    "letters": "pojmenuj písmena",
+    "letterHint": "co znamená {{letter}}",
+    "premises": "předpoklady",
+    "so": "tedy",
+    "line": "řádek {{n}}",
+    "lastLine": "závěr",
+    "addLine": "přidat řádek",
+    "removeLine": "odebrat řádek {{n}}",
+    "formula": "vzorec",
+    "erase": "smazat",
+    "follows": "vyplývá.",
+    "notFollows": "nevyplývá.",
+    "rule": "pravidlo",
+    "slip": "jméno této chyby",
+    "whyOne": "proč: existuje jeden případ, kdy jsou všechny předpoklady pravdivé, a v něm je pravdivý i závěr.",
+    "whyMany": "proč: v každém případě, kdy jsou všechny předpoklady pravdivé, je pravdivý i závěr.",
+    "whyNone": "předpoklady nemohou být nikdy všechny pravdivé zároveň, takže žádný případ to nemůže rozbít. vyplývá to, ale jen naprázdno.",
+    "checked": "zkusil se každý případ: celkem {{n}}.",
+    "broken": "všechny předpoklady pravdivé, závěr nepravdivý:",
+    "case": "„{{name}}“ je {{value}}",
+    "true": "pravda",
+    "false": "nepravda",
+    "t": "P",
+    "f": "N",
+    "litOne": "svítící řádek je jediný, na kterém záleží",
+    "litMany": "svítící řádky jsou jediné, na kterých záleží",
+    "litBreak": "svítící řádek je ten, který to rozbíjí",
+    "litNone": "žádný řádek nemá všechny předpoklady pravdivé",
+    "showAll": "ukázat všechny případy",
+    "showLit": "ukázat jen svítící řádky",
+    "kind": {
+      "always": "vždy pravda",
+      "never": "nikdy pravda",
+      "sometimes": "někdy pravda"
+    },
+    "kindSub": {
+      "always": "pravda v každém případě. jmenuje se to tautologie.",
+      "never": "nepravda v každém případě. jmenuje se to kontradikce.",
+      "sometimes": "pravda v {{n}} z {{total}} případů."
+    },
+    "unfinished": "tento řádek ještě není hotový",
+    "empty": "napiš řádek, nebo klepni na klávesy dole",
+    "tooMany": "to je víc než 6 písmen. víc se jich nevejde.",
+    "say": {
+      "not": "není pravda, že {{a}}",
+      "and": "{{a}} a {{b}}",
+      "or": "{{a}} nebo {{b}}",
+      "imp": "když {{a}}, pak {{b}}",
+      "iff": "{{a}} právě tehdy, když {{b}}"
+    },
+    "sample": {
+      "p": "prší",
+      "q": "ulice je mokrá",
+      "r": "beru si deštník"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "když první věc přináší druhou a první věc platí, platí i druhá."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "když první věc přináší druhou a druhá neplatí, nemůže platit první."
+      },
+      "hypothetical-syllogism": {
+        "name": "hypotetický sylogismus",
+        "plain": "řetěz: první přináší druhou, druhá třetí, takže první přináší třetí."
+      },
+      "disjunctive-syllogism": {
+        "name": "disjunktivní sylogismus",
+        "plain": "platí jedna ze dvou věcí. není to ta jedna, takže je to ta druhá."
+      },
+      "contraposition": {
+        "name": "kontrapozice",
+        "plain": "otoč „když–pak“ a dej „ne“ k oběma částem: říká to totéž."
+      },
+      "affirming-the-consequent": {
+        "name": "potvrzení důsledku",
+        "plain": "část „pak“ platí, ale mohlo ji způsobit něco jiného."
+      },
+      "denying-the-antecedent": {
+        "name": "popření předpokladu",
+        "plain": "část „když“ neplatí, ale část „pak“ může platit z jiného důvodu."
+      }
+    },
+    "locked": {
+      "title": "tento příklad je zdarma",
+      "body": "odemkni logiku a piš vlastní.",
+      "cta": "odemknout"
+    },
+    "waiting": "dokonči řádky a uvidíš, jestli to vyplývá.",
+    "result": "výsledek"
+  }
+}

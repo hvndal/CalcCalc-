@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "분수는 분수 그대로",
+  "shot.cooking.caption": "레시피 조절, 분수 그대로",
+  "shot.diy.caption": "인치 분수를 소수 없이",
+  "shot.money.caption": "팁과 더치페이를 간단히",
+  "shot.school.caption": "풀이 과정을 확인",
+  "shot.lab.caption": "수학 랩",
+  "shot.private.caption": "계정·광고 없이 오프라인 사용",
+  "shot.cookingHalve.caption": "절반 또는 두 배, 분수로",
+  "shot.diyRound.caption": "가장 가까운 1/16로 반올림",
+  "shot.schoolDenominator.caption": "통분을 단계별로",
+  "shot.moneyDiscount.caption": "할인으로 얼마나 아끼나",
+  "shot.labDigits.caption": "제곱근 자릿수를 정확히",
+  "shot.labMatrix.caption": "정확한 행렬, 역행렬",
+  "shot.lab.pro": "calcCalc Pro 필요"
+}

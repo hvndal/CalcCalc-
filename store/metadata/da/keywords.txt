@@ -1,0 +1,1 @@
+kalkulator,rabat,opskrift,enhedsomregner,drikkepenge,tommer,kopper,gram,decimal,matematik,primtal

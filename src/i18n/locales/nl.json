@@ -1,0 +1,733 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "breuken blijven breuken."
+  },
+  "tools": {
+    "calculator": {
+      "name": "rekenmachine",
+      "blurb": "exacte antwoorden, met uitwerking"
+    },
+    "cooking": {
+      "name": "koken",
+      "blurb": "recepten omrekenen, cups naar gram"
+    },
+    "build": {
+      "name": "klussen",
+      "blurb": "inches en breuken, doe-het-zelf"
+    },
+    "money": {
+      "name": "geld",
+      "blurb": "fooi, splitsen, korting"
+    },
+    "school": {
+      "name": "school",
+      "blurb": "breuken met stappen"
+    },
+    "lab": {
+      "name": "lab",
+      "blurb": "differentiëren, priemgetallen, matrices, cijfers"
+    },
+    "discrete": {
+      "name": "logica",
+      "blurb": "een redenering controleren, waarheidstabellen"
+    }
+  },
+  "home": {
+    "title": "gereedschapskist",
+    "settings": "instellingen",
+    "pro": "calcCalc Pro",
+    "proBlurb": "meer kleuren en het lab",
+    "proTag": "pro",
+    "search": "wat wil je doen?",
+    "allTools": "alle gereedschappen",
+    "fewerTools": "minder gereedschappen",
+    "calmHint": "minder dingen tegelijk, gewone woorden, niets met tijd. werkt in allebei de ruimtes.",
+    "noMatch": "daar past nog niets bij. probeer andere woorden of open alle gereedschappen.",
+    "clear": "wissen",
+    "calm": "rustig",
+    "space": {
+      "everyday": "dagelijks",
+      "study": "studie"
+    },
+    "spaceHint": {
+      "everyday": "koken, geld, klussen en snelle sommen",
+      "study": "cursussen, met de uitwerking erbij"
+    },
+    "about": {
+      "everyday": "snelle gereedschappen. alleen het antwoord.",
+      "study": "cursussen. de uitwerking staat erbij, met de naam van de regel.",
+      "calm": "vier dingen tegelijk. de rest is er nog.",
+      "all": "alles, op één plek."
+    }
+  },
+  "onboarding": {
+    "s1": {
+      "title": "breuken blijven breuken",
+      "body": "1/3 + 1/6 is 1/2, geen 0,5000000001. Alles is exact."
+    },
+    "s2": {
+      "title": "gemaakt voor echte klussen",
+      "body": "Reken een recept om, tel inches op van een meetlint, splits de rekening, check huiswerk."
+    },
+    "s3": {
+      "title": "werkt altijd offline",
+      "body": "Geen account. Geen advertenties. Er verlaat niets je telefoon."
+    },
+    "next": "volgende",
+    "start": "aan de slag",
+    "skip": "overslaan",
+    "back": "terug",
+    "tapToSkip": "tik om over te slaan",
+    "change": "wijzig",
+    "private": "je antwoorden blijven op deze telefoon.",
+    "who": {
+      "title": "voor wie is het?",
+      "me": "mij",
+      "child": "mijn kind",
+      "students": "mijn leerlingen",
+      "studentsSub": "ik geef thuis les"
+    },
+    "level": {
+      "title": "waar sta je?",
+      "titleOther": "waar staan ze?",
+      "primary": "basisschool",
+      "primarySub": "ongeveer 5 tot 10",
+      "middle": "onderbouw",
+      "middleSub": "ongeveer 11 tot 13",
+      "high": "bovenbouw",
+      "highSub": "ongeveer 14 tot 18",
+      "college": "hogeschool of universiteit",
+      "adult": "volwassen, dagelijks leven"
+    },
+    "purpose": {
+      "title": "wat brengt je hier?",
+      "any": "kies maar",
+      "everyday": "dagelijkse sommen",
+      "everydaySub": "koken, geld, klussen",
+      "homework": "huiswerk",
+      "college": "cursussen aan de universiteit",
+      "collegeSub": "analyse, logica",
+      "teaching": "thuis lesgeven"
+    },
+    "assist": {
+      "title": "getallen zijn moeilijk voor mij",
+      "body": "rustigere schermen: minder dingen tegelijk, gewone woorden, niets met tijd. werkt met alles hierboven."
+    },
+    "setup": {
+      "title": "jouw keuzes",
+      "home": "het startscherm toont",
+      "rest": "al het andere is één tik weg onder “alle gereedschappen”.",
+      "look": "hoe het eruitziet",
+      "calm": "rustige weergave",
+      "on": "aan",
+      "off": "uit",
+      "calmBody": "vier dingen tegelijk · gewone woorden · geen timers",
+      "language": "taal",
+      "later": "je kunt dit later wijzigen in instellingen",
+      "edit": "bewerk"
+    }
+  },
+  "settings": {
+    "title": "instellingen",
+    "language": "taal",
+    "region": "regio",
+    "regionAuto": "volg mijn taal",
+    "theme": "thema",
+    "themeSystem": "systeem",
+    "themePaper": "papier",
+    "themeCarbon": "nacht",
+    "colorway": "kleuren",
+    "pro": "calcCalc Pro",
+    "machineNote": "Vertalingen zijn machinaal gemaakt en nog niet gecontroleerd.",
+    "languageAuto": "taal van het apparaat",
+    "search": "talen zoeken",
+    "noMatch": "geen taal gevonden",
+    "regionUs": "Verenigde Staten",
+    "regionUk": "Verenigd Koninkrijk",
+    "regionAu": "Australië",
+    "regionCa": "Canada",
+    "regionNz": "Nieuw-Zeeland",
+    "regionMetric": "metrisch",
+    "regionJp": "Japan",
+    "cw_zine": "zine",
+    "cw_blueprint": "blauwdruk",
+    "cw_strawberry": "aardbei",
+    "cw_mint": "munt",
+    "cw_butter": "boter",
+    "cw_slate": "leisteen",
+    "proTag": "pro",
+    "proActive": "actief, bedankt",
+    "proGet": "ontgrendel alle kleuren en het lab",
+    "about": "over",
+    "version": "versie {{v}}",
+    "selected": "geselecteerd",
+    "setup": "jouw keuzes",
+    "calmOn": "rustige weergave aan",
+    "calmOff": "rustige weergave uit",
+    "calmBody": "vier dingen tegelijk op het eerste scherm, in gewone woorden.",
+    "setupChange": "mijn antwoorden wijzigen",
+    "feel": "aanraking",
+    "sound": "geluiden",
+    "haptics": "tikjes die je voelt",
+    "feelBody": "kleine klikjes en een tikje onder je vinger. geluiden blijven uit als de telefoon op stil staat.",
+    "appIcon": "app-pictogram"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "geschiedenis",
+    "exact": "exact",
+    "approx": "bij benadering",
+    "error": {
+      "syntax": "dat kan ik niet lezen",
+      "divZero": "delen door nul kan niet",
+      "overflow": "te groot"
+    },
+    "repeating": "{{value}} herhaalt zich",
+    "repeatingPart": "{{value}}, daarna herhaalt {{digits}} zich",
+    "answer": "antwoord"
+  },
+  "cooking": {
+    "title": "koken",
+    "scale": "recept omrekenen",
+    "servings": "porties",
+    "paste": "plak een recept, één ingrediënt per regel",
+    "grams": "gram",
+    "from": "van",
+    "sample": "250 g bloem\n2 eetlepels suiker\n¾ theelepel zout\n1 ei\n1/4 l melk, lauwarm",
+    "noDensity": "hier is geen dichtheid voor, dus het blijft zoals geschreven",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. elke hoeveelheid × {{times}}.",
+    "sayFactor": "het recept is voor {{from}}. jij wilt {{to}}. dus elke hoeveelheid is {{times}} keer zo groot.",
+    "was": "was {{was}}"
+  },
+  "build": {
+    "title": "klussen",
+    "enter": "typ zoals 5 3/8 of 2' 4 1/2\"",
+    "nearest": "dichtstbijzijnde 1/{{den}}",
+    "first": "eerste lengte",
+    "second": "tweede lengte",
+    "add": "optellen",
+    "subtract": "aftrekken",
+    "precision": "afronden op",
+    "result": "resultaat",
+    "exact": "exact",
+    "off": "afwijking {{err}} in",
+    "decimal": "inches",
+    "metric": "metrisch",
+    "error": "die lengte kan ik niet lezen",
+    "empty": "typ hierboven een lengte om te beginnen",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "bewerking",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "geld",
+    "bill": "rekening",
+    "tip": "fooi",
+    "people": "personen",
+    "total": "totaal",
+    "each": "per persoon",
+    "split": "rekening splitsen",
+    "discount": "korting",
+    "tipPct": "fooi %",
+    "roundUp": "totaal naar boven afronden",
+    "price": "prijs",
+    "discountPct": "korting %",
+    "taxPct": "btw %",
+    "saved": "je bespaart",
+    "after": "na korting",
+    "final": "eindprijs",
+    "error": "voer een bedrag in om te beginnen",
+    "uneven_one": "{{count}} persoon betaalt {{amount}}",
+    "uneven_other": "{{count}} personen betalen {{amount}}",
+    "bad": "dat bedrag kan ik niet lezen",
+    "mode": "modus",
+    "working": "de uitwerking",
+    "inWords": "in woorden",
+    "badCalm": "een van deze is nog geen getal. ga door.",
+    "say": {
+      "bill": "de rekening is {{bill}}.",
+      "tip": "{{pct}}% fooi voegt {{tip}} toe.",
+      "total": "dat maakt {{total}} om te betalen.",
+      "each_one": "één persoon betaalt alles: {{each}}.",
+      "each_other": "gedeeld door {{count}} is dat {{each}} per persoon.",
+      "price": "de prijs is {{price}}.",
+      "off": "{{pct}}% korting haalt {{saved}} eraf.",
+      "after": "dus het kost {{after}}.",
+      "tax": "{{pct}}% btw erbovenop maakt {{final}}."
+    }
+  },
+  "school": {
+    "title": "school",
+    "steps": "stappen",
+    "first": "eerste breuk",
+    "second": "tweede breuk",
+    "top": "teller",
+    "bottom": "noemer",
+    "operator": "bewerking",
+    "answer": "antwoord",
+    "simplified": "vereenvoudigd",
+    "mixed": "gemengd getal",
+    "decimal": "decimaal",
+    "badWhole": "gebruik hele getallen",
+    "zeroDen": "de noemer mag niet nul zijn",
+    "divZero": "delen door nul kan niet",
+    "step": {
+      "lcd": "gelijke noemer voor {{a}} en {{b}}: {{lcd}}",
+      "convert": "vermenigvuldig teller en noemer met {{factor}}",
+      "flip": "draai de tweede breuk om",
+      "add": "tel de tellers op",
+      "sub": "trek de tellers af",
+      "mul": "vermenigvuldig tellers en noemers",
+      "simplify": "deel teller en noemer door {{gcd}}",
+      "mixed": "schrijf het als gemengd getal"
+    }
+  },
+  "lab": {
+    "title": "lab",
+    "derivative": "afgeleide",
+    "integral": "integraal",
+    "digits": "cijfers",
+    "tangent": "raaklijn",
+    "definite": "bepaald",
+    "calculus": "analyse",
+    "primes": "priemgetallen",
+    "matrix": "matrix",
+    "locked": "het lab hoort bij Pro",
+    "lockedBody": "analyse, priemgetallen, matrices en cijfers, allemaal exact.",
+    "unlock": "ontgrendel met Pro",
+    "poly": "veelterm in x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "die veelterm kan ik niet lezen",
+    "at": "bij x =",
+    "from": "van",
+    "to": "tot",
+    "slope": "helling",
+    "line": "raaklijn",
+    "value": "waarde",
+    "plusC": "+ C",
+    "number": "geheel getal, 2 of meer",
+    "badNumber": "voer een geheel getal in, van 2 tot 9 triljoen",
+    "isPrime": "priemgetal",
+    "factors": "priemfactoren",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "wortel van",
+    "count": "decimalen",
+    "badRadicand": "voer een getal in, 0 of meer",
+    "digitsCount_one": "{{count}} cijfer",
+    "digitsCount_other": "{{count}} cijfers",
+    "size": "formaat",
+    "cell": "rij {{r}}, kolom {{c}}",
+    "det": "determinant",
+    "inverse": "inverse",
+    "singular": "geen inverse: de determinant is 0",
+    "badMatrix": "vul elke cel met een getal",
+    "mode": "modus",
+    "kind": "onderdeel"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "aankopen herstellen",
+    "terms": "gebruiksvoorwaarden",
+    "privacy": "privacybeleid",
+    "monthly": "maandelijks",
+    "yearly": "jaarlijks",
+    "lifetime": "eenmalig",
+    "perMonth": "per maand",
+    "perYear": "per jaar",
+    "once": "één keer betalen, altijd houden",
+    "continue": "doorgaan",
+    "notNow": "niet nu",
+    "f1": "alle kleuren",
+    "f2": "lab: analyse, priemgetallen, matrices, cijfers",
+    "offline": "prijzen laden mislukt",
+    "failed": "aankoop is niet gelukt",
+    "nothingToRestore": "niets om te herstellen",
+    "save": "bespaar {{pct}}% t.o.v. maandelijks",
+    "f3": "logica: elke redenering controleren, waarheidstabellen",
+    "f4": "vijf extra app-pictogrammen"
+  },
+  "modules": {
+    "group": {
+      "everyday": "dagelijks",
+      "study": "studie & klassiekers"
+    },
+    "switch": "wissel van gereedschap",
+    "current": "{{name}}, wissel van gereedschap",
+    "close": "sluiten",
+    "how": {
+      "title": "zo werkt {{name}}",
+      "try": "tik op een voorbeeld om het te proberen",
+      "examples": "voorbeelden"
+    },
+    "calculator": {
+      "how": "Typ een som. Het antwoord blijft exact, met het decimale getal eronder.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "som, optellen, rekenen, exact, breuk"
+    },
+    "cooking": {
+      "how": "Plak een recept en kies het aantal porties: elke hoeveelheid wordt omgerekend. Zet gram aan om te wegen in plaats van te scheppen.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "keuken, bakken, recept, kopjes, gram"
+    },
+    "build": {
+      "how": "Tel lengtes van een rolmaat bij elkaar op of trek ze af. Het antwoord wordt afgerond op de breuk die je rolmaat laat zien.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "klussen, hout, rolmaat, voet, inches"
+    },
+    "money": {
+      "how": "Deel een rekening met fooi, of reken een afgeprijsde prijs uit met btw.",
+      "ex1": "rekening 86,40, 18% fooi, 3 personen",
+      "ex2": "rekening 120, 20% fooi, 4 personen, totaal naar boven afgerond",
+      "ex3": "49,99 met 25% korting en 8% btw",
+      "keywords": "rekening, fooi, korting, btw, procent"
+    },
+    "school": {
+      "how": "Tel twee breuken op, trek ze af, vermenigvuldig of deel ze en zie elke stap.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "huiswerk, breuken, stappen"
+    },
+    "lab": {
+      "how": "Exacte analyse voor veeltermen, priemfactoren, veel cijfers van π, e en wortels, en kleine matrices.",
+      "ex1": "afgeleide van 3x^2 − x/2 + 5",
+      "ex2": "priemfactoren van 360",
+      "ex3": "de eerste 50 decimalen van π",
+      "keywords": "analyse, priemgetallen, matrix, cijfers, pi"
+    },
+    "discrete": {
+      "how": "Schrijf een redenering met letters en zie of de laatste regel echt volgt. Elk geval wordt geprobeerd, dus het antwoord is zeker.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "logica, redenering, bewijs, waarheidstabel, conclusie"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "een som exact uitrekenen",
+      "keywords": "optellen, breuken, exact, rekenen"
+    },
+    "fraction-to-decimal": {
+      "title": "een breuk omzetten naar een decimaal getal",
+      "keywords": "decimaal, delen, repeterend"
+    },
+    "order-of-operations": {
+      "title": "een som uitrekenen en zien waarom",
+      "keywords": "volgorde van bewerkingen, haakjes eerst, stappen, waarom"
+    },
+    "scale-recipe": {
+      "title": "een recept verdubbelen of halveren",
+      "keywords": "porties, omrekenen, grotere hoeveelheid, half"
+    },
+    "cups-to-grams": {
+      "title": "kopjes naar gram",
+      "keywords": "wegen, omrekenen, bloem, suiker, boter, ons"
+    },
+    "add-lengths": {
+      "title": "voet en inches optellen",
+      "keywords": "meten, lengte, hout, zagen, klussen"
+    },
+    "split-bill": {
+      "title": "een rekening delen",
+      "keywords": "fooi, restaurant, delen, per persoon, rekening"
+    },
+    "sale-price": {
+      "title": "wat is de uitverkoopprijs",
+      "keywords": "korting, procent, btw, uitverkoop"
+    },
+    "fraction-steps": {
+      "title": "breuken optellen met stappen",
+      "keywords": "huiswerk, aftrekken, vermenigvuldigen, delen, uitwerking"
+    },
+    "simplify-fraction": {
+      "title": "een breuk vereenvoudigen",
+      "keywords": "verkleinen, kleinere getallen, gemengd getal"
+    },
+    "simplify-ratio": {
+      "title": "een verhouding vereenvoudigen",
+      "keywords": "verhouding, delen, verdelen"
+    },
+    "scale-ratio": {
+      "title": "een verhouding houden, één kant veranderen",
+      "keywords": "vergroten, mengsel, evenredigheid, delen"
+    },
+    "polynomial-derivative": {
+      "title": "afgeleide van een veelterm",
+      "keywords": "analyse, helling, differentiëren, raaklijn"
+    },
+    "prime-factors": {
+      "title": "priemfactoren van een getal",
+      "keywords": "priemgetallen, factoren, delers"
+    },
+    "digits-of-pi": {
+      "title": "veel cijfers van pi",
+      "keywords": "pi, e, wortel, cijfers"
+    },
+    "check-argument": {
+      "title": "klopt deze redenering?",
+      "keywords": "logica, redenering, volgt, geldig, premissen"
+    },
+    "truth-table": {
+      "title": "is het altijd waar (waarheidstabel)",
+      "keywords": "waarheidstabel, altijd waar, logica"
+    },
+    "derivative": {
+      "title": "een afgeleide vinden",
+      "keywords": "helling, veranderingssnelheid, differentiëren"
+    },
+    "integral": {
+      "title": "een integraal vinden",
+      "keywords": "oppervlakte, primitieve, integreren"
+    },
+    "partial-derivative": {
+      "title": "partiële afgeleide",
+      "keywords": "meerdere variabelen, gradiënt"
+    }
+  },
+  "share": {
+    "button": "delen",
+    "title": "dit delen",
+    "picture": "delen als afbeelding",
+    "text": "delen als tekst",
+    "hint": "de afbeelding draagt het calcCalc-merk.",
+    "failed": "de afbeelding lukte niet. probeer delen als tekst.",
+    "noSheet": "delen kan hier niet. maak in plaats daarvan een schermafbeelding van de kaart."
+  },
+  "steps": {
+    "link": "stappen",
+    "title": "de uitwerking",
+    "start": "je typte",
+    "answer": "antwoord",
+    "next": "volgende stap",
+    "count": "stap {{n}} van {{total}}",
+    "more_one": "nog {{count}} stap",
+    "more_other": "nog {{count}} stappen",
+    "rule": {
+      "brackets": {
+        "name": "haakjes eerst",
+        "why": "wat tussen haakjes staat, reken je uit vóór alles daarbuiten. haakjes zeggen: doe dit deel eerst."
+      },
+      "function": {
+        "name": "dan functies",
+        "why": "een wortel of functie werkt op het getal er vlak naast, dus die is klaar vóór de sommen eromheen."
+      },
+      "percent": {
+        "name": "procent wordt een getal",
+        "why": "een procent wordt eerst zijn getal: 15% betekent 15 van elke 100."
+      },
+      "power": {
+        "name": "machten vóór × ÷",
+        "why": "een macht is keer, herhaald, dus die gaat vóór keer, delen, plus en min."
+      },
+      "unary": {
+        "name": "het minteken",
+        "why": "een minteken ervoor draait het getal om voordat het getal wordt gebruikt."
+      },
+      "times-divide": {
+        "name": "× ÷ vóór + −",
+        "why": "keer en delen gaan vóór plus en min. dit is afgesproken, zodat iedereen dezelfde regel op dezelfde manier leest."
+      },
+      "plus-minus": {
+        "name": "+ − als laatste",
+        "why": "plus en min komen als laatste, als al het andere een gewoon getal is."
+      },
+      "left-to-right": {
+        "name": "van links naar rechts",
+        "why": "twee stappen van dezelfde soort wachten: die links gaat eerst."
+      }
+    }
+  },
+  "assist": {
+    "about": "ongeveer {{n}}",
+    "key": {
+      "plus": "plus",
+      "minus": "min",
+      "times": "keer",
+      "divide": "delen",
+      "over": "breuk",
+      "percent": "procent",
+      "brackets": "haakjes",
+      "equals": "is gelijk aan",
+      "clear": "wissen"
+    },
+    "why": {
+      "title": "waarom staat dit hier?",
+      "try": "probeer het",
+      "hold": "houd een toets ingedrukt om te zien waar hij voor is",
+      "noMemo": "je hoeft niet te onthouden hoe. de rekenmachine doet de methode. jij kiest wanneer.",
+      "plus": {
+        "name": "plus",
+        "when": "twee tassen boodschappen, één totaal.",
+        "does": "voegt hoeveelheden samen tot één."
+      },
+      "minus": {
+        "name": "min",
+        "when": "je had 50 en betaalde 18. wat is er over?",
+        "does": "haalt een hoeveelheid van een andere af."
+      },
+      "times": {
+        "name": "keer",
+        "when": "4 dozen met in elk 25.",
+        "does": "dezelfde hoeveelheid, een paar keer."
+      },
+      "divide": {
+        "name": "delen",
+        "when": "4 vrienden, één rekening.",
+        "does": "verdeelt een hoeveelheid eerlijk."
+      },
+      "fraction": {
+        "name": "breuk",
+        "when": "driekwart kopje, plus een achtste.",
+        "does": "een deel van een geheel. boven staat hoeveel delen je hebt, onder hoeveel er één geheel maken."
+      },
+      "brackets": {
+        "name": "haakjes",
+        "when": "eerst optellen, dan alles verdubbelen.",
+        "does": "zegt: reken dit deel eerst uit."
+      },
+      "power": {
+        "name": "macht",
+        "when": "vijf keer achter elkaar verdubbelen.",
+        "does": "keer, herhaald: 2^5 is 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "procent",
+        "when": "15% korting op een prijskaartje van 80.",
+        "does": "zoveel van elke honderd."
+      },
+      "root": {
+        "name": "wortel",
+        "when": "een vierkante vloer van 144 tegels: hoeveel langs één kant?",
+        "does": "het getal dat, keer zichzelf, dit getal geeft."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "hoe lang is de rand van een ronde tafel?",
+        "does": "hoe vaak de breedte van een cirkel om zijn rand past: iets meer dan 3."
+      },
+      "equals": {
+        "name": "is gelijk aan",
+        "when": "de som is getypt en je wilt het antwoord bewaren.",
+        "does": "rekent uit en bewaart het antwoord, zodat je ermee verder kunt."
+      },
+      "ratio": {
+        "name": "tot (een verhouding)",
+        "when": "3 delen verf tot 5 delen water.",
+        "does": "vergelijkt hoeveelheden: zoveel hiervan op zoveel daarvan."
+      }
+    },
+    "unfinished": "nog niet klaar. typ verder."
+  },
+  "logic": {
+    "title": "logica",
+    "argument": "een redenering controleren",
+    "table": "waarheidstabel",
+    "letters": "geef je letters een naam",
+    "letterHint": "waar {{letter}} voor staat",
+    "premises": "beginregels",
+    "so": "dus",
+    "line": "regel {{n}}",
+    "lastLine": "laatste regel",
+    "addLine": "regel toevoegen",
+    "removeLine": "regel {{n}} verwijderen",
+    "formula": "formule",
+    "erase": "wissen",
+    "follows": "het volgt.",
+    "notFollows": "het volgt niet.",
+    "rule": "regel",
+    "slip": "naam van deze denkfout",
+    "whyOne": "waarom: er is één geval waarin alle beginregels waar zijn, en daarin is de laatste regel ook waar.",
+    "whyMany": "waarom: in elk geval waarin alle beginregels waar zijn, is de laatste regel ook waar.",
+    "whyNone": "de beginregels kunnen nooit allemaal tegelijk waar zijn, dus geen enkel geval kan het breken. het volgt, maar leeg.",
+    "checked": "elk geval is geprobeerd: {{n}} in totaal.",
+    "broken": "alle beginregels waar, laatste regel onwaar:",
+    "case": "“{{name}}” is {{value}}",
+    "true": "waar",
+    "false": "onwaar",
+    "t": "W",
+    "f": "O",
+    "litOne": "de gemarkeerde rij is de enige die telt",
+    "litMany": "de gemarkeerde rijen zijn de enige die tellen",
+    "litBreak": "de gemarkeerde rij is degene die het breekt",
+    "litNone": "geen enkele rij heeft alle beginregels waar",
+    "showAll": "toon elk geval",
+    "showLit": "toon alleen de gemarkeerde rijen",
+    "kind": {
+      "always": "altijd waar",
+      "never": "nooit waar",
+      "sometimes": "soms waar"
+    },
+    "kindSub": {
+      "always": "in elk geval waar. de naam hiervoor is tautologie.",
+      "never": "in elk geval onwaar. de naam hiervoor is contradictie.",
+      "sometimes": "waar in {{n}} van de {{total}} gevallen."
+    },
+    "unfinished": "deze regel is nog niet klaar",
+    "empty": "typ een regel, of tik op de toetsen hieronder",
+    "tooMany": "dat zijn meer dan 6 letters. 6 is het maximum dat past.",
+    "say": {
+      "not": "het is niet zo dat {{a}}",
+      "and": "{{a}} en {{b}}",
+      "or": "{{a}} of {{b}}",
+      "imp": "als {{a}}, dan {{b}}",
+      "iff": "{{a}} dan en slechts dan als {{b}}"
+    },
+    "sample": {
+      "p": "het regent",
+      "q": "de straat is nat",
+      "r": "ik neem een paraplu mee"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "als het eerste het tweede brengt, en het eerste is waar, dan is het tweede waar."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "als het eerste het tweede brengt, en het tweede is niet waar, dan kan het eerste niet waar zijn."
+      },
+      "hypothetical-syllogism": {
+        "name": "hypothetisch syllogisme",
+        "plain": "een ketting: het eerste brengt het tweede, het tweede brengt het derde, dus het eerste brengt het derde."
+      },
+      "disjunctive-syllogism": {
+        "name": "disjunctief syllogisme",
+        "plain": "een van twee dingen is waar. het is niet deze, dus het is de andere."
+      },
+      "contraposition": {
+        "name": "contrapositie",
+        "plain": "draai een als-dan om en zet “niet” bij beide delen: het zegt hetzelfde."
+      },
+      "affirming-the-consequent": {
+        "name": "bevestigen van het consequent",
+        "plain": "het dan-deel is waar, maar iets anders kan het waar hebben gemaakt."
+      },
+      "denying-the-antecedent": {
+        "name": "ontkennen van het antecedent",
+        "plain": "het als-deel is niet waar, maar het dan-deel kan om een andere reden toch waar zijn."
+      }
+    },
+    "locked": {
+      "title": "dit voorbeeld is gratis",
+      "body": "ontgrendel logica om je eigen te schrijven.",
+      "cta": "ontgrendel"
+    },
+    "waiting": "maak de regels af om te zien of het volgt.",
+    "result": "resultaat"
+  }
+}

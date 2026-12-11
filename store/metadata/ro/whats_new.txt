@@ -1,0 +1,1 @@
+Prima versiune: calculator cu fracții exacte, gătit, inci, bani, pași pentru școală și laborator.

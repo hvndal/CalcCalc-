@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "razlomci ostaju razlomci",
+  "shot.cooking.caption": "prilagodi recept, zadrži razlomke",
+  "shot.diy.caption": "inčni razlomci bez decimala",
+  "shot.money.caption": "napojnica i podjela u par dodira",
+  "shot.school.caption": "vidi postupak izračuna",
+  "shot.lab.caption": "matematički laboratorij",
+  "shot.private.caption": "bez računa, bez oglasa, radi offline",
+  "shot.cookingHalve.caption": "pola ili dvostruko, s razlomcima",
+  "shot.diyRound.caption": "zaokruži na najbliži 1/16",
+  "shot.schoolDenominator.caption": "zajednički nazivnik korak po korak",
+  "shot.moneyDiscount.caption": "vidi koliko popust zaista štedi",
+  "shot.labDigits.caption": "znamenke korijena, točno",
+  "shot.labMatrix.caption": "točne matrice: det i inverz",
+  "shot.lab.pro": "zahtijeva calcCalc Pro"
+}

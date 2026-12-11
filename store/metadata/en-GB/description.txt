@@ -1,0 +1,15 @@
+calcCalc keeps fractions as fractions. Type 1 ÷ 3 and you get 1/3 next to its decimal, with the repeating part marked, not a rounded 0.33.
+
+INSIDE
+• Calculator: exact fractions and decimals side by side.
+• Cooking: scale a recipe, convert cups, spoons, grams and millilitres (UK, US, Australian and metric cups).
+• DIY: add, subtract and halve inch fractions, round to 1/16, convert inches and millimetres.
+• Money: tip, split the bill, discounts, percent change.
+• School: fractions with the working shown step by step.
+• Lab: derivatives and integrals of polynomials, prime factors, digits of pi and square roots, exact matrices.
+
+No account and no ads. Everything runs on your device, offline.
+
+calcCalc Pro adds logic, the lab, extra colourways and app icons; the other tools work without it. You can buy it once and keep it, or subscribe monthly or yearly. Subscriptions are billed to your Apple Account and renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel in your Apple Account settings.
+
+Terms of Use (Apple standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

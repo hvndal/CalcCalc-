@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "les fraccions segueixen sent fraccions",
+  "shot.cooking.caption": "escala una recepta, conserva fraccions",
+  "shot.diy.caption": "fraccions de polzada, sense decimals",
+  "shot.money.caption": "propina i divisió en pocs tocs",
+  "shot.school.caption": "mira el procés pas a pas",
+  "shot.lab.caption": "el laboratori de matemàtiques",
+  "shot.private.caption": "sense compte ni anuncis, també offline",
+  "shot.cookingHalve.caption": "meitat o doble, amb fraccions",
+  "shot.diyRound.caption": "arrodoneix al 1/16 més proper",
+  "shot.schoolDenominator.caption": "denominador comú, pas a pas",
+  "shot.moneyDiscount.caption": "mira què estalvia de debò el descompte",
+  "shot.labDigits.caption": "xifres d’arrels, exactes",
+  "shot.labMatrix.caption": "matrius exactes: det i inversa",
+  "shot.lab.pro": "requereix calcCalc Pro"
+}

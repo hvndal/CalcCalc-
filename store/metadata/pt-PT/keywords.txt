@@ -1,0 +1,1 @@
+polegadas,receita,chávenas,gramas,cozinha,conversor,unidades,dividir,conta,decimal,matemática

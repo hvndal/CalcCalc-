@@ -1,0 +1,15 @@
+calcCalc mantiene las fracciones como fracciones. Escribe 1 ÷ 3 y verás 1/3 junto a su decimal, con el periodo marcado, no un 0.33 redondeado.
+
+QUÉ INCLUYE
+• Calculadora: fracciones exactas y decimales lado a lado.
+• Cocina: ajusta una receta, convierte tazas, cucharas, gramos y mililitros (tazas de EE. UU., Reino Unido, Australia y métricas).
+• Bricolaje: suma, resta y divide a la mitad fracciones de pulgada, redondea a 1/16, convierte pulgadas y milímetros.
+• Dinero: propina, dividir la cuenta, descuentos, cambio porcentual.
+• Escuela: fracciones con el procedimiento paso a paso.
+• Laboratorio: derivadas e integrales de polinomios, factores primos, dígitos de pi y de raíces cuadradas, matrices exactas.
+
+Sin cuenta y sin anuncios. Todo funciona en tu dispositivo, sin conexión.
+
+calcCalc Pro agrega la lógica, el laboratorio, paletas de color extra e íconos de la app; el resto de las herramientas funcionan sin ella. Puedes comprarlo una vez y conservarlo, o suscribirte cada mes o cada año. Las suscripciones se cobran a tu cuenta de Apple y se renuevan automáticamente a menos que las canceles al menos 24 horas antes del final del periodo. Administra o cancela en los ajustes de tu cuenta de Apple.
+
+Términos de uso (EULA estándar de Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

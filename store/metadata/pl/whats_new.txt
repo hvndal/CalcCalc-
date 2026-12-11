@@ -1,0 +1,1 @@
+Pierwsza wersja: kalkulator z dokładnymi ułamkami, kuchnia, cale, pieniądze, kroki do szkoły i laboratorium.

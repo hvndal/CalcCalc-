@@ -1,0 +1,1 @@
+Ensimmäinen versio: laskin tarkoilla murtoluvuilla, ruoanlaitto, tuumat, raha, koulun vaiheet ja laboratorio.

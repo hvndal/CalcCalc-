@@ -1,0 +1,1 @@
+Första versionen: miniräknare med exakta bråk, matlagning, tum, pengar, steg för skolan och labbet.

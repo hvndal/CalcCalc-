@@ -1,0 +1,1 @@
+recept,šalice,grami,inči,napojnica,popust,decimalni,postotak,pretvarač,mjere,podjela,račun

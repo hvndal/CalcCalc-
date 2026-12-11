@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "Brüche bleiben Brüche",
+  "shot.cooking.caption": "Rezepte skalieren, Brüche behalten",
+  "shot.diy.caption": "Zollbrüche ohne Dezimalzahlen",
+  "shot.money.caption": "Trinkgeld und Teilen in Sekunden",
+  "shot.school.caption": "den Rechenweg sehen",
+  "shot.lab.caption": "das Mathe-Labor",
+  "shot.private.caption": "kein Konto, keine Werbung, offline",
+  "shot.cookingHalve.caption": "halbieren oder verdoppeln, mit Brüchen",
+  "shot.diyRound.caption": "auf das nächste 1/16 runden",
+  "shot.schoolDenominator.caption": "Hauptnenner, Schritt für Schritt",
+  "shot.moneyDiscount.caption": "sehen, was ein Rabatt wirklich spart",
+  "shot.labDigits.caption": "Wurzel-Stellen, exakt",
+  "shot.labMatrix.caption": "exakte Matrizen: Det. und Inverse",
+  "shot.lab.pro": "erfordert calcCalc Pro"
+}

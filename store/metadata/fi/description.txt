@@ -1,0 +1,15 @@
+calcCalc pitää murtoluvut murtolukuina. Kirjoita 1 ÷ 3 ja näet 1/3 desimaaliluvun vieressä, jaksollinen osa merkittynä, ei pyöristettyä 0,33.
+
+SISÄLTÖ
+• Laskin: tarkat murtoluvut ja desimaaliluvut rinnakkain.
+• Ruoanlaitto: skaalaa resepti, muunna kupit, lusikat, grammat ja millilitrat (yhdysvaltalaiset, brittiläiset, australialaiset ja metriset kupit).
+• Tee itse: laske yhteen, vähennä ja puolita tuumamurtoja, pyöristä 1/16:aan, muunna tuumat ja millimetrit.
+• Raha: tippi, laskun jako, alennukset, prosentuaalinen muutos.
+• Koulu: murtoluvut laskuvaiheet näyttäen, askel askeleelta.
+• Laboratorio: polynomien derivaatat ja integraalit, alkutekijät, piin ja neliöjuurten desimaalit, tarkat matriisit.
+
+Ei tiliä eikä mainoksia. Kaikki toimii laitteellasi, myös ilman verkkoyhteyttä.
+
+calcCalc Pro lisää logiikan, laboratorion, ylimääräisiä väriteemoja ja sovelluskuvakkeita; muut työkalut toimivat ilman sitä. Voit ostaa sen kerran ja pitää sen tai tilata kuukausittain tai vuosittain. Tilaukset laskutetaan Apple-tilisi kautta ja uusiutuvat automaattisesti, ellet peruuta niitä vähintään 24 tuntia ennen jakson päättymistä. Hallitse tai peruuta Apple-tilisi asetuksissa.
+
+Käyttöehdot (Applen vakio-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

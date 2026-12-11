@@ -1,0 +1,741 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "ułamki zostają ułamkami."
+  },
+  "tools": {
+    "calculator": {
+      "name": "kalkulator",
+      "blurb": "dokładne wyniki, z obliczeniami"
+    },
+    "cooking": {
+      "name": "gotowanie",
+      "blurb": "przeliczaj przepisy, szklanki na gramy"
+    },
+    "build": {
+      "name": "majsterkowanie",
+      "blurb": "cale i ułamki, prace domowe"
+    },
+    "money": {
+      "name": "pieniądze",
+      "blurb": "napiwek, podział, rabat"
+    },
+    "school": {
+      "name": "szkoła",
+      "blurb": "ułamki krok po kroku"
+    },
+    "lab": {
+      "name": "laboratorium",
+      "blurb": "rachunek różniczkowy, liczby pierwsze, macierze, cyfry"
+    },
+    "discrete": {
+      "name": "logika",
+      "blurb": "sprawdź rozumowanie, tabele prawdy"
+    }
+  },
+  "home": {
+    "title": "skrzynka z narzędziami",
+    "settings": "ustawienia",
+    "pro": "calcCalc Pro",
+    "proBlurb": "więcej kolorów i laboratorium",
+    "proTag": "pro",
+    "search": "co chcesz zrobić?",
+    "allTools": "wszystkie narzędzia",
+    "fewerTools": "mniej narzędzi",
+    "calmHint": "mniej rzeczy naraz, proste słowa, nic na czas. działa w obu częściach.",
+    "noMatch": "nic jeszcze nie pasuje. spróbuj innych słów albo otwórz wszystkie narzędzia.",
+    "clear": "wyczyść",
+    "calm": "spokojny",
+    "space": {
+      "everyday": "na co dzień",
+      "study": "nauka"
+    },
+    "spaceHint": {
+      "everyday": "gotowanie, pieniądze, majsterkowanie i szybkie rachunki",
+      "study": "kursy, z pokazanymi obliczeniami"
+    },
+    "about": {
+      "everyday": "szybkie narzędzia. tylko wynik.",
+      "study": "kursy. obliczenia są pokazane, a reguła ma nazwę.",
+      "calm": "cztery rzeczy naraz. reszta nadal tu jest.",
+      "all": "wszystko w jednym miejscu."
+    }
+  },
+  "onboarding": {
+    "s1": {
+      "title": "ułamki zostają ułamkami",
+      "body": "1/3 + 1/6 to 1/2, a nie 0,5000000001. Wszystko jest dokładne."
+    },
+    "s2": {
+      "title": "stworzony do codziennych zadań",
+      "body": "Przelicz przepis, dodaj cale na miarce, podziel rachunek, sprawdź pracę domową."
+    },
+    "s3": {
+      "title": "zawsze działa offline",
+      "body": "Bez konta. Bez reklam. Nic nie opuszcza Twojego telefonu."
+    },
+    "next": "dalej",
+    "start": "zaczynamy",
+    "skip": "pomiń",
+    "back": "wróć",
+    "tapToSkip": "dotknij, aby pominąć",
+    "change": "zmień",
+    "private": "twoje odpowiedzi zostają na tym telefonie.",
+    "who": {
+      "title": "dla kogo to jest?",
+      "me": "dla mnie",
+      "child": "dla mojego dziecka",
+      "students": "dla moich uczniów",
+      "studentsSub": "uczę w domu"
+    },
+    "level": {
+      "title": "na jakim jesteś etapie?",
+      "titleOther": "na jakim są etapie?",
+      "primary": "młodsze klasy",
+      "primarySub": "około 5 do 10",
+      "middle": "starsze klasy",
+      "middleSub": "około 11 do 13",
+      "high": "szkoła średnia",
+      "highSub": "około 14 do 18",
+      "college": "studia",
+      "adult": "dorosły, życie na co dzień"
+    },
+    "purpose": {
+      "title": "co cię tu sprowadza?",
+      "any": "wybierz dowolne",
+      "everyday": "rachunki na co dzień",
+      "everydaySub": "gotowanie, pieniądze, majsterkowanie",
+      "homework": "prace domowe",
+      "college": "kursy na studiach",
+      "collegeSub": "rachunek różniczkowy, logika",
+      "teaching": "uczenie w domu"
+    },
+    "assist": {
+      "title": "liczby są dla mnie trudne",
+      "body": "spokojniejsze ekrany: mniej rzeczy naraz, proste słowa, nic na czas. działa ze wszystkim powyżej."
+    },
+    "setup": {
+      "title": "twoje ustawienia",
+      "home": "ekran główny pokaże",
+      "rest": "wszystko inne jest o jedno dotknięcie dalej, w \"wszystkie narzędzia\".",
+      "look": "jak to wygląda",
+      "calm": "widok spokojny",
+      "on": "włączony",
+      "off": "wyłączony",
+      "calmBody": "cztery rzeczy naraz · proste słowa · bez czasomierzy",
+      "language": "język",
+      "later": "zmienisz to wszystko później w ustawieniach",
+      "edit": "edytuj"
+    }
+  },
+  "settings": {
+    "title": "ustawienia",
+    "language": "język",
+    "region": "region",
+    "regionAuto": "zgodny z językiem",
+    "theme": "motyw",
+    "themeSystem": "systemowy",
+    "themePaper": "papier",
+    "themeCarbon": "noc",
+    "colorway": "kolory",
+    "pro": "calcCalc Pro",
+    "machineNote": "Tłumaczenia zostały wykonane maszynowo i nie zostały jeszcze sprawdzone.",
+    "languageAuto": "język urządzenia",
+    "search": "szukaj języków",
+    "noMatch": "brak pasujących języków",
+    "regionUs": "Stany Zjednoczone",
+    "regionUk": "Wielka Brytania",
+    "regionAu": "Australia",
+    "regionCa": "Kanada",
+    "regionNz": "Nowa Zelandia",
+    "regionMetric": "metryczny",
+    "regionJp": "Japonia",
+    "cw_zine": "zin",
+    "cw_blueprint": "projekt",
+    "cw_strawberry": "truskawka",
+    "cw_mint": "mięta",
+    "cw_butter": "masło",
+    "cw_slate": "łupek",
+    "proTag": "pro",
+    "proActive": "aktywne, dziękujemy",
+    "proGet": "odblokuj wszystkie kolory i laboratorium",
+    "about": "o aplikacji",
+    "version": "wersja {{v}}",
+    "selected": "wybrano",
+    "setup": "twoje ustawienia",
+    "calmOn": "widok spokojny włączony",
+    "calmOff": "widok spokojny wyłączony",
+    "calmBody": "cztery rzeczy naraz na pierwszym ekranie, prostymi słowami.",
+    "setupChange": "zmień moje odpowiedzi",
+    "feel": "dotyk",
+    "sound": "dźwięki",
+    "haptics": "dotknięcia, które czujesz",
+    "feelBody": "małe kliknięcia i stuknięcie pod palcem. dźwięki są wyłączone, gdy telefon jest w trybie cichym.",
+    "appIcon": "ikona aplikacji"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "historia",
+    "exact": "dokładnie",
+    "approx": "w przybliżeniu",
+    "error": {
+      "syntax": "nie mogę tego odczytać",
+      "divZero": "nie można dzielić przez zero",
+      "overflow": "za duża liczba"
+    },
+    "repeating": "{{value}} powtarza się",
+    "repeatingPart": "{{value}}, potem powtarza się {{digits}}",
+    "answer": "wynik"
+  },
+  "cooking": {
+    "title": "gotowanie",
+    "scale": "przelicz przepis",
+    "servings": "porcje",
+    "paste": "wklej przepis, jeden składnik w wierszu",
+    "grams": "gramy",
+    "from": "z",
+    "sample": "250 g mąki\n2 tbsp cukru\n¾ tsp soli\n1 jajko\n1/4 l mleka, ciepłego",
+    "noDensity": "nie ma wagi dla tego składnika, więc zostaje tak, jak napisano",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. każda ilość × {{times}}.",
+    "sayFactor": "przepis wychodzi na {{from}}. chcesz {{to}}. więc każda ilość jest {{times}} razy większa.",
+    "was": "było {{was}}"
+  },
+  "build": {
+    "title": "majsterkowanie",
+    "enter": "wpisz np. 5 3/8 lub 2' 4 1/2\"",
+    "nearest": "najbliższy 1/{{den}}",
+    "first": "pierwsza długość",
+    "second": "druga długość",
+    "add": "dodaj",
+    "subtract": "odejmij",
+    "precision": "zaokrąglij do",
+    "result": "wynik",
+    "exact": "dokładnie",
+    "off": "różnica {{err}} in",
+    "decimal": "cale",
+    "metric": "metryczny",
+    "error": "nie mogę odczytać tej długości",
+    "empty": "wpisz długość powyżej, aby zacząć",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "działanie",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "pieniądze",
+    "bill": "rachunek",
+    "tip": "napiwek",
+    "people": "osoby",
+    "total": "razem",
+    "each": "na osobę",
+    "split": "podziel rachunek",
+    "discount": "rabat",
+    "tipPct": "napiwek %",
+    "roundUp": "zaokrąglij sumę w górę",
+    "price": "cena",
+    "discountPct": "rabat %",
+    "taxPct": "podatek %",
+    "saved": "oszczędzasz",
+    "after": "po rabacie",
+    "final": "cena końcowa",
+    "error": "wpisz kwotę, aby zacząć",
+    "uneven_one": "{{count}} osoba płaci {{amount}}",
+    "uneven_other": "{{count}} osoby płacą {{amount}}",
+    "bad": "nie mogę odczytać tej kwoty",
+    "mode": "tryb",
+    "working": "obliczenia",
+    "inWords": "słowami",
+    "badCalm": "jedno z tych to jeszcze nie liczba. pisz dalej.",
+    "say": {
+      "bill": "rachunek to {{bill}}.",
+      "tip": "napiwek {{pct}}% dodaje {{tip}}.",
+      "total": "razem do zapłaty: {{total}}.",
+      "each_one": "jedna osoba płaci całość: {{each}}.",
+      "each_few": "podział na {{count}}: {{each}} na osobę.",
+      "each_many": "podział na {{count}}: {{each}} na osobę.",
+      "each_other": "podział na {{count}}: {{each}} na osobę.",
+      "price": "cena to {{price}}.",
+      "off": "rabat {{pct}}% zabiera {{saved}}.",
+      "after": "więc kosztuje {{after}}.",
+      "tax": "podatek {{pct}}% na wierzchu daje {{final}}."
+    },
+    "uneven_few": "{{count}} osoby płacą {{amount}}",
+    "uneven_many": "{{count}} osób płaci {{amount}}"
+  },
+  "school": {
+    "title": "szkoła",
+    "steps": "kroki",
+    "first": "pierwszy ułamek",
+    "second": "drugi ułamek",
+    "top": "licznik",
+    "bottom": "mianownik",
+    "operator": "działanie",
+    "answer": "wynik",
+    "simplified": "skrócony",
+    "mixed": "liczba mieszana",
+    "decimal": "dziesiętny",
+    "badWhole": "użyj liczb całkowitych",
+    "zeroDen": "mianownik nie może być zerem",
+    "divZero": "nie można dzielić przez zero",
+    "step": {
+      "lcd": "wspólny mianownik dla {{a}} i {{b}}: {{lcd}}",
+      "convert": "pomnóż licznik i mianownik przez {{factor}}",
+      "flip": "odwróć drugi ułamek",
+      "add": "dodaj liczniki",
+      "sub": "odejmij liczniki",
+      "mul": "pomnóż liczniki i mianowniki",
+      "simplify": "podziel licznik i mianownik przez {{gcd}}",
+      "mixed": "zapisz jako liczbę mieszaną"
+    }
+  },
+  "lab": {
+    "title": "laboratorium",
+    "derivative": "pochodna",
+    "integral": "całka",
+    "digits": "cyfry",
+    "tangent": "styczna",
+    "definite": "oznaczona",
+    "calculus": "rachunek różniczkowy",
+    "primes": "liczby pierwsze",
+    "matrix": "macierz",
+    "locked": "laboratorium jest częścią Pro",
+    "lockedBody": "rachunek różniczkowy, liczby pierwsze, macierze i cyfry, wszystko dokładnie.",
+    "unlock": "odblokuj z Pro",
+    "poly": "wielomian zmiennej x",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "nie mogę odczytać tego wielomianu",
+    "at": "dla x =",
+    "from": "od",
+    "to": "do",
+    "slope": "nachylenie",
+    "line": "prosta styczna",
+    "value": "wartość",
+    "plusC": "+ C",
+    "number": "liczba całkowita, 2 lub więcej",
+    "badNumber": "wpisz liczbę całkowitą od 2 do 9 trylionów",
+    "isPrime": "pierwsza",
+    "factors": "czynniki pierwsze",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "pierwiastek kwadratowy z",
+    "count": "miejsca dziesiętne",
+    "badRadicand": "wpisz liczbę, 0 lub więcej",
+    "digitsCount_one": "{{count}} cyfra",
+    "digitsCount_other": "{{count}} cyfry",
+    "size": "rozmiar",
+    "cell": "wiersz {{r}}, kolumna {{c}}",
+    "det": "wyznacznik",
+    "inverse": "odwrotność",
+    "singular": "brak odwrotności: wyznacznik wynosi 0",
+    "badMatrix": "wpisz liczbę w każdej komórce",
+    "mode": "tryb",
+    "kind": "sekcja",
+    "digitsCount_few": "{{count}} cyfry",
+    "digitsCount_many": "{{count}} cyfr"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "przywróć zakupy",
+    "terms": "warunki korzystania",
+    "privacy": "polityka prywatności",
+    "monthly": "miesięcznie",
+    "yearly": "rocznie",
+    "lifetime": "jednorazowo",
+    "perMonth": "za miesiąc",
+    "perYear": "za rok",
+    "once": "płacisz raz, zostaje na zawsze",
+    "continue": "kontynuuj",
+    "notNow": "nie teraz",
+    "f1": "wszystkie kolory",
+    "f2": "laboratorium: rachunek różniczkowy, liczby pierwsze, macierze, cyfry",
+    "offline": "nie udało się wczytać cen",
+    "failed": "zakup nie powiódł się",
+    "nothingToRestore": "nie ma czego przywracać",
+    "save": "oszczędź {{pct}}% względem planu miesięcznego",
+    "f3": "logika: sprawdź dowolne rozumowanie, tabele prawdy",
+    "f4": "pięć dodatkowych ikon aplikacji"
+  },
+  "modules": {
+    "group": {
+      "everyday": "na co dzień",
+      "study": "nauka i klasyka"
+    },
+    "switch": "zmień narzędzie",
+    "current": "{{name}}, zmień narzędzie",
+    "close": "zamknij",
+    "how": {
+      "title": "jak działa {{name}}",
+      "try": "dotknij przykładu, aby spróbować",
+      "examples": "przykłady"
+    },
+    "calculator": {
+      "how": "Wpisz rachunek. Wynik pozostaje dokładny, a pod nim jest zapis dziesiętny.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "suma, dodaj, oblicz, dokładnie, ułamek, kalkulator"
+    },
+    "cooking": {
+      "how": "Wklej przepis i wybierz liczbę porcji: każda ilość zostanie przeliczona. Włącz gramy, aby ważyć zamiast odmierzać.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "kuchnia, pieczenie, przepis, szklanki, gramy, porcje"
+    },
+    "build": {
+      "how": "Dodawaj lub odejmuj długości z miarki. Wynik jest zaokrąglony do ułamka, który pokazuje twoja miarka.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "majsterkowanie, drewno, miarka, stopy, cale, zrób to sam"
+    },
+    "money": {
+      "how": "Podziel rachunek z napiwkiem albo policz cenę po obniżce z podatkiem.",
+      "ex1": "rachunek 86,40, napiwek 18%, 3 osoby",
+      "ex2": "rachunek 120, napiwek 20%, 4 osoby, suma zaokrąglona w górę",
+      "ex3": "49,99 z rabatem 25% i podatkiem 8%",
+      "keywords": "rachunek, napiwek, rabat, podatek, procent"
+    },
+    "school": {
+      "how": "Dodaj, odejmij, pomnóż lub podziel dwa ułamki i zobacz każdy krok.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "praca domowa, ułamki, kroki"
+    },
+    "lab": {
+      "how": "Dokładny rachunek różniczkowy dla wielomianów, czynniki pierwsze, długie rozwinięcia π, e i pierwiastków oraz małe macierze.",
+      "ex1": "pochodna z 3x^2 − x/2 + 5",
+      "ex2": "czynniki pierwsze liczby 360",
+      "ex3": "pierwsze 50 cyfr po przecinku liczby π",
+      "keywords": "rachunek różniczkowy, liczby pierwsze, macierz, cyfry, pi"
+    },
+    "discrete": {
+      "how": "Zapisz rozumowanie literami i zobacz, czy ostatni wiersz naprawdę z niego wynika. Sprawdzany jest każdy przypadek, więc wynik jest pewny.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "logika, rozumowanie, dowód, tabela prawdy, wnioskowanie"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "policz sumę dokładnie",
+      "keywords": "dodaj, ułamki, dokładnie, oblicz"
+    },
+    "fraction-to-decimal": {
+      "title": "zamień ułamek na dziesiętny",
+      "keywords": "dziesiętny, dziel, okres"
+    },
+    "order-of-operations": {
+      "title": "policz rachunek i zobacz dlaczego",
+      "keywords": "kolejność działań, nawiasy najpierw, kroki, dlaczego"
+    },
+    "scale-recipe": {
+      "title": "podwój lub zmniejsz o połowę przepis",
+      "keywords": "porcje, skala, większa porcja, połowa"
+    },
+    "cups-to-grams": {
+      "title": "szklanki na gramy",
+      "keywords": "waż, przelicz, mąka, cukier, masło, uncje"
+    },
+    "add-lengths": {
+      "title": "dodaj stopy i cale",
+      "keywords": "miara, długość, drewno, cięcie, zrób to sam"
+    },
+    "split-bill": {
+      "title": "podziel rachunek",
+      "keywords": "napiwek, restauracja, dziel, na osobę, paragon"
+    },
+    "sale-price": {
+      "title": "jaka jest cena po obniżce",
+      "keywords": "rabat, procent taniej, podatek, wyprzedaż"
+    },
+    "fraction-steps": {
+      "title": "dodaj ułamki krok po kroku",
+      "keywords": "praca domowa, odejmij, pomnóż, podziel, pokaż obliczenia"
+    },
+    "simplify-fraction": {
+      "title": "skróć ułamek",
+      "keywords": "skracanie, mniejsze liczby, liczba mieszana"
+    },
+    "simplify-ratio": {
+      "title": "uprość stosunek",
+      "keywords": "stosunek, części, podział"
+    },
+    "scale-ratio": {
+      "title": "zachowaj stosunek, zmień jedną stronę",
+      "keywords": "skala, mieszanka, proporcja, części"
+    },
+    "polynomial-derivative": {
+      "title": "pochodna wielomianu",
+      "keywords": "rachunek różniczkowy, nachylenie, różniczkuj, styczna"
+    },
+    "prime-factors": {
+      "title": "czynniki pierwsze liczby",
+      "keywords": "liczby pierwsze, rozkład, dzielniki"
+    },
+    "digits-of-pi": {
+      "title": "wiele cyfr liczby pi",
+      "keywords": "pi, e, pierwiastek, cyfry"
+    },
+    "check-argument": {
+      "title": "czy to rozumowanie jest poprawne?",
+      "keywords": "logika, rozumowanie, wynika, poprawne, przesłanki"
+    },
+    "truth-table": {
+      "title": "czy to jest zawsze prawdziwe (tabela prawdy)",
+      "keywords": "tabela prawdy, zawsze prawdziwe, logika"
+    },
+    "derivative": {
+      "title": "znajdź pochodną",
+      "keywords": "nachylenie, tempo zmian, różniczkuj"
+    },
+    "integral": {
+      "title": "znajdź całkę",
+      "keywords": "pole, funkcja pierwotna, całkuj"
+    },
+    "partial-derivative": {
+      "title": "pochodna cząstkowa",
+      "keywords": "kilka zmiennych, gradient"
+    }
+  },
+  "share": {
+    "button": "udostępnij",
+    "title": "udostępnij to",
+    "picture": "udostępnij jako obraz",
+    "text": "udostępnij jako tekst",
+    "hint": "obraz ma znak calcCalc.",
+    "failed": "nie udało się zrobić obrazu. spróbuj udostępnić jako tekst.",
+    "noSheet": "udostępnianie nie jest tu dostępne. zrób zrzut ekranu karty."
+  },
+  "steps": {
+    "link": "kroki",
+    "title": "obliczenia",
+    "start": "wpisano",
+    "answer": "wynik",
+    "next": "następny krok",
+    "count": "krok {{n}} z {{total}}",
+    "more_one": "{{count}} krok więcej",
+    "more_few": "{{count}} kroki więcej",
+    "more_many": "{{count}} kroków więcej",
+    "more_other": "więcej kroków: {{count}}",
+    "rule": {
+      "brackets": {
+        "name": "nawiasy najpierw",
+        "why": "to, co jest w nawiasach, liczy się przed wszystkim na zewnątrz. nawiasy to sposób, by powiedzieć: zrób tę część najpierw."
+      },
+      "function": {
+        "name": "potem funkcje",
+        "why": "pierwiastek lub funkcja działa na liczbę tuż obok, więc jest policzona przed rachunkiem wokół niej."
+      },
+      "percent": {
+        "name": "procent na liczbę",
+        "why": "procent zamienia się najpierw na liczbę: 15% to 15 ze 100."
+      },
+      "power": {
+        "name": "potęgi przed × ÷",
+        "why": "potęga to mnożenie powtórzone, więc liczy się przed mnożeniem, dzieleniem, dodawaniem i odejmowaniem."
+      },
+      "unary": {
+        "name": "znak minus",
+        "why": "minus z przodu odwraca liczbę, zanim zostanie użyta."
+      },
+      "times-divide": {
+        "name": "× ÷ przed + −",
+        "why": "mnożenie i dzielenie liczy się przed dodawaniem i odejmowaniem. to umowna zasada, więc wszyscy czytają ten sam zapis tak samo."
+      },
+      "plus-minus": {
+        "name": "+ − na końcu",
+        "why": "dodawanie i odejmowanie są na końcu, gdy cała reszta jest już zwykłą liczbą."
+      },
+      "left-to-right": {
+        "name": "od lewej do prawej",
+        "why": "czekają dwa kroki tego samego rodzaju: ten po lewej idzie pierwszy."
+      }
+    }
+  },
+  "assist": {
+    "about": "około {{n}}",
+    "key": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "razy",
+      "divide": "podziel",
+      "over": "kreska ułamkowa",
+      "percent": "procent",
+      "brackets": "nawiasy",
+      "equals": "równa się",
+      "clear": "wyczyść"
+    },
+    "why": {
+      "title": "dlaczego to tu jest?",
+      "try": "spróbuj",
+      "hold": "przytrzymaj klawisz, aby zobaczyć, do czego służy",
+      "noMemo": "nie musisz pamiętać jak. kalkulator robi metodę. ty wybierasz kiedy.",
+      "plus": {
+        "name": "plus",
+        "when": "dwie torby zakupów, jedna suma.",
+        "does": "łączy ilości w jedną."
+      },
+      "minus": {
+        "name": "minus",
+        "when": "było 50, zapłacono 18. ile zostało?",
+        "does": "odejmuje jedną ilość od drugiej."
+      },
+      "times": {
+        "name": "razy",
+        "when": "4 pudełka po 25 w każdym.",
+        "does": "ta sama ilość, kilka razy."
+      },
+      "divide": {
+        "name": "podziel",
+        "when": "4 przyjaciół, jeden rachunek.",
+        "does": "dzieli ilość po równo."
+      },
+      "fraction": {
+        "name": "kreska ułamkowa (ułamek)",
+        "when": "trzy czwarte szklanki plus jedna ósma.",
+        "does": "część całości. liczba na górze mówi, ile masz części, liczba na dole, ile części tworzy całość."
+      },
+      "brackets": {
+        "name": "nawiasy",
+        "when": "najpierw dodaj, potem podwój całość.",
+        "does": "mówi: policz najpierw tę część."
+      },
+      "power": {
+        "name": "potęga",
+        "when": "podwajanie, pięć razy z rzędu.",
+        "does": "mnożenie powtórzone: 2^5 to 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "procent",
+        "when": "15% taniej od ceny 80.",
+        "does": "tyle na każde sto."
+      },
+      "root": {
+        "name": "pierwiastek kwadratowy",
+        "when": "kwadratowa podłoga z 144 płytek: ile jest wzdłuż jednego boku?",
+        "does": "liczba, która pomnożona przez siebie daje tę."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "ile jest dookoła okrągłego stołu?",
+        "does": "ile razy szerokość koła mieści się wokół jego brzegu: trochę więcej niż 3."
+      },
+      "equals": {
+        "name": "równa się",
+        "when": "rachunek jest wpisany i chcesz zachować wynik.",
+        "does": "liczy i zachowuje wynik, więc możesz liczyć dalej od niego."
+      },
+      "ratio": {
+        "name": "do (stosunek)",
+        "when": "3 części farby do 5 części wody.",
+        "does": "porównuje ilości: tyle tego na tyle tamtego."
+      }
+    },
+    "unfinished": "jeszcze nie skończone. pisz dalej."
+  },
+  "logic": {
+    "title": "logika",
+    "argument": "sprawdź rozumowanie",
+    "table": "tabela prawdy",
+    "letters": "nazwij swoje litery",
+    "letterHint": "co oznacza {{letter}}",
+    "premises": "wiersze wyjściowe",
+    "so": "więc",
+    "line": "wiersz {{n}}",
+    "lastLine": "ostatni wiersz",
+    "addLine": "dodaj wiersz",
+    "removeLine": "usuń wiersz {{n}}",
+    "formula": "formuła",
+    "erase": "usuń",
+    "follows": "to wynika.",
+    "notFollows": "to nie wynika.",
+    "rule": "reguła",
+    "slip": "nazwa błędu",
+    "whyOne": "dlaczego: jest jeden przypadek, w którym wszystkie wiersze wyjściowe są prawdziwe, i w nim ostatni wiersz też jest prawdziwy.",
+    "whyMany": "dlaczego: w każdym przypadku, w którym wszystkie wiersze wyjściowe są prawdziwe, ostatni wiersz też jest prawdziwy.",
+    "whyNone": "wiersze wyjściowe nigdy nie mogą być wszystkie prawdziwe naraz, więc żaden przypadek nie może tego złamać. to wynika, ale w pustym sensie.",
+    "checked": "sprawdzono każdy przypadek: razem {{n}}.",
+    "broken": "wszystkie wiersze wyjściowe prawdziwe, ostatni fałszywy:",
+    "case": "\"{{name}}\" to {{value}}",
+    "true": "prawda",
+    "false": "fałsz",
+    "t": "P",
+    "f": "F",
+    "litOne": "podświetlony wiersz jest jedynym, który się liczy",
+    "litMany": "podświetlone wiersze są jedynymi, które się liczą",
+    "litBreak": "podświetlony wiersz to ten, który to łamie",
+    "litNone": "w żadnym wierszu wszystkie wiersze wyjściowe nie są prawdziwe",
+    "showAll": "pokaż każdy przypadek",
+    "showLit": "pokaż tylko podświetlone wiersze",
+    "kind": {
+      "always": "zawsze prawdziwe",
+      "never": "nigdy prawdziwe",
+      "sometimes": "czasem prawdziwe"
+    },
+    "kindSub": {
+      "always": "prawdziwe w każdym przypadku. nazwa tego to tautologia.",
+      "never": "fałszywe w każdym przypadku. nazwa tego to sprzeczność.",
+      "sometimes": "prawdziwe w {{n}} z {{total}} przypadków."
+    },
+    "unfinished": "ten wiersz nie jest jeszcze skończony",
+    "empty": "wpisz wiersz albo dotknij klawiszy poniżej",
+    "tooMany": "to więcej niż 6 liter. 6 to najwięcej, co się mieści.",
+    "say": {
+      "not": "nie jest tak, że {{a}}",
+      "and": "{{a}} i {{b}}",
+      "or": "{{a}} lub {{b}}",
+      "imp": "jeśli {{a}}, to {{b}}",
+      "iff": "{{a}} dokładnie wtedy, gdy {{b}}"
+    },
+    "sample": {
+      "p": "pada deszcz",
+      "q": "ulica jest mokra",
+      "r": "biorę parasol"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "jeśli pierwsza rzecz pociąga drugą, a pierwsza jest prawdziwa, to druga też jest prawdziwa."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "jeśli pierwsza rzecz pociąga drugą, a druga nie jest prawdziwa, to pierwsza nie może być prawdziwa."
+      },
+      "hypothetical-syllogism": {
+        "name": "sylogizm hipotetyczny",
+        "plain": "łańcuszek: pierwsza rzecz pociąga drugą, druga pociąga trzecią, więc pierwsza pociąga trzecią."
+      },
+      "disjunctive-syllogism": {
+        "name": "sylogizm dysjunktywny",
+        "plain": "jedna z dwóch rzeczy jest prawdziwa. nie jest to ta, więc jest to druga."
+      },
+      "contraposition": {
+        "name": "kontrapozycja",
+        "plain": "odwróć \"jeśli, to\" i dodaj \"nie\" do obu części: mówi to samo."
+      },
+      "affirming-the-consequent": {
+        "name": "potwierdzanie następnika",
+        "plain": "część po \"to\" jest prawdziwa, ale mogło to spowodować coś innego."
+      },
+      "denying-the-antecedent": {
+        "name": "zaprzeczanie poprzednikowi",
+        "plain": "część po \"jeśli\" nie jest prawdziwa, ale część po \"to\" może być prawdziwa z innego powodu."
+      }
+    },
+    "locked": {
+      "title": "ten przykład jest darmowy",
+      "body": "odblokuj logikę, aby pisać własne.",
+      "cta": "odblokuj"
+    },
+    "waiting": "dokończ wiersze, aby zobaczyć, czy to wynika.",
+    "result": "wynik"
+  }
+}

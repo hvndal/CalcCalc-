@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "fracțiile rămân fracții",
+  "shot.cooking.caption": "scalează o rețetă, păstrează fracțiile",
+  "shot.diy.caption": "fracții de inch, fără zecimale",
+  "shot.money.caption": "bacșiș și împărțire în câteva atingeri",
+  "shot.school.caption": "vezi toți pașii calculului",
+  "shot.lab.caption": "laboratorul de matematică",
+  "shot.private.caption": "fără cont, fără reclame, merge offline",
+  "shot.cookingHalve.caption": "înjumătățește sau dublează, cu fracții",
+  "shot.diyRound.caption": "rotunjește la cel mai apropiat 1/16",
+  "shot.schoolDenominator.caption": "numitor comun, pas cu pas",
+  "shot.moneyDiscount.caption": "vezi cât economisești cu reducerea",
+  "shot.labDigits.caption": "cifrele rădăcinilor, exact",
+  "shot.labMatrix.caption": "matrice exacte: det și inversă",
+  "shot.lab.pro": "necesită calcCalc Pro"
+}

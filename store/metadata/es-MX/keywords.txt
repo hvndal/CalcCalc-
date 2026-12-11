@@ -1,0 +1,1 @@
+porcentaje,descuento,receta,tazas,gramos,conversor,convertidor,unidades,medidas,dividir,cuenta,pasos

@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "brøker forblir brøker",
+  "shot.cooking.caption": "skaler en oppskrift, behold brøkene",
+  "shot.diy.caption": "tommebrøker, ingen desimaler",
+  "shot.money.caption": "tips og deling med noen få trykk",
+  "shot.school.caption": "se utregningen steg for steg",
+  "shot.lab.caption": "mattelaben",
+  "shot.private.caption": "ingen konto, ingen reklame, offline",
+  "shot.cookingHalve.caption": "halver eller doble, med brøker",
+  "shot.diyRound.caption": "avrund til nærmeste 1/16",
+  "shot.schoolDenominator.caption": "felles nevner, steg for steg",
+  "shot.moneyDiscount.caption": "se hva rabatten egentlig sparer",
+  "shot.labDigits.caption": "sifre i røtter, helt nøyaktig",
+  "shot.labMatrix.caption": "eksakte matriser: det og invers",
+  "shot.lab.pro": "krever calcCalc Pro"
+}

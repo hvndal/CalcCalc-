@@ -1,0 +1,15 @@
+calcCalc lar brøker forbli brøker. Skriv 1 ÷ 3, så får du 1/3 ved siden av desimaltallet, med den gjentatte delen markert, ikke et avrundet 0,33.
+
+DETTE ER MED
+• Kalkulator: eksakte brøker og desimaltall side om side.
+• Matlaging: skaler en oppskrift, regn om kopper, skjeer, gram og milliliter (amerikanske, britiske, australske og metriske kopper).
+• Gjør det selv: legg sammen, trekk fra og halver tommebrøker, avrund til 1/16, regn om tommer og millimeter.
+• Penger: driks, del regningen, rabatter, prosentvis endring.
+• Skole: brøker med utregningen vist trinn for trinn.
+• Laboratorium: deriverte og integraler av polynomer, primfaktorer, sifre i pi og kvadratrøtter, eksakte matriser.
+
+Ingen konto og ingen reklame. Alt kjører på enheten din, også uten nett.
+
+calcCalc Pro legger til logikk, laboratoriet, ekstra fargetemaer og app-ikoner; de andre verktøyene fungerer uten. Du kan kjøpe det én gang og beholde det, eller abonnere månedlig eller årlig. Abonnementer belastes via Apple-kontoen din og fornyes automatisk hvis du ikke sier dem opp minst 24 timer før perioden utløper. Administrer eller si opp i innstillingene for Apple-kontoen din.
+
+Vilkår for bruk (Apples standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

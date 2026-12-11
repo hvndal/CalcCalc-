@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "murtoluvut pysyvät murtolukuina",
+  "shot.cooking.caption": "skaalaa resepti, säilytä murtoluvut",
+  "shot.diy.caption": "tuumamurtoluvut ilman desimaaleja",
+  "shot.money.caption": "tippi ja jako muutamalla napautuksella",
+  "shot.school.caption": "näe laskun vaiheet",
+  "shot.lab.caption": "matematiikkalaboratorio",
+  "shot.private.caption": "ei tiliä, ei mainoksia, toimii offline",
+  "shot.cookingHalve.caption": "puolita tai kaksinkertaista",
+  "shot.diyRound.caption": "pyöristä lähimpään 1/16",
+  "shot.schoolDenominator.caption": "yhteinen nimittäjä vaihe vaiheelta",
+  "shot.moneyDiscount.caption": "näe, paljonko alennus säästää",
+  "shot.labDigits.caption": "neliöjuuren desimaalit tarkasti",
+  "shot.labMatrix.caption": "tarkat matriisit, käänteismatriisi",
+  "shot.lab.pro": "vaatii calcCalc Pro -tilauksen"
+}

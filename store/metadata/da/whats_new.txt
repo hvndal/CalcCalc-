@@ -1,0 +1,1 @@
+Første version: lommeregner med eksakte brøker, madlavning, tommer, penge, trin til skolen og laboratoriet.

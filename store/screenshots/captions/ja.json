@@ -1,0 +1,16 @@
+{
+  "shot.fractions.caption": "分数は分数のまま",
+  "shot.cooking.caption": "レシピを増減、分数のまま",
+  "shot.diy.caption": "インチ分数を小数なしで",
+  "shot.money.caption": "チップも割り勘もすぐ",
+  "shot.school.caption": "計算の途中が見える",
+  "shot.lab.caption": "数学ラボ",
+  "shot.private.caption": "アカウント・広告なし、オフライン対応",
+  "shot.cookingHalve.caption": "半分や倍に、分数のまま",
+  "shot.diyRound.caption": "1/16に丸めて表示",
+  "shot.schoolDenominator.caption": "通分をステップごとに",
+  "shot.moneyDiscount.caption": "割引でいくら得か一目で",
+  "shot.labDigits.caption": "平方根の桁を正確に",
+  "shot.labMatrix.caption": "行列式と逆行列を正確に",
+  "shot.lab.pro": "calcCalc Pro が必要"
+}

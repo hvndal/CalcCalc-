@@ -1,0 +1,1 @@
+Primeira versão: calculadora com frações exatas, cozinha, polegadas, dinheiro, passos para a escola e laboratório.

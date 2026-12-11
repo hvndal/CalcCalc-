@@ -1,0 +1,733 @@
+{
+  "app": {
+    "name": "calcCalc",
+    "tagline": "分数は分数のまま。"
+  },
+  "tools": {
+    "calculator": {
+      "name": "電卓",
+      "blurb": "正確な答えと途中式"
+    },
+    "cooking": {
+      "name": "料理",
+      "blurb": "レシピの倍率、カップからグラムへ"
+    },
+    "build": {
+      "name": "DIY",
+      "blurb": "インチと分数、ものづくりに"
+    },
+    "money": {
+      "name": "お金",
+      "blurb": "チップ、割り勘、割引"
+    },
+    "school": {
+      "name": "勉強",
+      "blurb": "分数を手順つきで"
+    },
+    "lab": {
+      "name": "ラボ",
+      "blurb": "微積分、素数、行列、桁数"
+    },
+    "discrete": {
+      "name": "論理",
+      "blurb": "主張を確かめる、真理値表"
+    }
+  },
+  "home": {
+    "title": "ツールボックス",
+    "settings": "設定",
+    "pro": "calcCalc Pro",
+    "proBlurb": "カラーとラボが増えます",
+    "proTag": "Pro",
+    "search": "何をしたいですか?",
+    "allTools": "すべてのツール",
+    "fewerTools": "ツールを減らす",
+    "calmHint": "一度に見るものを少なく、やさしい言葉で、時間制限なし。どちらのスペースでも使えます。",
+    "noMatch": "まだ見つかりません。ほかの言葉か、すべてのツールを試してください。",
+    "clear": "消す",
+    "calm": "やさしい表示",
+    "space": {
+      "everyday": "日常",
+      "study": "勉強"
+    },
+    "spaceHint": {
+      "everyday": "料理、お金、DIY、かんたんな計算",
+      "study": "授業の内容。途中式つき"
+    },
+    "about": {
+      "everyday": "すぐ使えるツール。答えだけ。",
+      "study": "授業の内容。途中式と、使ったルールも見られます。",
+      "calm": "一度に4つだけ。ほかもちゃんとあります。",
+      "all": "ぜんぶ、ここに。"
+    }
+  },
+  "onboarding": {
+    "s1": {
+      "title": "分数は分数のまま",
+      "body": "1/3 + 1/6 は 1/2。0.5000000001 にはなりません。すべて正確です。"
+    },
+    "s2": {
+      "title": "毎日の作業に",
+      "body": "レシピの倍率、メジャーの足し算、割り勘、宿題の答え合わせに。"
+    },
+    "s3": {
+      "title": "いつでもオフラインで",
+      "body": "アカウント不要、広告なし。データは端末の外に出ません。"
+    },
+    "next": "次へ",
+    "start": "はじめる",
+    "skip": "スキップ",
+    "back": "戻る",
+    "tapToSkip": "タップでスキップ",
+    "change": "変更",
+    "private": "答えはこのスマホの中だけに保存されます。",
+    "who": {
+      "title": "だれが使いますか?",
+      "me": "自分",
+      "child": "子ども",
+      "students": "生徒",
+      "studentsSub": "家で教えています"
+    },
+    "level": {
+      "title": "今のレベルは?",
+      "titleOther": "相手のレベルは?",
+      "primary": "小学校",
+      "primarySub": "5〜10歳ごろ",
+      "middle": "中学校",
+      "middleSub": "11〜13歳ごろ",
+      "high": "高校",
+      "highSub": "14〜18歳ごろ",
+      "college": "大学",
+      "adult": "大人、毎日の暮らし"
+    },
+    "purpose": {
+      "title": "何に使いますか?",
+      "any": "いくつでも選べます",
+      "everyday": "日常の計算",
+      "everydaySub": "料理、お金、DIY",
+      "homework": "学校の宿題",
+      "college": "大学の授業",
+      "collegeSub": "微積分、論理",
+      "teaching": "家で教える"
+    },
+    "assist": {
+      "title": "数字が苦手です",
+      "body": "やさしい画面。一度に見るものを少なく、やさしい言葉で、時間制限なし。上のどれとも一緒に使えます。"
+    },
+    "setup": {
+      "title": "あなたの設定",
+      "home": "ホームに出るもの",
+      "rest": "ほかはすべて「すべてのツール」からワンタップで開けます。",
+      "look": "見た目",
+      "calm": "やさしい表示",
+      "on": "オン",
+      "off": "オフ",
+      "calmBody": "一度に4つ · やさしい言葉 · タイマーなし",
+      "language": "言語",
+      "later": "あとで設定から変えられます",
+      "edit": "編集"
+    }
+  },
+  "settings": {
+    "title": "設定",
+    "language": "言語",
+    "region": "地域",
+    "regionAuto": "言語に合わせる",
+    "theme": "テーマ",
+    "themeSystem": "システム",
+    "themePaper": "ペーパー",
+    "themeCarbon": "ナイト",
+    "colorway": "カラー",
+    "pro": "calcCalc Pro",
+    "machineNote": "翻訳は機械で作成されたもので、まだ確認されていません。",
+    "languageAuto": "端末の言語",
+    "search": "言語を検索",
+    "noMatch": "一致する言語がありません",
+    "regionUs": "アメリカ",
+    "regionUk": "イギリス",
+    "regionAu": "オーストラリア",
+    "regionCa": "カナダ",
+    "regionNz": "ニュージーランド",
+    "regionMetric": "メートル法",
+    "regionJp": "日本",
+    "cw_zine": "ジン",
+    "cw_blueprint": "ブループリント",
+    "cw_strawberry": "ストロベリー",
+    "cw_mint": "ミント",
+    "cw_butter": "バター",
+    "cw_slate": "スレート",
+    "proTag": "Pro",
+    "proActive": "有効です。ありがとうございます",
+    "proGet": "すべてのカラーとラボを解放",
+    "about": "このアプリについて",
+    "version": "バージョン {{v}}",
+    "selected": "選択中",
+    "setup": "あなたの設定",
+    "calmOn": "やさしい表示 オン",
+    "calmOff": "やさしい表示 オフ",
+    "calmBody": "最初の画面に一度に4つ、やさしい言葉で表示します。",
+    "setupChange": "答えを変える",
+    "feel": "さわり心地",
+    "sound": "サウンド",
+    "haptics": "タップの感触",
+    "feelBody": "小さなクリック音と、指に伝わる振動。スマホがマナーモードのときは音が出ません。",
+    "appIcon": "アプリアイコン"
+  },
+  "calc": {
+    "clear": "AC",
+    "history": "履歴",
+    "exact": "正確",
+    "approx": "概算",
+    "error": {
+      "syntax": "読み取れません",
+      "divZero": "0で割ることはできません",
+      "overflow": "大きすぎます"
+    },
+    "repeating": "{{value}} 循環",
+    "repeatingPart": "{{value}}、あとは {{digits}} の繰り返し",
+    "answer": "答え"
+  },
+  "cooking": {
+    "title": "料理",
+    "scale": "レシピの倍率",
+    "servings": "人数",
+    "paste": "レシピを貼り付けてください(材料は1行に1つ)",
+    "grams": "グラム",
+    "from": "から",
+    "sample": "1 1/2 cups 薄力粉\n2 tbsp 砂糖\n¾ tsp 塩\n1 個 卵\n1/3 cup バター、室温に戻す",
+    "noDensity": "この材料は密度がないので、そのままです",
+    "factor": "{{to}} ÷ {{from}} = {{times}}。どの量も × {{times}}。",
+    "sayFactor": "このレシピは{{from}}です。{{to}}にしたいので、どの量も{{times}}倍にします。",
+    "was": "もとは {{was}}"
+  },
+  "build": {
+    "title": "DIY",
+    "enter": "5 3/8 や 2' 4 1/2\" のように入力",
+    "nearest": "最も近い 1/{{den}}",
+    "first": "1つ目の長さ",
+    "second": "2つ目の長さ",
+    "add": "足す",
+    "subtract": "引く",
+    "precision": "丸め単位",
+    "result": "結果",
+    "exact": "正確",
+    "off": "誤差 {{err}} in",
+    "decimal": "インチ",
+    "metric": "メートル法",
+    "error": "長さを読み取れません",
+    "empty": "上に長さを入力してください",
+    "ft": "ft",
+    "in": "in",
+    "mm": "mm",
+    "cm": "cm",
+    "placeholderA": "5' 3 1/2\"",
+    "placeholderB": "2' 4 1/2\"",
+    "operator": "演算",
+    "zero": "0 in"
+  },
+  "money": {
+    "title": "お金",
+    "bill": "会計",
+    "tip": "チップ",
+    "people": "人数",
+    "total": "合計",
+    "each": "1人あたり",
+    "split": "割り勘",
+    "discount": "割引",
+    "tipPct": "チップ %",
+    "roundUp": "合計を切り上げ",
+    "price": "価格",
+    "discountPct": "割引 %",
+    "taxPct": "税 %",
+    "saved": "お得な金額",
+    "after": "割引後",
+    "final": "最終価格",
+    "error": "金額を入力してください",
+    "uneven_one": "{{count}}人が{{amount}}ずつ支払い",
+    "uneven_other": "{{count}}人が{{amount}}ずつ支払い",
+    "bad": "金額を読み取れません",
+    "mode": "モード",
+    "working": "途中式",
+    "inWords": "言葉で",
+    "badCalm": "数字になっていないところがあります。そのまま続けてください。",
+    "say": {
+      "bill": "会計は{{bill}}です。",
+      "tip": "{{pct}}%のチップは{{tip}}です。",
+      "total": "合計は{{total}}です。",
+      "each_one": "1人で全部払います: {{each}}。",
+      "each_other": "{{count}}人で分けると、1人{{each}}です。",
+      "price": "値段は{{price}}です。",
+      "off": "{{pct}}%引きで{{saved}}安くなります。",
+      "after": "だから{{after}}です。",
+      "tax": "税{{pct}}%を足すと{{final}}です。"
+    }
+  },
+  "school": {
+    "title": "勉強",
+    "steps": "手順",
+    "first": "1つ目の分数",
+    "second": "2つ目の分数",
+    "top": "分子",
+    "bottom": "分母",
+    "operator": "演算",
+    "answer": "答え",
+    "simplified": "約分後",
+    "mixed": "帯分数",
+    "decimal": "小数",
+    "badWhole": "整数を入力してください",
+    "zeroDen": "分母を0にはできません",
+    "divZero": "0で割ることはできません",
+    "step": {
+      "lcd": "{{a}} と {{b}} の通分(分母): {{lcd}}",
+      "convert": "分子と分母に {{factor}} をかける",
+      "flip": "2つ目の分数をひっくり返す",
+      "add": "分子を足す",
+      "sub": "分子を引く",
+      "mul": "分子どうし、分母どうしをかける",
+      "simplify": "分子と分母を {{gcd}} で割る",
+      "mixed": "帯分数に直す"
+    }
+  },
+  "lab": {
+    "title": "ラボ",
+    "derivative": "微分",
+    "integral": "積分",
+    "digits": "桁数",
+    "tangent": "接線",
+    "definite": "定積分",
+    "calculus": "微積分",
+    "primes": "素数",
+    "matrix": "行列",
+    "locked": "ラボは Pro の機能です",
+    "lockedBody": "微積分、素数、行列、桁数。すべて正確に計算します。",
+    "unlock": "Pro で解放",
+    "poly": "x の多項式",
+    "polyHint": "3x^2 - x/2 + 5",
+    "badPoly": "多項式を読み取れません",
+    "at": "x =",
+    "from": "下限",
+    "to": "上限",
+    "slope": "傾き",
+    "line": "接線の式",
+    "value": "値",
+    "plusC": "+ C",
+    "number": "2以上の整数",
+    "badNumber": "2から900京までの整数を入力してください",
+    "isPrime": "素数",
+    "factors": "素因数",
+    "pi": "π",
+    "e": "e",
+    "sqrt": "√",
+    "sqrtOf": "平方根",
+    "count": "小数桁",
+    "badRadicand": "0以上の数を入力してください",
+    "digitsCount_one": "{{count}}桁",
+    "digitsCount_other": "{{count}}桁",
+    "size": "サイズ",
+    "cell": "{{r}}行 {{c}}列",
+    "det": "行列式",
+    "inverse": "逆行列",
+    "singular": "逆行列なし(行列式が0)",
+    "badMatrix": "すべてのマスに数を入力してください",
+    "mode": "モード",
+    "kind": "セクション"
+  },
+  "paywall": {
+    "title": "calcCalc Pro",
+    "restore": "購入を復元",
+    "terms": "利用規約",
+    "privacy": "プライバシーポリシー",
+    "monthly": "月額",
+    "yearly": "年額",
+    "lifetime": "買い切り",
+    "perMonth": "月あたり",
+    "perYear": "年あたり",
+    "once": "一度の支払いでずっと使えます",
+    "continue": "続ける",
+    "notNow": "今はしない",
+    "f1": "すべてのカラー",
+    "f2": "ラボ: 微積分、素数、行列、桁数",
+    "offline": "価格を読み込めませんでした",
+    "failed": "購入できませんでした",
+    "nothingToRestore": "復元できる購入はありません",
+    "save": "月額より{{pct}}%お得",
+    "f3": "論理: 主張を確かめる、真理値表",
+    "f4": "アプリアイコンを5種類追加"
+  },
+  "modules": {
+    "group": {
+      "everyday": "日常",
+      "study": "勉強と定番"
+    },
+    "switch": "ツールを切り替え",
+    "current": "{{name}}、ツールを切り替え",
+    "close": "閉じる",
+    "how": {
+      "title": "{{name}}の使い方",
+      "try": "例をタップして試せます",
+      "examples": "例"
+    },
+    "calculator": {
+      "how": "計算式を入力します。答えは正確なままで、下に小数も出ます。",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "計算, たし算, 電卓, 正確, 分数"
+    },
+    "cooking": {
+      "how": "レシピを貼り付けて人数を選ぶと、材料の量が全部変わります。グラムをオンにすると、カップではなく重さで量れます。",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "キッチン, お菓子, レシピ, カップ, グラム"
+    },
+    "build": {
+      "how": "メジャーで測った長さを足したり引いたりします。答えは、メジャーの目盛りに近い分数に丸められます。",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "DIY, 木材, メジャー, フィート, インチ"
+    },
+    "money": {
+      "how": "チップつきで会計を割り勘にしたり、税込みのセール価格を調べたりします。",
+      "ex1": "会計86.40、チップ18%、3人",
+      "ex2": "会計120、チップ20%、4人、合計を切り上げ",
+      "ex3": "49.99を25%引き、税8%",
+      "keywords": "会計, チップ, 割引, 税, パーセント"
+    },
+    "school": {
+      "how": "2つの分数をたす、ひく、かける、わる。途中の式もぜんぶ見られます。",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "宿題, 分数, 手順"
+    },
+    "lab": {
+      "how": "多項式の微積分、素因数、πやeや平方根の長い桁、小さな行列を正確に計算します。",
+      "ex1": "3x^2 − x/2 + 5 の微分",
+      "ex2": "360の素因数",
+      "ex3": "πの小数50桁",
+      "keywords": "微積分, 素数, 行列, 桁数, 円周率"
+    },
+    "discrete": {
+      "how": "文字で主張を書くと、最後の行が本当に言えるかどうか分かります。すべての場合を調べるので、答えは確実です。",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "論理, 主張, 証明, 真理値表, 推論"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "正確に計算する",
+      "keywords": "たし算, 分数, 正確, 計算"
+    },
+    "fraction-to-decimal": {
+      "title": "分数を小数にする",
+      "keywords": "小数, わり算, 循環"
+    },
+    "order-of-operations": {
+      "title": "計算して、理由も見る",
+      "keywords": "計算の順番, 括弧が先, 手順, 理由"
+    },
+    "scale-recipe": {
+      "title": "レシピを2倍や半分にする",
+      "keywords": "人数, 分量, 倍率, 大量, 半分"
+    },
+    "cups-to-grams": {
+      "title": "カップをグラムに",
+      "keywords": "量る, 変換, 小麦粉, 砂糖, バター, オンス"
+    },
+    "add-lengths": {
+      "title": "フィートとインチを足す",
+      "keywords": "測る, 長さ, 木材, 切る, DIY"
+    },
+    "split-bill": {
+      "title": "割り勘にする",
+      "keywords": "チップ, レストラン, 分ける, 1人あたり, 会計"
+    },
+    "sale-price": {
+      "title": "セール価格を調べる",
+      "keywords": "割引, パーセント引き, 税, セール"
+    },
+    "fraction-steps": {
+      "title": "分数を手順つきでたす",
+      "keywords": "宿題, ひく, かける, わる, 途中式"
+    },
+    "simplify-fraction": {
+      "title": "分数を約分する",
+      "keywords": "約分, 小さい数, 帯分数"
+    },
+    "simplify-ratio": {
+      "title": "比を簡単にする",
+      "keywords": "比, 割合, 分ける"
+    },
+    "scale-ratio": {
+      "title": "比を変えずに片方を変える",
+      "keywords": "倍率, 混ぜる, 比例, 割合"
+    },
+    "polynomial-derivative": {
+      "title": "多項式の微分",
+      "keywords": "微積分, 傾き, 微分, 接線"
+    },
+    "prime-factors": {
+      "title": "素因数分解",
+      "keywords": "素数, 因数, 約数"
+    },
+    "digits-of-pi": {
+      "title": "円周率の長い桁",
+      "keywords": "円周率, e, 平方根, 桁数"
+    },
+    "check-argument": {
+      "title": "この主張は正しい?",
+      "keywords": "論理, 主張, 結論, 妥当, 前提"
+    },
+    "truth-table": {
+      "title": "いつも成り立つか(真理値表)",
+      "keywords": "真理値表, 恒真, 論理"
+    },
+    "derivative": {
+      "title": "微分を求める",
+      "keywords": "傾き, 変化の割合, 微分"
+    },
+    "integral": {
+      "title": "積分を求める",
+      "keywords": "面積, 原始関数, 積分"
+    },
+    "partial-derivative": {
+      "title": "偏微分",
+      "keywords": "多変数, 勾配"
+    }
+  },
+  "share": {
+    "button": "共有",
+    "title": "これを共有",
+    "picture": "画像で共有",
+    "text": "テキストで共有",
+    "hint": "画像には calcCalc のマークが入ります。",
+    "failed": "画像を作れませんでした。テキストで共有してください。",
+    "noSheet": "ここでは共有できません。かわりにカードのスクリーンショットを撮ってください。"
+  },
+  "steps": {
+    "link": "手順",
+    "title": "途中式",
+    "start": "入力した式",
+    "answer": "答え",
+    "next": "次の手順",
+    "count": "手順 {{n}} / {{total}}",
+    "more_one": "あと{{count}}手順",
+    "more_other": "あと{{count}}手順",
+    "rule": {
+      "brackets": {
+        "name": "括弧が先",
+        "why": "括弧の中は、外より先に計算します。括弧は「ここを先に」という印です。"
+      },
+      "function": {
+        "name": "関数は次",
+        "why": "根号や関数は、すぐ隣の数に使います。だから、まわりの計算より先に終わらせます。"
+      },
+      "percent": {
+        "name": "パーセントを数にする",
+        "why": "パーセントは、先に数に直します。15%は、100のうちの15のことです。"
+      },
+      "power": {
+        "name": "べき乗は × ÷ より先",
+        "why": "べき乗は、同じ数をくり返しかけたものです。だから、かけ算、わり算、たし算、ひき算より先です。"
+      },
+      "unary": {
+        "name": "マイナスの印",
+        "why": "数の前のマイナスは、その数をひっくり返します。計算に使う前にそうします。"
+      },
+      "times-divide": {
+        "name": "× ÷ は + − より先",
+        "why": "かけ算とわり算は、たし算とひき算より先です。みんなで決めたルールなので、同じ式は同じように読めます。"
+      },
+      "plus-minus": {
+        "name": "+ − は最後",
+        "why": "たし算とひき算は最後です。ほかがぜんぶふつうの数になってからです。"
+      },
+      "left-to-right": {
+        "name": "左から右へ",
+        "why": "同じ種類の計算が2つ並んでいます。左のほうが先です。"
+      }
+    }
+  },
+  "assist": {
+    "about": "約{{n}}",
+    "key": {
+      "plus": "たす",
+      "minus": "ひく",
+      "times": "かける",
+      "divide": "わる",
+      "over": "分の",
+      "percent": "パーセント",
+      "brackets": "括弧",
+      "equals": "イコール",
+      "clear": "消す"
+    },
+    "why": {
+      "title": "これは何のため?",
+      "try": "試す",
+      "hold": "キーを長押しすると、何のためか分かります",
+      "noMemo": "やり方を覚えなくて大丈夫です。方法は電卓がやります。いつ使うかは、あなたが決めます。",
+      "plus": {
+        "name": "たす",
+        "when": "買い物ぶくろが2つ。合計は?",
+        "does": "いくつかの量を、ひとつにまとめます。"
+      },
+      "minus": {
+        "name": "ひく",
+        "when": "50円もっていて、18円使いました。のこりは?",
+        "does": "ある量から、ほかの量を取ります。"
+      },
+      "times": {
+        "name": "かける",
+        "when": "25個入りの箱が4つ。",
+        "does": "同じ量を、何回分か合わせます。"
+      },
+      "divide": {
+        "name": "わる",
+        "when": "友だち4人で、会計は1つ。",
+        "does": "ある量を、同じように分けます。"
+      },
+      "fraction": {
+        "name": "分の(分数)",
+        "when": "カップ4分の3に、8分の1をたす。",
+        "does": "全体の一部です。上は持っている数、下は全体になるのに必要な数です。"
+      },
+      "brackets": {
+        "name": "括弧",
+        "when": "先にたして、それを2倍する。",
+        "does": "「ここを先に計算して」という印です。"
+      },
+      "power": {
+        "name": "べき乗",
+        "when": "2倍を、5回くり返す。",
+        "does": "かけ算のくり返しです。2^5 は 2 × 2 × 2 × 2 × 2。"
+      },
+      "percent": {
+        "name": "パーセント",
+        "when": "80円の値札から15%引き。",
+        "does": "100のうちのいくつか、ということです。"
+      },
+      "root": {
+        "name": "平方根",
+        "when": "タイル144枚の正方形の床。1辺は何枚?",
+        "does": "同じ数どうしをかけて、この数になる数です。"
+      },
+      "pi": {
+        "name": "円周率",
+        "when": "丸いテーブルのまわりは何cm?",
+        "does": "円のはばが、まわりに何回入るか。3より少し大きい数です。"
+      },
+      "equals": {
+        "name": "イコール",
+        "when": "式を入れて、答えをとっておきたい。",
+        "does": "計算して答えをとっておきます。そこから続けられます。"
+      },
+      "ratio": {
+        "name": "対(比)",
+        "when": "ペンキ3に対して水5。",
+        "does": "量をくらべます。これがこれだけ、あれがあれだけ。"
+      }
+    },
+    "unfinished": "まだ終わっていません。続けて入力してください。"
+  },
+  "logic": {
+    "title": "論理",
+    "argument": "主張を確かめる",
+    "table": "真理値表",
+    "letters": "文字に名前をつける",
+    "letterHint": "{{letter}}が表すもの",
+    "premises": "前提",
+    "so": "よって",
+    "line": "{{n}}行目",
+    "lastLine": "結論",
+    "addLine": "行を足す",
+    "removeLine": "{{n}}行目を消す",
+    "formula": "式",
+    "erase": "消す",
+    "follows": "言えます。",
+    "notFollows": "言えません。",
+    "rule": "ルール",
+    "slip": "このまちがいの名前",
+    "whyOne": "理由: すべての前提が正しくなる場合が1つあり、そのとき結論も正しいからです。",
+    "whyMany": "理由: すべての前提が正しくなるどの場合でも、結論も正しいからです。",
+    "whyNone": "前提がぜんぶ同時に正しくなることはありません。だからくずれる場合もなく、中身はからっぽですが、言えます。",
+    "checked": "すべての場合を調べました。全部で{{n}}通りです。",
+    "broken": "前提はすべて正しいのに、結論がまちがい:",
+    "case": "「{{name}}」は{{value}}",
+    "true": "真",
+    "false": "偽",
+    "t": "真",
+    "f": "偽",
+    "litOne": "光っている行だけが大事です",
+    "litMany": "光っている行だけが大事です",
+    "litBreak": "光っている行が、くずれる場合です",
+    "litNone": "すべての前提が真になる行はありません",
+    "showAll": "すべての場合を見る",
+    "showLit": "光っている行だけ見る",
+    "kind": {
+      "always": "いつも真",
+      "never": "いつも偽",
+      "sometimes": "真のときもある"
+    },
+    "kindSub": {
+      "always": "どの場合でも真です。この名前は恒真式(トートロジー)です。",
+      "never": "どの場合でも偽です。この名前は矛盾です。",
+      "sometimes": "{{total}}通りのうち{{n}}通りで真です。"
+    },
+    "unfinished": "この行はまだ終わっていません",
+    "empty": "式を入力するか、下のキーをタップしてください",
+    "tooMany": "文字が6つより多いです。使えるのは6つまでです。",
+    "say": {
+      "not": "{{a}}、ではない",
+      "and": "{{a}}、かつ{{b}}",
+      "or": "{{a}}、または{{b}}",
+      "imp": "もし{{a}}ならば、{{b}}",
+      "iff": "{{a}}のときちょうど{{b}}"
+    },
+    "sample": {
+      "p": "雨がふる",
+      "q": "道がぬれる",
+      "r": "かさを持っていく"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "肯定式",
+        "plain": "「1つ目ならば2つ目」で、1つ目が本当なら、2つ目も本当です。"
+      },
+      "modus-tollens": {
+        "name": "否定式",
+        "plain": "「1つ目ならば2つ目」で、2つ目が本当でないなら、1つ目も本当ではありません。"
+      },
+      "hypothetical-syllogism": {
+        "name": "仮言三段論法",
+        "plain": "つながり: 1つ目ならば2つ目、2つ目ならば3つ目。だから1つ目ならば3つ目。"
+      },
+      "disjunctive-syllogism": {
+        "name": "選言三段論法",
+        "plain": "2つのうち、どちらかが本当です。こちらではないので、もう片方です。"
+      },
+      "contraposition": {
+        "name": "対偶",
+        "plain": "「ならば」の前と後ろを入れかえて、両方に「ではない」をつけます。同じことを言っています。"
+      },
+      "affirming-the-consequent": {
+        "name": "後件肯定の誤り",
+        "plain": "「ならば」の後ろが本当でも、ほかのことが理由かもしれません。"
+      },
+      "denying-the-antecedent": {
+        "name": "前件否定の誤り",
+        "plain": "「ならば」の前が本当でなくても、ほかの理由で後ろが本当になることがあります。"
+      }
+    },
+    "locked": {
+      "title": "この例は無料です",
+      "body": "論理を解放すると、自分の式を書けます。",
+      "cta": "解放"
+    },
+    "waiting": "行を書き終えると、言えるかどうか分かります。",
+    "result": "結果"
+  }
+}
