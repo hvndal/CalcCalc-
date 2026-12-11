@@ -159,13 +159,13 @@ Type check clean, lint 0 errors, 746 tests pass, `expo-doctor` 20/20, web and iO
 - The phone remembers the icon; the app keeps no copy. An icon chosen during Pro stays if Pro lapses.
 - Pieces: package `expo-alternate-app-icons` 11.0.0 with its plugin entry in `app.json`; `src/feel/appIcon.ts`; pictures drawn by `node scripts/make-app-icons.mjs` into `assets/brand/icons/` (light and dark; the tinted look reuses the main icon's) and small previews in `assets/icons/`. Board: `docs/screens/p9-app-icons.png`.
 - Checked here: a test-generated iOS project contains the five icon sets and the build setting that registers them; six new tests; the section and the locked tap in the web build (`docs/screens/p9-settings-icons-*.png`).
-- **Unproven:** the package's native code has not been compiled against this Expo version, and switching an icon has not been tried on a phone. Both need a device build.
+- **Unproven:** the package's native code has not been compiled against this Expo version, and switching an icon has not been tried on a phone. Both need a device build. The package also re-saves the extra icons with an alpha channel (fully opaque); if an upload is ever refused over icon transparency, look there first.
 
 **Search words (owner asked for subtitles and keywords people actually type).** Subtitle and keywords are rewritten in all 34 store languages, from the App Store's own search suggestions in each country.
 
 - Tool: `python3 scripts/store-search-hints.py <storefront> <term>...` prints what the store suggests for a typed word. A subtitle word was kept when typing it makes the store suggest "<word> calculator" or "<word> converter".
 - United States: name "calcCalc: Fraction Calculator", subtitle "Tip, Percent, Recipe & Inches", keywords `percentage,discount,feet,construction,converter,decimal,split,bill,tax,scaler,kitchen,cup,gram,prime`. Together these cover the suggested phrases fraction calculator, tip calculator, percent / percentage calculator, percent off, discount calculator, feet inch calculator, construction calculator, recipe scaler, kitchen converter, cups to grams, decimal to fraction, split bill, tax calculator.
-- United Kingdom and Australia lead with "Percentage, Discount & Recipes", because their stores do not suggest a tip calculator; "vat" (UK) and "gst" (Australia, Canada) are keywords.
+- United Kingdom and Australia lead with "Percentage, Discount & Recipes": the UK store does not suggest a tip calculator at all and the Australian one lists it low. "tip" stays there as a keyword, with "vat" (UK) and "gst" (Australia, Canada).
 - Custom product pages use the new United States keywords (`store/cpp/*.json`, `docs/STORE_UPLOAD.md` section 3.8).
 - Limits: a suggestion shows that people type a phrase, not how many. Nothing here measures ranking. A new app is likely to appear first for the narrower phrases (feet inch, recipe scaler, cups to grams), not at the top of "tip calculator". Small stores (Danish, Norwegian, Finnish, Czech, Slovak, Croatian, Slovenian, Romanian, Hungarian, Malay, Catalan) return few suggestions, so those listings are best guesses.
 
@@ -175,7 +175,7 @@ Type check clean, lint 0 errors, 746 tests pass, `expo-doctor` 20/20, web and iO
 
 **Scripts that lived outside the repo are now in `scripts/`:** `shoot-screens.js` (photograph screens from a web export), `click-sweep.js` (tap everything, report errors), `art-screen-jobs.mjs`, `merge-translations.py`, `store-search-hints.py`, `make-app-icons.mjs`.
 
-**Final check.** Type check clean; lint 0 errors (6 old warnings); 752 tests pass in 28 suites; `expo-doctor` 20/20; web and iOS bundles export; `check-locales`, `check-store-metadata` (34 languages, 5 custom pages), `check-store-shots` (290 files) and `check-captions` pass. A normal web build (no screenshot flag) opens Settings and the Pro screen without errors and without the icon choice. SWEEP_LINE
+**Final check.** Type check clean; lint 0 errors (6 old warnings); 752 tests pass in 28 suites; `expo-doctor` 20/20; web and iOS bundles export; `check-locales`, `check-store-metadata` (34 languages, 5 custom pages), `check-store-shots` (290 files) and `check-captions` pass. A normal web build (no screenshot flag) opens Settings and the Pro screen without errors and without the icon choice. A tap-everything sweep of the screenshot web build (`scripts/click-sweep.js`): 1,351 taps across 13 screens in seven set-ups (English everyday; English study with calm, night and Pro; German with Pro; Finnish; Japanese study; Polish; Hebrew study) with no console errors and no blank screens.
 
 **Still open (owner).**
 
