@@ -1,1 +1,1 @@
-opskrift,kopper,gram,tommer,drikkepenge,rabat,decimal,matematik,primtal,lineal,omregn,procent
+kalkulator,rabat,opskrift,enhedsomregner,drikkepenge,tommer,kopper,gram,decimal,matematik,primtal

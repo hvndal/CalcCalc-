@@ -10,6 +10,6 @@ DET INDEHOLDER
 
 Ingen konto og ingen reklamer. Alt kører på din enhed, også offline.
 
-calcCalc Pro er et abonnement, der fornyes automatisk og faktureres månedligt eller årligt via din Apple-konto. Det tilføjer laboratoriet og ekstra farvetemaer; de øvrige værktøjer virker uden. Det fornyes automatisk, medmindre du opsiger det mindst 24 timer før periodens udløb. Administrer eller opsig i indstillingerne for din Apple-konto.
+calcCalc Pro tilføjer logik, laboratoriet, ekstra farvetemaer og app-ikoner; de øvrige værktøjer virker uden. Du kan købe det én gang og beholde det, eller abonnere månedligt eller årligt. Abonnementer faktureres via din Apple-konto og fornyes automatisk, medmindre du opsiger dem mindst 24 timer før periodens udløb. Administrer eller opsig i indstillingerne for din Apple-konto.
 
 Brugsbetingelser (Apples standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

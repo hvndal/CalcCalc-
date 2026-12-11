@@ -1,1 +1,1 @@
-receita,xícaras,gramas,polegadas,gorjeta,desconto,decimal,matemática,números,primos,régua
+polegadas,receita,xícaras,gramas,cozinha,conversor,unidades,dividir,conta,decimal,matemática

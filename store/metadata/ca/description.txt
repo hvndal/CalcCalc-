@@ -10,6 +10,6 @@ QUÈ INCLOU
 
 Sense compte i sense anuncis. Tot funciona al teu dispositiu, també sense connexió.
 
-calcCalc Pro és una subscripció de renovació automàtica, facturada cada mes o cada any al teu compte d’Apple. Afegeix el laboratori i paletes de color extra; la resta d’eines funcionen sense. Es renova automàticament tret que la cancel·lis almenys 24 hores abans del final del període. Gestiona-la o cancel·la-la als ajustos del teu compte d’Apple.
+calcCalc Pro afegeix la lògica, el laboratori, paletes de color extra i icones de l’app; la resta d’eines funcionen sense. Pots comprar-lo una sola vegada i quedar-te’l, o subscriure’t cada mes o cada any. Les subscripcions es facturen al teu compte d’Apple i es renoven automàticament tret que les cancel·lis almenys 24 hores abans del final del període. Gestiona-les o cancel·la-les als ajustos del teu compte d’Apple.
 
 Condicions d’ús (EULA estàndard d’Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

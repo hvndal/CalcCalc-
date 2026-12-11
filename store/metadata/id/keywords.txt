@@ -1,1 +1,1 @@
-resep,cangkir,gram,inci,diskon,desimal,matematika,persen,konversi,penggaris,bilangan,prima
+konversi,konverter,persentase,patungan,split,bill,tagihan,tip,takaran,gram,inci,desimal,matematika

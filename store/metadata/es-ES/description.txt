@@ -10,6 +10,6 @@ QUÉ INCLUYE
 
 Sin cuenta y sin anuncios. Todo funciona en tu dispositivo, sin conexión.
 
-calcCalc Pro es una suscripción de renovación automática, facturada cada mes o cada año a tu cuenta de Apple. Añade el laboratorio y paletas de color extra; el resto de herramientas funcionan sin ella. Se renueva automáticamente salvo que la canceles al menos 24 horas antes del final del periodo. Gestiona o cancela en los ajustes de tu cuenta de Apple.
+calcCalc Pro añade la lógica, el laboratorio, paletas de color extra e iconos de la app; el resto de herramientas funcionan sin ella. Puedes comprarlo una vez y conservarlo, o suscribirte cada mes o cada año. Las suscripciones se facturan a tu cuenta de Apple y se renuevan automáticamente salvo que las canceles al menos 24 horas antes del final del periodo. Gestiona o cancela en los ajustes de tu cuenta de Apple.
 
 Términos de uso (EULA estándar de Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

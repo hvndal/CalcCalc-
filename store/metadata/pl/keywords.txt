@@ -1,1 +1,1 @@
-przepis,szklanki,gramy,cale,napiwek,rabat,matematyka,linijka,procenty
+napiwek,rabat,przepis,szklanki,gramy,cale,matematyka,ułamkowy,procentowy,rachunek,jednostki,miary

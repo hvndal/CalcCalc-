@@ -1,1 +1,1 @@
-resipi,cawan,gram,inci,diskaun,perpuluhan,matematik,peratus,penukaran,pembaris,nombor,perdana
+resipi,resepi,kongsi,bil,tip,sukatan,cawan,sudu,gram,inci,perpuluhan,matematik,converter,percentage

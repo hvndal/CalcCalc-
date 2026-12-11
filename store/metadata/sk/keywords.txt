@@ -1,1 +1,1 @@
-recept,hrnčeky,gramy,palce,sprepitné,zľava,desatinné,matematika,pravítko,percentá
+recept,varenie,kutilstvo,hrnčeky,gramy,palce,sprepitné,zľava,desatiny,matematika,jednotky,účet

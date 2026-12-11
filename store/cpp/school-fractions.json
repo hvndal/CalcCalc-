@@ -23,9 +23,7 @@
     "note": "Use \"maths\" copy for en-GB/en-AU/en-IN storefronts. Keep to adult/parent targeting where the store rules require."
   },
   "organic_keywords_en-US": [
-    "decimal",
-    "mixed",
-    "math"
+    "decimal"
   ],
   "organic_keywords_note": "Apple only lets a page use keywords from the latest approved version, per localization, each unique to one page. For other locales pick words from that locale's keywords.txt.",
   "promotional_text": {

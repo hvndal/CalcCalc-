@@ -1,1 +1,1 @@
-taschenrechner,rezept,tassen,gramm,zoll,prozent,rabatt,dezimal,mathe,primzahl,lineal,trinkgeld
+rechner,umrechner,rabatt,rezept,portionen,tassen,gramm,zoll,dezimal,brüche,mathe,primfaktor,teilen

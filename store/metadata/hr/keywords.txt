@@ -1,1 +1,1 @@
-recept,šalice,grami,inči,napojnica,popust,decimalni,matematika,ravnalo,postotak
+recept,šalice,grami,inči,napojnica,popust,decimalni,postotak,pretvarač,mjere,podjela,račun

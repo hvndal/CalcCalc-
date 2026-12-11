@@ -10,6 +10,6 @@ SISÄLTÖ
 
 Ei tiliä eikä mainoksia. Kaikki toimii laitteellasi, myös ilman verkkoyhteyttä.
 
-calcCalc Pro on automaattisesti uusiutuva tilaus, jonka laskutus tapahtuu kuukausittain tai vuosittain Apple-tilisi kautta. Se lisää laboratorion ja ylimääräisiä väriteemoja; muut työkalut toimivat ilman sitä. Tilaus uusiutuu automaattisesti, ellet peruuta sitä vähintään 24 tuntia ennen jakson päättymistä. Hallitse tai peruuta Apple-tilisi asetuksissa.
+calcCalc Pro lisää logiikan, laboratorion, ylimääräisiä väriteemoja ja sovelluskuvakkeita; muut työkalut toimivat ilman sitä. Voit ostaa sen kerran ja pitää sen tai tilata kuukausittain tai vuosittain. Tilaukset laskutetaan Apple-tilisi kautta ja uusiutuvat automaattisesti, ellet peruuta niitä vähintään 24 tuntia ennen jakson päättymistä. Hallitse tai peruuta Apple-tilisi asetuksissa.
 
 Käyttöehdot (Applen vakio-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

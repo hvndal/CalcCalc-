@@ -10,6 +10,6 @@ KAJ VSEBUJE
 
 Brez računa in brez oglasov. Vse deluje na tvoji napravi, tudi brez povezave.
 
-calcCalc Pro je naročnina s samodejnim podaljševanjem, ki se zaračunava mesečno ali letno na tvoj račun Apple. Doda laboratorij in dodatne barvne teme; ostala orodja delujejo tudi brez nje. Podaljša se samodejno, razen če jo odpoveš vsaj 24 ur pred koncem obdobja. Upravljaj ali odpovej v nastavitvah računa Apple.
+calcCalc Pro doda logiko, laboratorij, dodatne barvne teme in ikone aplikacije; ostala orodja delujejo tudi brez njega. Kupiš ga lahko enkrat in ga obdržiš ali pa se naročiš mesečno ali letno. Naročnine se zaračunavajo na tvoj račun Apple in se samodejno podaljšajo, razen če jih odpoveš vsaj 24 ur pred koncem obdobja. Upravljaj ali odpovej v nastavitvah računa Apple.
 
 Pogoji uporabe (standardni EULA družbe Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

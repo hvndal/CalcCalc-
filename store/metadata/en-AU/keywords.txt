@@ -1,1 +1,1 @@
-cups,grams,recipe,scaler,inches,split,discount,decimal,mixed,numbers,ruler,measure,primes,metric
+tip,split,bill,gst,tax,feet,inch,construction,converter,decimal,scaler,kitchen,cup,gram,prime,maths

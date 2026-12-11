@@ -24,10 +24,11 @@
     "note": "Exact-match brand + generic themes; do not bid on competitor app names."
   },
   "organic_keywords_en-US": [
-    "cups",
-    "grams",
-    "recipe",
-    "scaler"
+    "scaler",
+    "converter",
+    "kitchen",
+    "cup",
+    "gram"
   ],
   "organic_keywords_note": "Apple only lets a page use keywords from the latest approved version, per localization, each unique to one page. For other locales pick words from that locale's keywords.txt.",
   "promotional_text": {

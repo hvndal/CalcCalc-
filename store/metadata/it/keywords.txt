@@ -1,1 +1,1 @@
-ricetta,tazze,grammi,pollici,mancia,sconto,decimale,matematica,numeri,primi,righello,convertire
+sconto,calcolo,calcolatore,ricetta,tazze,grammi,pollici,convertitore,decimale,matematica,compiti

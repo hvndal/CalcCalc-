@@ -1,1 +1,1 @@
-recept,csésze,gramm,hüvelyk,borravaló,kedvezmény,tizedes,matek,vonalzó,százalék
+átváltó,matek,borravaló,kedvezmény,százalék,csésze,gramm,hüvelyk,tizedes,vonalzó,feladat

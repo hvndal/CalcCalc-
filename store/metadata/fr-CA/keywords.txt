@@ -1,1 +1,1 @@
-recette,tasses,grammes,pouces,pourboire,rabais,décimal,maths,nombres,premiers,règle,convertir
+recette,cuisine,bricolage,tasses,grammes,pourboire,rabais,pourcentage,convertisseur,mesures,unités

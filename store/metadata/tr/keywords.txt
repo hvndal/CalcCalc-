@@ -1,1 +1,1 @@
-tarif,bardak,gram,inç,bahşiş,indirim,ondalık,matematik,asal,cetvel,dönüştür,yüzde,okul
+tarif,bardak,gram,inç,bahşiş,ondalık,matematik,asal,cetvel,dönüştürücü,birim,ödev,okul

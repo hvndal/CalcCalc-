@@ -10,6 +10,6 @@ ENTHALTEN
 
 Kein Konto und keine Werbung. Alles läuft auf deinem Gerät, auch offline.
 
-calcCalc Pro ist ein automatisch verlängerndes Abonnement, monatlich oder jährlich über deinen Apple-Account abgerechnet. Es schaltet das Labor und zusätzliche Farbwelten frei; die übrigen Werkzeuge funktionieren ohne. Es verlängert sich automatisch, wenn du nicht mindestens 24 Stunden vor Ablauf des Zeitraums kündigst. Verwalten oder kündigen in den Einstellungen deines Apple-Accounts.
+calcCalc Pro schaltet Logik, das Labor, zusätzliche Farbwelten und App-Symbole frei; die übrigen Werkzeuge funktionieren ohne. Du kannst es einmal kaufen und behalten oder monatlich oder jährlich abonnieren. Abonnements werden über deinen Apple-Account abgerechnet und verlängern sich automatisch, wenn du nicht mindestens 24 Stunden vor Ablauf des Zeitraums kündigst. Verwalten oder kündigen in den Einstellungen deines Apple-Accounts.
 
 Nutzungsbedingungen (Apple-Standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

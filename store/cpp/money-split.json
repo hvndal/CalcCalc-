@@ -22,8 +22,11 @@
     "note": "Highly competitive generic terms; start with long-tail (e.g. \"split bill with tip\") and watch CPA."
   },
   "organic_keywords_en-US": [
+    "percentage",
+    "discount",
     "split",
-    "discount"
+    "bill",
+    "tax"
   ],
   "organic_keywords_note": "Apple only lets a page use keywords from the latest approved version, per localization, each unique to one page. For other locales pick words from that locale's keywords.txt.",
   "promotional_text": {

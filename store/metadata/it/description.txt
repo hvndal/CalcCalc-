@@ -10,6 +10,6 @@ COSA C’È DENTRO
 
 Nessun account e nessuna pubblicità. Tutto funziona sul tuo dispositivo, anche offline.
 
-calcCalc Pro è un abbonamento con rinnovo automatico, addebitato ogni mese o ogni anno sul tuo account Apple. Aggiunge il laboratorio e palette di colori extra; gli altri strumenti funzionano senza. Si rinnova automaticamente se non lo annulli almeno 24 ore prima della fine del periodo. Gestisci o annulla nelle impostazioni del tuo account Apple.
+calcCalc Pro aggiunge la logica, il laboratorio, palette di colori extra e icone dell’app; gli altri strumenti funzionano senza. Puoi acquistarlo una volta e tenerlo, oppure abbonarti ogni mese o ogni anno. Gli abbonamenti sono addebitati sul tuo account Apple e si rinnovano automaticamente se non li annulli almeno 24 ore prima della fine del periodo. Gestisci o annulla nelle impostazioni del tuo account Apple.
 
 Termini d’uso (EULA standard di Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

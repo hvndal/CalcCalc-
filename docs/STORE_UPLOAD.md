@@ -107,7 +107,7 @@ Sources: https://docs.expo.dev/eas/metadata/ and https://docs.expo.dev/eas/metad
 - Exact Terms-of-Use placement wording in Guideline 3.1.2 (the fetched text was an excerpt).
 - RevenueCat's own guidance for App Privacy answers (their docs URL returned 404). See section 5.
 - Whether an app record must exist before `eas metadata:push` works; whether `eas metadata:lint` exists in your installed version.
-- Real search volume or ranking for any keyword (no tool available).
+- Real search volume or ranking for any keyword (no tool available). What we do have: the App Store's own search suggestions, per country, from `python3 scripts/store-search-hints.py <storefront> <term>...`. A suggestion proves people type that phrase; the order is Apple's and is not a volume figure. Subtitles and keywords were rewritten from these on 2026-12-11 (see docs/STATUS.md).
 - Whether the app's six feature screens are complete in the build you submit (they appear uncommitted in the working tree at the time of writing).
 
 ---
@@ -233,7 +233,7 @@ Do this **after** the app is live (or pre-order). For each file in `store/cpp/`:
 3. Promotional Text = `promotional_text[locale]`.
 4. Screenshots: upload the slot ids from the JSON `screenshots` array, in that order, in the sizes of `store/screenshots/PLAN.md`.
 5. **Deep link** (iOS 18+): paste `deep_link` (for example `calccalc://cooking`). It is a custom URL scheme; Apple recommends universal links, which need an associated-domains setup the app does not have. The scheme `calccalc` is in `app.json` (`"scheme": "calccalc"`) and expo-router maps `calccalc://<route>` to `app/<route>.tsx`. The six routes `calculator, cooking, build, money, school, lab` exist in the working tree at the time of writing; the deep link is approved with the page, so confirm each route opens its screen from a cold start in the exact build under review.
-6. **Keywords** (organic search): Keywords tab > assign from the version's keyword list, per localization, each unique to one page. The JSON's `organic_keywords_en-US` lists a unique subset of en-US keywords per page (cooking: cups, grams, recipe, scaler; diy-build: inches, ruler, measure; school-fractions: decimal, mixed, math; money-split: split, discount; lab: primes, numbers). For other locales pick words from that locale's `keywords.txt` the same way. Then **Publish**.
+6. **Keywords** (organic search): Keywords tab > assign from the version's keyword list, per localization, each unique to one page. The JSON's `organic_keywords_en-US` lists a unique subset of en-US keywords per page (cooking: scaler, converter, kitchen, cup, gram; diy-build: feet, construction; school-fractions: decimal; money-split: percentage, discount, split, bill, tax; lab: prime). For other locales pick words from that locale's `keywords.txt` the same way. Then **Publish**.
 7. Save, Add for Review, Submit to App Review. Approval needed before the page is visible.
 8. The page URL appears after Create: copy it for ads and links. Analytics (Acquisition tab) fill after 5 first-time downloads.
 

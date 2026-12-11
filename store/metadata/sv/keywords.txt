@@ -1,1 +1,1 @@
-recept,koppar,gram,tum,dricks,rabatt,decimal,matte,primtal,linjal,omvandla,procent,dela
+recept,kalkylator,enhetsomvandlare,dela,notan,decimal,koppar,gram,tum,matte,primtal,matriser,läxor
