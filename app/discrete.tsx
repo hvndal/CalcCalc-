@@ -1,5 +1,7 @@
+import { Land } from '../src/ui/Motion';
 import React, { useMemo, useState } from 'react';
-import { Pressable, TextInput, View } from 'react-native';
+import { TextInput, View } from 'react-native';
+import { Press } from '../src/ui/Press';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import {
@@ -113,9 +115,9 @@ function Table({ head, rows, lit, mode }: { head: string[]; rows: boolean[][]; l
         })}
       </View>
       {hideable ? (
-        <Pressable onPress={() => setAll(!all)} accessibilityRole="button" style={{ minHeight: geometry.hit, justifyContent: 'center', alignItems: 'center' }}>
+        <Press onPress={() => setAll(!all)} accessibilityRole="button" style={{ minHeight: geometry.hit, justifyContent: 'center', alignItems: 'center' }}>
           <Text variant="small" tone="accent">{t(all ? 'logic.showLit' : 'logic.showAll')}</Text>
-        </Pressable>
+        </Press>
       ) : null}
     </View>
   );
@@ -202,7 +204,7 @@ function Argument({ seed, locked }: { seed: Seed; locked: boolean }) {
       <Card fill={result ? (result.valid ? palette.mint : palette.cream) : undefined} style={{ paddingHorizontal: 14, paddingVertical: 10, marginBottom: 12, minHeight: 68, justifyContent: 'center' }}>
         {result ? (
           <>
-            <Text variant="h2">{verdict}</Text>
+            <Land on={verdict} style={{ alignSelf: 'flex-start', transformOrigin: 'left center' }}><Text variant="h2">{verdict}</Text></Land>
             {formName ? <Text variant="body">{t(result.valid ? 'logic.rule' : 'logic.slip')}: <Text variant="bodyBold">{formName}</Text></Text> : null}
           </>
         ) : (
@@ -237,16 +239,16 @@ function Argument({ seed, locked }: { seed: Seed; locked: boolean }) {
               <LineField label={t('logic.line', { n: i + 1 })} value={p} parsed={parsedP[i]} words={say(parsedP[i])} onChange={(x) => edit(i, x)} onFocus={() => setFocus(i)} focused={focus === i} locked={locked} mode={mode} />
             </View>
             {!locked && premises.length > 1 ? (
-              <Pressable onPress={() => { setPremises((x) => x.filter((_, j) => j !== i)); setFocus(premises.length - 1); }} accessibilityRole="button" accessibilityLabel={t('logic.removeLine', { n: i + 1 })} style={{ width: geometry.hit, height: geometry.hit, alignItems: 'center', justifyContent: 'center' }}>
+              <Press onPress={() => { setPremises((x) => x.filter((_, j) => j !== i)); setFocus(premises.length - 1); }} accessibilityRole="button" accessibilityLabel={t('logic.removeLine', { n: i + 1 })} style={{ width: geometry.hit, height: geometry.hit, alignItems: 'center', justifyContent: 'center' }}>
                 <Text variant="h3" tone="soft" style={SYM}>×</Text>
-              </Pressable>
+              </Press>
             ) : null}
           </View>
         ))}
         {!locked && premises.length < 5 ? (
-          <Pressable onPress={() => { setPremises((x) => [...x, '']); setFocus(premises.length); }} accessibilityRole="button" style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
+          <Press onPress={() => { setPremises((x) => [...x, '']); setFocus(premises.length); }} accessibilityRole="button" style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
             <Text variant="small" tone="accent">+ {t('logic.addLine')}</Text>
-          </Pressable>
+          </Press>
         ) : null}
         <View style={{ height: geometry.border, backgroundColor: th.border, marginVertical: 6 }} />
         <Text variant="micro" tone="soft" style={{ marginBottom: 6 }}>{t('logic.so')}</Text>

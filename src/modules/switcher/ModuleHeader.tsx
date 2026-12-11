@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
+import { Press } from '../../ui/Press';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { isRtl } from '../../i18n/fontPolicy';
@@ -37,14 +38,14 @@ export function ModuleHeader({ moduleId, onExample }: Props) {
   }, []);
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-      <Pressable
+      <Press
         onPress={back}
         accessibilityRole="button"
         accessibilityLabel={t('home.title')}
         style={{ minHeight: geometry.hit, justifyContent: 'center', marginEnd: 8 }}
       >
         <Text variant="small" tone="accent">{arrow} {t('home.title')}</Text>
-      </Pressable>
+      </Press>
       {moduleId ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', flexShrink: 1 }}>
           <ModuleSwitcher moduleId={moduleId} />

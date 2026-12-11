@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
+import Animated from 'react-native-reanimated';
 import { Pressable, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
-import * as Haptics from 'expo-haptics';
 import { geometry, motion } from '../design/tokens';
 import { useTheme } from './theme';
+import { usePressMotion, useSinkStyle } from './Press';
 import { OnFill, Text } from './Text';
 
 interface Props {
@@ -22,36 +23,33 @@ interface Props {
 /** A keycap: presses into its own hard shadow with a light haptic. */
 export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, digits, sub, onLongPress, labelStyle }: Props) {
   const { t, fill, accent } = useTheme();
-  const [down, setDown] = useState(false);
   const sh = geometry.shadow.key;
   const bg = kind === 'primary' ? accent : kind === 'op' ? fill : kind === 'ghost' ? t.bg : t.surface;
   const fg = kind === 'primary' ? 'onAccent' : 'ink';
-  const dy = down ? motion.press.translate : 0;
+  // the blue key asks for the answer, so it lands harder than the rest
+  const m = usePressMotion(kind === 'primary' ? 'equals' : 'key');
+  const sink = useSinkStyle(m.v, motion.press.translate);
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
-      onPressIn={() => {
-        setDown(true);
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-      }}
-      onPressOut={() => setDown(false)}
+      onPressIn={m.onPressIn}
+      onPressOut={m.onPressOut}
       onPress={onPress}
       onLongPress={onLongPress}
       style={[{ minHeight: geometry.hit, flex: 1, margin: 4 }, style]}
     >
       <View style={{ flex: 1, marginRight: sh, marginBottom: sh }}>
         <View style={{ position: 'absolute', left: sh, top: sh, right: -sh, bottom: -sh, backgroundColor: t.shadow }} />
-        <View
-          style={{
+        <Animated.View
+          style={[{
             flex: 1,
             backgroundColor: bg,
             borderWidth: geometry.border,
             borderColor: t.border,
             alignItems: 'center',
             justifyContent: 'center',
-            transform: [{ translateX: dy }, { translateY: dy }],
-          }}
+          }, sink]}
         >
           {/* operator keys sit on a pastel fill: keep the dark ink there in the Night theme too */}
           <OnFill.Provider value={kind === 'op'}>
@@ -60,7 +58,7 @@ export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, d
             </Text>
             {sub ? <Text variant="micro" tone={fg as 'ink' | 'onAccent'} numberOfLines={1} style={{ marginTop: -2 }}>{sub}</Text> : null}
           </OnFill.Provider>
-        </View>
+        </Animated.View>
       </View>
     </Pressable>
   );

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
+import { ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -11,7 +11,7 @@ import { canOpenTask, openTasks, search, type TaskDef } from '../src/modules/tas
 import { exampleIndexOf, setPendingExample } from '../src/modules/pending';
 import { calmTasks, homeTools, spaceOf, SPACES, type Space } from '../src/features/profile';
 import { shotStr } from '../src/shot/params';
-import { Art, ArtChip, Card, OnFill, Text, toolFillOf, useTheme } from '../src/ui';
+import { Art, ArtChip, Card, Enter, OnFill, Press, Text, Wobble, toolFillOf, useTheme } from '../src/ui';
 
 /** The drawing and the colour that stand for each space on the switch. */
 const SPACE_LOOK: Record<Space, { art: string; fill: string }> = {
@@ -54,11 +54,12 @@ export default function Home() {
   const proTag = (m: ModuleDef) => (m.pro && !isPro ? <Text variant="micro" tone="soft">{t('home.proTag')}</Text> : null);
 
   /** Everyday: a big colourful tile per tool. */
-  const tile = (m: ModuleDef) => (
-    <Pressable key={m.id} accessibilityRole="button" accessibilityLabel={`${t(m.titleKey)}, ${t(m.blurbKey)}`} onPress={() => openModule(m)} style={{ width: '50%', padding: 6 }}>
+  const tile = (m: ModuleDef, i: number) => (
+    <Enter key={m.id} index={i} style={{ width: '50%', padding: 6 }}>
+    <Press sink accessibilityRole="button" accessibilityLabel={`${t(m.titleKey)}, ${t(m.blurbKey)}`} onPress={() => openModule(m)}>
       <Card fill={toolFillOf(m.id, fill)} style={{ padding: 14, minHeight: 172, justifyContent: 'space-between' }}>
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-          <Art kind={m.id} size={76} />
+          <Wobble index={i}><Art kind={m.id} size={76} /></Wobble>
           {proTag(m)}
         </View>
         <View>
@@ -66,12 +67,14 @@ export default function Home() {
           <Text variant="small" tone="soft">{t(m.blurbKey)}</Text>
         </View>
       </Card>
-    </Pressable>
+    </Press>
+    </Enter>
   );
 
   /** Study: a numbered course line, with the symbols the course is about. Denser than a tile on purpose. */
   const course = (m: ModuleDef, i: number) => (
-    <Pressable key={m.id} accessibilityRole="button" accessibilityLabel={`${t(m.titleKey)}, ${t(m.blurbKey)}`} onPress={() => openModule(m)} style={{ marginBottom: 10 }}>
+    <Enter key={m.id} index={i} style={{ marginBottom: 10 }}>
+    <Press sink accessibilityRole="button" accessibilityLabel={`${t(m.titleKey)}, ${t(m.blurbKey)}`} onPress={() => openModule(m)}>
       <Card style={{ flexDirection: 'row', minHeight: 84 }}>
         <View style={{ width: 62, backgroundColor: toolFillOf(m.id, fill), borderEndWidth: geometry.border, borderColor: th.border, alignItems: 'center', justifyContent: 'center', paddingVertical: 6 }}>
           <OnFill.Provider value>
@@ -96,12 +99,13 @@ export default function Home() {
           ) : null}
         </View>
       </Card>
-    </Pressable>
+    </Press>
+    </Enter>
   );
 
   /** A wide row: a task in plain words, with the tool it opens underneath, on that tool's colour. */
   const row = (key: string, kind: string, title: string, sub: string, onPress: () => void, big: boolean, locked = false) => (
-    <Pressable key={key} accessibilityRole="button" accessibilityLabel={`${title}, ${sub}`} onPress={onPress} style={{ marginBottom: 10 }}>
+    <Press sink key={key} accessibilityRole="button" accessibilityLabel={`${title}, ${sub}`} onPress={onPress} style={{ marginBottom: 10 }}>
       <Card style={{ paddingHorizontal: 12, paddingVertical: big ? 12 : 8, minHeight: big ? 76 : 56, flexDirection: 'row', alignItems: 'center' }}>
         <ArtChip kind={kind} fill={toolFillOf(kind, fill)} size={big ? 56 : 44} />
         <View style={{ flex: 1, marginStart: 12 }}>
@@ -110,7 +114,7 @@ export default function Home() {
         </View>
         {locked ? <Text variant="micro" tone="soft" style={{ marginStart: 8 }}>{t('home.proTag')}</Text> : null}
       </Card>
-    </Pressable>
+    </Press>
   );
 
   const allTools = availableByGroup().map((g) => (
@@ -157,7 +161,8 @@ export default function Home() {
     const on = s === space;
     const look = SPACE_LOOK[s];
     return (
-      <Pressable
+      <Press
+        kind="select"
         key={s}
         onPress={() => { set({ space: s }); setShowAll(false); }}
         accessibilityRole="tab"
@@ -171,7 +176,7 @@ export default function Home() {
           {/* one line, and it shrinks before it clips: small phones and longer words in other languages */}
           <Text variant="h3" tone={on ? 'ink' : 'soft'} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[{ marginStart: tiny ? 0 : narrow ? 4 : 6, flexShrink: 1 }, narrow ? { fontSize: 16 } : null]}>{t(`home.space.${s}`)}</Text>
         </OnFill.Provider>
-      </Pressable>
+      </Press>
     );
   };
 
@@ -181,9 +186,9 @@ export default function Home() {
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <Text variant="h1">{t('home.title')}</Text>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('home.settings')} onPress={() => router.push('/settings')} style={{ minHeight: geometry.hit, minWidth: geometry.hit, justifyContent: 'center', alignItems: 'flex-end' }}>
+          <Press accessibilityRole="button" accessibilityLabel={t('home.settings')} onPress={() => router.push('/settings')} style={{ minHeight: geometry.hit, minWidth: geometry.hit, justifyContent: 'center', alignItems: 'flex-end' }}>
             <Text variant="small" tone="accent">{t('home.settings')}</Text>
-          </Pressable>
+          </Press>
         </View>
 
         {/* which space, and (separately) whether the calm view is laid over it */}
@@ -196,7 +201,8 @@ export default function Home() {
               </React.Fragment>
             ))}
           </View>
-          <Pressable
+          <Press
+            kind="select"
             onPress={() => { set({ assist: !assist }); setShowAll(false); }}
             accessibilityRole="switch"
             accessibilityState={{ checked: assist }}
@@ -210,7 +216,7 @@ export default function Home() {
                 <View style={{ width: 12, height: 12, borderRadius: 6, marginStart: assist ? 23 : 3, backgroundColor: assist ? palette.paper : th.ink }} />
               </View>
             </OnFill.Provider>
-          </Pressable>
+          </Press>
         </View>
         {about ? <Text variant="script" tone="accent" style={{ marginBottom: 10 }}>{about}</Text> : <View style={{ height: 10 }} />}
 
@@ -231,18 +237,18 @@ export default function Home() {
         </Card>
         {main}
         {!searching ? (
-          <Pressable accessibilityRole="button" accessibilityState={{ expanded: showAll }} onPress={() => setShowAll(!showAll)} style={{ minHeight: geometry.hit, justifyContent: 'center', alignItems: 'center', borderWidth: geometry.border, borderStyle: 'dashed', borderColor: th.border, marginTop: 4, marginBottom: 12 }}>
+          <Press kind="select" accessibilityRole="button" accessibilityState={{ expanded: showAll }} onPress={() => setShowAll(!showAll)} style={{ minHeight: geometry.hit, justifyContent: 'center', alignItems: 'center', borderWidth: geometry.border, borderStyle: 'dashed', borderColor: th.border, marginTop: 4, marginBottom: 12 }}>
             <Text variant="bodyBold">{t(showAll ? 'home.fewerTools' : 'home.allTools')}</Text>
-          </Pressable>
+          </Press>
         ) : null}
         {/* the calm view never sells: no Pro card there */}
         {!isPro && !assist ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={t('home.pro')} onPress={() => router.push('/paywall')} style={{ marginTop: 8, minHeight: geometry.hit }}>
+          <Press sink accessibilityRole="button" accessibilityLabel={t('home.pro')} onPress={() => router.push('/paywall')} style={{ marginTop: 8, minHeight: geometry.hit }}>
             <Card fill={fill} style={{ padding: 14 }}>
               <Text variant="h3">{t('home.pro')}</Text>
               <Text variant="small" tone="soft">{t('home.proBlurb')}</Text>
             </Card>
-          </Pressable>
+          </Press>
         ) : null}
       </ScrollView>
     </SafeAreaView>

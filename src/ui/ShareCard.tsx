@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { Image, Pressable, Share, useWindowDimensions, View } from 'react-native';
+import { Image, Share, useWindowDimensions, View } from 'react-native';
+import { Press } from './Press';
 import { useTranslation } from 'react-i18next';
 import { geometry, palette } from '../design/tokens';
 import { canSharePicture, sharePicture, type ViewRef } from '../features/capture';
@@ -78,14 +79,14 @@ export function ShareCardView({ card, hero }: { card: ShareCard; hero?: React.Re
 function SheetButton({ label, primary, onPress }: { label: string; primary?: boolean; onPress: () => void }) {
   const { accent } = useTheme();
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={{ marginTop: 10 }}>
+    <Press onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={{ marginTop: 10 }}>
       <Card fill={primary ? accent : undefined} shadow={geometry.shadow.key} style={{ minHeight: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 }}>
         {/* the accent is a strong colour: its label takes the theme's on-accent ink, not the pastel-card ink */}
         <OnFill.Provider value={false}>
           <Text variant="bodyBold" tone={primary ? 'onAccent' : 'ink'}>{label}</Text>
         </OnFill.Provider>
       </Card>
-    </Pressable>
+    </Press>
   );
 }
 
@@ -127,9 +128,9 @@ export function ShareLink({ card, hero }: ShareProps) {
 
   return (
     <>
-      <Pressable onPress={() => { setNote(null); setOpen(true); }} accessibilityRole="button" accessibilityLabel={t('share.button')} style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
+      <Press onPress={() => { setNote(null); setOpen(true); }} accessibilityRole="button" accessibilityLabel={t('share.button')} style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
         <Text variant="small" tone="accent">{t('share.button')} ↗</Text>
-      </Pressable>
+      </Press>
       <Sheet visible={open} onClose={() => setOpen(false)} title={t('share.title')}>
         <View style={{ alignItems: 'center', marginTop: 4 }}>
           <View style={{ width: '100%', maxWidth: 360 }}>

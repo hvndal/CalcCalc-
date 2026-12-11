@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Image, Pressable, ScrollView, View } from 'react-native';
+import { Image, ScrollView, View } from 'react-native';
+import { Press } from '../src/ui/Press';
 import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -27,7 +28,7 @@ const SUB: Partial<Record<Who | Level | Purpose, string>> = {
 function Option({ label, sub, on, multi, art, onPress }: { label: string; sub?: string; on: boolean; multi?: boolean; art?: string; onPress: () => void }) {
   const { accent } = useTheme();
   return (
-    <Pressable
+    <Press
       onPress={onPress}
       accessibilityRole={multi ? 'checkbox' : 'radio'}
       accessibilityState={multi ? { checked: on } : { selected: on }}
@@ -49,7 +50,7 @@ function Option({ label, sub, on, multi, art, onPress }: { label: string; sub?: 
         </View>
         {art ? <ArtChip kind={art} size={42} /> : null}
       </Card>
-    </Pressable>
+    </Press>
   );
 }
 
@@ -81,7 +82,7 @@ export default function Onboarding() {
   if (step === 0) {
     // the brand moment keeps its paper background in every theme: the wordmark is ink on clear
     return (
-      <Pressable
+      <Press
         onPress={() => setStep(1)}
         accessibilityRole="button"
         accessibilityLabel={`calcCalc. ${t('onboarding.tapToSkip')}`}
@@ -90,7 +91,7 @@ export default function Onboarding() {
         <Image source={require('../assets/brand/mark.png')} style={{ width: 200, height: 200 }} resizeMode="contain" accessibilityIgnoresInvertColors />
         <Image source={require('../assets/brand/wordmark.png')} style={{ width: 280, height: 93, marginTop: 24 }} resizeMode="contain" accessibilityIgnoresInvertColors />
         <Text variant="script" style={{ position: 'absolute', bottom: 48, color: palette.blueInk }}>{t('onboarding.tapToSkip')}</Text>
-      </Pressable>
+      </Press>
     );
   }
 
@@ -99,13 +100,13 @@ export default function Onboarding() {
   const top = (
     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: geometry.hit }}>
       {step < 4 ? (
-        <Pressable accessibilityRole="button" accessibilityLabel={`${language}, ${t('onboarding.change')}`} onPress={() => router.push('/settings')} style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
+        <Press accessibilityRole="button" accessibilityLabel={`${language}, ${t('onboarding.change')}`} onPress={() => router.push('/settings')} style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
           <Text variant="small" tone="soft">{language} · <Text variant="small" tone="accent">{t('onboarding.change')}</Text></Text>
-        </Pressable>
+        </Press>
       ) : <View />}
-      <Pressable accessibilityRole="button" onPress={step < 4 ? finish : () => setStep(1)} style={{ minHeight: geometry.hit, minWidth: geometry.hit, justifyContent: 'center', alignItems: 'flex-end' }}>
+      <Press accessibilityRole="button" onPress={step < 4 ? finish : () => setStep(1)} style={{ minHeight: geometry.hit, minWidth: geometry.hit, justifyContent: 'center', alignItems: 'flex-end' }}>
         <Text variant="small" tone="accent">{t(step < 4 ? 'onboarding.skip' : 'onboarding.setup.edit')}</Text>
-      </Pressable>
+      </Press>
     </View>
   );
   const dots = step < 4 ? (
@@ -143,7 +144,7 @@ export default function Onboarding() {
         {PURPOSES.map((p) => (
           <Option key={p} multi art={p} label={t(`onboarding.purpose.${p}`)} sub={SUB[p] ? t(SUB[p]!) : undefined} on={purposes.includes(p)} onPress={() => togglePurpose(p)} />
         ))}
-        <Pressable onPress={() => set({ assist: !assist })} accessibilityRole="switch" accessibilityState={{ checked: assist }} accessibilityLabel={t('onboarding.assist.title')} accessibilityHint={t('onboarding.assist.body')} style={{ marginTop: 4 }}>
+        <Press onPress={() => set({ assist: !assist })} accessibilityRole="switch" accessibilityState={{ checked: assist }} accessibilityLabel={t('onboarding.assist.title')} accessibilityHint={t('onboarding.assist.body')} style={{ marginTop: 4 }}>
           <Card fill={palette.mint} style={{ padding: 12 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
               <Text variant="bodyBold" style={{ flexShrink: 1, color: palette.ink }}>{t('onboarding.assist.title')}</Text>
@@ -153,7 +154,7 @@ export default function Onboarding() {
             </View>
             <Text variant="small" style={{ color: palette.ink }}>{t('onboarding.assist.body')}</Text>
           </Card>
-        </Pressable>
+        </Press>
       </>
     );
   } else {
@@ -185,7 +186,7 @@ export default function Onboarding() {
           {row(t('onboarding.setup.calm'), t(assist ? 'onboarding.setup.on' : 'onboarding.setup.off'))}
           {assist ? <Text variant="micro" style={{ color: palette.inkSoft, marginTop: 4 }}>{t('onboarding.setup.calmBody')}</Text> : null}
         </Card>
-        <Pressable accessibilityRole="button" accessibilityLabel={`${t('onboarding.setup.language')}: ${language}, ${t('onboarding.change')}`} onPress={() => router.push('/settings')}>
+        <Press accessibilityRole="button" accessibilityLabel={`${t('onboarding.setup.language')}: ${language}, ${t('onboarding.change')}`} onPress={() => router.push('/settings')}>
           <Card style={{ padding: 12 }}>
             <Text variant="micro" tone="soft" style={{ marginBottom: 4 }}>{t('onboarding.setup.language')}</Text>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -193,7 +194,7 @@ export default function Onboarding() {
               <Text variant="small" tone="accent">{t('onboarding.change')}</Text>
             </View>
           </Card>
-        </Pressable>
+        </Press>
         <Text variant="script" tone="accent" style={{ textAlign: 'center', marginTop: 14 }}>{t('onboarding.setup.later')}</Text>
       </>
     );

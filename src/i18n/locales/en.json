@@ -166,7 +166,11 @@
     "calmOn": "calm view on",
     "calmOff": "calm view off",
     "calmBody": "four things at a time on the first screen, in plain words.",
-    "setupChange": "change my answers"
+    "setupChange": "change my answers",
+    "feel": "touch",
+    "sound": "sounds",
+    "haptics": "taps you can feel",
+    "feelBody": "small clicks and a tap under your finger. sounds stay off when the phone is on silent."
   },
   "calc": {
     "clear": "AC",

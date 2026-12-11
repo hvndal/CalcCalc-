@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
+import { Press } from '../../ui/Press';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { geometry, palette } from '../../design/tokens';
@@ -34,7 +35,7 @@ function ModuleRow({ m, active, onPress }: { m: ModuleDef; active: boolean; onPr
   const isPro = usePro((s) => s.isPro);
   const name = t(m.titleKey);
   return (
-    <Pressable
+    <Press
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={{ selected: active }}
@@ -57,7 +58,7 @@ function ModuleRow({ m, active, onPress }: { m: ModuleDef; active: boolean; onPr
         <Text variant="small" tone="soft">{t(m.blurbKey)}</Text>
       </View>
       {m.pro && !isPro ? <Text variant="micro" tone="soft" style={{ marginStart: 8 }}>{t('home.proTag')}</Text> : null}
-    </Pressable>
+    </Press>
   );
 }
 
@@ -79,7 +80,7 @@ export function ModuleSwitcher({ moduleId }: { moduleId: ModuleId }) {
 
   return (
     <>
-      <Pressable
+      <Press
         onPress={() => setOpen(true)}
         accessibilityRole="button"
         accessibilityLabel={t('modules.current', { name })}
@@ -102,7 +103,7 @@ export function ModuleSwitcher({ moduleId }: { moduleId: ModuleId }) {
           </OnFill.Provider>
           <Caret color={palette.ink} />
         </View>
-      </Pressable>
+      </Press>
       <Sheet visible={open} onClose={() => setOpen(false)} title={t('modules.switch')}>
         {availableByGroup().map((g) => (
           <View key={g.group} style={{ marginTop: 8 }}>

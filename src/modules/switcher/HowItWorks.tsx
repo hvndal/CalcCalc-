@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
+import { Press } from '../../ui/Press';
 import { useTranslation } from 'react-i18next';
 import { geometry } from '../../design/tokens';
 import { Card } from '../../ui/Card';
@@ -38,7 +39,7 @@ export function HowItWorks({ moduleId, onExample }: Props) {
 
   return (
     <>
-      <Pressable
+      <Press
         onPress={() => setOpen(true)}
         accessibilityRole="button"
         accessibilityLabel={t('modules.how.title', { name })}
@@ -58,7 +59,7 @@ export function HowItWorks({ moduleId, onExample }: Props) {
         >
           <Text variant="bodyBold" style={[MONO, { lineHeight: 20 }]}>?</Text>
         </View>
-      </Pressable>
+      </Press>
       <Sheet visible={open} onClose={() => setOpen(false)} title={t('modules.how.title', { name })}>
         <Text variant="body" style={{ marginTop: 4 }}>{t(m.howKey)}</Text>
         <Text variant="small" tone="soft" style={{ marginTop: 12, marginBottom: 4 }}>
@@ -73,9 +74,9 @@ export function HowItWorks({ moduleId, onExample }: Props) {
             </Card>
           );
           return onExample ? (
-            <Pressable key={ex.key} onPress={() => pick(ex)} accessibilityRole="button" accessibilityLabel={label} style={{ minHeight: geometry.hit }}>
+            <Press key={ex.key} onPress={() => pick(ex)} accessibilityRole="button" accessibilityLabel={label} style={{ minHeight: geometry.hit }}>
               {row}
-            </Pressable>
+            </Press>
           ) : (
             <View key={ex.key}>{row}</View>
           );

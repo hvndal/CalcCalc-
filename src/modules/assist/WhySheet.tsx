@@ -1,5 +1,6 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
+import { Press } from '../../ui/Press';
 import { useTranslation } from 'react-i18next';
 import { geometry, palette } from '../../design/tokens';
 import { Card } from '../../ui/Card';
@@ -36,13 +37,13 @@ export function WhySheet({ card, onClose, onTry }: Props) {
           <Text variant="h3">{t(card.why.nameKey)}</Text>
           <Text variant="body" style={{ marginBottom: 10 }}>{t(card.why.doesKey)}</Text>
           <Text variant="small" tone="soft" style={{ marginBottom: 12 }}>{t('assist.why.noMemo')}</Text>
-          <Pressable onPress={() => { onTry(card.why.example); onClose(); }} accessibilityRole="button" accessibilityLabel={`${t('assist.why.try')}: ${card.why.example}`}>
+          <Press onPress={() => { onTry(card.why.example); onClose(); }} accessibilityRole="button" accessibilityLabel={`${t('assist.why.try')}: ${card.why.example}`}>
             <Card fill={accent} shadow={geometry.shadow.key} style={{ minHeight: 52, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 }}>
               <OnFill.Provider value={false}>
                 <Text variant="bodyBold" tone="onAccent">{t('assist.why.try')}: <Text variant="bodyBold" tone="onAccent" style={{ fontFamily: 'CourierPrime_700Bold' }}>{card.why.example}</Text></Text>
               </OnFill.Provider>
             </Card>
-          </Pressable>
+          </Press>
         </>
       ) : null}
     </Sheet>

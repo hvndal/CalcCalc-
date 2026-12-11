@@ -9,3 +9,5 @@ export * from './Sheet';
 export * from './DecimalView';
 export * from './Art';
 export * from './ShareCard';
+export * from './Press';
+export * from './Motion';

@@ -25,6 +25,10 @@ export interface SettingsState {
   space: Space | null;
   /** "numbers are hard for me": the calm view (Numeracy Assist). Off unless the user turns it on. */
   assist: boolean;
+  /** Small sounds under the touch. On unless turned off; the phone's silent switch always wins. */
+  sound: boolean;
+  /** The small buzz under the touch. */
+  haptics: boolean;
   hydrated: boolean;
   set: (patch: Partial<Omit<SettingsState, 'set' | 'hydrated'>>) => void;
 }
@@ -42,6 +46,8 @@ export const useSettings = create<SettingsState>()(
       purposes: [],
       space: null,
       assist: false,
+      sound: true,
+      haptics: true,
       hydrated: false,
       set: (patch) => set(patch),
     }),
@@ -59,6 +65,8 @@ export const useSettings = create<SettingsState>()(
         purposes: s.purposes,
         space: s.space,
         assist: s.assist,
+        sound: s.sound,
+        haptics: s.haptics,
       }),
       onRehydrateStorage: () => () => {
         useSettings.setState({ hydrated: true });

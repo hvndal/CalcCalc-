@@ -10,6 +10,8 @@ import { useSettings } from '../src/state/settings';
 import { usePro } from '../src/state/pro';
 import { ThemeProvider, useTheme } from '../src/ui/theme';
 import { i18n, initI18n } from '../src/i18n';
+import { setSoundOn } from '../src/feel/sound';
+import { setHapticsOn } from '../src/feel/feel';
 import { isRtl } from '../src/i18n/fontPolicy';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -30,6 +32,9 @@ function Shell() {
   useEffect(() => {
     initI18n(language);
   }, [language]);
+  const sound = useSettings((s) => s.sound);
+  const haptics = useSettings((s) => s.haptics);
+  useEffect(() => { setSoundOn(sound); setHapticsOn(haptics); }, [sound, haptics]);
   const lang = i18n.language;
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }} {...({ dir: isRtl(lang) ? 'rtl' : 'ltr' } as object)}>

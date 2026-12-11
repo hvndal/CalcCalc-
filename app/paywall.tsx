@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { Linking, ScrollView, View } from 'react-native';
+import { Press } from '../src/ui/Press';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -59,7 +60,7 @@ export default function Paywall() {
         ))}
         <View style={{ marginTop: 16 }}>
           {offers.map((o) => (
-            <Pressable key={o.id} onPress={() => setSel(o.id)} accessibilityRole="radio" accessibilityState={{ selected: sel === o.id }} style={{ marginBottom: 8 }}>
+            <Press key={o.id} onPress={() => setSel(o.id)} accessibilityRole="radio" accessibilityState={{ selected: sel === o.id }} style={{ marginBottom: 8 }}>
               <Card fill={sel === o.id ? fill : undefined} style={{ padding: 14 }}>
                 <Text variant="small" tone="soft">{t(o.id === 'yearly' ? 'paywall.yearly' : 'paywall.monthly')}</Text>
                 {/* The billed price is the largest text on the screen. */}
@@ -67,7 +68,7 @@ export default function Paywall() {
                 <Text variant="small" tone="soft">{t(o.id === 'yearly' ? 'paywall.perYear' : 'paywall.perMonth')}</Text>
                 {o.id === 'yearly' && savePct > 0 ? <Text variant="micro" tone="accent">{t('paywall.save', { pct: savePct })}</Text> : null}
               </Card>
-            </Pressable>
+            </Press>
           ))}
         </View>
         {offer?.trialEligible && offer.trialDescription ? <Text variant="small" tone="soft">{offer.trialDescription}</Text> : null}

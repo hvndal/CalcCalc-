@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
+import { Press } from '../../ui/Press';
 import { useTranslation } from 'react-i18next';
 import { explain, type ExplainStep } from '../../engine/explain';
 import type { NumberSyntax } from '../../engine/numberSyntax';
@@ -100,9 +101,9 @@ export function StepsLink({ steps, answer, mode }: LinkProps) {
   const done = visible.length === steps.length;
   return (
     <>
-      <Pressable onPress={() => { setUpTo(1); setOpen(true); }} accessibilityRole="button" accessibilityLabel={t('steps.link')} style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
+      <Press onPress={() => { setUpTo(1); setOpen(true); }} accessibilityRole="button" accessibilityLabel={t('steps.link')} style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
         <Text variant={mode.calm ? 'bodyBold' : 'small'} tone="accent">{t('steps.link')} ({steps.length})</Text>
-      </Pressable>
+      </Press>
       <Sheet visible={open} onClose={() => setOpen(false)} title={t('steps.title')}>
         <Text variant="small" tone="soft" style={{ marginBottom: 2 }}>{t('steps.start')}</Text>
         <Text variant="body" style={[MONO_BOLD, { fontSize: 20, lineHeight: 28, marginBottom: 10 }]}>{steps[0].before}</Text>
@@ -113,14 +114,14 @@ export function StepsLink({ steps, answer, mode }: LinkProps) {
             <Text variant="digits" style={[MONO_BOLD, { fontSize: 30, lineHeight: 36 }]}>{answer}</Text>
           </Card>
         ) : (
-          <Pressable onPress={() => setUpTo((n) => n + 1)} accessibilityRole="button" accessibilityLabel={t('steps.next')} style={{ marginBottom: 6 }}>
+          <Press onPress={() => setUpTo((n) => n + 1)} accessibilityRole="button" accessibilityLabel={t('steps.next')} style={{ marginBottom: 6 }}>
             <Card fill={accent} shadow={geometry.shadow.key} style={{ minHeight: 52, alignItems: 'center', justifyContent: 'center' }}>
               <OnFill.Provider value={false}>
                 <Text variant="bodyBold" tone="onAccent">{t('steps.next')}</Text>
               </OnFill.Provider>
             </Card>
             <Text variant="small" tone="soft" style={{ textAlign: 'center', marginTop: 8 }}>{t('steps.count', { n: visible.length, total: steps.length })}</Text>
-          </Pressable>
+          </Press>
         )}
       </Sheet>
     </>

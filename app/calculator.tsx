@@ -12,6 +12,8 @@ import { ModuleHeader } from '../src/modules/switcher/ModuleHeader';
 import { Art, Card, DecimalView, Key, ShareLink, Text, useTheme, withTool } from '../src/ui';
 import type { ShareCard } from '../src/features/share';
 import { ExactView } from '../src/ui/Fraction';
+import { Land } from '../src/ui/Motion';
+import { feel } from '../src/feel/feel';
 import { fitExactSize } from '../src/ui/fitExact';
 import { useMode } from '../src/features/mode';
 import { StepsLink, useSteps, WorkingLines } from '../src/modules/steps/Steps';
@@ -34,6 +36,7 @@ function Calculator() {
   const [committed, setCommitted] = useState(false);
   // the sum behind the answer on screen, kept after "=" so its working can still be shown
   const [lastSum, setLastSum] = useState('');
+  const [landed, setLanded] = useState(0); // counts presses of = that gave an answer; the answer lands each time
   const [why, setWhy] = useState<{ symbol: string; why: WhyCard } | null>(null);
   const mode = useMode();
 
@@ -74,7 +77,7 @@ function Calculator() {
   const press = (k: KeyDef) => {
     if (k.fn === 'ac') { setExpr(''); setCommitted(false); return; }
     if (k.fn === 'eq') {
-      if (res.ok && shown) { if (!committed) setLastSum(expr); setExpr(shown.plain); setCommitted(true); }
+      if (res.ok && shown) { if (!committed) setLastSum(expr); setExpr(shown.plain); setCommitted(true); setLanded((n) => n + 1); feel('land'); }
       return;
     }
     let ins = k.ins ?? k.l;
@@ -109,9 +112,11 @@ function Calculator() {
             {shown ? (
               <>
                 {/* starts at the leading digits; a number too long even at the smallest size scrolls, it is never clipped */}
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ alignSelf: 'stretch' }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}>
-                  <ExactView form={shown.exact} size={exactSize} />
-                </ScrollView>
+                <Land on={landed} style={{ alignSelf: 'stretch', transformOrigin: 'right bottom' }}>
+                  <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ alignSelf: 'stretch' }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}>
+                    <ExactView form={shown.exact} size={exactSize} />
+                  </ScrollView>
+                </Land>
                 {shown.exact.type !== 'integer' && shown.exact.type !== 'approx' ? (
                   <DecimalView decimal={shown.decimal} />
                 ) : null}

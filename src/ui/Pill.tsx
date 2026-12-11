@@ -1,5 +1,6 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
+import { Press } from './Press';
 import { geometry } from '../design/tokens';
 import { useTheme } from './theme';
 import { OnFill, Text } from './Text';
@@ -14,7 +15,8 @@ interface Props {
 export function Pill({ label, selected, onPress, accessibilityLabel }: Props) {
   const { t, accent, fill } = useTheme();
   return (
-    <Pressable
+    <Press
+      kind={onPress ? 'select' : 'none'}
       onPress={onPress}
       accessibilityRole={onPress ? 'button' : 'text'}
       accessibilityState={{ selected: !!selected }}
@@ -38,6 +40,6 @@ export function Pill({ label, selected, onPress, accessibilityLabel }: Props) {
           </Text>
         </OnFill.Provider>
       </View>
-    </Pressable>
+    </Press>
   );
 }

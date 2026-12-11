@@ -41,7 +41,8 @@
       ["expo-localization", { "supportedLocales": ["en", "en-GB", "en-AU", "en-IN", "ca", "cs", "da", "de", "es", "es-MX", "fi", "fr", "fr-CA", "he", "hr", "hu", "id", "it", "ja", "ko", "ms", "nb", "nl", "pl", "pt-BR", "pt-PT", "ro", "sk", "sv", "tr", "vi", "zh-Hans", "zh-Hant"] }],
       "expo-font",
       "expo-sqlite",
-      "expo-sharing"
+      "expo-sharing",
+      ["expo-audio", { "microphonePermission": false, "enableBackgroundPlayback": false }]
     ],
     "experiments": { "typedRoutes": true, "reactCompiler": true }
   }

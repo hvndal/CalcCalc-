@@ -169,7 +169,12 @@ export const typeScale = {
 
 /** Motion + haptics vocabulary (kept here so web preview and native agree). */
 export const motion = {
-  press: { translate: 3, durationMs: 70 }, // key moves into its shadow
+  // The house style: short, stepped, hard stops. Things click into place like print, they do not float.
+  press: { translate: 3, durationMs: 50, nudge: 2, bounce: 0.25 }, // a face moves into its shadow; bounce = overshoot on the way back
+  release: { durationMs: 90, settleMs: 60 },
+  enter: { rise: 10, durationMs: 160, staggerMs: 45, maxStagger: 8 }, // things arriving on a screen
+  land: { scale: 1.08, durationMs: 180 }, // an answer arriving
+  wobble: { degrees: 3, everyMs: 2600 }, // drawings shift like a two-frame flipbook
   spring: { damping: 14, stiffness: 220, mass: 0.8 },
   confettiPixels: 36,
 } as const;

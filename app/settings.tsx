@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, TextInput, View } from 'react-native';
+import { ScrollView, TextInput, View } from 'react-native';
+import { Press } from '../src/ui/Press';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
 import { useTranslation } from 'react-i18next';
@@ -41,7 +42,7 @@ function LanguagePicker() {
   const row = (code: string | null, label: string) => {
     const selected = language === code;
     return (
-      <Pressable
+      <Press
         key={code ?? 'auto'}
         accessibilityRole="radio"
         accessibilityState={{ selected }}
@@ -55,7 +56,7 @@ function LanguagePicker() {
       >
         <Text variant="body">{label}</Text>
         {selected ? <Text variant="bodyBold" tone="accent" accessibilityLabel={t('settings.selected')}>✓</Text> : <View />}
-      </Pressable>
+      </Press>
     );
   };
   return (
@@ -96,7 +97,7 @@ function Swatch({ id }: { id: ColorwayId }) {
   const locked = cw.pro && !isPro;
   const label = t(`settings.cw_${id}`);
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       accessibilityState={{ selected }}
       accessibilityLabel={locked ? `${label}, ${t('settings.proTag')}` : label}
@@ -111,7 +112,7 @@ function Swatch({ id }: { id: ColorwayId }) {
         <Text variant="small" style={{ color: '#1C1B1A' }}>{label}</Text>
         {locked ? <Text variant="micro" style={{ color: '#1C1B1A' }}>{t('settings.proTag')}</Text> : null}
       </Card>
-    </Pressable>
+    </Press>
   );
 }
 
@@ -124,17 +125,19 @@ export default function Settings() {
   const version = Constants.expoConfig?.version ?? '1.0.0';
   const set = useSettings.getState().set;
   const assist = useSettings((s) => s.assist);
+  const sound = useSettings((s) => s.sound);
+  const haptics = useSettings((s) => s.haptics);
   const { space } = useMode();
 
   return (
     <Screen title={t('settings.title')}>
       <Section title={t('settings.pro')}>
-        <Pressable accessibilityRole="button" accessibilityLabel={t('settings.pro')} onPress={() => (isPro ? undefined : router.push('/paywall'))}>
+        <Press accessibilityRole="button" accessibilityLabel={t('settings.pro')} onPress={() => (isPro ? undefined : router.push('/paywall'))}>
           <Card fill={fill} style={{ padding: 14, minHeight: geometry.hit }}>
             <Text variant="bodyBold">{t('settings.pro')}</Text>
             <Text variant="small" tone="soft">{isPro ? t('settings.proActive') : t('settings.proGet')}</Text>
           </Card>
-        </Pressable>
+        </Press>
       </Section>
 
       <Section title={t('settings.setup')}>
@@ -154,9 +157,18 @@ export default function Settings() {
           <Pill label={t('settings.calmOff')} selected={!assist} onPress={() => set({ assist: false })} />
         </View>
         <Text variant="small" tone="soft" style={{ marginBottom: 8 }}>{t('settings.calmBody')}</Text>
-        <Pressable accessibilityRole="button" onPress={() => router.push('/onboarding?edit=1' as never)} style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
+        <Press accessibilityRole="button" onPress={() => router.push('/onboarding?edit=1' as never)} style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
           <Text variant="small" tone="accent">{t('settings.setupChange')}</Text>
-        </Pressable>
+        </Press>
+      </Section>
+
+      <Section title={t('settings.feel')}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' }}>
+          <Pill label={t('settings.sound')} selected={sound} onPress={() => set({ sound: !sound })} />
+          <View style={{ width: 8 }} />
+          <Pill label={t('settings.haptics')} selected={haptics} onPress={() => set({ haptics: !haptics })} />
+        </View>
+        <Text variant="small" tone="soft">{t('settings.feelBody')}</Text>
       </Section>
 
       <Section title={t('settings.language')}>
