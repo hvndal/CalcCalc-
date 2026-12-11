@@ -10,6 +10,6 @@ INSIDE
 
 No account and no ads. Everything runs on your device, offline.
 
-calcCalc Pro is an auto-renewing subscription, billed monthly or yearly to your Apple Account. It adds the lab and extra colorways; the other tools work without it. It renews automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel in your Apple Account settings.
+calcCalc Pro adds logic, the lab and extra colorways; the other tools work without it. You can buy it once and keep it, or subscribe monthly or yearly. Subscriptions are billed to your Apple Account and renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel in your Apple Account settings.
 
 Terms of Use (Apple standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

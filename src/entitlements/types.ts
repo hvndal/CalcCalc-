@@ -1,5 +1,5 @@
 export interface PlanOffer {
-  id: 'monthly' | 'yearly';
+  id: 'monthly' | 'yearly' | 'lifetime';
   /** Localized billed price string straight from the store, e.g. "$3.99". */
   priceString: string;
   /** Price per period in the store currency, for savings maths only. */

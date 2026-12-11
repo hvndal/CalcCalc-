@@ -62,10 +62,10 @@ export default function Paywall() {
           {offers.map((o) => (
             <Press key={o.id} onPress={() => setSel(o.id)} accessibilityRole="radio" accessibilityState={{ selected: sel === o.id }} style={{ marginBottom: 8 }}>
               <Card fill={sel === o.id ? fill : undefined} style={{ padding: 14 }}>
-                <Text variant="small" tone="soft">{t(o.id === 'yearly' ? 'paywall.yearly' : 'paywall.monthly')}</Text>
+                <Text variant="small" tone="soft">{t(`paywall.${o.id}`)}</Text>
                 {/* The billed price is the largest text on the screen. */}
                 <Text variant="hero">{o.priceString}</Text>
-                <Text variant="small" tone="soft">{t(o.id === 'yearly' ? 'paywall.perYear' : 'paywall.perMonth')}</Text>
+                <Text variant="small" tone="soft">{t(o.id === 'yearly' ? 'paywall.perYear' : o.id === 'monthly' ? 'paywall.perMonth' : 'paywall.once')}</Text>
                 {o.id === 'yearly' && savePct > 0 ? <Text variant="micro" tone="accent">{t('paywall.save', { pct: savePct })}</Text> : null}
               </Card>
             </Press>

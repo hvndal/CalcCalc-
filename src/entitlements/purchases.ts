@@ -45,6 +45,7 @@ const real: PurchasesAdapter = {
     };
     add('yearly', cur.annual);
     add('monthly', cur.monthly);
+    add('lifetime', cur.lifetime); // one-time purchase, never renews
     return out;
   },
   async purchase(id) {
