@@ -107,3 +107,11 @@ Not done / not proven:
 - **Release blocker:** about 310 strings per language are English-only. Translate once the wording stops changing (see PLAN §9).
 - Checked in a browser only. 746 tests pass.
 
+
+## Update 2026-12-11, later (motion, touch, sound)
+
+- **One press behaviour** (`src/ui/Press.tsx`): every tappable thing gives under the finger and comes back. Cards and keys sink into their own hard shadow. Motion rules live in `tokens.ts` (`motion`): short, stepped, hard stops.
+- **Motion** (`src/ui/Motion.tsx`): Home tiles and course lines step in one after another; tile drawings shift between two poses; the answer lands on "=" and on a logic verdict. Reduce Motion turns all of it off. Calm keeps only the press.
+- **Touch** (`src/feel/feel.ts`): one haptic scale: key, select, open, equals, land.
+- **Sound** (`src/feel/sound.native.ts`, package `expo-audio`): the `key`, `equals`, `toggle` clips play quietly under touches. On by default, silent-switch obeyed, mixes with music. Settings has switches for sounds and taps. `error` and `tryagain` are never played.
+- **Unproven:** haptics and sound cannot run in a browser, and nobody has heard the clips. Motion was recorded in a browser (`docs/screens/p4-motion.gif`). `expo-audio` needs a new native build.
