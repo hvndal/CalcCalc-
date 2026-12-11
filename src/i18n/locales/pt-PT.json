@@ -4,20 +4,62 @@
     "tagline": "as frações continuam frações."
   },
   "tools": {
-    "calculator": { "name": "calculadora", "blurb": "resultados exatos, com os passos" },
-    "cooking": { "name": "cozinha", "blurb": "ajustar receitas, chávenas em gramas" },
-    "build": { "name": "obras", "blurb": "polegadas e frações, bricolage" },
-    "money": { "name": "dinheiro", "blurb": "gorjeta, divisão, desconto" },
-    "school": { "name": "escola", "blurb": "frações passo a passo" },
-    "lab": { "name": "laboratório", "blurb": "cálculo, primos, matrizes, algarismos" }
+    "calculator": {
+      "name": "calculadora",
+      "blurb": "resultados exatos, com os passos"
+    },
+    "cooking": {
+      "name": "cozinha",
+      "blurb": "ajustar receitas, chávenas em gramas"
+    },
+    "build": {
+      "name": "obras",
+      "blurb": "polegadas e frações, bricolage"
+    },
+    "money": {
+      "name": "dinheiro",
+      "blurb": "gorjeta, divisão, desconto"
+    },
+    "school": {
+      "name": "escola",
+      "blurb": "frações passo a passo"
+    },
+    "lab": {
+      "name": "laboratório",
+      "blurb": "cálculo, primos, matrizes, algarismos"
+    },
+    "discrete": {
+      "name": "lógica",
+      "blurb": "confira um argumento, tabelas de verdade"
+    }
   },
   "home": {
     "title": "caixa de ferramentas",
-    "hint": "escolher uma ferramenta",
     "settings": "definições",
     "pro": "calcCalc Pro",
     "proBlurb": "mais cores e o laboratório",
-    "proTag": "pro"
+    "proTag": "pro",
+    "search": "o que quer fazer?",
+    "allTools": "todas as ferramentas",
+    "fewerTools": "menos ferramentas",
+    "calmHint": "menos coisas de cada vez, palavras simples, nada com tempo. serve nos dois espaços.",
+    "noMatch": "ainda nada corresponde. tente outras palavras ou abra todas as ferramentas.",
+    "clear": "limpar",
+    "calm": "calmo",
+    "space": {
+      "everyday": "dia a dia",
+      "study": "estudo"
+    },
+    "spaceHint": {
+      "everyday": "cozinha, dinheiro, obras e contas rápidas",
+      "study": "cursos, com o passo a passo"
+    },
+    "about": {
+      "everyday": "ferramentas rápidas. só a resposta.",
+      "study": "cursos. o passo a passo aparece, com a regra dita.",
+      "calm": "quatro coisas de cada vez. o resto continua aqui.",
+      "all": "tudo, num só sítio."
+    }
   },
   "onboarding": {
     "s1": {
@@ -34,7 +76,57 @@
     },
     "next": "seguinte",
     "start": "começar",
-    "skip": "saltar"
+    "skip": "saltar",
+    "back": "voltar",
+    "tapToSkip": "tocar para saltar",
+    "change": "mudar",
+    "private": "as suas respostas ficam neste telemóvel.",
+    "who": {
+      "title": "para quem é?",
+      "me": "eu",
+      "child": "o meu filho",
+      "students": "os meus alunos",
+      "studentsSub": "ensino em casa"
+    },
+    "level": {
+      "title": "em que ponto está?",
+      "titleOther": "em que ponto estão?",
+      "primary": "1.º ciclo",
+      "primarySub": "cerca de 5 a 10",
+      "middle": "2.º e 3.º ciclos",
+      "middleSub": "cerca de 11 a 13",
+      "high": "ensino secundário",
+      "highSub": "cerca de 14 a 18",
+      "college": "faculdade ou universidade",
+      "adult": "adulto, vida de todos os dias"
+    },
+    "purpose": {
+      "title": "o que o traz aqui?",
+      "any": "escolher as que quiser",
+      "everyday": "contas do dia a dia",
+      "everydaySub": "cozinha, dinheiro, obras",
+      "homework": "trabalhos de casa",
+      "college": "cursos da faculdade",
+      "collegeSub": "cálculo, lógica",
+      "teaching": "ensinar em casa"
+    },
+    "assist": {
+      "title": "os números são difíceis para mim",
+      "body": "ecrãs mais calmos: menos coisas de cada vez, palavras simples, nada com tempo. serve para tudo o que está acima."
+    },
+    "setup": {
+      "title": "a sua configuração",
+      "home": "o ecrã inicial vai mostrar",
+      "rest": "o resto está a um toque, em \"todas as ferramentas\".",
+      "look": "o aspeto",
+      "calm": "vista calma",
+      "on": "ligado",
+      "off": "desligado",
+      "calmBody": "quatro coisas de cada vez · palavras simples · sem tempo",
+      "language": "idioma",
+      "later": "pode mudar tudo isto mais tarde, nas definições",
+      "edit": "editar"
+    }
   },
   "settings": {
     "title": "definições",
@@ -69,7 +161,16 @@
     "proGet": "desbloquear todas as cores e o laboratório",
     "about": "acerca",
     "version": "versão {{v}}",
-    "selected": "selecionado"
+    "selected": "selecionado",
+    "setup": "a sua configuração",
+    "calmOn": "vista calma ligada",
+    "calmOff": "vista calma desligada",
+    "calmBody": "quatro coisas de cada vez no primeiro ecrã, em palavras simples.",
+    "setupChange": "mudar as minhas respostas",
+    "feel": "toque",
+    "sound": "sons",
+    "haptics": "toques que se sentem",
+    "feelBody": "pequenos cliques e uma pancadinha sob o dedo. os sons ficam desligados quando o telemóvel está em silêncio."
   },
   "calc": {
     "clear": "AC",
@@ -80,7 +181,10 @@
       "syntax": "não é possível ler isto",
       "divZero": "não se pode dividir por zero",
       "overflow": "demasiado grande"
-    }
+    },
+    "repeating": "{{value}} a repetir",
+    "repeatingPart": "{{value}}, depois {{digits}} a repetir",
+    "answer": "resposta"
   },
   "cooking": {
     "title": "cozinha",
@@ -89,7 +193,11 @@
     "paste": "colar uma receita, um ingrediente por linha",
     "grams": "gramas",
     "from": "de",
-    "sample": "250 g de farinha\n2 colheres de sopa de açúcar\n¾ colher de chá de sal\n1 ovo\n1/4 l de leite, morno"
+    "sample": "250 g de farinha\n2 colheres de sopa de açúcar\n¾ colher de chá de sal\n1 ovo\n1/4 l de leite, morno",
+    "noDensity": "sem densidade para este, por isso fica como está escrito",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. cada quantidade × {{times}}.",
+    "sayFactor": "a receita dá {{from}}. quer {{to}}. por isso cada quantidade fica {{times}} vezes maior.",
+    "was": "era {{was}}"
   },
   "build": {
     "title": "obras",
@@ -137,7 +245,21 @@
     "uneven_one": "{{count}} pessoa paga {{amount}}",
     "uneven_other": "{{count}} pessoas pagam {{amount}}",
     "bad": "não é possível ler este valor",
-    "mode": "modo"
+    "mode": "modo",
+    "working": "o passo a passo",
+    "inWords": "em palavras",
+    "badCalm": "um destes ainda não é um número. continue.",
+    "say": {
+      "bill": "a conta é {{bill}}.",
+      "tip": "uma gorjeta de {{pct}}% soma {{tip}}.",
+      "total": "dá {{total}} a pagar.",
+      "each_one": "uma pessoa paga tudo: {{each}}.",
+      "each_other": "dividido por {{count}}, dá {{each}} a cada um.",
+      "price": "o preço é {{price}}.",
+      "off": "{{pct}}% de desconto tira {{saved}}.",
+      "after": "por isso custa {{after}}.",
+      "tax": "{{pct}}% de IVA por cima dá {{final}}."
+    }
   },
   "school": {
     "title": "escola",
@@ -225,6 +347,383 @@
     "offline": "não foi possível carregar os preços",
     "failed": "a compra não foi concluída",
     "nothingToRestore": "nada para restaurar",
-    "save": "poupe {{pct}}% em relação ao mensal"
+    "save": "poupe {{pct}}% em relação ao mensal",
+    "f3": "lógica: confira qualquer argumento, tabelas de verdade"
+  },
+  "modules": {
+    "group": {
+      "everyday": "dia a dia",
+      "study": "estudo e clássicos"
+    },
+    "switch": "mudar de ferramenta",
+    "current": "{{name}}, mudar de ferramenta",
+    "close": "fechar",
+    "how": {
+      "title": "como funciona: {{name}}",
+      "try": "tocar num exemplo para experimentar",
+      "examples": "exemplos"
+    },
+    "calculator": {
+      "how": "Escreva uma conta. A resposta fica exata, com o decimal por baixo.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "conta, somar, calcular, exato, fração"
+    },
+    "cooking": {
+      "how": "Cole uma receita e escolha as doses: cada quantidade é refeita. Ligue as gramas para pesar em vez de medir em chávenas.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "cozinha, pastelaria, receita, chávenas, gramas"
+    },
+    "build": {
+      "how": "Some ou subtraia medidas de fita métrica. A resposta é arredondada para a fração que a sua fita mostra.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "bricolage, madeira, fita métrica, pés, polegadas"
+    },
+    "money": {
+      "how": "Divida uma conta com gorjeta, ou calcule o preço de saldos com IVA.",
+      "ex1": "conta de 86.40, gorjeta de 18%, 3 pessoas",
+      "ex2": "conta de 120, gorjeta de 20%, 4 pessoas, total arredondado para cima",
+      "ex3": "49.99 com 25% de desconto e 8% de IVA",
+      "keywords": "conta, gorjeta, desconto, IVA, percentagem"
+    },
+    "school": {
+      "how": "Some, subtraia, multiplique ou divida duas frações e veja cada passo.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "trabalhos de casa, frações, passos"
+    },
+    "lab": {
+      "how": "Cálculo exato para polinómios, fatores primos, muitos algarismos de π, e e raízes, e matrizes pequenas.",
+      "ex1": "derivada de 3x^2 − x/2 + 5",
+      "ex2": "fatores primos de 360",
+      "ex3": "as primeiras 50 casas decimais de π",
+      "keywords": "cálculo, primos, matriz, algarismos, pi"
+    },
+    "discrete": {
+      "how": "Escreva um argumento com letras e veja se a última linha realmente se segue. Todos os casos são testados, por isso a resposta é certa.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "lógica, argumento, prova, tabela de verdade, raciocínio"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "calcular uma soma com exatidão",
+      "keywords": "somar, frações, exato, calcular"
+    },
+    "fraction-to-decimal": {
+      "title": "transformar uma fração em decimal",
+      "keywords": "decimal, dividir, dízima"
+    },
+    "order-of-operations": {
+      "title": "calcular uma conta e ver o porquê",
+      "keywords": "ordem das operações, parênteses primeiro, passos, por quê"
+    },
+    "scale-recipe": {
+      "title": "dobrar ou reduzir a receita para metade",
+      "keywords": "doses, escalar, receita maior, metade"
+    },
+    "cups-to-grams": {
+      "title": "chávenas em gramas",
+      "keywords": "pesar, converter, farinha, açúcar, manteiga, onças"
+    },
+    "add-lengths": {
+      "title": "somar pés e polegadas",
+      "keywords": "medir, comprimento, madeira, cortar, bricolage"
+    },
+    "split-bill": {
+      "title": "dividir a conta",
+      "keywords": "gorjeta, restaurante, partilhar, cada um, conta"
+    },
+    "sale-price": {
+      "title": "qual é o preço em saldo",
+      "keywords": "desconto, percentagem, IVA, saldo"
+    },
+    "fraction-steps": {
+      "title": "somar frações com o passo a passo",
+      "keywords": "trabalhos de casa, subtrair, multiplicar, dividir, mostrar as contas"
+    },
+    "simplify-fraction": {
+      "title": "simplificar uma fração",
+      "keywords": "reduzir, números menores, número misto"
+    },
+    "simplify-ratio": {
+      "title": "simplificar uma razão",
+      "keywords": "razão, partes, dividir"
+    },
+    "scale-ratio": {
+      "title": "manter uma razão, mudar um lado",
+      "keywords": "escala, mistura, proporção, partes"
+    },
+    "polynomial-derivative": {
+      "title": "derivada de um polinómio",
+      "keywords": "cálculo, inclinação, derivar, tangente"
+    },
+    "prime-factors": {
+      "title": "fatores primos de um número",
+      "keywords": "primos, fatorar, divisores"
+    },
+    "digits-of-pi": {
+      "title": "muitos algarismos de pi",
+      "keywords": "pi, e, raiz quadrada, algarismos"
+    },
+    "check-argument": {
+      "title": "este argumento está certo?",
+      "keywords": "lógica, argumento, segue-se, válido, premissas"
+    },
+    "truth-table": {
+      "title": "é sempre verdadeiro (tabela de verdade)",
+      "keywords": "tabela de verdade, sempre verdadeiro, lógica"
+    },
+    "derivative": {
+      "title": "achar uma derivada",
+      "keywords": "inclinação, taxa de variação, derivar"
+    },
+    "integral": {
+      "title": "achar uma integral",
+      "keywords": "área, primitiva, integrar"
+    },
+    "partial-derivative": {
+      "title": "derivada parcial",
+      "keywords": "várias variáveis, gradiente"
+    }
+  },
+  "share": {
+    "button": "partilhar",
+    "title": "partilhar isto",
+    "picture": "partilhar como imagem",
+    "text": "partilhar como texto",
+    "hint": "a imagem leva a marca calcCalc.",
+    "failed": "não foi possível fazer a imagem. experimente partilhar como texto.",
+    "noSheet": "não é possível partilhar aqui. tire uma captura de ecrã do cartão."
+  },
+  "steps": {
+    "link": "passos",
+    "title": "o passo a passo",
+    "start": "escreveu",
+    "answer": "resposta",
+    "next": "próximo passo",
+    "count": "passo {{n}} de {{total}}",
+    "more_one": "mais {{count}} passo",
+    "more_other": "mais {{count}} passos",
+    "rule": {
+      "brackets": {
+        "name": "parênteses primeiro",
+        "why": "o que está dentro dos parênteses faz-se antes do que está fora. os parênteses dizem: faça primeiro esta parte."
+      },
+      "function": {
+        "name": "funções depois",
+        "why": "uma raiz ou uma função atua sobre o número ao lado, por isso acaba antes das contas à volta."
+      },
+      "percent": {
+        "name": "percentagem em número",
+        "why": "a percentagem passa primeiro a número: 15% quer dizer 15 em cada 100."
+      },
+      "power": {
+        "name": "potências antes de × ÷",
+        "why": "uma potência é vezes repetido, por isso faz-se antes de vezes, dividir, mais e menos."
+      },
+      "unary": {
+        "name": "o sinal de menos",
+        "why": "um sinal de menos à frente troca o sinal do número antes de ele ser usado."
+      },
+      "times-divide": {
+        "name": "× ÷ antes de + −",
+        "why": "vezes e dividir fazem-se antes de mais e menos. é uma regra combinada, por isso toda a gente lê a mesma linha da mesma maneira."
+      },
+      "plus-minus": {
+        "name": "+ − por último",
+        "why": "mais e menos ficam para o fim, quando tudo o resto já é um número simples."
+      },
+      "left-to-right": {
+        "name": "da esquerda para a direita",
+        "why": "dois passos do mesmo tipo estão à espera: o da esquerda vai primeiro."
+      }
+    }
+  },
+  "assist": {
+    "about": "cerca de {{n}}",
+    "key": {
+      "plus": "mais",
+      "minus": "menos",
+      "times": "vezes",
+      "divide": "dividir",
+      "over": "sobre",
+      "percent": "percentagem",
+      "brackets": "parênteses",
+      "equals": "igual",
+      "clear": "limpar"
+    },
+    "why": {
+      "title": "porque está isto aqui?",
+      "try": "experimente",
+      "hold": "manter uma tecla premida para ver para que serve",
+      "noMemo": "não precisa de decorar como. o método é com a calculadora. a escolha de quando é sua.",
+      "plus": {
+        "name": "mais",
+        "when": "dois sacos de compras, um total.",
+        "does": "junta quantias em uma só."
+      },
+      "minus": {
+        "name": "menos",
+        "when": "tinha 50 e pagou 18. quanto sobra?",
+        "does": "tira uma quantia de outra."
+      },
+      "times": {
+        "name": "vezes",
+        "when": "4 caixas com 25 em cada.",
+        "does": "a mesma quantia, várias vezes."
+      },
+      "divide": {
+        "name": "dividir",
+        "when": "4 amigos, uma conta.",
+        "does": "reparte uma quantia por igual."
+      },
+      "fraction": {
+        "name": "sobre (uma fração)",
+        "when": "três quartos de chávena, mais um oitavo.",
+        "does": "uma parte de um inteiro. o número de cima diz quantas partes tem, o de baixo quantas formam um inteiro."
+      },
+      "brackets": {
+        "name": "parênteses",
+        "when": "somar primeiro, depois dobrar tudo.",
+        "does": "diz: calcule esta parte primeiro."
+      },
+      "power": {
+        "name": "potência",
+        "when": "dobrar, cinco vezes seguidas.",
+        "does": "vezes repetido: 2^5 é 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "percentagem",
+        "when": "15% de desconto numa etiqueta de 80.",
+        "does": "tantos em cada cem."
+      },
+      "root": {
+        "name": "raiz quadrada",
+        "when": "um chão quadrado com 144 ladrilhos: quantos cabem num lado?",
+        "does": "o número que, vezes ele mesmo, dá este."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "quanto mede à volta de uma mesa redonda?",
+        "does": "quantas vezes a largura de um círculo cabe à volta do bordo: um pouco mais de 3."
+      },
+      "equals": {
+        "name": "igual",
+        "when": "a conta está escrita e quer guardar a resposta.",
+        "does": "calcula e guarda a resposta, para poder continuar a partir dela."
+      },
+      "ratio": {
+        "name": "para (uma razão)",
+        "when": "3 partes de tinta para 5 partes de água.",
+        "does": "compara quantidades: tanto disto para tanto daquilo."
+      }
+    },
+    "unfinished": "ainda não está terminado. continue a escrever."
+  },
+  "logic": {
+    "title": "lógica",
+    "argument": "verificar um argumento",
+    "table": "tabela de verdade",
+    "letters": "dar nomes às letras",
+    "letterHint": "o que significa {{letter}}",
+    "premises": "linhas de partida",
+    "so": "logo",
+    "line": "linha {{n}}",
+    "lastLine": "última linha",
+    "addLine": "adicionar linha",
+    "removeLine": "remover a linha {{n}}",
+    "formula": "fórmula",
+    "erase": "apagar",
+    "follows": "a conclusão segue-se.",
+    "notFollows": "a conclusão não se segue.",
+    "rule": "regra",
+    "slip": "nome deste erro",
+    "whyOne": "porquê: há um caso em que todas as linhas de partida são verdadeiras, e nele a última linha também é verdadeira.",
+    "whyMany": "por quê: em todo caso em que todas as linhas de partida são verdadeiras, a última linha também é verdadeira.",
+    "whyNone": "as linhas de partida nunca podem ser todas verdadeiras ao mesmo tempo, por isso nenhum caso a pode quebrar. segue-se, mas de forma vazia.",
+    "checked": "todos os casos foram testados: {{n}} no total.",
+    "broken": "todas as linhas de partida verdadeiras, última linha falsa:",
+    "case": "\"{{name}}\" é {{value}}",
+    "true": "verdadeiro",
+    "false": "falso",
+    "t": "V",
+    "f": "F",
+    "litOne": "a linha acesa é a única que interessa",
+    "litMany": "as linhas acesas são as únicas que interessam",
+    "litBreak": "a linha acesa é a que quebra isso",
+    "litNone": "nenhuma linha tem todas as linhas de partida verdadeiras",
+    "showAll": "mostrar todos os casos",
+    "showLit": "mostrar só as linhas acesas",
+    "kind": {
+      "always": "sempre verdadeiro",
+      "never": "nunca verdadeiro",
+      "sometimes": "às vezes verdadeiro"
+    },
+    "kindSub": {
+      "always": "verdadeiro em todos os casos. o nome disto é tautologia.",
+      "never": "falso em todos os casos. o nome disto é contradição.",
+      "sometimes": "verdadeiro em {{n}} de {{total}} casos."
+    },
+    "unfinished": "esta linha ainda não terminou",
+    "empty": "escreva uma linha ou toque nas teclas abaixo",
+    "tooMany": "são mais de 6 letras. 6 é o máximo que cabe.",
+    "say": {
+      "not": "não é verdade que {{a}}",
+      "and": "{{a}} e {{b}}",
+      "or": "{{a}} ou {{b}}",
+      "imp": "se {{a}}, então {{b}}",
+      "iff": "{{a}} exatamente quando {{b}}"
+    },
+    "sample": {
+      "p": "chove",
+      "q": "a rua está molhada",
+      "r": "levo o guarda-chuva"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "se a primeira coisa leva à segunda, e a primeira é verdadeira, então a segunda é verdadeira."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "se a primeira coisa leva à segunda, e a segunda não é verdadeira, então a primeira não pode ser verdadeira."
+      },
+      "hypothetical-syllogism": {
+        "name": "silogismo hipotético",
+        "plain": "uma cadeia: a primeira leva à segunda, a segunda leva à terceira, por isso a primeira leva à terceira."
+      },
+      "disjunctive-syllogism": {
+        "name": "silogismo disjuntivo",
+        "plain": "uma de duas coisas é verdade. não é esta, então é a outra."
+      },
+      "contraposition": {
+        "name": "contraposição",
+        "plain": "vire um se-então ao contrário e ponha \"não\" nas duas partes: diz a mesma coisa."
+      },
+      "affirming-the-consequent": {
+        "name": "afirmação do consequente",
+        "plain": "a parte do então é verdadeira, mas outra coisa poderia tê-la tornado verdadeira."
+      },
+      "denying-the-antecedent": {
+        "name": "negação do antecedente",
+        "plain": "a parte do se não é verdadeira, mas a parte do então ainda pode ser verdadeira por outro motivo."
+      }
+    },
+    "locked": {
+      "title": "este exemplo é grátis",
+      "body": "desbloqueie a lógica para escrever os seus.",
+      "cta": "desbloquear"
+    },
+    "waiting": "terminar as linhas para ver se a conclusão se segue.",
+    "result": "resultado"
   }
 }

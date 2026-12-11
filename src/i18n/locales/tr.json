@@ -27,15 +27,39 @@
     "lab": {
       "name": "laboratuvar",
       "blurb": "analiz, asal sayılar, matrisler, basamaklar"
+    },
+    "discrete": {
+      "name": "mantık",
+      "blurb": "bir argümanı kontrol et, doğruluk tabloları"
     }
   },
   "home": {
     "title": "alet çantası",
-    "hint": "bir araç seç",
     "settings": "ayarlar",
     "pro": "calcCalc Pro",
     "proBlurb": "daha çok renk ve laboratuvar",
-    "proTag": "pro"
+    "proTag": "pro",
+    "search": "ne yapmak istiyorsun?",
+    "allTools": "tüm araçlar",
+    "fewerTools": "daha az araç",
+    "calmHint": "aynı anda daha az şey, sade sözcükler, süre yok. iki alanda da çalışır.",
+    "noMatch": "henüz eşleşen yok. başka sözcükler dene ya da tüm araçları aç.",
+    "clear": "temizle",
+    "calm": "sakin",
+    "space": {
+      "everyday": "günlük",
+      "study": "ders"
+    },
+    "spaceHint": {
+      "everyday": "mutfak, para, kendin yap ve hızlı işlemler",
+      "study": "dersler, işlemler adım adım gösterilir"
+    },
+    "about": {
+      "everyday": "hızlı araçlar. sadece cevap.",
+      "study": "dersler. işlem gösterilir, kuralın adı da söylenir.",
+      "calm": "aynı anda dört şey. gerisi burada duruyor.",
+      "all": "her şey tek yerde."
+    }
   },
   "onboarding": {
     "s1": {
@@ -52,7 +76,57 @@
     },
     "next": "ileri",
     "start": "başlayalım",
-    "skip": "geç"
+    "skip": "geç",
+    "back": "geri",
+    "tapToSkip": "atlamak için dokun",
+    "change": "değiştir",
+    "private": "cevapların bu telefonda kalır.",
+    "who": {
+      "title": "kimin için?",
+      "me": "ben",
+      "child": "çocuğum",
+      "students": "öğrencilerim",
+      "studentsSub": "evde ders veriyorum"
+    },
+    "level": {
+      "title": "hangi seviyedesin?",
+      "titleOther": "hangi seviyedeler?",
+      "primary": "ilkokul",
+      "primarySub": "yaklaşık 5 ile 10 arası",
+      "middle": "ortaokul",
+      "middleSub": "yaklaşık 11 ile 13 arası",
+      "high": "lise",
+      "highSub": "yaklaşık 14 ile 18 arası",
+      "college": "üniversite",
+      "adult": "yetişkin, günlük hayat"
+    },
+    "purpose": {
+      "title": "seni buraya ne getirdi?",
+      "any": "istediğini seç",
+      "everyday": "günlük işlemler",
+      "everydaySub": "mutfak, para, kendin yap",
+      "homework": "okul ödevi",
+      "college": "üniversite dersleri",
+      "collegeSub": "analiz, mantık",
+      "teaching": "evde öğretmek"
+    },
+    "assist": {
+      "title": "sayılar benim için zor",
+      "body": "daha sakin ekranlar: aynı anda daha az şey, sade sözcükler, süre yok. yukarıdaki her şeyle çalışır."
+    },
+    "setup": {
+      "title": "ayarların",
+      "home": "ana ekran şunu gösterir",
+      "rest": "gerisi \"tüm araçlar\" altında, bir dokunuş uzakta.",
+      "look": "görünüm",
+      "calm": "sakin görünüm",
+      "on": "açık",
+      "off": "kapalı",
+      "calmBody": "aynı anda dört şey · sade sözcükler · süre yok",
+      "language": "dil",
+      "later": "bunların hepsini sonra ayarlardan değiştirebilirsin",
+      "edit": "düzenle"
+    }
   },
   "settings": {
     "title": "ayarlar",
@@ -87,7 +161,16 @@
     "proGet": "tüm renklerin ve laboratuvarın kilidini aç",
     "about": "hakkında",
     "version": "sürüm {{v}}",
-    "selected": "seçili"
+    "selected": "seçili",
+    "setup": "ayarların",
+    "calmOn": "sakin görünüm açık",
+    "calmOff": "sakin görünüm kapalı",
+    "calmBody": "ilk ekranda aynı anda dört şey, sade sözcüklerle.",
+    "setupChange": "cevaplarımı değiştir",
+    "feel": "dokunuş",
+    "sound": "sesler",
+    "haptics": "hissedilen dokunuşlar",
+    "feelBody": "küçük tıklamalar ve parmağının altında hafif bir titreşim. telefon sessizdeyken sesler kapalı kalır."
   },
   "calc": {
     "clear": "AC",
@@ -98,7 +181,10 @@
       "syntax": "okunamadı",
       "divZero": "sıfıra bölünemez",
       "overflow": "çok büyük"
-    }
+    },
+    "repeating": "{{value}} tekrar eder",
+    "repeatingPart": "{{value}}, sonra {{digits}} tekrar eder",
+    "answer": "cevap"
   },
   "cooking": {
     "title": "mutfak",
@@ -107,7 +193,11 @@
     "paste": "bir tarif yapıştır, her satırda bir malzeme",
     "grams": "gram",
     "from": "başlangıç",
-    "sample": "250 g un\n2 tbsp şeker\n¾ tsp tuz\n1 yumurta\n1/4 l süt, ılık"
+    "sample": "250 g un\n2 tbsp şeker\n¾ tsp tuz\n1 yumurta\n1/4 l süt, ılık",
+    "noDensity": "bunun için yoğunluk yok, o yüzden yazıldığı gibi kalır",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. her miktar × {{times}}.",
+    "sayFactor": "tarif {{from}} yapar. sen {{to}} istiyorsun. yani her miktar {{times}} kat büyük olur.",
+    "was": "önceden {{was}}"
   },
   "build": {
     "title": "atölye",
@@ -155,7 +245,21 @@
     "uneven_one": "{{count}} kişi {{amount}} öder",
     "uneven_other": "{{count}} kişi {{amount}} öder",
     "bad": "tutar okunamadı",
-    "mode": "mod"
+    "mode": "mod",
+    "working": "işlem",
+    "inWords": "yazıyla",
+    "badCalm": "bunlardan biri henüz bir sayı değil. devam et.",
+    "say": {
+      "bill": "hesap {{bill}}.",
+      "tip": "%{{pct}} bahşiş {{tip}} ekler.",
+      "total": "ödenecek toplam {{total}}.",
+      "each_one": "tek kişi hepsini öder: {{each}}.",
+      "each_other": "{{count}} kişiye bölününce kişi başı {{each}}.",
+      "price": "fiyat {{price}}.",
+      "off": "%{{pct}} indirim {{saved}} düşer.",
+      "after": "yani {{after}} tutar.",
+      "tax": "üstüne %{{pct}} vergi eklenince {{final}} olur."
+    }
   },
   "school": {
     "title": "okul",
@@ -243,6 +347,383 @@
     "offline": "fiyatlar yüklenemedi",
     "failed": "satın alma tamamlanamadı",
     "nothingToRestore": "geri yüklenecek bir şey yok",
-    "save": "aylığa göre %{{pct}} tasarruf"
+    "save": "aylığa göre %{{pct}} tasarruf",
+    "f3": "mantık: her argümanı kontrol et, doğruluk tabloları"
+  },
+  "modules": {
+    "group": {
+      "everyday": "günlük",
+      "study": "ders ve klasikler"
+    },
+    "switch": "aracı değiştir",
+    "current": "{{name}}, aracı değiştir",
+    "close": "kapat",
+    "how": {
+      "title": "{{name}} nasıl çalışır",
+      "try": "denemek için bir örneğe dokun",
+      "examples": "örnekler"
+    },
+    "calculator": {
+      "how": "Bir işlem yaz. Cevap kesin kalır, ondalığı altında görünür.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "işlem, topla, hesapla, kesin, kesir"
+    },
+    "cooking": {
+      "how": "Bir tarif yapıştır ve porsiyonu seç: her miktar yeniden hesaplanır. Bardakla ölçmek yerine tartmak için gramı aç.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "mutfak, pişirme, tarif, bardak, gram"
+    },
+    "build": {
+      "how": "Şerit metre uzunluklarını topla ya da çıkar. Cevap, metrenin gösterdiği kesre yuvarlanır.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "kendin yap, ahşap, şerit metre, fit, inç"
+    },
+    "money": {
+      "how": "Hesabı bahşişle böl ya da indirimli fiyatı vergiyle hesapla.",
+      "ex1": "hesap 86.40, bahşiş %18, 3 kişi",
+      "ex2": "hesap 120, bahşiş %20, 4 kişi, toplam yukarı yuvarlanır",
+      "ex3": "49.99, %25 indirim ve %8 vergi ile",
+      "keywords": "hesap, bahşiş, indirim, vergi, yüzde"
+    },
+    "school": {
+      "how": "İki kesri topla, çıkar, çarp ya da böl ve her adımı gör.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "ödev, kesirler, adımlar"
+    },
+    "lab": {
+      "how": "Polinomlar, asal çarpanlar, π, e ve köklerin uzun basamakları ve küçük matrisler için kesin analiz.",
+      "ex1": "3x^2 − x/2 + 5 ifadesinin türevi",
+      "ex2": "360'ın asal çarpanları",
+      "ex3": "π'nin ilk 50 ondalığı",
+      "keywords": "analiz, asal, matris, basamak, pi"
+    },
+    "discrete": {
+      "how": "Harflerle bir argüman yaz ve son satırın gerçekten çıkıp çıkmadığını gör. Her durum denenir, bu yüzden cevap kesindir.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "mantık, argüman, kanıt, doğruluk tablosu, akıl yürütme"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "bir toplamı tam olarak hesapla",
+      "keywords": "topla, kesirler, kesin, hesapla"
+    },
+    "fraction-to-decimal": {
+      "title": "kesri ondalığa çevir",
+      "keywords": "ondalık, böl, tekrar eden"
+    },
+    "order-of-operations": {
+      "title": "bir işlemi yap ve nedenini gör",
+      "keywords": "işlem sırası, önce parantez, adımlar, neden"
+    },
+    "scale-recipe": {
+      "title": "tarifi ikiye katla ya da yarıya indir",
+      "keywords": "porsiyon, ölçekle, büyük parti, yarım"
+    },
+    "cups-to-grams": {
+      "title": "bardaktan grama",
+      "keywords": "tart, çevir, un, şeker, tereyağı, ons"
+    },
+    "add-lengths": {
+      "title": "fit ve inç topla",
+      "keywords": "ölç, uzunluk, ahşap, kes, kendin yap"
+    },
+    "split-bill": {
+      "title": "hesabı böl",
+      "keywords": "bahşiş, restoran, paylaş, kişi başı, hesap"
+    },
+    "sale-price": {
+      "title": "indirimli fiyat ne kadar",
+      "keywords": "indirim, yüzde, vergi, kampanya"
+    },
+    "fraction-steps": {
+      "title": "kesirleri adım adım topla",
+      "keywords": "ödev, çıkar, çarp, böl, işlemi göster"
+    },
+    "simplify-fraction": {
+      "title": "kesri sadeleştir",
+      "keywords": "küçült, daha küçük sayılar, bileşik kesir"
+    },
+    "simplify-ratio": {
+      "title": "oranı sadeleştir",
+      "keywords": "oran, parçalar, paylaş"
+    },
+    "scale-ratio": {
+      "title": "oranı koru, bir tarafı değiştir",
+      "keywords": "ölçek, karışım, orantı, parçalar"
+    },
+    "polynomial-derivative": {
+      "title": "bir polinomun türevi",
+      "keywords": "analiz, eğim, türev al, teğet"
+    },
+    "prime-factors": {
+      "title": "bir sayının asal çarpanları",
+      "keywords": "asal, çarpan, bölenler"
+    },
+    "digits-of-pi": {
+      "title": "pi'nin çok basamağı",
+      "keywords": "pi, e, karekök, basamak"
+    },
+    "check-argument": {
+      "title": "bu argüman doğru mu?",
+      "keywords": "mantık, argüman, çıkar, geçerli, öncüller"
+    },
+    "truth-table": {
+      "title": "her zaman doğru mu (doğruluk tablosu)",
+      "keywords": "doğruluk tablosu, her zaman doğru, mantık"
+    },
+    "derivative": {
+      "title": "türev bul",
+      "keywords": "eğim, değişim hızı, türev al"
+    },
+    "integral": {
+      "title": "integral bul",
+      "keywords": "alan, ters türev, integral al"
+    },
+    "partial-derivative": {
+      "title": "kısmi türev",
+      "keywords": "birçok değişken, gradyan"
+    }
+  },
+  "share": {
+    "button": "paylaş",
+    "title": "bunu paylaş",
+    "picture": "resim olarak paylaş",
+    "text": "metin olarak paylaş",
+    "hint": "resimde calcCalc işareti olur.",
+    "failed": "resim yapılamadı. metin olarak paylaşmayı dene.",
+    "noSheet": "burada paylaşım yok. kartın ekran görüntüsünü al."
+  },
+  "steps": {
+    "link": "adımlar",
+    "title": "işlem",
+    "start": "yazdığın",
+    "answer": "cevap",
+    "next": "sonraki adım",
+    "count": "adım {{n}} / {{total}}",
+    "more_one": "{{count}} adım daha",
+    "more_other": "{{count}} adım daha",
+    "rule": {
+      "brackets": {
+        "name": "önce parantez",
+        "why": "parantezin içindeki, dışındaki her şeyden önce yapılır. parantez şunu der: önce bu kısmı yap."
+      },
+      "function": {
+        "name": "sonra fonksiyonlar",
+        "why": "kök ya da fonksiyon hemen yanındaki sayıyla çalışır, bu yüzden çevresindeki işlemlerden önce biter."
+      },
+      "percent": {
+        "name": "yüzde sayıya dönüşür",
+        "why": "yüzde önce sayıya çevrilir: %15, her 100'de 15 demektir."
+      },
+      "power": {
+        "name": "üsler × ÷ işleminden önce",
+        "why": "üs, tekrarlı çarpmadır; bu yüzden çarpma, bölme, toplama ve çıkarmadan önce yapılır."
+      },
+      "unary": {
+        "name": "eksi işareti",
+        "why": "öndeki eksi işareti, sayı kullanılmadan önce sayının işaretini değiştirir."
+      },
+      "times-divide": {
+        "name": "× ÷ işlemi + − işleminden önce",
+        "why": "çarpma ve bölme, toplama ve çıkarmadan önce yapılır. bu ortak bir kuraldır, böylece herkes aynı satırı aynı şekilde okur."
+      },
+      "plus-minus": {
+        "name": "+ − en son",
+        "why": "toplama ve çıkarma en son gelir; her şey sade bir sayı olduktan sonra."
+      },
+      "left-to-right": {
+        "name": "soldan sağa",
+        "why": "aynı türden iki adım bekliyor: soldaki önce gider."
+      }
+    }
+  },
+  "assist": {
+    "about": "yaklaşık {{n}}",
+    "key": {
+      "plus": "artı",
+      "minus": "eksi",
+      "times": "çarpı",
+      "divide": "bölü",
+      "over": "kesir çizgisi",
+      "percent": "yüzde",
+      "brackets": "parantez",
+      "equals": "eşittir",
+      "clear": "temizle"
+    },
+    "why": {
+      "title": "bu neden burada?",
+      "try": "dene",
+      "hold": "ne işe yaradığını görmek için bir tuşa basılı tut",
+      "noMemo": "nasıl yapıldığını hatırlaman gerekmez. yöntemi hesap makinesi yapar. ne zaman yapacağını sen seçersin.",
+      "plus": {
+        "name": "artı",
+        "when": "iki market poşeti, tek toplam.",
+        "does": "miktarları tek miktarda birleştirir."
+      },
+      "minus": {
+        "name": "eksi",
+        "when": "elinde 50 vardı, 18 ödedin. ne kaldı?",
+        "does": "bir miktarı diğerinden çıkarır."
+      },
+      "times": {
+        "name": "çarpı",
+        "when": "her birinde 25 olan 4 kutu.",
+        "does": "aynı miktar, birkaç kez üst üste."
+      },
+      "divide": {
+        "name": "böl",
+        "when": "4 arkadaş, tek hesap.",
+        "does": "bir miktarı eşit paylaştırır."
+      },
+      "fraction": {
+        "name": "kesir çizgisi (kesir)",
+        "when": "dörtte üç bardak, artı sekizde bir.",
+        "does": "bütünün bir parçası. üstteki kaç parçan olduğunu, alttaki kaç parçanın bir bütün yaptığını söyler."
+      },
+      "brackets": {
+        "name": "parantez",
+        "when": "önce topla, sonra hepsini ikiye katla.",
+        "does": "şunu der: önce bu kısmı hesapla."
+      },
+      "power": {
+        "name": "üs",
+        "when": "beş kez üst üste ikiye katlama.",
+        "does": "tekrarlı çarpma: 2^5, 2 × 2 × 2 × 2 × 2 demektir."
+      },
+      "percent": {
+        "name": "yüzde",
+        "when": "80 yazan etikette %15 indirim.",
+        "does": "her yüz içinden şu kadar."
+      },
+      "root": {
+        "name": "karekök",
+        "when": "144 karolu kare bir zemin: bir kenarda kaç karo var?",
+        "does": "kendisiyle çarpılınca bu sayıyı veren sayı."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "yuvarlak bir masanın çevresi ne kadar?",
+        "does": "bir çemberin genişliğinin kenarında kaç kez yer aldığı: 3'ten biraz fazla."
+      },
+      "equals": {
+        "name": "eşittir",
+        "when": "işlem yazıldı ve cevabı tutmak istiyorsun.",
+        "does": "hesaplar ve cevabı tutar, böylece ondan devam edebilirsin."
+      },
+      "ratio": {
+        "name": "oran",
+        "when": "3 parça boya, 5 parça su.",
+        "does": "miktarları karşılaştırır: buradan şu kadar, şuradan bu kadar."
+      }
+    },
+    "unfinished": "henüz bitmedi. yazmaya devam et."
+  },
+  "logic": {
+    "title": "mantık",
+    "argument": "bir argümanı kontrol et",
+    "table": "doğruluk tablosu",
+    "letters": "harflerine ad ver",
+    "letterHint": "{{letter}} neyi gösteriyor",
+    "premises": "başlangıç satırları",
+    "so": "o hâlde",
+    "line": "satır {{n}}",
+    "lastLine": "son satır",
+    "addLine": "satır ekle",
+    "removeLine": "{{n}}. satırı sil",
+    "formula": "formül",
+    "erase": "sil",
+    "follows": "sonuç çıkar.",
+    "notFollows": "sonuç çıkmaz.",
+    "rule": "kural",
+    "slip": "bu hatanın adı",
+    "whyOne": "neden: tüm başlangıç satırlarının doğru olduğu bir durum var ve o durumda son satır da doğru.",
+    "whyMany": "neden: tüm başlangıç satırlarının doğru olduğu her durumda son satır da doğru.",
+    "whyNone": "başlangıç satırları hiçbir zaman birlikte doğru olamaz, bu yüzden bunu bozacak bir durum yok. sonuç çıkar ama boş yere.",
+    "checked": "her durum denendi: toplam {{n}}.",
+    "broken": "tüm başlangıç satırları doğru, son satır yanlış:",
+    "case": "\"{{name}}\" {{value}}",
+    "true": "doğru",
+    "false": "yanlış",
+    "t": "D",
+    "f": "Y",
+    "litOne": "ışıklı satır önemli olan tek satır",
+    "litMany": "ışıklı satırlar önemli olan tek satırlar",
+    "litBreak": "ışıklı satır bunu bozan satır",
+    "litNone": "hiçbir satırda tüm başlangıç satırları doğru değil",
+    "showAll": "tüm durumları göster",
+    "showLit": "sadece ışıklı satırları göster",
+    "kind": {
+      "always": "her zaman doğru",
+      "never": "hiçbir zaman doğru değil",
+      "sometimes": "bazen doğru"
+    },
+    "kindSub": {
+      "always": "her durumda doğru. bunun adı totolojidir.",
+      "never": "her durumda yanlış. bunun adı çelişkidir.",
+      "sometimes": "{{total}} durumun {{n}} tanesinde doğru."
+    },
+    "unfinished": "bu satır henüz bitmedi",
+    "empty": "bir satır yaz ya da aşağıdaki tuşlara dokun",
+    "tooMany": "6 harften fazla. sığan en çok 6.",
+    "say": {
+      "not": "{{a}} doğru değil",
+      "and": "{{a}} ve {{b}}",
+      "or": "{{a}} ya da {{b}}",
+      "imp": "eğer {{a}} ise, {{b}}",
+      "iff": "{{a}} ancak ve ancak {{b}}"
+    },
+    "sample": {
+      "p": "yağmur yağıyor",
+      "q": "sokak ıslak",
+      "r": "şemsiye alıyorum"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "birinci şey ikinciyi getiriyorsa ve birincisi doğruysa, ikincisi de doğrudur."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "birinci şey ikinciyi getiriyorsa ve ikincisi doğru değilse, birincisi de doğru olamaz."
+      },
+      "hypothetical-syllogism": {
+        "name": "koşullu kıyas",
+        "plain": "bir zincir: birincisi ikinciyi, ikincisi üçüncüyü getirir; yani birincisi üçüncüyü getirir."
+      },
+      "disjunctive-syllogism": {
+        "name": "ayırıcı kıyas",
+        "plain": "iki şeyden biri doğru. bu değil, o hâlde diğeri doğru."
+      },
+      "contraposition": {
+        "name": "kontrapozisyon",
+        "plain": "bir eğer-ise cümlesini ters çevir ve iki parçaya da \"değil\" koy: aynı şeyi söyler."
+      },
+      "affirming-the-consequent": {
+        "name": "sonucu onaylama",
+        "plain": "ise-kısmı doğru, ama onu başka bir şey de doğru yapmış olabilir."
+      },
+      "denying-the-antecedent": {
+        "name": "öncülü reddetme",
+        "plain": "eğer-kısmı doğru değil, ama ise-kısmı başka bir nedenle yine de doğru olabilir."
+      }
+    },
+    "locked": {
+      "title": "bu örnek ücretsiz",
+      "body": "kendi argümanlarını yazmak için mantığın kilidini aç.",
+      "cta": "kilidi aç"
+    },
+    "waiting": "sonucun çıkıp çıkmadığını görmek için satırları bitir.",
+    "result": "sonuç"
   }
 }

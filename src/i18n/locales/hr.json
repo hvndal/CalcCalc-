@@ -27,15 +27,39 @@
     "lab": {
       "name": "laboratorij",
       "blurb": "analiza, prosti brojevi, matrice, znamenke"
+    },
+    "discrete": {
+      "name": "logika",
+      "blurb": "provjeri zaključivanje, tablice istinitosti"
     }
   },
   "home": {
     "title": "kutija s alatom",
-    "hint": "odaberi alat",
     "settings": "postavke",
     "pro": "calcCalc Pro",
     "proBlurb": "više boja i laboratorij",
-    "proTag": "pro"
+    "proTag": "pro",
+    "search": "što želiš napraviti?",
+    "allTools": "svi alati",
+    "fewerTools": "manje alata",
+    "calmHint": "manje stvari odjednom, jednostavne riječi, ništa na vrijeme. radi u oba dijela.",
+    "noMatch": "još ništa ne odgovara. probaj druge riječi ili otvori sve alate.",
+    "clear": "obriši",
+    "calm": "smireno",
+    "space": {
+      "everyday": "svakodnevno",
+      "study": "učenje"
+    },
+    "spaceHint": {
+      "everyday": "kuhanje, novac, uradi sam i brzo računanje",
+      "study": "tečajevi, s prikazanim postupkom"
+    },
+    "about": {
+      "everyday": "brzi alati. samo odgovor.",
+      "study": "tečajevi. postupak se vidi, pravilo ima ime.",
+      "calm": "četiri stvari odjednom. ostalo je i dalje tu.",
+      "all": "sve na jednom mjestu."
+    }
   },
   "onboarding": {
     "s1": {
@@ -52,7 +76,57 @@
     },
     "next": "dalje",
     "start": "idemo",
-    "skip": "preskoči"
+    "skip": "preskoči",
+    "back": "natrag",
+    "tapToSkip": "dodirni za preskakanje",
+    "change": "promijeni",
+    "private": "tvoji odgovori ostaju na ovom telefonu.",
+    "who": {
+      "title": "za koga je?",
+      "me": "za mene",
+      "child": "za moje dijete",
+      "students": "za moje učenike",
+      "studentsSub": "učim kod kuće"
+    },
+    "level": {
+      "title": "na kojoj si razini?",
+      "titleOther": "na kojoj su razini?",
+      "primary": "niži razredi",
+      "primarySub": "otprilike 5 do 10",
+      "middle": "viši razredi",
+      "middleSub": "otprilike 11 do 13",
+      "high": "srednja škola",
+      "highSub": "otprilike 14 do 18",
+      "college": "fakultet",
+      "adult": "odrasla osoba, svakodnevni život"
+    },
+    "purpose": {
+      "title": "za što ti treba?",
+      "any": "odaberi što god želiš",
+      "everyday": "svakodnevno računanje",
+      "everydaySub": "kuhanje, novac, uradi sam",
+      "homework": "školska zadaća",
+      "college": "fakultetski kolegiji",
+      "collegeSub": "analiza, logika",
+      "teaching": "podučavanje kod kuće"
+    },
+    "assist": {
+      "title": "brojevi su mi teški",
+      "body": "smirenije stranice: manje stvari odjednom, jednostavne riječi, ništa na vrijeme. radi uz sve gore."
+    },
+    "setup": {
+      "title": "tvoje postavke",
+      "home": "početna će prikazati",
+      "rest": "sve ostalo je na jedan dodir pod „svi alati“.",
+      "look": "kako izgleda",
+      "calm": "smireni prikaz",
+      "on": "uključeno",
+      "off": "isključeno",
+      "calmBody": "četiri stvari odjednom · jednostavne riječi · bez mjerača vremena",
+      "language": "jezik",
+      "later": "sve ovo možeš kasnije promijeniti u postavkama",
+      "edit": "uredi"
+    }
   },
   "settings": {
     "title": "postavke",
@@ -87,7 +161,16 @@
     "proGet": "otključaj sve boje i laboratorij",
     "about": "o aplikaciji",
     "version": "verzija {{v}}",
-    "selected": "odabrano"
+    "selected": "odabrano",
+    "setup": "tvoje postavke",
+    "calmOn": "smireni prikaz uključen",
+    "calmOff": "smireni prikaz isključen",
+    "calmBody": "četiri stvari odjednom na prvom zaslonu, jednostavnim riječima.",
+    "setupChange": "promijeni moje odgovore",
+    "feel": "dodir",
+    "sound": "zvukovi",
+    "haptics": "dodiri koje osjetiš",
+    "feelBody": "mali klikovi i kucanje pod prstom. zvukovi su isključeni kad je telefon na tihom."
   },
   "calc": {
     "clear": "AC",
@@ -98,7 +181,10 @@
       "syntax": "ne razumijem to",
       "divZero": "ne može se dijeliti s nulom",
       "overflow": "prevelik broj"
-    }
+    },
+    "repeating": "{{value}} se ponavlja",
+    "repeatingPart": "{{value}}, zatim se ponavlja {{digits}}",
+    "answer": "odgovor"
   },
   "cooking": {
     "title": "kuhanje",
@@ -107,7 +193,11 @@
     "paste": "zalijepi recept, jedan sastojak po retku",
     "grams": "grami",
     "from": "od",
-    "sample": "250 g brašna\n2 tbsp šećera\n¾ tsp soli\n1 jaje\n1/4 l mlijeka, mlakog"
+    "sample": "250 g brašna\n2 tbsp šećera\n¾ tsp soli\n1 jaje\n1/4 l mlijeka, mlakog",
+    "noDensity": "za ovo nema gustoće, pa ostaje kako je napisano",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. svaka količina × {{times}}.",
+    "sayFactor": "recept je za {{from}}. ti želiš {{to}}. zato svaku količinu pomnoži s {{times}}.",
+    "was": "bilo je {{was}}"
   },
   "build": {
     "title": "gradnja",
@@ -153,10 +243,24 @@
     "final": "konačna cijena",
     "error": "unesi iznos za početak",
     "uneven_one": "{{count}} osoba plaća {{amount}}",
-    "uneven_few": "{{count}} osobe plaćaju {{amount}}",
     "uneven_other": "{{count}} osoba plaća {{amount}}",
     "bad": "ne razumijem taj iznos",
-    "mode": "način"
+    "mode": "način",
+    "working": "postupak",
+    "inWords": "riječima",
+    "badCalm": "jedna od vrijednosti još nije broj. nastavi.",
+    "say": {
+      "bill": "račun je {{bill}}.",
+      "tip": "napojnica od {{pct}}% dodaje {{tip}}.",
+      "total": "ukupno se plaća {{total}}.",
+      "each_one": "jedna osoba plaća sve: {{each}}.",
+      "each_other": "podijeljeno na {{count}} je {{each}} po osobi.",
+      "price": "cijena je {{price}}.",
+      "off": "popust od {{pct}}% oduzima {{saved}}.",
+      "after": "pa košta {{after}}.",
+      "tax": "porez od {{pct}}% povrh toga daje {{final}}."
+    },
+    "uneven_few": "{{count}} osobe plaćaju {{amount}}"
   },
   "school": {
     "title": "škola",
@@ -218,7 +322,6 @@
     "count": "decimale",
     "badRadicand": "unesi broj, 0 ili veći",
     "digitsCount_one": "{{count}} znamenka",
-    "digitsCount_few": "{{count}} znamenke",
     "digitsCount_other": "{{count}} znamenki",
     "size": "veličina",
     "cell": "redak {{r}}, stupac {{c}}",
@@ -227,7 +330,8 @@
     "singular": "nema inverza: determinanta je 0",
     "badMatrix": "u svako polje upiši broj",
     "mode": "način",
-    "kind": "odjeljak"
+    "kind": "odjeljak",
+    "digitsCount_few": "{{count}} znamenke"
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -245,6 +349,383 @@
     "offline": "cijene se nisu mogle učitati",
     "failed": "kupnja nije uspjela",
     "nothingToRestore": "nema se što vratiti",
-    "save": "uštedi {{pct}}% u odnosu na mjesečno"
+    "save": "uštedi {{pct}}% u odnosu na mjesečno",
+    "f3": "logika: provjeri bilo koje zaključivanje, tablice istinitosti"
+  },
+  "modules": {
+    "group": {
+      "everyday": "svakodnevno",
+      "study": "učenje i klasici"
+    },
+    "switch": "promijeni alat",
+    "current": "{{name}}, promijeni alat",
+    "close": "zatvori",
+    "how": {
+      "title": "kako radi {{name}}",
+      "try": "dodirni primjer da ga isprobaš",
+      "examples": "primjeri"
+    },
+    "calculator": {
+      "how": "Upiši račun. Odgovor ostaje točan, a ispod njega je decimalni zapis.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "račun, zbrajanje, računanje, točno, razlomak"
+    },
+    "cooking": {
+      "how": "Zalijepi recept i odaberi porcije: svaka se količina preračuna. Uključi grame ako želiš vagati umjesto mjeriti šalicom.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "kuhinja, pečenje, recept, šalice, grami"
+    },
+    "build": {
+      "how": "Zbrajaj ili oduzimaj duljine s metra. Odgovor se zaokruži na razlomak koji pokazuje tvoj metar.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "uradi sam, drvo, metar, stope, inči"
+    },
+    "money": {
+      "how": "Podijeli račun s napojnicom ili izračunaj cijenu s popustom i porezom.",
+      "ex1": "račun 86,40, napojnica 18%, 3 osobe",
+      "ex2": "račun 120, napojnica 20%, 4 osobe, ukupno zaokruženo naviše",
+      "ex3": "49,99 s popustom 25% i porezom 8%",
+      "keywords": "račun, napojnica, popust, porez, postotak"
+    },
+    "school": {
+      "how": "Zbroji, oduzmi, pomnoži ili podijeli dva razlomka i vidi svaki korak.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "zadaća, razlomci, koraci"
+    },
+    "lab": {
+      "how": "Točna analiza za polinome, prosti faktori, duge znamenke od π, e i korijena te male matrice.",
+      "ex1": "derivacija od 3x^2 − x/2 + 5",
+      "ex2": "prosti faktori broja 360",
+      "ex3": "prvih 50 decimala broja π",
+      "keywords": "analiza, prosti brojevi, matrica, znamenke, pi"
+    },
+    "discrete": {
+      "how": "Napiši zaključivanje slovima i vidi slijedi li zadnji redak stvarno. Isprobava se svaki slučaj, pa je odgovor siguran.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "logika, zaključivanje, dokaz, tablica istinitosti, razmišljanje"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "izračunaj točno",
+      "keywords": "zbrajanje, razlomci, točno, računanje"
+    },
+    "fraction-to-decimal": {
+      "title": "pretvori razlomak u decimalni broj",
+      "keywords": "decimalni broj, dijeljenje, ponavlja se"
+    },
+    "order-of-operations": {
+      "title": "izračunaj i vidi zašto",
+      "keywords": "redoslijed računskih operacija, prvo zagrade, koraci, zašto"
+    },
+    "scale-recipe": {
+      "title": "udvostruči ili prepolovi recept",
+      "keywords": "porcije, količine, preračunavanje, veća količina, pola"
+    },
+    "cups-to-grams": {
+      "title": "šalice u grame",
+      "keywords": "vaganje, pretvaranje, brašno, šećer, maslac, unče"
+    },
+    "add-lengths": {
+      "title": "zbroji stope i inče",
+      "keywords": "mjerenje, duljina, drvo, rezanje, uradi sam"
+    },
+    "split-bill": {
+      "title": "podijeli račun",
+      "keywords": "napojnica, restoran, dijeljenje, po osobi, račun"
+    },
+    "sale-price": {
+      "title": "kolika je cijena na sniženju",
+      "keywords": "popust, postotak, porez, rasprodaja"
+    },
+    "fraction-steps": {
+      "title": "zbroji razlomke s koracima",
+      "keywords": "zadaća, oduzimanje, množenje, dijeljenje, prikaži postupak"
+    },
+    "simplify-fraction": {
+      "title": "skrati razlomak",
+      "keywords": "kraćenje, manji brojevi, mješoviti broj"
+    },
+    "simplify-ratio": {
+      "title": "skrati omjer",
+      "keywords": "omjer, dijelovi, dijeljenje"
+    },
+    "scale-ratio": {
+      "title": "zadrži omjer, promijeni jednu stranu",
+      "keywords": "mjerilo, smjesa, razmjer, dijelovi"
+    },
+    "polynomial-derivative": {
+      "title": "derivacija polinoma",
+      "keywords": "analiza, nagib, deriviranje, tangenta"
+    },
+    "prime-factors": {
+      "title": "prosti faktori broja",
+      "keywords": "prosti brojevi, faktori, djelitelji"
+    },
+    "digits-of-pi": {
+      "title": "mnogo znamenki broja pi",
+      "keywords": "pi, e, drugi korijen, znamenke"
+    },
+    "check-argument": {
+      "title": "je li to zaključivanje ispravno?",
+      "keywords": "logika, zaključivanje, slijedi, valjano, premise"
+    },
+    "truth-table": {
+      "title": "vrijedi li uvijek (tablica istinitosti)",
+      "keywords": "tablica istinitosti, uvijek istinito, logika"
+    },
+    "derivative": {
+      "title": "pronađi derivaciju",
+      "keywords": "nagib, brzina promjene, deriviranje"
+    },
+    "integral": {
+      "title": "pronađi integral",
+      "keywords": "površina, primitivna funkcija, integriranje"
+    },
+    "partial-derivative": {
+      "title": "parcijalna derivacija",
+      "keywords": "više varijabli, gradijent"
+    }
+  },
+  "share": {
+    "button": "podijeli",
+    "title": "podijeli ovo",
+    "picture": "podijeli kao sliku",
+    "text": "podijeli kao tekst",
+    "hint": "slika nosi oznaku calcCalc.",
+    "failed": "slika nije uspjela. probaj podijeliti kao tekst.",
+    "noSheet": "dijeljenje ovdje nije dostupno. umjesto toga snimi zaslon kartice."
+  },
+  "steps": {
+    "link": "koraci",
+    "title": "postupak",
+    "start": "upisao si",
+    "answer": "odgovor",
+    "next": "sljedeći korak",
+    "count": "korak {{n}} od {{total}}",
+    "more_one": "još {{count}} korak",
+    "more_other": "još {{count}} koraka",
+    "rule": {
+      "brackets": {
+        "name": "prvo zagrade",
+        "why": "ono što je u zagradama računa se prije svega izvan njih. zagrade govore: ovaj dio prvo."
+      },
+      "function": {
+        "name": "zatim funkcije",
+        "why": "korijen ili funkcija radi s brojem odmah uz sebe, pa je gotov prije računa oko njega."
+      },
+      "percent": {
+        "name": "postotak u broj",
+        "why": "postotak se prvo pretvori u broj: 15% je 15 od svakih 100."
+      },
+      "power": {
+        "name": "potencije prije × ÷",
+        "why": "potencija je ponovljeno množenje, pa se računa prije množenja, dijeljenja, zbrajanja i oduzimanja."
+      },
+      "unary": {
+        "name": "znak minus",
+        "why": "minus ispred broja okreće broj prije nego što se upotrijebi."
+      },
+      "times-divide": {
+        "name": "× ÷ prije + −",
+        "why": "množenje i dijeljenje računaju se prije zbrajanja i oduzimanja. to je dogovoreno pravilo, pa svi isti redak čitaju jednako."
+      },
+      "plus-minus": {
+        "name": "+ − na kraju",
+        "why": "zbrajanje i oduzimanje dolaze na kraju, kad je sve ostalo običan broj."
+      },
+      "left-to-right": {
+        "name": "slijeva udesno",
+        "why": "čekaju dva koraka iste vrste: onaj lijevo ide prvi."
+      }
+    }
+  },
+  "assist": {
+    "about": "oko {{n}}",
+    "key": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "puta",
+      "divide": "podijeljeno",
+      "over": "razlomak",
+      "percent": "postotak",
+      "brackets": "zagrade",
+      "equals": "jednako",
+      "clear": "obriši"
+    },
+    "why": {
+      "title": "zašto je ovo tu?",
+      "try": "probaj",
+      "hold": "drži tipku da vidiš čemu služi",
+      "noMemo": "ne moraš pamtiti kako. kalkulator zna postupak. ti biraš kada.",
+      "plus": {
+        "name": "plus",
+        "when": "dvije vrećice namirnica, jedan zbroj.",
+        "does": "spaja količine u jednu."
+      },
+      "minus": {
+        "name": "minus",
+        "when": "imao si 50 i platio 18. koliko je ostalo?",
+        "does": "oduzima jednu količinu od druge."
+      },
+      "times": {
+        "name": "puta",
+        "when": "4 kutije, u svakoj 25.",
+        "does": "ista količina, nekoliko puta."
+      },
+      "divide": {
+        "name": "podijeljeno",
+        "when": "4 prijatelja, jedan račun.",
+        "does": "dijeli količinu jednako."
+      },
+      "fraction": {
+        "name": "razlomak",
+        "when": "tri četvrtine šalice plus osmina.",
+        "does": "dio cjeline. gore piše koliko dijelova imaš, dolje koliko ih čini jednu cjelinu."
+      },
+      "brackets": {
+        "name": "zagrade",
+        "when": "prvo zbroji, pa udvostruči sve.",
+        "does": "kažu: ovaj dio izračunaj prvi."
+      },
+      "power": {
+        "name": "potencija",
+        "when": "udvostručivanje, pet puta zaredom.",
+        "does": "ponovljeno množenje: 2^5 je 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "postotak",
+        "when": "15% popusta na cijenu od 80.",
+        "does": "toliko od svakih sto."
+      },
+      "root": {
+        "name": "drugi korijen",
+        "when": "kvadratni pod od 144 pločice: koliko ih je uz jednu stranu?",
+        "does": "broj koji pomnožen sam sa sobom daje ovaj broj."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "koliko je dug obod okruglog stola?",
+        "does": "koliko puta širina kruga stane oko njegova ruba: malo više od 3."
+      },
+      "equals": {
+        "name": "jednako",
+        "when": "račun je upisan i želiš zadržati odgovor.",
+        "does": "izračuna i zadrži odgovor, pa možeš nastaviti od njega."
+      },
+      "ratio": {
+        "name": "prema (omjer)",
+        "when": "3 dijela boje prema 5 dijelova vode.",
+        "does": "uspoređuje količine: toliko ovoga za toliko onoga."
+      }
+    },
+    "unfinished": "još nije gotovo. nastavi tipkati."
+  },
+  "logic": {
+    "title": "logika",
+    "argument": "provjeri zaključivanje",
+    "table": "tablica istinitosti",
+    "letters": "imenuj slova",
+    "letterHint": "što znači {{letter}}",
+    "premises": "premise",
+    "so": "dakle",
+    "line": "redak {{n}}",
+    "lastLine": "zaključak",
+    "addLine": "dodaj redak",
+    "removeLine": "ukloni redak {{n}}",
+    "formula": "formula",
+    "erase": "obriši",
+    "follows": "slijedi.",
+    "notFollows": "ne slijedi.",
+    "rule": "pravilo",
+    "slip": "ime ove pogreške",
+    "whyOne": "zašto: postoji jedan slučaj u kojem su sve premise istinite, a u njemu je istinit i zaključak.",
+    "whyMany": "zašto: u svakom slučaju u kojem su sve premise istinite, istinit je i zaključak.",
+    "whyNone": "premise nikad ne mogu biti sve istinite zajedno, pa nijedan slučaj to ne može srušiti. slijedi, ali prazno.",
+    "checked": "isproban je svaki slučaj: ukupno {{n}}.",
+    "broken": "sve premise istinite, zaključak lažan:",
+    "case": "„{{name}}“ je {{value}}",
+    "true": "istinito",
+    "false": "lažno",
+    "t": "I",
+    "f": "L",
+    "litOne": "označeni redak jedini je koji je važan",
+    "litMany": "označeni reci jedini su koji su važni",
+    "litBreak": "označeni redak je onaj koji to ruši",
+    "litNone": "nijedan redak nema sve premise istinite",
+    "showAll": "prikaži svaki slučaj",
+    "showLit": "prikaži samo označene retke",
+    "kind": {
+      "always": "uvijek istinito",
+      "never": "nikad istinito",
+      "sometimes": "ponekad istinito"
+    },
+    "kindSub": {
+      "always": "istinito u svakom slučaju. to se zove tautologija.",
+      "never": "lažno u svakom slučaju. to se zove kontradikcija.",
+      "sometimes": "istinito u {{n}} od {{total}} slučajeva."
+    },
+    "unfinished": "ovaj redak još nije gotov",
+    "empty": "upiši redak ili dodirni tipke ispod",
+    "tooMany": "to je više od 6 slova. 6 je najviše što stane.",
+    "say": {
+      "not": "nije točno da {{a}}",
+      "and": "{{a}} i {{b}}",
+      "or": "{{a}} ili {{b}}",
+      "imp": "ako {{a}}, onda {{b}}",
+      "iff": "{{a}} ako i samo ako {{b}}"
+    },
+    "sample": {
+      "p": "pada kiša",
+      "q": "ulica je mokra",
+      "r": "uzimam kišobran"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "ako prva stvar donosi drugu, a prva stvar vrijedi, onda vrijedi i druga."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "ako prva stvar donosi drugu, a druga ne vrijedi, onda ne može vrijediti ni prva."
+      },
+      "hypothetical-syllogism": {
+        "name": "hipotetički silogizam",
+        "plain": "lanac: prva donosi drugu, druga treću, pa prva donosi treću."
+      },
+      "disjunctive-syllogism": {
+        "name": "disjunktivni silogizam",
+        "plain": "vrijedi jedna od dviju stvari. nije ova, pa je ona druga."
+      },
+      "contraposition": {
+        "name": "kontrapozicija",
+        "plain": "okreni ako-onda i stavi „ne“ na oba dijela: kaže isto."
+      },
+      "affirming-the-consequent": {
+        "name": "potvrđivanje konsekvensa",
+        "plain": "dio „onda“ je istinit, ali je to mogla uzrokovati neka druga stvar."
+      },
+      "denying-the-antecedent": {
+        "name": "poricanje antecedensa",
+        "plain": "dio „ako“ ne vrijedi, ali dio „onda“ i dalje može vrijediti zbog drugog razloga."
+      }
+    },
+    "locked": {
+      "title": "ovaj primjer je besplatan",
+      "body": "otključaj logiku da pišeš svoje.",
+      "cta": "otključaj"
+    },
+    "waiting": "dovrši retke da vidiš slijedi li.",
+    "result": "rezultat"
   }
 }

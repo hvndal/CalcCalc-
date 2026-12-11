@@ -1,0 +1,834 @@
+{
+ "ca": {
+  "cafe": {
+   "head": "reparteix el compte",
+   "line": "fins a l'últim cèntim"
+  },
+  "homework": {
+   "head": "cada pas a la vista",
+   "line": "fraccions per als deures"
+  },
+  "kitchen": {
+   "head": "escala receptes",
+   "line": "fracció continua fracció"
+  },
+  "sofa": {
+   "head": "fraccions exactes",
+   "line": "decimals quan els vulguis"
+  },
+  "study": {
+   "head": "comprova la lògica",
+   "line": "mira per què es dedueix"
+  },
+  "workshop": {
+   "head": "suma polzades",
+   "line": "fins al 1/16 més proper"
+  }
+ },
+ "cs": {
+  "cafe": {
+   "head": "rozděl účet",
+   "line": "na halíř přesně"
+  },
+  "homework": {
+   "head": "ukaž každý krok",
+   "line": "zlomky na domácí úkoly"
+  },
+  "kitchen": {
+   "head": "přepočet receptů",
+   "line": "zlomky zůstanou zlomky"
+  },
+  "sofa": {
+   "head": "přesné zlomky",
+   "line": "desetinná čísla, když chceš"
+  },
+  "study": {
+   "head": "ověř svou logiku",
+   "line": "uvidíš, proč to vyplývá"
+  },
+  "workshop": {
+   "head": "sečti palce",
+   "line": "na nejbližší šestnáctinu"
+  }
+ },
+ "da": {
+  "cafe": {
+   "head": "del regningen",
+   "line": "ned til sidste øre"
+  },
+  "homework": {
+   "head": "vis hvert trin",
+   "line": "brøker til lektierne"
+  },
+  "kitchen": {
+   "head": "skaler enhver opskrift",
+   "line": "brøker forbliver brøker"
+  },
+  "sofa": {
+   "head": "præcise brøker",
+   "line": "decimaler når du vil have dem"
+  },
+  "study": {
+   "head": "tjek din logik",
+   "line": "se hvorfor det følger"
+  },
+  "workshop": {
+   "head": "læg tommer sammen",
+   "line": "til nærmeste sekstendedel"
+  }
+ },
+ "de": {
+  "cafe": {
+   "head": "Rechnung teilen",
+   "line": "auf den Cent genau"
+  },
+  "homework": {
+   "head": "jeden Schritt zeigen",
+   "line": "Brüche für die Hausaufgaben"
+  },
+  "kitchen": {
+   "head": "jedes Rezept skalieren",
+   "line": "Brüche bleiben Brüche"
+  },
+  "sofa": {
+   "head": "exakte Brüche",
+   "line": "Dezimalzahlen, wenn du willst"
+  },
+  "study": {
+   "head": "prüfe deine Logik",
+   "line": "sieh, warum es folgt"
+  },
+  "workshop": {
+   "head": "Zoll addieren",
+   "line": "auf ein Sechzehntel genau"
+  }
+ },
+ "en-AU": {
+  "cafe": {
+   "head": "split the bill",
+   "line": "to the last cent"
+  },
+  "homework": {
+   "head": "show every step",
+   "line": "fractions for homework"
+  },
+  "kitchen": {
+   "head": "scale any recipe",
+   "line": "fractions stay fractions"
+  },
+  "sofa": {
+   "head": "exact fractions",
+   "line": "decimals when you want them"
+  },
+  "study": {
+   "head": "check your logic",
+   "line": "see why it follows"
+  },
+  "workshop": {
+   "head": "add up inches",
+   "line": "to the nearest sixteenth"
+  }
+ },
+ "en-GB": {
+  "cafe": {
+   "head": "split the bill",
+   "line": "to the last cent"
+  },
+  "homework": {
+   "head": "show every step",
+   "line": "fractions for homework"
+  },
+  "kitchen": {
+   "head": "scale any recipe",
+   "line": "fractions stay fractions"
+  },
+  "sofa": {
+   "head": "exact fractions",
+   "line": "decimals when you want them"
+  },
+  "study": {
+   "head": "check your logic",
+   "line": "see why it follows"
+  },
+  "workshop": {
+   "head": "add up inches",
+   "line": "to the nearest sixteenth"
+  }
+ },
+ "en-IN": {
+  "cafe": {
+   "head": "split the bill",
+   "line": "to the last cent"
+  },
+  "homework": {
+   "head": "show every step",
+   "line": "fractions for homework"
+  },
+  "kitchen": {
+   "head": "scale any recipe",
+   "line": "fractions stay fractions"
+  },
+  "sofa": {
+   "head": "exact fractions",
+   "line": "decimals when you want them"
+  },
+  "study": {
+   "head": "check your logic",
+   "line": "see why it follows"
+  },
+  "workshop": {
+   "head": "add up inches",
+   "line": "to the nearest sixteenth"
+  }
+ },
+ "es": {
+  "cafe": {
+   "head": "divide la cuenta",
+   "line": "hasta el último céntimo"
+  },
+  "homework": {
+   "head": "cada paso a la vista",
+   "line": "fracciones para los deberes"
+  },
+  "kitchen": {
+   "head": "escala tus recetas",
+   "line": "fracciones siempre exactas"
+  },
+  "sofa": {
+   "head": "fracciones exactas",
+   "line": "decimales cuando los quieras"
+  },
+  "study": {
+   "head": "comprueba tu lógica",
+   "line": "mira por qué se sigue"
+  },
+  "workshop": {
+   "head": "suma pulgadas",
+   "line": "al dieciseisavo más cercano"
+  }
+ },
+ "es-MX": {
+  "cafe": {
+   "head": "divide la cuenta",
+   "line": "hasta el último céntimo"
+  },
+  "homework": {
+   "head": "cada paso a la vista",
+   "line": "fracciones para los deberes"
+  },
+  "kitchen": {
+   "head": "escala tus recetas",
+   "line": "fracciones siempre exactas"
+  },
+  "sofa": {
+   "head": "fracciones exactas",
+   "line": "decimales cuando los quieras"
+  },
+  "study": {
+   "head": "comprueba tu lógica",
+   "line": "mira por qué se sigue"
+  },
+  "workshop": {
+   "head": "suma pulgadas",
+   "line": "al dieciseisavo más cercano"
+  }
+ },
+ "fi": {
+  "cafe": {
+   "head": "jaa lasku",
+   "line": "viimeiseen senttiin"
+  },
+  "homework": {
+   "head": "näytä joka vaihe",
+   "line": "murtoluvut läksyihin"
+  },
+  "kitchen": {
+   "head": "skaalaa reseptit",
+   "line": "murtoluvut pysyvät murtoina"
+  },
+  "sofa": {
+   "head": "tarkat murtoluvut",
+   "line": "desimaalit kun haluat"
+  },
+  "study": {
+   "head": "tarkista logiikkasi",
+   "line": "näe, miksi se seuraa"
+  },
+  "workshop": {
+   "head": "laske tuumat yhteen",
+   "line": "lähimpään kuudestoistaosaan"
+  }
+ },
+ "fr": {
+  "cafe": {
+   "head": "partage l'addition",
+   "line": "au centime près"
+  },
+  "homework": {
+   "head": "chaque étape montrée",
+   "line": "des fractions pour les devoirs"
+  },
+  "kitchen": {
+   "head": "ajuste toute recette",
+   "line": "les fractions restent exactes"
+  },
+  "sofa": {
+   "head": "fractions exactes",
+   "line": "des décimales si tu veux"
+  },
+  "study": {
+   "head": "vérifie ta logique",
+   "line": "vois pourquoi ça découle"
+  },
+  "workshop": {
+   "head": "additionne des pouces",
+   "line": "au seizième près"
+  }
+ },
+ "fr-CA": {
+  "cafe": {
+   "head": "partage l'addition",
+   "line": "au centime près"
+  },
+  "homework": {
+   "head": "chaque étape montrée",
+   "line": "des fractions pour les devoirs"
+  },
+  "kitchen": {
+   "head": "ajuste toute recette",
+   "line": "les fractions restent exactes"
+  },
+  "sofa": {
+   "head": "fractions exactes",
+   "line": "des décimales si tu veux"
+  },
+  "study": {
+   "head": "vérifie ta logique",
+   "line": "vois pourquoi ça découle"
+  },
+  "workshop": {
+   "head": "additionne des pouces",
+   "line": "au seizième près"
+  }
+ },
+ "he": {
+  "cafe": {
+   "head": "חלוקת החשבון",
+   "line": "עד הסנט האחרון"
+  },
+  "homework": {
+   "head": "כל שלב מוצג",
+   "line": "שברים לשיעורי בית"
+  },
+  "kitchen": {
+   "head": "שינוי כל מתכון",
+   "line": "שברים נשארים שברים"
+  },
+  "sofa": {
+   "head": "שברים מדויקים",
+   "line": "עשרוניים כשרוצים"
+  },
+  "study": {
+   "head": "בדיקת הלוגיקה",
+   "line": "ראו למה זה נובע"
+  },
+  "workshop": {
+   "head": "חיבור אינצ'ים",
+   "line": "עד השישה עשר הקרוב"
+  }
+ },
+ "hr": {
+  "cafe": {
+   "head": "podijeli račun",
+   "line": "do zadnje lipe"
+  },
+  "homework": {
+   "head": "svaki korak vidljiv",
+   "line": "razlomci za zadaću"
+  },
+  "kitchen": {
+   "head": "preračunaj recept",
+   "line": "razlomci ostaju razlomci"
+  },
+  "sofa": {
+   "head": "točni razlomci",
+   "line": "decimale kad ih želiš"
+  },
+  "study": {
+   "head": "provjeri svoju logiku",
+   "line": "vidi zašto slijedi"
+  },
+  "workshop": {
+   "head": "zbroji inče",
+   "line": "do najbliže šesnaestine"
+  }
+ },
+ "hu": {
+  "cafe": {
+   "head": "oszd el a számlát",
+   "line": "az utolsó fillérig"
+  },
+  "homework": {
+   "head": "minden lépést mutat",
+   "line": "törtek házi feladathoz"
+  },
+  "kitchen": {
+   "head": "receptek átszámolása",
+   "line": "a tört tört marad"
+  },
+  "sofa": {
+   "head": "pontos törtek",
+   "line": "tizedes tört, ha kéred"
+  },
+  "study": {
+   "head": "ellenőrizd a logikád",
+   "line": "lásd, miért következik"
+  },
+  "workshop": {
+   "head": "add össze a hüvelyket",
+   "line": "a legközelebbi tizenhatodra"
+  }
+ },
+ "id": {
+  "cafe": {
+   "head": "bagi tagihan",
+   "line": "sampai sen terakhir"
+  },
+  "homework": {
+   "head": "tiap langkah terlihat",
+   "line": "pecahan untuk PR"
+  },
+  "kitchen": {
+   "head": "skala resep apa saja",
+   "line": "pecahan tetap pecahan"
+  },
+  "sofa": {
+   "head": "pecahan yang pasti",
+   "line": "desimal saat kamu mau"
+  },
+  "study": {
+   "head": "cek logikamu",
+   "line": "lihat kenapa mengikuti"
+  },
+  "workshop": {
+   "head": "jumlahkan inci",
+   "line": "ke seperenam belas terdekat"
+  }
+ },
+ "it": {
+  "cafe": {
+   "head": "dividi il conto",
+   "line": "fino all'ultimo centesimo"
+  },
+  "homework": {
+   "head": "mostra ogni passaggio",
+   "line": "frazioni per i compiti"
+  },
+  "kitchen": {
+   "head": "scala ogni ricetta",
+   "line": "le frazioni restano frazioni"
+  },
+  "sofa": {
+   "head": "frazioni esatte",
+   "line": "decimali quando li vuoi"
+  },
+  "study": {
+   "head": "controlla la logica",
+   "line": "vedi perché segue"
+  },
+  "workshop": {
+   "head": "somma i pollici",
+   "line": "al sedicesimo più vicino"
+  }
+ },
+ "ja": {
+  "cafe": {
+   "head": "割り勘もかんたん",
+   "line": "1円まで正確に"
+  },
+  "homework": {
+   "head": "途中式をぜんぶ表示",
+   "line": "宿題の分数に"
+  },
+  "kitchen": {
+   "head": "どんなレシピも倍率変更",
+   "line": "分数は分数のまま"
+  },
+  "sofa": {
+   "head": "正確な分数",
+   "line": "小数は、ほしいときに"
+  },
+  "study": {
+   "head": "論理をチェック",
+   "line": "なぜ言えるか、見える"
+  },
+  "workshop": {
+   "head": "インチもすぐ足せる",
+   "line": "16分の1インチまで"
+  }
+ },
+ "ko": {
+  "cafe": {
+   "head": "더치페이는 쉽게",
+   "line": "1원까지 정확히"
+  },
+  "homework": {
+   "head": "풀이를 모두 보여 줘요",
+   "line": "숙제 분수에 딱"
+  },
+  "kitchen": {
+   "head": "어떤 레시피든 배율",
+   "line": "분수는 분수 그대로"
+  },
+  "sofa": {
+   "head": "정확한 분수",
+   "line": "소수는 원할 때만"
+  },
+  "study": {
+   "head": "내 논리를 확인해요",
+   "line": "왜 맞는지 보여 줘요"
+  },
+  "workshop": {
+   "head": "인치도 척척 더하기",
+   "line": "16분의 1인치까지"
+  }
+ },
+ "ms": {
+  "cafe": {
+   "head": "bahagi bil",
+   "line": "hingga sen terakhir"
+  },
+  "homework": {
+   "head": "tunjuk setiap langkah",
+   "line": "pecahan untuk kerja rumah"
+  },
+  "kitchen": {
+   "head": "skala mana-mana resipi",
+   "line": "pecahan kekal pecahan"
+  },
+  "sofa": {
+   "head": "pecahan yang tepat",
+   "line": "perpuluhan bila anda mahu"
+  },
+  "study": {
+   "head": "semak logik anda",
+   "line": "lihat kenapa ia mengikut"
+  },
+  "workshop": {
+   "head": "tambah inci",
+   "line": "ke perenam belas terdekat"
+  }
+ },
+ "nb": {
+  "cafe": {
+   "head": "del regningen",
+   "line": "ned til siste øre"
+  },
+  "homework": {
+   "head": "vis hvert trinn",
+   "line": "brøker til leksene"
+  },
+  "kitchen": {
+   "head": "skaler oppskrifter",
+   "line": "brøker forblir brøker"
+  },
+  "sofa": {
+   "head": "eksakte brøker",
+   "line": "desimaler når du vil ha dem"
+  },
+  "study": {
+   "head": "sjekk logikken din",
+   "line": "se hvorfor det følger"
+  },
+  "workshop": {
+   "head": "legg sammen tommer",
+   "line": "til nærmeste sekstendedel"
+  }
+ },
+ "nl": {
+  "cafe": {
+   "head": "deel de rekening",
+   "line": "tot op de cent"
+  },
+  "homework": {
+   "head": "elke stap zichtbaar",
+   "line": "breuken voor huiswerk"
+  },
+  "kitchen": {
+   "head": "elk recept omrekenen",
+   "line": "breuken blijven breuken"
+  },
+  "sofa": {
+   "head": "exacte breuken",
+   "line": "decimalen als je ze wilt"
+  },
+  "study": {
+   "head": "check je logica",
+   "line": "zie waarom het volgt"
+  },
+  "workshop": {
+   "head": "tel inches op",
+   "line": "tot op de zestiende"
+  }
+ },
+ "pl": {
+  "cafe": {
+   "head": "podziel rachunek",
+   "line": "co do grosza"
+  },
+  "homework": {
+   "head": "pokaż każdy krok",
+   "line": "ułamki do pracy domowej"
+  },
+  "kitchen": {
+   "head": "przelicz każdy przepis",
+   "line": "ułamki zostają ułamkami"
+  },
+  "sofa": {
+   "head": "dokładne ułamki",
+   "line": "dziesiętne, gdy chcesz"
+  },
+  "study": {
+   "head": "sprawdź swoją logikę",
+   "line": "zobacz, dlaczego wynika"
+  },
+  "workshop": {
+   "head": "dodawaj cale",
+   "line": "do najbliższej szesnastej"
+  }
+ },
+ "pt-BR": {
+  "cafe": {
+   "head": "divida a conta",
+   "line": "até o último centavo"
+  },
+  "homework": {
+   "head": "cada passo à mostra",
+   "line": "frações para a lição de casa"
+  },
+  "kitchen": {
+   "head": "ajuste receitas",
+   "line": "fração continua fração"
+  },
+  "sofa": {
+   "head": "frações exatas",
+   "line": "decimais quando você quiser"
+  },
+  "study": {
+   "head": "confira sua lógica",
+   "line": "veja por que a conclusão segue"
+  },
+  "workshop": {
+   "head": "some polegadas",
+   "line": "até o 1/16 mais próximo"
+  }
+ },
+ "pt-PT": {
+  "cafe": {
+   "head": "divida a conta",
+   "line": "até ao último cêntimo"
+  },
+  "homework": {
+   "head": "cada passo à vista",
+   "line": "frações para trabalhos de casa"
+  },
+  "kitchen": {
+   "head": "ajustar receitas",
+   "line": "fração continua fração"
+  },
+  "sofa": {
+   "head": "frações exatas",
+   "line": "decimais quando quiser"
+  },
+  "study": {
+   "head": "verifique a lógica",
+   "line": "veja porque se segue"
+  },
+  "workshop": {
+   "head": "some polegadas",
+   "line": "até ao 1/16 mais próximo"
+  }
+ },
+ "ro": {
+  "cafe": {
+   "head": "împarte nota",
+   "line": "până la ultimul ban"
+  },
+  "homework": {
+   "head": "fiecare pas la vedere",
+   "line": "fracții pentru teme"
+  },
+  "kitchen": {
+   "head": "scalează rețete",
+   "line": "fracția rămâne fracție"
+  },
+  "sofa": {
+   "head": "fracții exacte",
+   "line": "zecimale când vrei"
+  },
+  "study": {
+   "head": "verifică-ți logica",
+   "line": "vezi de ce rezultă"
+  },
+  "workshop": {
+   "head": "adună inci",
+   "line": "la cel mai apropiat 1/16"
+  }
+ },
+ "sk": {
+  "cafe": {
+   "head": "rozdeľte účet",
+   "line": "na cent presne"
+  },
+  "homework": {
+   "head": "ukážte každý krok",
+   "line": "zlomky na domáce úlohy"
+  },
+  "kitchen": {
+   "head": "prepočet receptov",
+   "line": "zlomky ostanú zlomkami"
+  },
+  "sofa": {
+   "head": "presné zlomky",
+   "line": "desatinné čísla, keď chcete"
+  },
+  "study": {
+   "head": "overte svoju logiku",
+   "line": "uvidíte, prečo to vyplýva"
+  },
+  "workshop": {
+   "head": "sčítajte palce",
+   "line": "na najbližšiu šestnástinu"
+  }
+ },
+ "sv": {
+  "cafe": {
+   "head": "dela notan",
+   "line": "ända till sista slanten"
+  },
+  "homework": {
+   "head": "visa varje steg",
+   "line": "bråk till läxorna"
+  },
+  "kitchen": {
+   "head": "skala alla recept",
+   "line": "bråk förblir bråk"
+  },
+  "sofa": {
+   "head": "exakta bråk",
+   "line": "decimaler när du vill ha dem"
+  },
+  "study": {
+   "head": "kolla din logik",
+   "line": "se varför det följer"
+  },
+  "workshop": {
+   "head": "lägg ihop tum",
+   "line": "till närmaste sextondel"
+  }
+ },
+ "tr": {
+  "cafe": {
+   "head": "hesabı böl",
+   "line": "son kuruşuna kadar"
+  },
+  "homework": {
+   "head": "her adımı göster",
+   "line": "ödev için kesirler"
+  },
+  "kitchen": {
+   "head": "her tarifi ölçekle",
+   "line": "kesir kesir olarak kalır"
+  },
+  "sofa": {
+   "head": "tam kesirler",
+   "line": "ondalık istediğinde ondalık"
+  },
+  "study": {
+   "head": "mantığını kontrol et",
+   "line": "neden çıktığını gör"
+  },
+  "workshop": {
+   "head": "inçleri topla",
+   "line": "en yakın 1/16'ya kadar"
+  }
+ },
+ "vi": {
+  "cafe": {
+   "head": "chia hóa đơn",
+   "line": "chính xác đến từng xu"
+  },
+  "homework": {
+   "head": "hiện từng bước giải",
+   "line": "phân số cho bài tập"
+  },
+  "kitchen": {
+   "head": "chia lại mọi công thức",
+   "line": "phân số vẫn là phân số"
+  },
+  "sofa": {
+   "head": "phân số chính xác",
+   "line": "số thập phân khi bạn cần"
+  },
+  "study": {
+   "head": "kiểm tra logic",
+   "line": "xem vì sao suy ra được"
+  },
+  "workshop": {
+   "head": "cộng các inch",
+   "line": "đến 1/16 inch gần nhất"
+  }
+ },
+ "zh-Hans": {
+  "cafe": {
+   "head": "轻松分账",
+   "line": "精确到最后一分钱"
+  },
+  "homework": {
+   "head": "每一步都看得见",
+   "line": "作业里的分数"
+  },
+  "kitchen": {
+   "head": "任何食谱都能缩放",
+   "line": "分数还是分数"
+  },
+  "sofa": {
+   "head": "精确的分数",
+   "line": "想要小数时再给你"
+  },
+  "study": {
+   "head": "检查你的逻辑",
+   "line": "看懂为什么能推出"
+  },
+  "workshop": {
+   "head": "英寸轻松相加",
+   "line": "精确到十六分之一"
+  }
+ },
+ "zh-Hant": {
+  "cafe": {
+   "head": "輕鬆分帳",
+   "line": "精確到最後一塊錢"
+  },
+  "homework": {
+   "head": "每一步都看得見",
+   "line": "作業裡的分數"
+  },
+  "kitchen": {
+   "head": "任何食譜都能縮放",
+   "line": "分數還是分數"
+  },
+  "sofa": {
+   "head": "精確的分數",
+   "line": "想要小數時再給你"
+  },
+  "study": {
+   "head": "檢查你的邏輯",
+   "line": "看懂為什麼推得出"
+  },
+  "workshop": {
+   "head": "英吋輕鬆相加",
+   "line": "精確到十六分之一"
+  }
+ }
+}

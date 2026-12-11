@@ -27,15 +27,39 @@
     "lab": {
       "name": "lab",
       "blurb": "calculus, primtal, matricer, decimaler"
+    },
+    "discrete": {
+      "name": "logik",
+      "blurb": "tjek et argument, sandhedstabeller"
     }
   },
   "home": {
     "title": "værktøjskasse",
-    "hint": "vælg et værktøj",
     "settings": "indstillinger",
     "pro": "calcCalc Pro",
     "proBlurb": "flere farver og labben",
-    "proTag": "pro"
+    "proTag": "pro",
+    "search": "hvad vil du gøre?",
+    "allTools": "alle værktøjer",
+    "fewerTools": "færre værktøjer",
+    "calmHint": "færre ting ad gangen, enkle ord, intet på tid. virker i begge dele.",
+    "noMatch": "intet passer endnu. prøv andre ord, eller åbn alle værktøjer.",
+    "clear": "ryd",
+    "calm": "rolig",
+    "space": {
+      "everyday": "hverdag",
+      "study": "studie"
+    },
+    "spaceHint": {
+      "everyday": "madlavning, penge, byg og hurtige regnestykker",
+      "study": "kurser, med udregningen vist"
+    },
+    "about": {
+      "everyday": "hurtige værktøjer. kun svaret.",
+      "study": "kurser. udregningen vises, og reglen får et navn.",
+      "calm": "fire ting ad gangen. resten er stadig her.",
+      "all": "alt sammen på ét sted."
+    }
   },
   "onboarding": {
     "s1": {
@@ -52,7 +76,57 @@
     },
     "next": "næste",
     "start": "kom i gang",
-    "skip": "spring over"
+    "skip": "spring over",
+    "back": "tilbage",
+    "tapToSkip": "tryk for at springe over",
+    "change": "ændr",
+    "private": "dine svar bliver på denne telefon.",
+    "who": {
+      "title": "hvem er det til?",
+      "me": "mig",
+      "child": "mit barn",
+      "students": "mine elever",
+      "studentsSub": "jeg underviser hjemme"
+    },
+    "level": {
+      "title": "hvor er du lige nu?",
+      "titleOther": "hvor er de lige nu?",
+      "primary": "indskoling og mellemtrin",
+      "primarySub": "cirka 5 til 10",
+      "middle": "udskoling",
+      "middleSub": "cirka 11 til 13",
+      "high": "ungdomsuddannelse",
+      "highSub": "cirka 14 til 18",
+      "college": "videregående uddannelse",
+      "adult": "voksen, hverdagen"
+    },
+    "purpose": {
+      "title": "hvad bringer dig hertil?",
+      "any": "vælg frit",
+      "everyday": "hverdagsregning",
+      "everydaySub": "madlavning, penge, byg",
+      "homework": "lektier",
+      "college": "kurser på uddannelsen",
+      "collegeSub": "calculus, logik",
+      "teaching": "undervise hjemme"
+    },
+    "assist": {
+      "title": "tal er svære for mig",
+      "body": "roligere skærme: færre ting ad gangen, enkle ord, intet på tid. virker sammen med alt ovenfor."
+    },
+    "setup": {
+      "title": "dine valg",
+      "home": "startsiden viser",
+      "rest": "alt andet er et tryk væk under \"alle værktøjer\".",
+      "look": "hvordan det ser ud",
+      "calm": "rolig visning",
+      "on": "til",
+      "off": "fra",
+      "calmBody": "fire ting ad gangen · enkle ord · ingen tid",
+      "language": "sprog",
+      "later": "ændr alt det her senere i indstillinger",
+      "edit": "redigér"
+    }
   },
   "settings": {
     "title": "indstillinger",
@@ -87,7 +161,16 @@
     "proGet": "lås alle farver og labben op",
     "about": "om",
     "version": "version {{v}}",
-    "selected": "valgt"
+    "selected": "valgt",
+    "setup": "dine valg",
+    "calmOn": "rolig visning til",
+    "calmOff": "rolig visning fra",
+    "calmBody": "fire ting ad gangen på den første skærm, med enkle ord.",
+    "setupChange": "ændr mine svar",
+    "feel": "berøring",
+    "sound": "lyde",
+    "haptics": "små tryk du kan mærke",
+    "feelBody": "små klik og et lille tryk under fingeren. lyde er slået fra, når telefonen er på lydløs."
   },
   "calc": {
     "clear": "AC",
@@ -98,7 +181,10 @@
       "syntax": "kan ikke læse det",
       "divZero": "kan ikke dividere med nul",
       "overflow": "for stort"
-    }
+    },
+    "repeating": "{{value}} gentages",
+    "repeatingPart": "{{value}}, derefter gentages {{digits}}",
+    "answer": "svar"
   },
   "cooking": {
     "title": "madlavning",
@@ -107,7 +193,11 @@
     "paste": "indsæt en opskrift, én ingrediens pr. linje",
     "grams": "gram",
     "from": "fra",
-    "sample": "2,5 dl hvedemel\n2 tbsp sukker\n¾ tsk salt\n1 æg\n1/2 dl smør, blødt"
+    "sample": "2,5 dl hvedemel\n2 tbsp sukker\n¾ tsk salt\n1 æg\n1/2 dl smør, blødt",
+    "noDensity": "ingen vægt findes for den her, så den står som skrevet",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. hver mængde × {{times}}.",
+    "sayFactor": "opskriften giver {{from}}. du vil have {{to}}. så hver mængde er {{times}} gange så stor.",
+    "was": "var {{was}}"
   },
   "build": {
     "title": "byg",
@@ -155,7 +245,21 @@
     "uneven_one": "{{count}} person betaler {{amount}}",
     "uneven_other": "{{count}} personer betaler {{amount}}",
     "bad": "kan ikke læse det beløb",
-    "mode": "tilstand"
+    "mode": "tilstand",
+    "working": "udregningen",
+    "inWords": "med ord",
+    "badCalm": "en af disse er ikke et tal endnu. bliv ved.",
+    "say": {
+      "bill": "regningen er {{bill}}.",
+      "tip": "{{pct}} % drikkepenge lægger {{tip}} til.",
+      "total": "det bliver {{total}} at betale.",
+      "each_one": "én person betaler det hele: {{each}}.",
+      "each_other": "delt på {{count}} bliver det {{each}} hver.",
+      "price": "prisen er {{price}}.",
+      "off": "{{pct}} % rabat tager {{saved}} fra.",
+      "after": "så det koster {{after}}.",
+      "tax": "{{pct}} % moms oveni giver {{final}}."
+    }
   },
   "school": {
     "title": "skole",
@@ -243,6 +347,383 @@
     "offline": "kunne ikke hente priser",
     "failed": "købet gik ikke igennem",
     "nothingToRestore": "intet at gendanne",
-    "save": "spar {{pct}} % i forhold til månedligt"
+    "save": "spar {{pct}} % i forhold til månedligt",
+    "f3": "logik: tjek alle argumenter, sandhedstabeller"
+  },
+  "modules": {
+    "group": {
+      "everyday": "hverdag",
+      "study": "studie & klassikere"
+    },
+    "switch": "skift værktøj",
+    "current": "{{name}}, skift værktøj",
+    "close": "luk",
+    "how": {
+      "title": "sådan virker {{name}}",
+      "try": "tryk på et eksempel for at prøve det",
+      "examples": "eksempler"
+    },
+    "calculator": {
+      "how": "Skriv et regnestykke. Svaret er præcist, med decimalerne under.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "sum, læg til, regn, præcis, brøk, regnemaskine"
+    },
+    "cooking": {
+      "how": "Indsæt en opskrift og vælg antal portioner: alle mængder regnes om. Slå gram til for at veje i stedet for at måle.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "køkken, bagning, opskrift, dl, gram, portioner"
+    },
+    "build": {
+      "how": "Læg længder fra et målebånd sammen eller træk dem fra. Svaret rundes af til den brøk, dit målebånd viser.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "byg, træ, målebånd, fod, tommer, gør-det-selv"
+    },
+    "money": {
+      "how": "Del en regning med drikkepenge, eller find en udsalgspris med moms.",
+      "ex1": "regning 86,40, 18 % drikkepenge, 3 personer",
+      "ex2": "regning 120, 20 % drikkepenge, 4 personer, totalen rundet op",
+      "ex3": "49,99 med 25 % rabat og 8 % moms",
+      "keywords": "regning, drikkepenge, rabat, moms, procent"
+    },
+    "school": {
+      "how": "Læg to brøker sammen, træk dem fra hinanden, gang eller divider dem, og se hvert trin.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "lektier, brøker, trin"
+    },
+    "lab": {
+      "how": "Præcis calculus for polynomier, primfaktorer, mange decimaler af π, e og rødder, og små matricer.",
+      "ex1": "afledet af 3x^2 − x/2 + 5",
+      "ex2": "primfaktorer af 360",
+      "ex3": "de første 50 decimaler af π",
+      "keywords": "calculus, primtal, matrix, decimaler, pi"
+    },
+    "discrete": {
+      "how": "Skriv et argument med bogstaver og se, om den sidste linje virkelig følger. Alle tilfælde prøves, så svaret er sikkert.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "logik, argument, bevis, sandhedstabel, ræsonnement"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "regn et stykke ud præcist",
+      "keywords": "læg til, brøker, præcis, regn"
+    },
+    "fraction-to-decimal": {
+      "title": "lav en brøk om til et decimaltal",
+      "keywords": "decimaltal, divider, gentages"
+    },
+    "order-of-operations": {
+      "title": "regn et stykke ud, og se hvorfor",
+      "keywords": "regnerækkefølge, parenteser først, trin, hvorfor"
+    },
+    "scale-recipe": {
+      "title": "fordobl eller halvér en opskrift",
+      "keywords": "portioner, skaler, større portion, halv"
+    },
+    "cups-to-grams": {
+      "title": "kopper til gram",
+      "keywords": "vej, omregn, mel, sukker, smør, ounces"
+    },
+    "add-lengths": {
+      "title": "læg fod og tommer sammen",
+      "keywords": "mål, længde, træ, save, gør-det-selv"
+    },
+    "split-bill": {
+      "title": "del en regning",
+      "keywords": "drikkepenge, restaurant, del, hver, nota"
+    },
+    "sale-price": {
+      "title": "hvad er udsalgsprisen",
+      "keywords": "rabat, procent rabat, moms, udsalg"
+    },
+    "fraction-steps": {
+      "title": "læg brøker sammen med trin",
+      "keywords": "lektier, træk fra, gang, divider, vis udregning"
+    },
+    "simplify-fraction": {
+      "title": "forkort en brøk",
+      "keywords": "forkort, mindre tal, blandet tal"
+    },
+    "simplify-ratio": {
+      "title": "forkort et forhold",
+      "keywords": "forhold, dele, del"
+    },
+    "scale-ratio": {
+      "title": "behold et forhold, ændr den ene side",
+      "keywords": "skaler, bland, proportion, dele"
+    },
+    "polynomial-derivative": {
+      "title": "afledet af et polynomium",
+      "keywords": "calculus, hældning, differentier, tangent"
+    },
+    "prime-factors": {
+      "title": "primfaktorer af et tal",
+      "keywords": "primtal, faktor, divisorer"
+    },
+    "digits-of-pi": {
+      "title": "mange decimaler af pi",
+      "keywords": "pi, e, kvadratrod, decimaler"
+    },
+    "check-argument": {
+      "title": "er det her argument rigtigt?",
+      "keywords": "logik, argument, følger, gyldigt, præmisser"
+    },
+    "truth-table": {
+      "title": "er det altid sandt (sandhedstabel)",
+      "keywords": "sandhedstabel, altid sandt, logik"
+    },
+    "derivative": {
+      "title": "find en afledet",
+      "keywords": "hældning, ændringsrate, differentier"
+    },
+    "integral": {
+      "title": "find et integral",
+      "keywords": "areal, stamfunktion, integrer"
+    },
+    "partial-derivative": {
+      "title": "partiel afledet",
+      "keywords": "flere variable, gradient"
+    }
+  },
+  "share": {
+    "button": "del",
+    "title": "del dette",
+    "picture": "del som billede",
+    "text": "del som tekst",
+    "hint": "billedet har calcCalc-mærket.",
+    "failed": "billedet kunne ikke laves. prøv at dele som tekst.",
+    "noSheet": "deling er ikke muligt her. tag et skærmbillede af kortet i stedet."
+  },
+  "steps": {
+    "link": "trin",
+    "title": "udregningen",
+    "start": "du skrev",
+    "answer": "svar",
+    "next": "næste trin",
+    "count": "trin {{n}} af {{total}}",
+    "more_one": "{{count}} trin mere",
+    "more_other": "{{count}} trin mere",
+    "rule": {
+      "brackets": {
+        "name": "parenteser først",
+        "why": "det, der står i parentes, regnes ud før alt udenfor. parenteser er måden at sige på: gør den her del først."
+      },
+      "function": {
+        "name": "funktioner derefter",
+        "why": "en rod eller en funktion virker på tallet lige ved siden af, så den er færdig før regnestykket omkring den."
+      },
+      "percent": {
+        "name": "procent bliver til et tal",
+        "why": "en procent laves først om til sit tal: 15 % betyder 15 ud af hver 100."
+      },
+      "power": {
+        "name": "potenser før × ÷",
+        "why": "en potens er gange, gentaget, så den regnes ud før gange, divider, plus og minus."
+      },
+      "unary": {
+        "name": "minustegnet",
+        "why": "et minustegn foran vender tallet om, før tallet bruges."
+      },
+      "times-divide": {
+        "name": "× ÷ før + −",
+        "why": "gange og divider regnes ud før plus og minus. det er en aftalt regel, så alle læser den samme linje på samme måde."
+      },
+      "plus-minus": {
+        "name": "+ − til sidst",
+        "why": "plus og minus kommer til sidst, når alt andet er et almindeligt tal."
+      },
+      "left-to-right": {
+        "name": "fra venstre mod højre",
+        "why": "to trin af samme slags venter: det til venstre går først."
+      }
+    }
+  },
+  "assist": {
+    "about": "omkring {{n}}",
+    "key": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "gange",
+      "divide": "delt med",
+      "over": "brøkstreg",
+      "percent": "procent",
+      "brackets": "parenteser",
+      "equals": "lig med",
+      "clear": "ryd"
+    },
+    "why": {
+      "title": "hvorfor er den her?",
+      "try": "prøv det",
+      "hold": "hold en tast nede for at se, hvad den er til",
+      "noMemo": "du behøver ikke huske hvordan. regnemaskinen gør metoden. du vælger hvornår.",
+      "plus": {
+        "name": "plus",
+        "when": "to indkøbsposer, én sum.",
+        "does": "lægger mængder sammen til én."
+      },
+      "minus": {
+        "name": "minus",
+        "when": "du havde 50 og betalte 18. hvad er der tilbage?",
+        "does": "tager en mængde fra en anden."
+      },
+      "times": {
+        "name": "gange",
+        "when": "4 kasser med 25 i hver.",
+        "does": "den samme mængde, flere gange."
+      },
+      "divide": {
+        "name": "delt med",
+        "when": "4 venner, én regning.",
+        "does": "deler en mængde lige ud."
+      },
+      "fraction": {
+        "name": "brøkstreg (en brøk)",
+        "when": "tre fjerdedele kop, plus en ottendedel.",
+        "does": "en del af en helhed. tallet øverst siger, hvor mange dele du har, tallet nederst hvor mange der udgør en helhed."
+      },
+      "brackets": {
+        "name": "parenteser",
+        "when": "læg sammen først, og fordobl så det hele.",
+        "does": "siger: regn den her del ud først."
+      },
+      "power": {
+        "name": "potens",
+        "when": "fordobling, fem gange i træk.",
+        "does": "gange, gentaget: 2^5 er 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "procent",
+        "when": "15 % rabat på en pris på 80.",
+        "does": "så mange ud af hver hundrede."
+      },
+      "root": {
+        "name": "kvadratrod",
+        "when": "et kvadratisk gulv med 144 fliser: hvor mange er der langs den ene side?",
+        "does": "tallet, der gange sig selv giver det her."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "hvor langt er der rundt om et rundt bord?",
+        "does": "hvor mange gange bredden af en cirkel er der rundt om kanten: lidt mere end 3."
+      },
+      "equals": {
+        "name": "lig med",
+        "when": "stykket er skrevet, og du vil gemme svaret.",
+        "does": "regner ud og gemmer svaret, så du kan fortsætte fra det."
+      },
+      "ratio": {
+        "name": "til (et forhold)",
+        "when": "3 dele maling til 5 dele vand.",
+        "does": "sammenligner mængder: så meget af det her til så meget af det der."
+      }
+    },
+    "unfinished": "ikke færdig endnu. bliv ved med at skrive."
+  },
+  "logic": {
+    "title": "logik",
+    "argument": "tjek et argument",
+    "table": "sandhedstabel",
+    "letters": "navngiv dine bogstaver",
+    "letterHint": "hvad {{letter}} står for",
+    "premises": "startlinjer",
+    "so": "altså",
+    "line": "linje {{n}}",
+    "lastLine": "sidste linje",
+    "addLine": "tilføj en linje",
+    "removeLine": "fjern linje {{n}}",
+    "formula": "formel",
+    "erase": "slet",
+    "follows": "det følger.",
+    "notFollows": "det følger ikke.",
+    "rule": "regel",
+    "slip": "fejlens navn",
+    "whyOne": "hvorfor: der er ét tilfælde, hvor alle startlinjer er sande, og her er den sidste linje også sand.",
+    "whyMany": "hvorfor: i hvert tilfælde, hvor alle startlinjer er sande, er den sidste linje også sand.",
+    "whyNone": "startlinjerne kan aldrig alle være sande på samme tid, så intet tilfælde kan bryde det. det følger, men kun på en tom måde.",
+    "checked": "alle tilfælde blev prøvet: {{n}} i alt.",
+    "broken": "alle startlinjer sande, sidste linje falsk:",
+    "case": "\"{{name}}\" er {{value}}",
+    "true": "sand",
+    "false": "falsk",
+    "t": "S",
+    "f": "F",
+    "litOne": "den markerede række er den eneste, der tæller",
+    "litMany": "de markerede rækker er de eneste, der tæller",
+    "litBreak": "den markerede række er den, der bryder det",
+    "litNone": "ingen række har alle startlinjer sande",
+    "showAll": "vis alle tilfælde",
+    "showLit": "vis kun de markerede rækker",
+    "kind": {
+      "always": "altid sand",
+      "never": "aldrig sand",
+      "sometimes": "nogle gange sand"
+    },
+    "kindSub": {
+      "always": "sand i alle tilfælde. navnet på det her er en tautologi.",
+      "never": "falsk i alle tilfælde. navnet på det her er en modsigelse.",
+      "sometimes": "sand i {{n}} af {{total}} tilfælde."
+    },
+    "unfinished": "den her linje er ikke færdig endnu",
+    "empty": "skriv en linje, eller tryk på tasterne nedenfor",
+    "tooMany": "det er mere end 6 bogstaver. 6 er det mest, der er plads til.",
+    "say": {
+      "not": "det er ikke sådan, at {{a}}",
+      "and": "{{a}} og {{b}}",
+      "or": "{{a}} eller {{b}}",
+      "imp": "hvis {{a}}, så {{b}}",
+      "iff": "{{a}} netop når {{b}}"
+    },
+    "sample": {
+      "p": "det regner",
+      "q": "gaden er våd",
+      "r": "jeg tager en paraply med"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "hvis det første giver det andet, og det første er sandt, så er det andet sandt."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "hvis det første giver det andet, og det andet ikke er sandt, så kan det første ikke være sandt."
+      },
+      "hypothetical-syllogism": {
+        "name": "hypotetisk syllogisme",
+        "plain": "en kæde: det første giver det andet, det andet giver det tredje, så det første giver det tredje."
+      },
+      "disjunctive-syllogism": {
+        "name": "disjunktiv syllogisme",
+        "plain": "en af to ting er sand. det er ikke den her, så det er den anden."
+      },
+      "contraposition": {
+        "name": "kontraposition",
+        "plain": "vend en hvis-så om og sæt \"ikke\" på begge dele: det siger det samme."
+      },
+      "affirming-the-consequent": {
+        "name": "bekræfte konsekvensen",
+        "plain": "så-delen er sand, men noget andet kan have gjort den sand."
+      },
+      "denying-the-antecedent": {
+        "name": "benægte antecedenten",
+        "plain": "hvis-delen er ikke sand, men så-delen kan stadig være sand af en anden grund."
+      }
+    },
+    "locked": {
+      "title": "det her eksempel er gratis",
+      "body": "lås logik op for at skrive dine egne.",
+      "cta": "lås op"
+    },
+    "waiting": "gør linjerne færdige for at se, om det følger.",
+    "result": "resultat"
   }
 }

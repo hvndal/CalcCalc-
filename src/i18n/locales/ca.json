@@ -27,15 +27,39 @@
     "lab": {
       "name": "laboratori",
       "blurb": "càlcul, primers, matrius, decimals"
+    },
+    "discrete": {
+      "name": "lògica",
+      "blurb": "comprova un argument, taules de veritat"
     }
   },
   "home": {
     "title": "eines",
-    "hint": "tria una eina",
     "settings": "configuració",
     "pro": "calcCalc Pro",
     "proBlurb": "més colors i el laboratori",
-    "proTag": "pro"
+    "proTag": "pro",
+    "search": "què vols fer?",
+    "allTools": "totes les eines",
+    "fewerTools": "menys eines",
+    "calmHint": "menys coses alhora, paraules senzilles, res amb temps. val per als dos espais.",
+    "noMatch": "encara no hi ha res. prova altres paraules o obre totes les eines.",
+    "clear": "esborra",
+    "calm": "calma",
+    "space": {
+      "everyday": "dia a dia",
+      "study": "estudi"
+    },
+    "spaceHint": {
+      "everyday": "cuina, diners, bricolatge i càlculs ràpids",
+      "study": "cursos, amb el pas a pas"
+    },
+    "about": {
+      "everyday": "eines ràpides. només la resposta.",
+      "study": "cursos. es mostra el pas a pas, amb el nom de la regla.",
+      "calm": "quatre coses alhora. la resta continua aquí.",
+      "all": "tot, en un sol lloc."
+    }
   },
   "onboarding": {
     "s1": {
@@ -52,7 +76,57 @@
     },
     "next": "següent",
     "start": "som-hi",
-    "skip": "omet"
+    "skip": "omet",
+    "back": "enrere",
+    "tapToSkip": "toca per saltar",
+    "change": "canvia",
+    "private": "les teves respostes es queden en aquest telèfon.",
+    "who": {
+      "title": "per a qui és?",
+      "me": "jo",
+      "child": "el meu fill",
+      "students": "els meus alumnes",
+      "studentsSub": "ensenyo a casa"
+    },
+    "level": {
+      "title": "en quin punt ets?",
+      "titleOther": "en quin punt són?",
+      "primary": "primària",
+      "primarySub": "uns 5 a 10",
+      "middle": "secundària",
+      "middleSub": "uns 11 a 13",
+      "high": "institut",
+      "highSub": "uns 14 a 18",
+      "college": "universitat",
+      "adult": "adult, dia a dia"
+    },
+    "purpose": {
+      "title": "què et porta aquí?",
+      "any": "tria el que vulguis",
+      "everyday": "càlculs del dia a dia",
+      "everydaySub": "cuina, diners, bricolatge",
+      "homework": "deures",
+      "college": "cursos d'universitat",
+      "collegeSub": "càlcul, lògica",
+      "teaching": "ensenyar a casa"
+    },
+    "assist": {
+      "title": "els números em costen",
+      "body": "pantalles més calmades: menys coses alhora, paraules senzilles, res amb temps. funciona amb tot el que hi ha a dalt."
+    },
+    "setup": {
+      "title": "la teva configuració",
+      "home": "l'inici mostrarà",
+      "rest": "tota la resta és a un toc, a \"totes les eines\".",
+      "look": "com es veu",
+      "calm": "vista calma",
+      "on": "activada",
+      "off": "desactivada",
+      "calmBody": "quatre coses alhora · paraules senzilles · sense temps",
+      "language": "idioma",
+      "later": "canvia-ho tot més endavant, a la configuració",
+      "edit": "edita"
+    }
   },
   "settings": {
     "title": "configuració",
@@ -87,7 +161,16 @@
     "proGet": "desbloqueja tots els colors i el laboratori",
     "about": "quant a",
     "version": "versió {{v}}",
-    "selected": "seleccionat"
+    "selected": "seleccionat",
+    "setup": "la teva configuració",
+    "calmOn": "vista calma activada",
+    "calmOff": "vista calma desactivada",
+    "calmBody": "quatre coses alhora a la primera pantalla, amb paraules senzilles.",
+    "setupChange": "canvia les meves respostes",
+    "feel": "tacte",
+    "sound": "sons",
+    "haptics": "tocs que es noten",
+    "feelBody": "petits clics i un toc sota el dit. els sons callen quan el telèfon és en silenci."
   },
   "calc": {
     "clear": "AC",
@@ -98,7 +181,10 @@
       "syntax": "no ho entenc",
       "divZero": "no es pot dividir per zero",
       "overflow": "massa gran"
-    }
+    },
+    "repeating": "{{value}} que es repeteix",
+    "repeatingPart": "{{value}}, després {{digits}} que es repeteix",
+    "answer": "resposta"
   },
   "cooking": {
     "title": "cuina",
@@ -107,7 +193,11 @@
     "paste": "enganxa una recepta, un ingredient per línia",
     "grams": "grams",
     "from": "de",
-    "sample": "250 g de farina\n2 tbsp de sucre\n¾ tsp de sal\n1 ou\n1/4 l de llet, tèbia"
+    "sample": "250 g de farina\n2 tbsp de sucre\n¾ tsp de sal\n1 ou\n1/4 l de llet, tèbia",
+    "noDensity": "no hi ha densitat per a aquest, així que es queda tal com està escrit",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. cada quantitat × {{times}}.",
+    "sayFactor": "la recepta en fa {{from}}. tu en vols {{to}}. així que cada quantitat és {{times}} vegades més gran.",
+    "was": "abans {{was}}"
   },
   "build": {
     "title": "bricolatge",
@@ -155,7 +245,21 @@
     "uneven_one": "{{count}} persona paga {{amount}}",
     "uneven_other": "{{count}} persones paguen {{amount}}",
     "bad": "no entenc aquest import",
-    "mode": "mode"
+    "mode": "mode",
+    "working": "el pas a pas",
+    "inWords": "amb paraules",
+    "badCalm": "un d'aquests encara no és un nombre. continua.",
+    "say": {
+      "bill": "el compte és {{bill}}.",
+      "tip": "{{pct}}% de propina afegeix {{tip}}.",
+      "total": "en total són {{total}} a pagar.",
+      "each_one": "una persona ho paga tot: {{each}}.",
+      "each_other": "repartit entre {{count}}, són {{each}} cadascú.",
+      "price": "el preu és {{price}}.",
+      "off": "{{pct}}% de descompte treu {{saved}}.",
+      "after": "així que costa {{after}}.",
+      "tax": "{{pct}}% d'impost a sobre fa {{final}}."
+    }
   },
   "school": {
     "title": "escola",
@@ -243,6 +347,383 @@
     "offline": "no s'han pogut carregar els preus",
     "failed": "la compra no s'ha completat",
     "nothingToRestore": "no hi ha res a restaurar",
-    "save": "estalvia un {{pct}}% respecte al pla mensual"
+    "save": "estalvia un {{pct}}% respecte al pla mensual",
+    "f3": "lògica: comprova qualsevol argument, taules de veritat"
+  },
+  "modules": {
+    "group": {
+      "everyday": "dia a dia",
+      "study": "estudi i clàssics"
+    },
+    "switch": "canvia d'eina",
+    "current": "{{name}}, canvia d'eina",
+    "close": "tanca",
+    "how": {
+      "title": "com funciona: {{name}}",
+      "try": "toca un exemple per provar-lo",
+      "examples": "exemples"
+    },
+    "calculator": {
+      "how": "Escriu un càlcul. La resposta es manté exacta, amb el decimal a sota.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "càlcul, sumar, calcular, exacte, fracció"
+    },
+    "cooking": {
+      "how": "Enganxa una recepta i tria les racions: cada quantitat es recalcula. Activa els grams per pesar en comptes de mesurar amb tasses.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "cuina, rebosteria, recepta, tasses, grams"
+    },
+    "build": {
+      "how": "Suma o resta mesures de cinta mètrica. La resposta s'arrodoneix a la fracció que mostra la teva cinta.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "bricolatge, fusta, cinta mètrica, peus, polzades"
+    },
+    "money": {
+      "how": "Reparteix un compte amb propina, o calcula un preu de rebaixes amb impost.",
+      "ex1": "compte 86.40, propina 18%, 3 persones",
+      "ex2": "compte 120, propina 20%, 4 persones, total arrodonit cap amunt",
+      "ex3": "49.99 amb 25% de descompte i 8% d'impost",
+      "keywords": "compte, propina, descompte, impost, percentatge"
+    },
+    "school": {
+      "how": "Suma, resta, multiplica o divideix dues fraccions i mira cada pas.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "deures, fraccions, passos"
+    },
+    "lab": {
+      "how": "Càlcul exacte per a polinomis, factors primers, molts dígits de π, e i arrels, i matrius petites.",
+      "ex1": "derivada de 3x^2 − x/2 + 5",
+      "ex2": "factors primers de 360",
+      "ex3": "els primers 50 decimals de π",
+      "keywords": "càlcul, primers, matriu, dígits, pi"
+    },
+    "discrete": {
+      "how": "Escriu un argument amb lletres i mira si l'última línia es dedueix de debò. Es proven tots els casos, així que la resposta és segura.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "lògica, argument, demostració, taula de veritat, raonament"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "calcula una suma amb exactitud",
+      "keywords": "sumar, fraccions, exacte, calcular"
+    },
+    "fraction-to-decimal": {
+      "title": "converteix una fracció en decimal",
+      "keywords": "decimal, dividir, periòdic"
+    },
+    "order-of-operations": {
+      "title": "resol un càlcul i mira per què",
+      "keywords": "ordre d'operacions, primer els parèntesis, passos, per què"
+    },
+    "scale-recipe": {
+      "title": "duplica o redueix a la meitat una recepta",
+      "keywords": "racions, escalar, més quantitat, meitat"
+    },
+    "cups-to-grams": {
+      "title": "de tasses a grams",
+      "keywords": "pesar, convertir, farina, sucre, mantega, unces"
+    },
+    "add-lengths": {
+      "title": "suma peus i polzades",
+      "keywords": "mesurar, llargada, fusta, tallar, bricolatge"
+    },
+    "split-bill": {
+      "title": "reparteix el compte",
+      "keywords": "propina, restaurant, compartir, cadascú, compte"
+    },
+    "sale-price": {
+      "title": "quin és el preu de rebaixes",
+      "keywords": "descompte, percentatge de descompte, impost, rebaixes"
+    },
+    "fraction-steps": {
+      "title": "suma fraccions pas a pas",
+      "keywords": "deures, restar, multiplicar, dividir, mostrar el procediment"
+    },
+    "simplify-fraction": {
+      "title": "simplifica una fracció",
+      "keywords": "reduir, nombres més petits, nombre mixt"
+    },
+    "simplify-ratio": {
+      "title": "simplifica una raó",
+      "keywords": "raó, parts, repartir"
+    },
+    "scale-ratio": {
+      "title": "mantén una raó, canvia un costat",
+      "keywords": "escala, barreja, proporció, parts"
+    },
+    "polynomial-derivative": {
+      "title": "derivada d'un polinomi",
+      "keywords": "càlcul, pendent, derivar, tangent"
+    },
+    "prime-factors": {
+      "title": "factors primers d'un nombre",
+      "keywords": "primers, factors, divisors"
+    },
+    "digits-of-pi": {
+      "title": "molts dígits de pi",
+      "keywords": "pi, e, arrel quadrada, dígits"
+    },
+    "check-argument": {
+      "title": "aquest argument és correcte?",
+      "keywords": "lògica, argument, es dedueix, vàlid, premisses"
+    },
+    "truth-table": {
+      "title": "sempre és cert (taula de veritat)",
+      "keywords": "taula de veritat, sempre cert, lògica"
+    },
+    "derivative": {
+      "title": "troba una derivada",
+      "keywords": "pendent, taxa de canvi, derivar"
+    },
+    "integral": {
+      "title": "troba una integral",
+      "keywords": "àrea, primitiva, integrar"
+    },
+    "partial-derivative": {
+      "title": "derivada parcial",
+      "keywords": "diverses variables, gradient"
+    }
+  },
+  "share": {
+    "button": "comparteix",
+    "title": "comparteix això",
+    "picture": "comparteix com a imatge",
+    "text": "comparteix com a text",
+    "hint": "la imatge porta la marca calcCalc.",
+    "failed": "no s'ha pogut fer la imatge. prova de compartir com a text.",
+    "noSheet": "aquí no es pot compartir. fes una captura de pantalla de la targeta."
+  },
+  "steps": {
+    "link": "passos",
+    "title": "el pas a pas",
+    "start": "has escrit",
+    "answer": "resposta",
+    "next": "pas següent",
+    "count": "pas {{n}} de {{total}}",
+    "more_one": "{{count}} pas més",
+    "more_other": "{{count}} passos més",
+    "rule": {
+      "brackets": {
+        "name": "primer els parèntesis",
+        "why": "el que hi ha dins dels parèntesis es fa abans que el que hi ha fora. els parèntesis volen dir: fes primer aquesta part."
+      },
+      "function": {
+        "name": "després les funcions",
+        "why": "una arrel o una funció actua sobre el nombre del costat, així que s'acaba abans dels càlculs de voltant."
+      },
+      "percent": {
+        "name": "el percentatge es fa nombre",
+        "why": "un percentatge es converteix primer en nombre: 15% vol dir 15 de cada 100."
+      },
+      "power": {
+        "name": "potències abans de × ÷",
+        "why": "una potència és multiplicar repetit, així que es fa abans de multiplicar, dividir, sumar i restar."
+      },
+      "unary": {
+        "name": "el signe menys",
+        "why": "un signe menys al davant canvia el signe del nombre abans de fer-lo servir."
+      },
+      "times-divide": {
+        "name": "× ÷ abans de + −",
+        "why": "multiplicar i dividir es fan abans de sumar i restar. és una regla acordada, així que tothom llegeix la mateixa línia de la mateixa manera."
+      },
+      "plus-minus": {
+        "name": "+ − al final",
+        "why": "sumar i restar van al final, quan tota la resta ja és un nombre senzill."
+      },
+      "left-to-right": {
+        "name": "d'esquerra a dreta",
+        "why": "hi ha dos passos del mateix tipus esperant: el de l'esquerra va primer."
+      }
+    }
+  },
+  "assist": {
+    "about": "uns {{n}}",
+    "key": {
+      "plus": "més",
+      "minus": "menys",
+      "times": "per",
+      "divide": "dividit entre",
+      "over": "sobre",
+      "percent": "percentatge",
+      "brackets": "parèntesis",
+      "equals": "igual",
+      "clear": "esborra"
+    },
+    "why": {
+      "title": "per què és aquí això?",
+      "try": "prova-ho",
+      "hold": "mantén premuda una tecla per veure per a què serveix",
+      "noMemo": "no cal que recordis com es fa. la calculadora fa el mètode. tu tries quan.",
+      "plus": {
+        "name": "més",
+        "when": "dues bosses de la compra, un total.",
+        "does": "ajunta quantitats en una de sola."
+      },
+      "minus": {
+        "name": "menys",
+        "when": "tenies 50 i has pagat 18. què en queda?",
+        "does": "treu una quantitat d'una altra."
+      },
+      "times": {
+        "name": "per",
+        "when": "4 caixes amb 25 a cada una.",
+        "does": "la mateixa quantitat, diverses vegades."
+      },
+      "divide": {
+        "name": "dividit entre",
+        "when": "4 amics, un compte.",
+        "does": "reparteix una quantitat a parts iguals."
+      },
+      "fraction": {
+        "name": "sobre (una fracció)",
+        "when": "tres quarts de tassa, més un vuitè.",
+        "does": "una part d'un tot. el de dalt diu quantes parts tens, el de baix quantes en fan un tot."
+      },
+      "brackets": {
+        "name": "parèntesis",
+        "when": "suma primer, i després dobla-ho tot.",
+        "does": "diu: calcula primer aquesta part."
+      },
+      "power": {
+        "name": "potència",
+        "when": "doblar, cinc vegades seguides.",
+        "does": "multiplicar repetit: 2^5 és 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "percentatge",
+        "when": "15% de descompte en una etiqueta de 80.",
+        "does": "tants de cada cent."
+      },
+      "root": {
+        "name": "arrel quadrada",
+        "when": "un terra quadrat de 144 rajoles: quantes n'hi ha en un costat?",
+        "does": "el nombre que, multiplicat per ell mateix, dona aquest."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "quant mesura al voltant d'una taula rodona?",
+        "does": "quantes vegades l'amplada d'un cercle cap al voltant de la vora: una mica més de 3."
+      },
+      "equals": {
+        "name": "igual",
+        "when": "has escrit el càlcul i vols guardar la resposta.",
+        "does": "ho calcula i guarda la resposta, perquè puguis continuar des d'allà."
+      },
+      "ratio": {
+        "name": "a (una raó)",
+        "when": "3 parts de pintura per 5 parts d'aigua.",
+        "does": "compara quantitats: tant d'això per tant d'allò."
+      }
+    },
+    "unfinished": "encara no és acabat. continua escrivint."
+  },
+  "logic": {
+    "title": "lògica",
+    "argument": "comprova un argument",
+    "table": "taula de veritat",
+    "letters": "posa nom a les lletres",
+    "letterHint": "què vol dir {{letter}}",
+    "premises": "línies de partida",
+    "so": "per tant",
+    "line": "línia {{n}}",
+    "lastLine": "última línia",
+    "addLine": "afegeix una línia",
+    "removeLine": "treu la línia {{n}}",
+    "formula": "fórmula",
+    "erase": "esborra",
+    "follows": "la conclusió es dedueix.",
+    "notFollows": "la conclusió no es dedueix.",
+    "rule": "regla",
+    "slip": "nom d'aquest error",
+    "whyOne": "per què: hi ha un cas en què totes les línies de partida són certes, i en aquest cas l'última línia també és certa.",
+    "whyMany": "per què: en tots els casos en què totes les línies de partida són certes, l'última línia també és certa.",
+    "whyNone": "les línies de partida no poden ser mai totes certes alhora, així que cap cas ho pot trencar. es dedueix, però de manera buida.",
+    "checked": "s'han provat tots els casos: {{n}} en total.",
+    "broken": "totes les línies de partida certes, última línia falsa:",
+    "case": "\"{{name}}\" és {{value}}",
+    "true": "cert",
+    "false": "fals",
+    "t": "V",
+    "f": "F",
+    "litOne": "la fila il·luminada és l'única que importa",
+    "litMany": "les files il·luminades són les úniques que importen",
+    "litBreak": "la fila il·luminada és la que ho trenca",
+    "litNone": "cap fila té totes les línies de partida certes",
+    "showAll": "mostra tots els casos",
+    "showLit": "mostra només les files il·luminades",
+    "kind": {
+      "always": "sempre cert",
+      "never": "mai cert",
+      "sometimes": "de vegades cert"
+    },
+    "kindSub": {
+      "always": "cert en tots els casos. això es diu tautologia.",
+      "never": "fals en tots els casos. això es diu contradicció.",
+      "sometimes": "cert en {{n}} de {{total}} casos."
+    },
+    "unfinished": "aquesta línia encara no és acabada",
+    "empty": "escriu una línia o toca les tecles de sota",
+    "tooMany": "són més de 6 lletres. 6 és el màxim que hi cap.",
+    "say": {
+      "not": "no és cert que {{a}}",
+      "and": "{{a}} i {{b}}",
+      "or": "{{a}} o {{b}}",
+      "imp": "si {{a}}, llavors {{b}}",
+      "iff": "{{a}} exactament quan {{b}}"
+    },
+    "sample": {
+      "p": "plou",
+      "q": "el carrer és moll",
+      "r": "agafo el paraigua"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "si la primera cosa porta la segona, i la primera és certa, llavors la segona és certa."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "si la primera cosa porta la segona, i la segona no és certa, llavors la primera no pot ser certa."
+      },
+      "hypothetical-syllogism": {
+        "name": "sil·logisme hipotètic",
+        "plain": "una cadena: la primera porta la segona, la segona porta la tercera, així que la primera porta la tercera."
+      },
+      "disjunctive-syllogism": {
+        "name": "sil·logisme disjuntiu",
+        "plain": "una de dues coses és certa. no és aquesta, així que és l'altra."
+      },
+      "contraposition": {
+        "name": "contraposició",
+        "plain": "gira un si-llavors i posa-hi \"no\" a les dues parts: diu el mateix."
+      },
+      "affirming-the-consequent": {
+        "name": "afirmació del conseqüent",
+        "plain": "la part del llavors és certa, però una altra cosa podria haver-la fet certa."
+      },
+      "denying-the-antecedent": {
+        "name": "negació de l'antecedent",
+        "plain": "la part del si no és certa, però la part del llavors encara pot ser certa per un altre motiu."
+      }
+    },
+    "locked": {
+      "title": "aquest exemple és gratis",
+      "body": "desbloqueja la lògica per escriure els teus.",
+      "cta": "desbloqueja"
+    },
+    "waiting": "acaba les línies per veure si la conclusió es dedueix.",
+    "result": "resultat"
   }
 }

@@ -27,15 +27,39 @@
     "lab": {
       "name": "lab",
       "blurb": "calculus, primes, matrices, digits"
+    },
+    "discrete": {
+      "name": "logic",
+      "blurb": "check an argument, truth tables"
     }
   },
   "home": {
     "title": "toolbox",
-    "hint": "pick a tool",
     "settings": "settings",
     "pro": "calcCalc Pro",
     "proBlurb": "more colours and the lab",
-    "proTag": "pro"
+    "proTag": "pro",
+    "search": "what do you want to do?",
+    "allTools": "all tools",
+    "fewerTools": "fewer tools",
+    "calmHint": "fewer things at once, plain words, nothing timed. works in both spaces.",
+    "noMatch": "nothing matches that yet. try other words, or open all tools.",
+    "clear": "clear",
+    "calm": "calm",
+    "space": {
+      "everyday": "everyday",
+      "study": "study"
+    },
+    "spaceHint": {
+      "everyday": "cooking, money, DIY and quick sums",
+      "study": "courses, with the working shown"
+    },
+    "about": {
+      "everyday": "quick tools. just the answer.",
+      "study": "courses. the working is shown, with the rule named.",
+      "calm": "four things at a time. the rest is still here.",
+      "all": "everything, in one place."
+    }
   },
   "onboarding": {
     "s1": {
@@ -52,7 +76,57 @@
     },
     "next": "next",
     "start": "let's go",
-    "skip": "skip"
+    "skip": "skip",
+    "back": "back",
+    "tapToSkip": "tap to skip",
+    "change": "change",
+    "private": "your answers stay on this phone.",
+    "who": {
+      "title": "who is it for?",
+      "me": "me",
+      "child": "my child",
+      "students": "my students",
+      "studentsSub": "I teach at home"
+    },
+    "level": {
+      "title": "where are you at?",
+      "titleOther": "where are they at?",
+      "primary": "primary school",
+      "primarySub": "about 5 to 10",
+      "middle": "middle school",
+      "middleSub": "about 11 to 13",
+      "high": "high school",
+      "highSub": "about 14 to 18",
+      "college": "college or university",
+      "adult": "adult, everyday life"
+    },
+    "purpose": {
+      "title": "what brings you here?",
+      "any": "pick any",
+      "everyday": "everyday sums",
+      "everydaySub": "cooking, money, DIY",
+      "homework": "school homework",
+      "college": "college courses",
+      "collegeSub": "calculus, logic",
+      "teaching": "teaching at home"
+    },
+    "assist": {
+      "title": "numbers are hard for me",
+      "body": "calmer screens: fewer things at once, plain words, nothing timed. works with anything above."
+    },
+    "setup": {
+      "title": "your setup",
+      "home": "home will show",
+      "rest": "everything else is one tap away under \"all tools\".",
+      "look": "how it looks",
+      "calm": "calm view",
+      "on": "on",
+      "off": "off",
+      "calmBody": "four things at a time · plain words · no timers",
+      "language": "language",
+      "later": "change any of this later in settings",
+      "edit": "edit"
+    }
   },
   "settings": {
     "title": "settings",
@@ -87,7 +161,16 @@
     "proGet": "unlock all colours and the lab",
     "about": "about",
     "version": "version {{v}}",
-    "selected": "selected"
+    "selected": "selected",
+    "setup": "your setup",
+    "calmOn": "calm view on",
+    "calmOff": "calm view off",
+    "calmBody": "four things at a time on the first screen, in plain words.",
+    "setupChange": "change my answers",
+    "feel": "touch",
+    "sound": "sounds",
+    "haptics": "taps you can feel",
+    "feelBody": "small clicks and a tap under your finger. sounds stay off when the phone is on silent."
   },
   "calc": {
     "clear": "AC",
@@ -98,7 +181,10 @@
       "syntax": "can't read that",
       "divZero": "can't divide by zero",
       "overflow": "too big"
-    }
+    },
+    "repeating": "{{value}} repeating",
+    "repeatingPart": "{{value}}, then {{digits}} repeating",
+    "answer": "answer"
   },
   "cooking": {
     "title": "cooking",
@@ -107,7 +193,11 @@
     "paste": "paste a recipe, one ingredient per line",
     "grams": "grams",
     "from": "from",
-    "sample": "1 1/2 cups flour\n2 tbsp sugar\n¾ tsp salt\n1 egg\n1/3 cup butter, softened"
+    "sample": "1 1/2 cups flour\n2 tbsp sugar\n¾ tsp salt\n1 egg\n1/3 cup butter, softened",
+    "noDensity": "no density for this one, so it stays as written",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. every amount × {{times}}.",
+    "sayFactor": "the recipe makes {{from}}. you want {{to}}. so every amount is {{times}} times as big.",
+    "was": "was {{was}}"
   },
   "build": {
     "title": "build",
@@ -155,7 +245,21 @@
     "uneven_one": "{{count}} person pays {{amount}}",
     "uneven_other": "{{count}} people pay {{amount}}",
     "bad": "can't read that amount",
-    "mode": "mode"
+    "mode": "mode",
+    "working": "the working",
+    "inWords": "in words",
+    "badCalm": "one of these is not a number yet. keep going.",
+    "say": {
+      "bill": "the bill is {{bill}}.",
+      "tip": "a {{pct}}% tip adds {{tip}}.",
+      "total": "that makes {{total}} to pay.",
+      "each_one": "one person pays all of it: {{each}}.",
+      "each_other": "shared by {{count}}, that is {{each}} each.",
+      "price": "the price is {{price}}.",
+      "off": "{{pct}}% off takes away {{saved}}.",
+      "after": "so it costs {{after}}.",
+      "tax": "{{pct}}% tax on top makes {{final}}."
+    }
   },
   "school": {
     "title": "school",
@@ -243,6 +347,383 @@
     "offline": "couldn't load prices",
     "failed": "purchase didn't go through",
     "nothingToRestore": "nothing to restore",
-    "save": "save {{pct}}% vs monthly"
+    "save": "save {{pct}}% vs monthly",
+    "f3": "logic: check any argument, truth tables"
+  },
+  "modules": {
+    "group": {
+      "everyday": "everyday",
+      "study": "study & classics"
+    },
+    "switch": "switch tool",
+    "current": "{{name}}, switch tool",
+    "close": "close",
+    "how": {
+      "title": "how {{name}} works",
+      "try": "tap an example to try it",
+      "examples": "examples"
+    },
+    "calculator": {
+      "how": "Type a sum. The answer stays exact, with its decimal underneath.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "sum, add, calculate, exact, fraction"
+    },
+    "cooking": {
+      "how": "Paste a recipe and pick the servings: every amount is rescaled. Turn on grams to weigh instead of scoop.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "kitchen, baking, recipe, cups, grams"
+    },
+    "build": {
+      "how": "Add or subtract tape-measure lengths. The answer is rounded to the fraction your tape shows.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "DIY, wood, tape measure, feet, inches"
+    },
+    "money": {
+      "how": "Split a bill with a tip, or work out a sale price with tax.",
+      "ex1": "86.40 bill, 18% tip, 3 people",
+      "ex2": "120 bill, 20% tip, 4 people, total rounded up",
+      "ex3": "49.99 with 25% off and 8% tax",
+      "keywords": "bill, tip, discount, tax, percent"
+    },
+    "school": {
+      "how": "Add, subtract, multiply or divide two fractions and see every step.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "homework, fractions, steps"
+    },
+    "lab": {
+      "how": "Exact calculus for polynomials, prime factors, long digits of π, e and roots, and small matrices.",
+      "ex1": "derivative of 3x^2 − x/2 + 5",
+      "ex2": "prime factors of 360",
+      "ex3": "the first 50 decimals of π",
+      "keywords": "calculus, primes, matrix, digits, pi"
+    },
+    "discrete": {
+      "how": "Write an argument in letters and see whether the last line really follows. Every case is tried, so the answer is certain.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "logic, argument, proof, truth table, reasoning"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "work out a sum exactly",
+      "keywords": "add, fractions, exact, calculate"
+    },
+    "fraction-to-decimal": {
+      "title": "turn a fraction into a decimal",
+      "keywords": "decimal, divide, repeating"
+    },
+    "order-of-operations": {
+      "title": "work out a sum, and see why",
+      "keywords": "order of operations, brackets first, steps, why"
+    },
+    "scale-recipe": {
+      "title": "double or halve a recipe",
+      "keywords": "servings, portions, scale, bigger batch, half"
+    },
+    "cups-to-grams": {
+      "title": "cups to grams",
+      "keywords": "weigh, convert, flour, sugar, butter, ounces"
+    },
+    "add-lengths": {
+      "title": "add feet and inches",
+      "keywords": "measure, length, wood, cut, DIY"
+    },
+    "split-bill": {
+      "title": "split a bill",
+      "keywords": "tip, restaurant, share, each, check"
+    },
+    "sale-price": {
+      "title": "what is the sale price",
+      "keywords": "discount, percent off, tax, sale"
+    },
+    "fraction-steps": {
+      "title": "add fractions with steps",
+      "keywords": "homework, subtract, multiply, divide, show working"
+    },
+    "simplify-fraction": {
+      "title": "simplify a fraction",
+      "keywords": "reduce, smaller numbers, mixed number"
+    },
+    "simplify-ratio": {
+      "title": "simplify a ratio",
+      "keywords": "ratio, parts, share"
+    },
+    "scale-ratio": {
+      "title": "keep a ratio, change one side",
+      "keywords": "scale, mix, proportion, parts"
+    },
+    "polynomial-derivative": {
+      "title": "derivative of a polynomial",
+      "keywords": "calculus, slope, differentiate, tangent"
+    },
+    "prime-factors": {
+      "title": "prime factors of a number",
+      "keywords": "primes, factor, divisors"
+    },
+    "digits-of-pi": {
+      "title": "many digits of pi",
+      "keywords": "pi, e, square root, digits"
+    },
+    "check-argument": {
+      "title": "is this argument right?",
+      "keywords": "logic, argument, follows, valid, premises"
+    },
+    "truth-table": {
+      "title": "is it always true (truth table)",
+      "keywords": "truth table, always true, logic"
+    },
+    "derivative": {
+      "title": "find a derivative",
+      "keywords": "slope, rate of change, differentiate"
+    },
+    "integral": {
+      "title": "find an integral",
+      "keywords": "area, antiderivative, integrate"
+    },
+    "partial-derivative": {
+      "title": "partial derivative",
+      "keywords": "several variables, gradient"
+    }
+  },
+  "share": {
+    "button": "share",
+    "title": "share this",
+    "picture": "share as a picture",
+    "text": "share as text",
+    "hint": "the picture carries the calcCalc mark.",
+    "failed": "couldn't make the picture. try share as text.",
+    "noSheet": "sharing isn't available here. take a screenshot of the card instead."
+  },
+  "steps": {
+    "link": "steps",
+    "title": "the working",
+    "start": "you typed",
+    "answer": "answer",
+    "next": "next step",
+    "count": "step {{n}} of {{total}}",
+    "more_one": "{{count}} more step",
+    "more_other": "{{count}} more steps",
+    "rule": {
+      "brackets": {
+        "name": "brackets first",
+        "why": "what is inside brackets is done before anything outside them. brackets are how you say: do this part first."
+      },
+      "function": {
+        "name": "functions next",
+        "why": "a root or a function works on the number right beside it, so it is finished before the sums around it."
+      },
+      "percent": {
+        "name": "percent into a number",
+        "why": "a percent is turned into its number first: 15% means 15 out of every 100."
+      },
+      "power": {
+        "name": "powers before × ÷",
+        "why": "a power is times, repeated, so it is done before times, divide, plus and minus."
+      },
+      "unary": {
+        "name": "the minus sign",
+        "why": "a minus sign in front flips the number before the number is used."
+      },
+      "times-divide": {
+        "name": "× ÷ before + −",
+        "why": "times and divide are done before plus and minus. it is an agreed rule, so everyone reads the same line the same way."
+      },
+      "plus-minus": {
+        "name": "+ − last",
+        "why": "plus and minus come last, once everything else is a plain number."
+      },
+      "left-to-right": {
+        "name": "left to right",
+        "why": "two steps of the same kind are waiting: the one on the left goes first."
+      }
+    }
+  },
+  "assist": {
+    "about": "about {{n}}",
+    "key": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "times",
+      "divide": "divide",
+      "over": "over",
+      "percent": "percent",
+      "brackets": "brackets",
+      "equals": "equals",
+      "clear": "clear"
+    },
+    "why": {
+      "title": "why is this here?",
+      "try": "try it",
+      "hold": "hold a key to see what it is for",
+      "noMemo": "you don't need to remember how. the calculator does the method. you choose when.",
+      "plus": {
+        "name": "plus",
+        "when": "two bags of shopping, one total.",
+        "does": "puts amounts together into one."
+      },
+      "minus": {
+        "name": "minus",
+        "when": "you had 50 and paid 18. what is left?",
+        "does": "takes one amount away from another."
+      },
+      "times": {
+        "name": "times",
+        "when": "4 boxes with 25 in each.",
+        "does": "the same amount, several times over."
+      },
+      "divide": {
+        "name": "divide",
+        "when": "4 friends, one bill.",
+        "does": "shares an amount out equally."
+      },
+      "fraction": {
+        "name": "over (a fraction)",
+        "when": "three quarters of a cup, plus an eighth.",
+        "does": "a part of a whole. the top says how many parts you have, the bottom how many make one whole."
+      },
+      "brackets": {
+        "name": "brackets",
+        "when": "add first, then double the lot.",
+        "does": "says: work out this part first."
+      },
+      "power": {
+        "name": "power",
+        "when": "doubling, five times in a row.",
+        "does": "times, repeated: 2^5 is 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "percent",
+        "when": "15% off a price tag of 80.",
+        "does": "so many out of every hundred."
+      },
+      "root": {
+        "name": "square root",
+        "when": "a square floor of 144 tiles: how many along one side?",
+        "does": "the number that, times itself, gives this one."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "how far is it around a round table?",
+        "does": "how many times the width of a circle fits around its edge: a little more than 3."
+      },
+      "equals": {
+        "name": "equals",
+        "when": "the sum is typed and you want to keep the answer.",
+        "does": "works it out and keeps the answer, so you can carry on from it."
+      },
+      "ratio": {
+        "name": "to (a ratio)",
+        "when": "3 parts paint to 5 parts water.",
+        "does": "compares amounts: so much of this for so much of that."
+      }
+    },
+    "unfinished": "not finished yet. keep typing."
+  },
+  "logic": {
+    "title": "logic",
+    "argument": "check an argument",
+    "table": "truth table",
+    "letters": "name your letters",
+    "letterHint": "what {{letter}} stands for",
+    "premises": "starting lines",
+    "so": "so",
+    "line": "line {{n}}",
+    "lastLine": "last line",
+    "addLine": "add a line",
+    "removeLine": "remove line {{n}}",
+    "formula": "formula",
+    "erase": "erase",
+    "follows": "it follows.",
+    "notFollows": "it does not follow.",
+    "rule": "rule",
+    "slip": "name of this slip",
+    "whyOne": "why: there is one case where every starting line is true, and in it the last line is true too.",
+    "whyMany": "why: in every case where all the starting lines are true, the last line is true too.",
+    "whyNone": "the starting lines can never all be true together, so no case can break it. it follows, but emptily.",
+    "checked": "every case was tried: {{n}} in all.",
+    "broken": "every starting line true, last line false:",
+    "case": "\"{{name}}\" is {{value}}",
+    "true": "true",
+    "false": "false",
+    "t": "T",
+    "f": "F",
+    "litOne": "the lit row is the only one that matters",
+    "litMany": "the lit rows are the only ones that matter",
+    "litBreak": "the lit row is the one that breaks it",
+    "litNone": "no row has every starting line true",
+    "showAll": "show every case",
+    "showLit": "show only the lit rows",
+    "kind": {
+      "always": "always true",
+      "never": "never true",
+      "sometimes": "sometimes true"
+    },
+    "kindSub": {
+      "always": "true in every case. the name for this is a tautology.",
+      "never": "false in every case. the name for this is a contradiction.",
+      "sometimes": "true in {{n}} of {{total}} cases."
+    },
+    "unfinished": "this line is not finished yet",
+    "empty": "type a line, or tap the keys below",
+    "tooMany": "that is more than 6 letters. 6 is the most that fits.",
+    "say": {
+      "not": "it is not so that {{a}}",
+      "and": "{{a}} and {{b}}",
+      "or": "{{a}} or {{b}}",
+      "imp": "if {{a}}, then {{b}}",
+      "iff": "{{a}} exactly when {{b}}"
+    },
+    "sample": {
+      "p": "it rains",
+      "q": "the street is wet",
+      "r": "I take an umbrella"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "if the first thing brings the second, and the first thing is so, then the second is so."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "if the first thing brings the second, and the second is not so, then the first cannot be so."
+      },
+      "hypothetical-syllogism": {
+        "name": "hypothetical syllogism",
+        "plain": "a chain: the first brings the second, the second brings the third, so the first brings the third."
+      },
+      "disjunctive-syllogism": {
+        "name": "disjunctive syllogism",
+        "plain": "one of two things is so. it is not this one, so it is the other."
+      },
+      "contraposition": {
+        "name": "contraposition",
+        "plain": "turn an if-then around and put \"not\" on both parts: it says the same thing."
+      },
+      "affirming-the-consequent": {
+        "name": "affirming the consequent",
+        "plain": "the then-part is true, but something else could have made it true."
+      },
+      "denying-the-antecedent": {
+        "name": "denying the antecedent",
+        "plain": "the if-part is not so, but the then-part can still be so for another reason."
+      }
+    },
+    "locked": {
+      "title": "this example is free",
+      "body": "unlock logic to write your own.",
+      "cta": "unlock"
+    },
+    "waiting": "finish the lines to see whether it follows.",
+    "result": "result"
   }
 }

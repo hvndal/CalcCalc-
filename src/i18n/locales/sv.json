@@ -27,15 +27,39 @@
     "lab": {
       "name": "labb",
       "blurb": "analys, primtal, matriser, decimaler"
+    },
+    "discrete": {
+      "name": "logik",
+      "blurb": "kolla ett resonemang, sanningstabeller"
     }
   },
   "home": {
     "title": "verktygslåda",
-    "hint": "välj ett verktyg",
     "settings": "inställningar",
     "pro": "calcCalc Pro",
     "proBlurb": "fler färger och labbet",
-    "proTag": "pro"
+    "proTag": "pro",
+    "search": "vad vill du göra?",
+    "allTools": "alla verktyg",
+    "fewerTools": "färre verktyg",
+    "calmHint": "färre saker på en gång, enkla ord, inget på tid. funkar i båda delarna.",
+    "noMatch": "inget matchar än. testa andra ord, eller öppna alla verktyg.",
+    "clear": "rensa",
+    "calm": "lugn",
+    "space": {
+      "everyday": "vardag",
+      "study": "studier"
+    },
+    "spaceHint": {
+      "everyday": "matlagning, pengar, bygg och snabba uträkningar",
+      "study": "kurser, med uträkningen synlig"
+    },
+    "about": {
+      "everyday": "snabba verktyg. bara svaret.",
+      "study": "kurser. uträkningen visas och regeln får ett namn.",
+      "calm": "fyra saker i taget. resten finns kvar.",
+      "all": "allt på ett ställe."
+    }
   },
   "onboarding": {
     "s1": {
@@ -52,7 +76,57 @@
     },
     "next": "nästa",
     "start": "kör igång",
-    "skip": "hoppa över"
+    "skip": "hoppa över",
+    "back": "tillbaka",
+    "tapToSkip": "tryck för att hoppa över",
+    "change": "ändra",
+    "private": "dina svar stannar på den här telefonen.",
+    "who": {
+      "title": "vem är det för?",
+      "me": "mig",
+      "child": "mitt barn",
+      "students": "mina elever",
+      "studentsSub": "jag undervisar hemma"
+    },
+    "level": {
+      "title": "var är du just nu?",
+      "titleOther": "var är de just nu?",
+      "primary": "lågstadiet",
+      "primarySub": "ungefär 5 till 10",
+      "middle": "mellanstadiet",
+      "middleSub": "ungefär 11 till 13",
+      "high": "högstadiet och gymnasiet",
+      "highSub": "ungefär 14 till 18",
+      "college": "högskola eller universitet",
+      "adult": "vuxen, vardagslivet"
+    },
+    "purpose": {
+      "title": "vad för dig hit?",
+      "any": "välj fritt",
+      "everyday": "vardagsräkning",
+      "everydaySub": "matlagning, pengar, bygg",
+      "homework": "läxor",
+      "college": "högskolekurser",
+      "collegeSub": "analys, logik",
+      "teaching": "undervisa hemma"
+    },
+    "assist": {
+      "title": "siffror är svåra för mig",
+      "body": "lugnare skärmar: färre saker på en gång, enkla ord, inget på tid. funkar med allt ovan."
+    },
+    "setup": {
+      "title": "dina val",
+      "home": "startsidan visar",
+      "rest": "allt annat finns ett tryck bort under \"alla verktyg\".",
+      "look": "hur det ser ut",
+      "calm": "lugn vy",
+      "on": "på",
+      "off": "av",
+      "calmBody": "fyra saker i taget · enkla ord · ingen tid",
+      "language": "språk",
+      "later": "ändra allt det här senare i inställningar",
+      "edit": "redigera"
+    }
   },
   "settings": {
     "title": "inställningar",
@@ -87,7 +161,16 @@
     "proGet": "lås upp alla färger och labbet",
     "about": "om",
     "version": "version {{v}}",
-    "selected": "vald"
+    "selected": "vald",
+    "setup": "dina val",
+    "calmOn": "lugn vy på",
+    "calmOff": "lugn vy av",
+    "calmBody": "fyra saker i taget på första skärmen, med enkla ord.",
+    "setupChange": "ändra mina svar",
+    "feel": "känsla",
+    "sound": "ljud",
+    "haptics": "små knackningar du känner",
+    "feelBody": "små klick och en knackning under fingret. ljudet är av när telefonen är på ljudlöst."
   },
   "calc": {
     "clear": "AC",
@@ -98,7 +181,10 @@
       "syntax": "kan inte läsa det",
       "divZero": "kan inte dela med noll",
       "overflow": "för stort"
-    }
+    },
+    "repeating": "{{value}} upprepas",
+    "repeatingPart": "{{value}}, sedan upprepas {{digits}}",
+    "answer": "svar"
   },
   "cooking": {
     "title": "matlagning",
@@ -107,7 +193,11 @@
     "paste": "klistra in ett recept, en ingrediens per rad",
     "grams": "gram",
     "from": "från",
-    "sample": "2,5 dl vetemjöl\n2 msk socker\n¾ tsk salt\n1 ägg\n1/2 dl smör, mjukt"
+    "sample": "2,5 dl vetemjöl\n2 msk socker\n¾ tsk salt\n1 ägg\n1/2 dl smör, mjukt",
+    "noDensity": "ingen vikt finns för den här, så den står som den är skriven",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. varje mängd × {{times}}.",
+    "sayFactor": "receptet blir {{from}}. du vill ha {{to}}. så varje mängd blir {{times}} gånger så stor.",
+    "was": "var {{was}}"
   },
   "build": {
     "title": "bygg",
@@ -155,7 +245,21 @@
     "uneven_one": "{{count}} person betalar {{amount}}",
     "uneven_other": "{{count}} personer betalar {{amount}}",
     "bad": "kan inte läsa beloppet",
-    "mode": "läge"
+    "mode": "läge",
+    "working": "uträkningen",
+    "inWords": "med ord",
+    "badCalm": "en av de här är inte ett tal än. fortsätt.",
+    "say": {
+      "bill": "notan är {{bill}}.",
+      "tip": "{{pct}} % dricks lägger till {{tip}}.",
+      "total": "det blir {{total}} att betala.",
+      "each_one": "en person betalar allt: {{each}}.",
+      "each_other": "delat på {{count}} blir det {{each}} var.",
+      "price": "priset är {{price}}.",
+      "off": "{{pct}} % rabatt tar bort {{saved}}.",
+      "after": "så det kostar {{after}}.",
+      "tax": "{{pct}} % moms ovanpå blir {{final}}."
+    }
   },
   "school": {
     "title": "skola",
@@ -243,6 +347,383 @@
     "offline": "kunde inte läsa in priser",
     "failed": "köpet gick inte igenom",
     "nothingToRestore": "inget att återställa",
-    "save": "spara {{pct}} % jämfört med månadsvis"
+    "save": "spara {{pct}} % jämfört med månadsvis",
+    "f3": "logik: kolla alla resonemang, sanningstabeller"
+  },
+  "modules": {
+    "group": {
+      "everyday": "vardag",
+      "study": "studier & klassiker"
+    },
+    "switch": "byt verktyg",
+    "current": "{{name}}, byt verktyg",
+    "close": "stäng",
+    "how": {
+      "title": "så funkar {{name}}",
+      "try": "tryck på ett exempel för att prova",
+      "examples": "exempel"
+    },
+    "calculator": {
+      "how": "Skriv en uträkning. Svaret är exakt, med decimalerna under.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "summa, addera, räkna, exakt, bråk, kalkylator"
+    },
+    "cooking": {
+      "how": "Klistra in ett recept och välj antal portioner: alla mängder räknas om. Slå på gram för att väga i stället för att mäta.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "kök, bakning, recept, dl, gram, portioner"
+    },
+    "build": {
+      "how": "Lägg ihop eller dra ifrån längder från ett måttband. Svaret avrundas till bråket som ditt måttband visar.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "bygg, trä, måttband, fot, tum, gör det själv"
+    },
+    "money": {
+      "how": "Dela en nota med dricks, eller räkna ut ett reapris med moms.",
+      "ex1": "nota 86,40, 18 % dricks, 3 personer",
+      "ex2": "nota 120, 20 % dricks, 4 personer, totalen avrundad uppåt",
+      "ex3": "49,99 med 25 % rabatt och 8 % moms",
+      "keywords": "nota, dricks, rabatt, moms, procent"
+    },
+    "school": {
+      "how": "Addera, subtrahera, multiplicera eller dividera två bråk och se varje steg.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "läxa, bråk, steg"
+    },
+    "lab": {
+      "how": "Exakt analys för polynom, primfaktorer, många decimaler av π, e och rötter, och små matriser.",
+      "ex1": "derivatan av 3x^2 − x/2 + 5",
+      "ex2": "primfaktorer av 360",
+      "ex3": "de första 50 decimalerna av π",
+      "keywords": "analys, primtal, matris, decimaler, pi"
+    },
+    "discrete": {
+      "how": "Skriv ett resonemang med bokstäver och se om sista raden verkligen följer. Alla fall prövas, så svaret är säkert.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "logik, resonemang, bevis, sanningstabell, slutledning"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "räkna ut en summa exakt",
+      "keywords": "addera, bråk, exakt, räkna"
+    },
+    "fraction-to-decimal": {
+      "title": "gör om ett bråk till decimaltal",
+      "keywords": "decimaltal, dividera, upprepas"
+    },
+    "order-of-operations": {
+      "title": "räkna ut en summa, och se varför",
+      "keywords": "räkneordning, parenteser först, steg, varför"
+    },
+    "scale-recipe": {
+      "title": "dubbla eller halvera ett recept",
+      "keywords": "portioner, skala, större sats, halv"
+    },
+    "cups-to-grams": {
+      "title": "dl till gram",
+      "keywords": "väg, omvandla, mjöl, socker, smör, uns"
+    },
+    "add-lengths": {
+      "title": "lägg ihop fot och tum",
+      "keywords": "mät, längd, trä, såga, gör det själv"
+    },
+    "split-bill": {
+      "title": "dela en nota",
+      "keywords": "dricks, restaurang, dela, var, kvitto"
+    },
+    "sale-price": {
+      "title": "vad är reapriset",
+      "keywords": "rabatt, procent rabatt, moms, rea"
+    },
+    "fraction-steps": {
+      "title": "addera bråk med steg",
+      "keywords": "läxa, subtrahera, multiplicera, dividera, visa uträkning"
+    },
+    "simplify-fraction": {
+      "title": "förkorta ett bråk",
+      "keywords": "förkorta, mindre tal, blandat tal"
+    },
+    "simplify-ratio": {
+      "title": "förenkla ett förhållande",
+      "keywords": "förhållande, delar, dela"
+    },
+    "scale-ratio": {
+      "title": "behåll ett förhållande, ändra ena sidan",
+      "keywords": "skala, blanda, proportion, delar"
+    },
+    "polynomial-derivative": {
+      "title": "derivatan av ett polynom",
+      "keywords": "analys, lutning, derivera, tangent"
+    },
+    "prime-factors": {
+      "title": "primfaktorer av ett tal",
+      "keywords": "primtal, faktor, delare"
+    },
+    "digits-of-pi": {
+      "title": "många decimaler av pi",
+      "keywords": "pi, e, kvadratrot, decimaler"
+    },
+    "check-argument": {
+      "title": "stämmer resonemanget?",
+      "keywords": "logik, resonemang, följer, giltigt, premisser"
+    },
+    "truth-table": {
+      "title": "är det alltid sant (sanningstabell)",
+      "keywords": "sanningstabell, alltid sant, logik"
+    },
+    "derivative": {
+      "title": "hitta en derivata",
+      "keywords": "lutning, förändringstakt, derivera"
+    },
+    "integral": {
+      "title": "hitta en integral",
+      "keywords": "area, primitiv funktion, integrera"
+    },
+    "partial-derivative": {
+      "title": "partiell derivata",
+      "keywords": "flera variabler, gradient"
+    }
+  },
+  "share": {
+    "button": "dela",
+    "title": "dela det här",
+    "picture": "dela som bild",
+    "text": "dela som text",
+    "hint": "bilden har calcCalc-märket.",
+    "failed": "det gick inte att göra bilden. testa dela som text.",
+    "noSheet": "det går inte att dela här. ta en skärmbild av kortet i stället."
+  },
+  "steps": {
+    "link": "steg",
+    "title": "uträkningen",
+    "start": "du skrev",
+    "answer": "svar",
+    "next": "nästa steg",
+    "count": "steg {{n}} av {{total}}",
+    "more_one": "{{count}} steg till",
+    "more_other": "{{count}} steg till",
+    "rule": {
+      "brackets": {
+        "name": "parenteser först",
+        "why": "det som står inom parentes räknas ut före allt utanför. parenteser är sättet att säga: gör den här delen först."
+      },
+      "function": {
+        "name": "funktioner sedan",
+        "why": "en rot eller en funktion verkar på talet precis bredvid, så den är klar före räkningen runt omkring."
+      },
+      "percent": {
+        "name": "procent blir ett tal",
+        "why": "en procent görs om till sitt tal först: 15 % betyder 15 av varje 100."
+      },
+      "power": {
+        "name": "potenser före × ÷",
+        "why": "en potens är gånger, upprepat, så den räknas före gånger, delat, plus och minus."
+      },
+      "unary": {
+        "name": "minustecknet",
+        "why": "ett minustecken framför vänder talet innan talet används."
+      },
+      "times-divide": {
+        "name": "× ÷ före + −",
+        "why": "gånger och delat räknas före plus och minus. det är en överenskommen regel, så alla läser samma rad på samma sätt."
+      },
+      "plus-minus": {
+        "name": "+ − sist",
+        "why": "plus och minus kommer sist, när allt annat är ett vanligt tal."
+      },
+      "left-to-right": {
+        "name": "från vänster till höger",
+        "why": "två steg av samma sort väntar: det till vänster tas först."
+      }
+    }
+  },
+  "assist": {
+    "about": "ungefär {{n}}",
+    "key": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "gånger",
+      "divide": "delat med",
+      "over": "bråkstreck",
+      "percent": "procent",
+      "brackets": "parenteser",
+      "equals": "lika med",
+      "clear": "rensa"
+    },
+    "why": {
+      "title": "varför finns den här?",
+      "try": "prova",
+      "hold": "håll in en knapp för att se vad den gör",
+      "noMemo": "du behöver inte komma ihåg hur. kalkylatorn gör metoden. du väljer när.",
+      "plus": {
+        "name": "plus",
+        "when": "två matkassar, en summa.",
+        "does": "lägger ihop mängder till en."
+      },
+      "minus": {
+        "name": "minus",
+        "when": "du hade 50 och betalade 18. hur mycket är kvar?",
+        "does": "tar bort en mängd från en annan."
+      },
+      "times": {
+        "name": "gånger",
+        "when": "4 lådor med 25 i varje.",
+        "does": "samma mängd, flera gånger."
+      },
+      "divide": {
+        "name": "delat med",
+        "when": "4 vänner, en nota.",
+        "does": "delar en mängd lika."
+      },
+      "fraction": {
+        "name": "bråkstreck (ett bråk)",
+        "when": "tre fjärdedels kopp, plus en åttondel.",
+        "does": "en del av en hel. talet överst säger hur många delar du har, talet under hur många som blir en hel."
+      },
+      "brackets": {
+        "name": "parenteser",
+        "when": "addera först, dubbla sedan alltihop.",
+        "does": "säger: räkna ut den här delen först."
+      },
+      "power": {
+        "name": "potens",
+        "when": "dubbla, fem gånger i rad.",
+        "does": "gånger, upprepat: 2^5 är 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "procent",
+        "when": "15 % rabatt på en prislapp på 80.",
+        "does": "så många av varje hundra."
+      },
+      "root": {
+        "name": "kvadratrot",
+        "when": "ett kvadratiskt golv med 144 plattor: hur många är det längs en sida?",
+        "does": "talet som, gånger sig självt, ger det här."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "hur långt är det runt ett runt bord?",
+        "does": "hur många gånger bredden på en cirkel får plats runt kanten: lite mer än 3."
+      },
+      "equals": {
+        "name": "lika med",
+        "when": "summan är skriven och du vill spara svaret.",
+        "does": "räknar ut och sparar svaret, så du kan fortsätta från det."
+      },
+      "ratio": {
+        "name": "till (ett förhållande)",
+        "when": "3 delar färg till 5 delar vatten.",
+        "does": "jämför mängder: så mycket av det här för så mycket av det där."
+      }
+    },
+    "unfinished": "inte klart än. fortsätt skriva."
+  },
+  "logic": {
+    "title": "logik",
+    "argument": "kolla ett resonemang",
+    "table": "sanningstabell",
+    "letters": "namnge dina bokstäver",
+    "letterHint": "vad {{letter}} står för",
+    "premises": "startrader",
+    "so": "alltså",
+    "line": "rad {{n}}",
+    "lastLine": "sista raden",
+    "addLine": "lägg till en rad",
+    "removeLine": "ta bort rad {{n}}",
+    "formula": "formel",
+    "erase": "radera",
+    "follows": "det följer.",
+    "notFollows": "det följer inte.",
+    "rule": "regel",
+    "slip": "felets namn",
+    "whyOne": "varför: det finns ett fall där alla startrader är sanna, och där är sista raden också sann.",
+    "whyMany": "varför: i varje fall där alla startrader är sanna är sista raden också sann.",
+    "whyNone": "startraderna kan aldrig vara sanna samtidigt, så inget fall kan bryta det. det följer, men bara på ett tomt sätt.",
+    "checked": "alla fall prövades: {{n}} totalt.",
+    "broken": "alla startrader sanna, sista raden falsk:",
+    "case": "\"{{name}}\" är {{value}}",
+    "true": "sant",
+    "false": "falskt",
+    "t": "S",
+    "f": "F",
+    "litOne": "den markerade raden är den enda som spelar roll",
+    "litMany": "de markerade raderna är de enda som spelar roll",
+    "litBreak": "den markerade raden är den som bryter det",
+    "litNone": "ingen rad har alla startrader sanna",
+    "showAll": "visa alla fall",
+    "showLit": "visa bara de markerade raderna",
+    "kind": {
+      "always": "alltid sant",
+      "never": "aldrig sant",
+      "sometimes": "ibland sant"
+    },
+    "kindSub": {
+      "always": "sant i alla fall. namnet på det här är en tautologi.",
+      "never": "falskt i alla fall. namnet på det här är en motsägelse.",
+      "sometimes": "sant i {{n}} av {{total}} fall."
+    },
+    "unfinished": "den här raden är inte klar än",
+    "empty": "skriv en rad, eller tryck på knapparna nedanför",
+    "tooMany": "det är fler än 6 bokstäver. 6 är det mesta som får plats.",
+    "say": {
+      "not": "det är inte så att {{a}}",
+      "and": "{{a}} och {{b}}",
+      "or": "{{a}} eller {{b}}",
+      "imp": "om {{a}}, då {{b}}",
+      "iff": "{{a}} precis när {{b}}"
+    },
+    "sample": {
+      "p": "det regnar",
+      "q": "gatan är blöt",
+      "r": "jag tar ett paraply"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "om det första ger det andra, och det första stämmer, då stämmer det andra."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "om det första ger det andra, och det andra inte stämmer, då kan det första inte stämma."
+      },
+      "hypothetical-syllogism": {
+        "name": "hypotetisk syllogism",
+        "plain": "en kedja: det första ger det andra, det andra ger det tredje, så det första ger det tredje."
+      },
+      "disjunctive-syllogism": {
+        "name": "disjunktiv syllogism",
+        "plain": "en av två saker stämmer. det är inte den här, så det är den andra."
+      },
+      "contraposition": {
+        "name": "kontraposition",
+        "plain": "vänd på ett om-så och sätt \"inte\" på båda delarna: det säger samma sak."
+      },
+      "affirming-the-consequent": {
+        "name": "bekräfta efterledet",
+        "plain": "så-delen är sann, men något annat kan ha gjort den sann."
+      },
+      "denying-the-antecedent": {
+        "name": "förneka förledet",
+        "plain": "om-delen stämmer inte, men så-delen kan ändå stämma av ett annat skäl."
+      }
+    },
+    "locked": {
+      "title": "det här exemplet är gratis",
+      "body": "lås upp logik för att skriva egna.",
+      "cta": "lås upp"
+    },
+    "waiting": "gör raderna klara för att se om det följer.",
+    "result": "resultat"
   }
 }

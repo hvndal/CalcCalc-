@@ -4,20 +4,62 @@
     "tagline": "pecahan kekal pecahan."
   },
   "tools": {
-    "calculator": { "name": "kalkulator", "blurb": "jawapan tepat, tunjuk langkah" },
-    "cooking": { "name": "memasak", "blurb": "ubah skala resipi, cawan ke gram" },
-    "build": { "name": "bina", "blurb": "inci dan pecahan, kerja DIY" },
-    "money": { "name": "wang", "blurb": "tip, bahagi bil, diskaun" },
-    "school": { "name": "sekolah", "blurb": "pecahan dengan langkah" },
-    "lab": { "name": "makmal", "blurb": "kalkulus, nombor perdana, matriks, digit" }
+    "calculator": {
+      "name": "kalkulator",
+      "blurb": "jawapan tepat, tunjuk langkah"
+    },
+    "cooking": {
+      "name": "memasak",
+      "blurb": "ubah skala resipi, cawan ke gram"
+    },
+    "build": {
+      "name": "bina",
+      "blurb": "inci dan pecahan, kerja DIY"
+    },
+    "money": {
+      "name": "wang",
+      "blurb": "tip, bahagi bil, diskaun"
+    },
+    "school": {
+      "name": "sekolah",
+      "blurb": "pecahan dengan langkah"
+    },
+    "lab": {
+      "name": "makmal",
+      "blurb": "kalkulus, nombor perdana, matriks, digit"
+    },
+    "discrete": {
+      "name": "logik",
+      "blurb": "semak hujah, jadual kebenaran"
+    }
   },
   "home": {
     "title": "kotak alat",
-    "hint": "pilih satu alat",
     "settings": "tetapan",
     "pro": "calcCalc Pro",
     "proBlurb": "lebih banyak warna dan makmal",
-    "proTag": "pro"
+    "proTag": "pro",
+    "search": "apa yang anda mahu buat?",
+    "allTools": "semua alat",
+    "fewerTools": "kurang alat",
+    "calmHint": "kurang perkara serentak, perkataan mudah, tiada pemasa. berfungsi dalam kedua-dua ruang.",
+    "noMatch": "belum ada yang sepadan. cuba perkataan lain, atau buka semua alat.",
+    "clear": "kosongkan",
+    "calm": "tenang",
+    "space": {
+      "everyday": "harian",
+      "study": "belajar"
+    },
+    "spaceHint": {
+      "everyday": "memasak, wang, DIY dan kira-kira pantas",
+      "study": "kursus, dengan langkah ditunjukkan"
+    },
+    "about": {
+      "everyday": "alat pantas. jawapan sahaja.",
+      "study": "kursus. langkah ditunjukkan, lengkap dengan nama peraturannya.",
+      "calm": "empat perkara serentak. yang lain masih ada.",
+      "all": "semuanya, di satu tempat."
+    }
   },
   "onboarding": {
     "s1": {
@@ -34,7 +76,57 @@
     },
     "next": "seterusnya",
     "start": "jom mula",
-    "skip": "langkau"
+    "skip": "langkau",
+    "back": "kembali",
+    "tapToSkip": "ketik untuk langkau",
+    "change": "tukar",
+    "private": "jawapan anda kekal dalam telefon ini.",
+    "who": {
+      "title": "untuk siapa?",
+      "me": "saya",
+      "child": "anak saya",
+      "students": "murid saya",
+      "studentsSub": "saya mengajar di rumah"
+    },
+    "level": {
+      "title": "anda di peringkat mana?",
+      "titleOther": "mereka di peringkat mana?",
+      "primary": "sekolah rendah",
+      "primarySub": "kira-kira 5 hingga 10 tahun",
+      "middle": "sekolah menengah rendah",
+      "middleSub": "kira-kira 11 hingga 13 tahun",
+      "high": "sekolah menengah atas",
+      "highSub": "kira-kira 14 hingga 18 tahun",
+      "college": "kolej atau universiti",
+      "adult": "dewasa, kehidupan harian"
+    },
+    "purpose": {
+      "title": "apa yang membawa anda ke sini?",
+      "any": "pilih mana-mana",
+      "everyday": "kira-kira harian",
+      "everydaySub": "memasak, wang, DIY",
+      "homework": "kerja rumah sekolah",
+      "college": "kursus kolej",
+      "collegeSub": "kalkulus, logik",
+      "teaching": "mengajar di rumah"
+    },
+    "assist": {
+      "title": "nombor sukar bagi saya",
+      "body": "skrin yang lebih tenang: kurang perkara serentak, perkataan mudah, tiada pemasa. berfungsi bersama pilihan di atas."
+    },
+    "setup": {
+      "title": "tetapan anda",
+      "home": "laman utama akan tunjuk",
+      "rest": "yang lain hanya satu ketikan lagi di bawah \"semua alat\".",
+      "look": "rupa",
+      "calm": "paparan tenang",
+      "on": "hidup",
+      "off": "mati",
+      "calmBody": "empat perkara serentak · perkataan mudah · tiada pemasa",
+      "language": "bahasa",
+      "later": "tukar semua ini kemudian dalam tetapan",
+      "edit": "ubah"
+    }
   },
   "settings": {
     "title": "tetapan",
@@ -69,7 +161,16 @@
     "proGet": "buka semua warna dan makmal",
     "about": "perihal",
     "version": "versi {{v}}",
-    "selected": "dipilih"
+    "selected": "dipilih",
+    "setup": "tetapan anda",
+    "calmOn": "paparan tenang hidup",
+    "calmOff": "paparan tenang mati",
+    "calmBody": "empat perkara serentak pada skrin pertama, dalam perkataan mudah.",
+    "setupChange": "tukar jawapan saya",
+    "feel": "sentuhan",
+    "sound": "bunyi",
+    "haptics": "ketikan yang dapat dirasa",
+    "feelBody": "klik kecil dan ketukan di bawah jari anda. bunyi kekal mati apabila telefon dalam mod senyap."
   },
   "calc": {
     "clear": "AC",
@@ -80,7 +181,10 @@
       "syntax": "tidak dapat dibaca",
       "divZero": "tidak boleh bahagi dengan sifar",
       "overflow": "terlalu besar"
-    }
+    },
+    "repeating": "{{value}} berulang",
+    "repeatingPart": "{{value}}, kemudian {{digits}} berulang",
+    "answer": "jawapan"
   },
   "cooking": {
     "title": "memasak",
@@ -89,7 +193,11 @@
     "paste": "tampal resipi, satu bahan setiap baris",
     "grams": "gram",
     "from": "dari",
-    "sample": "250 g tepung\n2 tbsp gula\n¾ tsp garam\n1 biji telur\n1/4 l susu, suam"
+    "sample": "250 g tepung\n2 tbsp gula\n¾ tsp garam\n1 biji telur\n1/4 l susu, suam",
+    "noDensity": "tiada ketumpatan untuk ini, jadi kekal seperti yang ditulis",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. setiap sukatan × {{times}}.",
+    "sayFactor": "resipi ini untuk {{from}}. anda mahu {{to}}. jadi setiap sukatan menjadi {{times}} kali ganda.",
+    "was": "asalnya {{was}}"
   },
   "build": {
     "title": "bina",
@@ -134,9 +242,24 @@
     "after": "selepas diskaun",
     "final": "harga akhir",
     "error": "masukkan jumlah untuk bermula",
+    "uneven_one": "{{count}} orang membayar {{amount}}",
     "uneven_other": "{{count}} orang membayar {{amount}}",
     "bad": "jumlah tidak dapat dibaca",
-    "mode": "mod"
+    "mode": "mod",
+    "working": "langkahnya",
+    "inWords": "dengan perkataan",
+    "badCalm": "salah satu ini belum lagi nombor. teruskan.",
+    "say": {
+      "bill": "bilnya {{bill}}.",
+      "tip": "tip {{pct}}% menambah {{tip}}.",
+      "total": "jadi jumlahnya {{total}}.",
+      "each_one": "seorang membayar semuanya: {{each}}.",
+      "each_other": "dibahagi {{count}} orang, jadi {{each}} seorang.",
+      "price": "harganya {{price}}.",
+      "off": "diskaun {{pct}}% mengurangkan {{saved}}.",
+      "after": "jadi harganya {{after}}.",
+      "tax": "cukai {{pct}}% di atasnya menjadi {{final}}."
+    }
   },
   "school": {
     "title": "sekolah",
@@ -197,6 +320,7 @@
     "sqrtOf": "punca kuasa dua bagi",
     "count": "perpuluhan",
     "badRadicand": "masukkan nombor, 0 atau lebih",
+    "digitsCount_one": "{{count}} digit",
     "digitsCount_other": "{{count}} digit",
     "size": "saiz",
     "cell": "baris {{r}}, lajur {{c}}",
@@ -223,6 +347,383 @@
     "offline": "tidak dapat memuatkan harga",
     "failed": "pembelian tidak berjaya",
     "nothingToRestore": "tiada apa untuk dipulihkan",
-    "save": "jimat {{pct}}% berbanding bulanan"
+    "save": "jimat {{pct}}% berbanding bulanan",
+    "f3": "logik: semak sebarang hujah, jadual kebenaran"
+  },
+  "modules": {
+    "group": {
+      "everyday": "harian",
+      "study": "belajar & klasik"
+    },
+    "switch": "tukar alat",
+    "current": "{{name}}, tukar alat",
+    "close": "tutup",
+    "how": {
+      "title": "cara {{name}} berfungsi",
+      "try": "ketik contoh untuk cuba",
+      "examples": "contoh"
+    },
+    "calculator": {
+      "how": "Taip satu kiraan. Jawapan kekal tepat, dengan perpuluhannya di bawah.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "kira, tambah, kalkulator, tepat, pecahan"
+    },
+    "cooking": {
+      "how": "Tampal resipi dan pilih hidangan: setiap sukatan diubah. Hidupkan gram untuk menimbang, bukan menyukat.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "dapur, membakar, resipi, cawan, gram"
+    },
+    "build": {
+      "how": "Tambah atau tolak panjang pada pita ukur. Jawapan dibundarkan kepada pecahan yang ditunjukkan pita anda.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "DIY, kayu, pita ukur, kaki, inci"
+    },
+    "money": {
+      "how": "Bahagi bil dengan tip, atau kira harga jualan dengan cukai.",
+      "ex1": "bil 86.40, tip 18%, 3 orang",
+      "ex2": "bil 120, tip 20%, 4 orang, jumlah dibundarkan ke atas",
+      "ex3": "49.99 dengan diskaun 25% dan cukai 8%",
+      "keywords": "bil, tip, diskaun, cukai, peratus"
+    },
+    "school": {
+      "how": "Tambah, tolak, darab atau bahagi dua pecahan dan lihat setiap langkah.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "kerja rumah, pecahan, langkah"
+    },
+    "lab": {
+      "how": "Kalkulus tepat untuk polinomial, faktor perdana, digit panjang π, e dan punca, serta matriks kecil.",
+      "ex1": "terbitan bagi 3x^2 − x/2 + 5",
+      "ex2": "faktor perdana bagi 360",
+      "ex3": "50 perpuluhan pertama π",
+      "keywords": "kalkulus, perdana, matriks, digit, pi"
+    },
+    "discrete": {
+      "how": "Tulis satu hujah dengan huruf dan lihat sama ada baris terakhir benar-benar mengikutinya. Setiap kes dicuba, jadi jawapannya pasti.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "logik, hujah, bukti, jadual kebenaran, penaakulan"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "kira jumlah dengan tepat",
+      "keywords": "tambah, pecahan, tepat, kira"
+    },
+    "fraction-to-decimal": {
+      "title": "tukar pecahan kepada perpuluhan",
+      "keywords": "perpuluhan, bahagi, berulang"
+    },
+    "order-of-operations": {
+      "title": "kira satu soalan, dan lihat sebabnya",
+      "keywords": "tertib operasi, kurungan dahulu, langkah, sebab"
+    },
+    "scale-recipe": {
+      "title": "gandakan atau separuhkan resipi",
+      "keywords": "hidangan, bahagian, skala, kumpulan lebih besar, separuh"
+    },
+    "cups-to-grams": {
+      "title": "cawan ke gram",
+      "keywords": "timbang, tukar, tepung, gula, mentega, auns"
+    },
+    "add-lengths": {
+      "title": "tambah kaki dan inci",
+      "keywords": "ukur, panjang, kayu, potong, DIY"
+    },
+    "split-bill": {
+      "title": "bahagi bil",
+      "keywords": "tip, restoran, kongsi, seorang, bil"
+    },
+    "sale-price": {
+      "title": "berapa harga jualan",
+      "keywords": "diskaun, peratus diskaun, cukai, jualan"
+    },
+    "fraction-steps": {
+      "title": "tambah pecahan dengan langkah",
+      "keywords": "kerja rumah, tolak, darab, bahagi, tunjuk langkah"
+    },
+    "simplify-fraction": {
+      "title": "permudah pecahan",
+      "keywords": "kecilkan, nombor lebih kecil, nombor bercampur"
+    },
+    "simplify-ratio": {
+      "title": "permudah nisbah",
+      "keywords": "nisbah, bahagian, kongsi"
+    },
+    "scale-ratio": {
+      "title": "kekalkan nisbah, ubah satu sisi",
+      "keywords": "skala, campuran, kadar, bahagian"
+    },
+    "polynomial-derivative": {
+      "title": "terbitan polinomial",
+      "keywords": "kalkulus, kecerunan, terbitkan, tangen"
+    },
+    "prime-factors": {
+      "title": "faktor perdana sesuatu nombor",
+      "keywords": "perdana, faktor, pembahagi"
+    },
+    "digits-of-pi": {
+      "title": "banyak digit pi",
+      "keywords": "pi, e, punca kuasa dua, digit"
+    },
+    "check-argument": {
+      "title": "adakah hujah ini betul?",
+      "keywords": "logik, hujah, mengikut, sah, premis"
+    },
+    "truth-table": {
+      "title": "adakah ia sentiasa benar (jadual kebenaran)",
+      "keywords": "jadual kebenaran, sentiasa benar, logik"
+    },
+    "derivative": {
+      "title": "cari terbitan",
+      "keywords": "kecerunan, kadar perubahan, terbitkan"
+    },
+    "integral": {
+      "title": "cari kamiran",
+      "keywords": "luas, antiterbitan, kamirkan"
+    },
+    "partial-derivative": {
+      "title": "terbitan separa",
+      "keywords": "beberapa pemboleh ubah, kecerunan"
+    }
+  },
+  "share": {
+    "button": "kongsi",
+    "title": "kongsi ini",
+    "picture": "kongsi sebagai gambar",
+    "text": "kongsi sebagai teks",
+    "hint": "gambar itu membawa tanda calcCalc.",
+    "failed": "tidak dapat membuat gambar. cuba kongsi sebagai teks.",
+    "noSheet": "perkongsian tidak tersedia di sini. ambil tangkapan skrin kad itu sebaliknya."
+  },
+  "steps": {
+    "link": "langkah",
+    "title": "langkahnya",
+    "start": "anda taip",
+    "answer": "jawapan",
+    "next": "langkah seterusnya",
+    "count": "langkah {{n}} daripada {{total}}",
+    "more_one": "{{count}} langkah lagi",
+    "more_other": "{{count}} langkah lagi",
+    "rule": {
+      "brackets": {
+        "name": "kurungan dahulu",
+        "why": "apa yang di dalam kurungan dikira sebelum apa yang di luarnya. kurungan bermaksud: buat bahagian ini dahulu."
+      },
+      "function": {
+        "name": "fungsi seterusnya",
+        "why": "punca atau fungsi bekerja pada nombor di sebelahnya, jadi ia siap dahulu sebelum kiraan di sekelilingnya."
+      },
+      "percent": {
+        "name": "peratus menjadi nombor",
+        "why": "peratus ditukar dahulu menjadi nombornya: 15% bermaksud 15 daripada setiap 100."
+      },
+      "power": {
+        "name": "kuasa sebelum × ÷",
+        "why": "kuasa ialah darab yang diulang, jadi ia dibuat sebelum darab, bahagi, tambah dan tolak."
+      },
+      "unary": {
+        "name": "tanda tolak",
+        "why": "tanda tolak di hadapan membalikkan nombor sebelum nombor itu digunakan."
+      },
+      "times-divide": {
+        "name": "× ÷ sebelum + −",
+        "why": "darab dan bahagi dibuat sebelum tambah dan tolak. ini peraturan yang dipersetujui, jadi semua orang membaca baris yang sama dengan cara yang sama."
+      },
+      "plus-minus": {
+        "name": "+ − terakhir",
+        "why": "tambah dan tolak paling akhir, apabila yang lain sudah menjadi nombor biasa."
+      },
+      "left-to-right": {
+        "name": "kiri ke kanan",
+        "why": "dua langkah yang sama jenis sedang menunggu: yang di sebelah kiri dibuat dahulu."
+      }
+    }
+  },
+  "assist": {
+    "about": "kira-kira {{n}}",
+    "key": {
+      "plus": "tambah",
+      "minus": "tolak",
+      "times": "darab",
+      "divide": "bahagi",
+      "over": "per",
+      "percent": "peratus",
+      "brackets": "kurungan",
+      "equals": "sama dengan",
+      "clear": "kosongkan"
+    },
+    "why": {
+      "title": "kenapa ini ada di sini?",
+      "try": "cuba",
+      "hold": "tekan dan tahan satu kekunci untuk lihat kegunaannya",
+      "noMemo": "anda tidak perlu ingat caranya. kalkulator yang buat caranya. anda yang pilih bila.",
+      "plus": {
+        "name": "tambah",
+        "when": "dua beg barang, satu jumlah.",
+        "does": "menggabungkan jumlah menjadi satu."
+      },
+      "minus": {
+        "name": "tolak",
+        "when": "anda ada 50 dan bayar 18. berapa yang tinggal?",
+        "does": "mengambil satu jumlah daripada jumlah lain."
+      },
+      "times": {
+        "name": "darab",
+        "when": "4 kotak, 25 dalam setiap satu.",
+        "does": "jumlah yang sama, beberapa kali."
+      },
+      "divide": {
+        "name": "bahagi",
+        "when": "4 kawan, satu bil.",
+        "does": "membahagikan jumlah sama banyak."
+      },
+      "fraction": {
+        "name": "per (pecahan)",
+        "when": "tiga perempat cawan, tambah satu perlapan.",
+        "does": "sebahagian daripada satu keseluruhan. atas menunjukkan berapa bahagian anda ada, bawah berapa bahagian yang menjadikan satu keseluruhan."
+      },
+      "brackets": {
+        "name": "kurungan",
+        "when": "tambah dahulu, kemudian gandakan semuanya.",
+        "does": "bermaksud: kira bahagian ini dahulu."
+      },
+      "power": {
+        "name": "kuasa",
+        "when": "digandakan, lima kali berturut-turut.",
+        "does": "darab yang diulang: 2^5 ialah 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "peratus",
+        "when": "diskaun 15% pada tanda harga 80.",
+        "does": "sekian daripada setiap seratus."
+      },
+      "root": {
+        "name": "punca kuasa dua",
+        "when": "lantai segi empat sama dengan 144 jubin: berapa jubin di sepanjang satu sisi?",
+        "does": "nombor yang, didarab dengan dirinya, memberi nombor ini."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "berapa jauh sekeliling meja bulat?",
+        "does": "berapa kali lebar bulatan muat di sekeliling tepinya: lebih sedikit daripada 3."
+      },
+      "equals": {
+        "name": "sama dengan",
+        "when": "kiraan sudah ditaip dan anda mahu simpan jawapannya.",
+        "does": "mengira dan menyimpan jawapan, supaya anda boleh terus daripadanya."
+      },
+      "ratio": {
+        "name": "kepada (nisbah)",
+        "when": "3 bahagian cat kepada 5 bahagian air.",
+        "does": "membandingkan jumlah: sekian ini untuk sekian itu."
+      }
+    },
+    "unfinished": "belum siap. teruskan menaip."
+  },
+  "logic": {
+    "title": "logik",
+    "argument": "semak hujah",
+    "table": "jadual kebenaran",
+    "letters": "namakan huruf anda",
+    "letterHint": "maksud {{letter}}",
+    "premises": "baris permulaan",
+    "so": "jadi",
+    "line": "baris {{n}}",
+    "lastLine": "baris terakhir",
+    "addLine": "tambah baris",
+    "removeLine": "buang baris {{n}}",
+    "formula": "formula",
+    "erase": "padam",
+    "follows": "ia mengikut.",
+    "notFollows": "ia tidak mengikut.",
+    "rule": "peraturan",
+    "slip": "nama kesilapan ini",
+    "whyOne": "sebab: ada satu kes di mana semua baris permulaan benar, dan di situ baris terakhir juga benar.",
+    "whyMany": "sebab: dalam setiap kes di mana semua baris permulaan benar, baris terakhir juga benar.",
+    "whyNone": "semua baris permulaan tidak boleh benar serentak, jadi tiada kes yang boleh mematahkannya. ia mengikut, tetapi secara kosong.",
+    "checked": "setiap kes telah dicuba: {{n}} kesemuanya.",
+    "broken": "semua baris permulaan benar, baris terakhir salah:",
+    "case": "\"{{name}}\" ialah {{value}}",
+    "true": "benar",
+    "false": "salah",
+    "t": "B",
+    "f": "S",
+    "litOne": "baris yang menyala ialah satu-satunya yang penting",
+    "litMany": "baris yang menyala ialah satu-satunya yang penting",
+    "litBreak": "baris yang menyala ialah yang mematahkannya",
+    "litNone": "tiada baris yang semua baris permulaannya benar",
+    "showAll": "tunjuk setiap kes",
+    "showLit": "tunjuk baris yang menyala sahaja",
+    "kind": {
+      "always": "sentiasa benar",
+      "never": "tidak pernah benar",
+      "sometimes": "kadangkala benar"
+    },
+    "kindSub": {
+      "always": "benar dalam setiap kes. namanya tautologi.",
+      "never": "salah dalam setiap kes. namanya percanggahan.",
+      "sometimes": "benar dalam {{n}} daripada {{total}} kes."
+    },
+    "unfinished": "baris ini belum siap",
+    "empty": "taip satu baris, atau ketik kekunci di bawah",
+    "tooMany": "itu lebih daripada 6 huruf. 6 ialah yang paling banyak.",
+    "say": {
+      "not": "tidak benar bahawa {{a}}",
+      "and": "{{a}} dan {{b}}",
+      "or": "{{a}} atau {{b}}",
+      "imp": "jika {{a}}, maka {{b}}",
+      "iff": "{{a}} jika dan hanya jika {{b}}"
+    },
+    "sample": {
+      "p": "hujan turun",
+      "q": "jalan basah",
+      "r": "saya bawa payung"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "jika perkara pertama membawa perkara kedua, dan perkara pertama benar, maka perkara kedua benar."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "jika perkara pertama membawa perkara kedua, dan perkara kedua tidak benar, maka perkara pertama tidak mungkin benar."
+      },
+      "hypothetical-syllogism": {
+        "name": "silogisme hipotesis",
+        "plain": "satu rantai: yang pertama membawa yang kedua, yang kedua membawa yang ketiga, jadi yang pertama membawa yang ketiga."
+      },
+      "disjunctive-syllogism": {
+        "name": "silogisme disjungtif",
+        "plain": "satu daripada dua perkara itu benar. ia bukan yang ini, jadi ia yang satu lagi."
+      },
+      "contraposition": {
+        "name": "kontraposisi",
+        "plain": "terbalikkan satu jika-maka dan letak \"tidak\" pada kedua-dua bahagian: maksudnya sama."
+      },
+      "affirming-the-consequent": {
+        "name": "mengesahkan akibat",
+        "plain": "bahagian maka benar, tetapi perkara lain juga boleh menjadikannya benar."
+      },
+      "denying-the-antecedent": {
+        "name": "menafikan antejadian",
+        "plain": "bahagian jika tidak benar, tetapi bahagian maka masih boleh benar kerana sebab lain."
+      }
+    },
+    "locked": {
+      "title": "contoh ini percuma",
+      "body": "buka logik untuk menulis sendiri.",
+      "cta": "buka"
+    },
+    "waiting": "lengkapkan baris untuk melihat sama ada ia mengikut.",
+    "result": "keputusan"
   }
 }

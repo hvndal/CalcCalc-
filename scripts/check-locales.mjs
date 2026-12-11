@@ -25,7 +25,7 @@ for (const f of files) {
   for (const [k, v] of Object.entries(data)) {
     if (typeof v !== 'string' || !v.trim()) errs.push(`empty ${k}`);
     else if (enBases.has(base(k))) {
-      const a = ph(v), b = enPh(base(k));
+      const a = [...new Set(ph(v).split(',').filter(Boolean))].sort().join(','), b = enPh(base(k)); // a placeholder may be used twice
       // plural forms may drop {{count}} (e.g. "one" -> "1 item" -> "a item"), everything else must match
       if (a !== b && !(PLURAL.test(k) && a.split(',').filter(Boolean).every((x) => b.split(',').includes(x)))) errs.push(`placeholder mismatch ${k}: "${a}" vs "${b}"`);
     }

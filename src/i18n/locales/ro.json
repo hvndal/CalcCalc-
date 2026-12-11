@@ -4,20 +4,62 @@
     "tagline": "fracțiile rămân fracții."
   },
   "tools": {
-    "calculator": { "name": "calculator", "blurb": "rezultate exacte, cu calcule la vedere" },
-    "cooking": { "name": "gătit", "blurb": "scalează rețete, căni în grame" },
-    "build": { "name": "construcții", "blurb": "inci și fracții, bricolaj" },
-    "money": { "name": "bani", "blurb": "bacșiș, împărțit, reducere" },
-    "school": { "name": "școală", "blurb": "fracții pas cu pas" },
-    "lab": { "name": "laborator", "blurb": "analiză, numere prime, matrici, cifre" }
+    "calculator": {
+      "name": "calculator",
+      "blurb": "rezultate exacte, cu calcule la vedere"
+    },
+    "cooking": {
+      "name": "gătit",
+      "blurb": "scalează rețete, căni în grame"
+    },
+    "build": {
+      "name": "construcții",
+      "blurb": "inci și fracții, bricolaj"
+    },
+    "money": {
+      "name": "bani",
+      "blurb": "bacșiș, împărțit, reducere"
+    },
+    "school": {
+      "name": "școală",
+      "blurb": "fracții pas cu pas"
+    },
+    "lab": {
+      "name": "laborator",
+      "blurb": "analiză, numere prime, matrici, cifre"
+    },
+    "discrete": {
+      "name": "logică",
+      "blurb": "verifică un argument, tabele de adevăr"
+    }
   },
   "home": {
     "title": "trusa de unelte",
-    "hint": "alege o unealtă",
     "settings": "setări",
     "pro": "calcCalc Pro",
     "proBlurb": "mai multe culori și laboratorul",
-    "proTag": "pro"
+    "proTag": "pro",
+    "search": "ce vrei să faci?",
+    "allTools": "toate uneltele",
+    "fewerTools": "mai puține unelte",
+    "calmHint": "mai puține lucruri deodată, cuvinte simple, nimic cronometrat. merge în ambele spații.",
+    "noMatch": "nu se potrivește nimic încă. încearcă alte cuvinte sau deschide toate uneltele.",
+    "clear": "șterge",
+    "calm": "calm",
+    "space": {
+      "everyday": "zilnic",
+      "study": "studiu"
+    },
+    "spaceHint": {
+      "everyday": "gătit, bani, bricolaj și calcule rapide",
+      "study": "cursuri, cu calculele la vedere"
+    },
+    "about": {
+      "everyday": "unelte rapide. doar răspunsul.",
+      "study": "cursuri. se arată calculul, cu regula numită.",
+      "calm": "patru lucruri deodată. restul rămâne aici.",
+      "all": "totul, într-un singur loc."
+    }
   },
   "onboarding": {
     "s1": {
@@ -34,7 +76,57 @@
     },
     "next": "înainte",
     "start": "să începem",
-    "skip": "omite"
+    "skip": "omite",
+    "back": "înapoi",
+    "tapToSkip": "atinge ca să sari peste",
+    "change": "schimbă",
+    "private": "răspunsurile tale rămân pe acest telefon.",
+    "who": {
+      "title": "pentru cine este?",
+      "me": "eu",
+      "child": "copilul meu",
+      "students": "elevii mei",
+      "studentsSub": "predau acasă"
+    },
+    "level": {
+      "title": "la ce nivel ești?",
+      "titleOther": "la ce nivel sunt?",
+      "primary": "școala primară",
+      "primarySub": "cam 5 până la 10",
+      "middle": "gimnaziu",
+      "middleSub": "cam 11 până la 13",
+      "high": "liceu",
+      "highSub": "cam 14 până la 18",
+      "college": "facultate",
+      "adult": "adult, viața de zi cu zi"
+    },
+    "purpose": {
+      "title": "ce te aduce aici?",
+      "any": "alege oricâte",
+      "everyday": "calcule de zi cu zi",
+      "everydaySub": "gătit, bani, bricolaj",
+      "homework": "teme",
+      "college": "cursuri de facultate",
+      "collegeSub": "analiză, logică",
+      "teaching": "predau acasă"
+    },
+    "assist": {
+      "title": "numerele sunt grele pentru mine",
+      "body": "ecrane mai calme: mai puține lucruri deodată, cuvinte simple, nimic cronometrat. merge cu tot ce e mai sus."
+    },
+    "setup": {
+      "title": "configurarea ta",
+      "home": "ecranul de start va arăta",
+      "rest": "restul e la o atingere distanță, la \"toate uneltele\".",
+      "look": "cum arată",
+      "calm": "vedere calmă",
+      "on": "pornit",
+      "off": "oprit",
+      "calmBody": "patru lucruri deodată · cuvinte simple · fără cronometru",
+      "language": "limbă",
+      "later": "schimbi oricând asta, în setări",
+      "edit": "schimbă"
+    }
   },
   "settings": {
     "title": "setări",
@@ -69,7 +161,16 @@
     "proGet": "deblochează toate culorile și laboratorul",
     "about": "despre",
     "version": "versiunea {{v}}",
-    "selected": "selectat"
+    "selected": "selectat",
+    "setup": "configurarea ta",
+    "calmOn": "vedere calmă pornită",
+    "calmOff": "vedere calmă oprită",
+    "calmBody": "patru lucruri deodată pe primul ecran, în cuvinte simple.",
+    "setupChange": "schimbă răspunsurile mele",
+    "feel": "atingere",
+    "sound": "sunete",
+    "haptics": "vibrații la atingere",
+    "feelBody": "clicuri mici și o bătaie sub deget. sunetele rămân oprite când telefonul este pe silențios."
   },
   "calc": {
     "clear": "AC",
@@ -80,7 +181,10 @@
       "syntax": "nu pot citi asta",
       "divZero": "nu se poate împărți la zero",
       "overflow": "prea mare"
-    }
+    },
+    "repeating": "{{value}} se repetă",
+    "repeatingPart": "{{value}}, apoi {{digits}} se repetă",
+    "answer": "răspuns"
   },
   "cooking": {
     "title": "gătit",
@@ -89,7 +193,11 @@
     "paste": "lipește o rețetă, un ingredient pe rând",
     "grams": "grame",
     "from": "de la",
-    "sample": "250 g făină\n2 tbsp zahăr\n¾ tsp sare\n1 ou\n1/4 l lapte, călduț"
+    "sample": "250 g făină\n2 tbsp zahăr\n¾ tsp sare\n1 ou\n1/4 l lapte, călduț",
+    "noDensity": "nu avem densitate pentru acesta, așa că rămâne cum e scris",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. fiecare cantitate × {{times}}.",
+    "sayFactor": "rețeta face {{from}}. tu vrei {{to}}. deci fiecare cantitate e de {{times}} ori mai mare.",
+    "was": "era {{was}}"
   },
   "build": {
     "title": "construcții",
@@ -135,10 +243,24 @@
     "final": "preț final",
     "error": "introdu o sumă ca să începi",
     "uneven_one": "{{count}} persoană plătește {{amount}}",
-    "uneven_few": "{{count}} persoane plătesc {{amount}}",
     "uneven_other": "{{count}} de persoane plătesc {{amount}}",
     "bad": "nu pot citi suma",
-    "mode": "mod"
+    "mode": "mod",
+    "working": "calculul",
+    "inWords": "în cuvinte",
+    "badCalm": "unul dintre acestea nu este încă un număr. continuă.",
+    "say": {
+      "bill": "nota este {{bill}}.",
+      "tip": "bacșișul de {{pct}}% adaugă {{tip}}.",
+      "total": "în total, de plătit: {{total}}.",
+      "each_one": "o persoană plătește tot: {{each}}.",
+      "each_other": "împărțit la {{count}}, fiecare plătește {{each}}.",
+      "price": "prețul este {{price}}.",
+      "off": "reducerea de {{pct}}% scade {{saved}}.",
+      "after": "deci costă {{after}}.",
+      "tax": "taxa de {{pct}}% în plus face {{final}}."
+    },
+    "uneven_few": "{{count}} persoane plătesc {{amount}}"
   },
   "school": {
     "title": "școală",
@@ -200,7 +322,6 @@
     "count": "zecimale",
     "badRadicand": "introdu un număr, 0 sau mai mare",
     "digitsCount_one": "{{count}} cifră",
-    "digitsCount_few": "{{count}} cifre",
     "digitsCount_other": "{{count}} de cifre",
     "size": "dimensiune",
     "cell": "rândul {{r}}, coloana {{c}}",
@@ -209,7 +330,8 @@
     "singular": "nu are inversă: determinantul este 0",
     "badMatrix": "completează fiecare celulă cu un număr",
     "mode": "mod",
-    "kind": "secțiune"
+    "kind": "secțiune",
+    "digitsCount_few": "{{count}} cifre"
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -227,6 +349,383 @@
     "offline": "nu am putut încărca prețurile",
     "failed": "achiziția nu a reușit",
     "nothingToRestore": "nimic de restaurat",
-    "save": "economisești {{pct}}% față de lunar"
+    "save": "economisești {{pct}}% față de lunar",
+    "f3": "logică: verifică orice argument, tabele de adevăr"
+  },
+  "modules": {
+    "group": {
+      "everyday": "zilnic",
+      "study": "studiu și clasice"
+    },
+    "switch": "schimbă unealta",
+    "current": "{{name}}, schimbă unealta",
+    "close": "închide",
+    "how": {
+      "title": "cum funcționează: {{name}}",
+      "try": "atinge un exemplu ca să încerci",
+      "examples": "exemple"
+    },
+    "calculator": {
+      "how": "Scrie un calcul. Răspunsul rămâne exact, cu zecimala dedesubt.",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "calcul, adunare, calculează, exact, fracție"
+    },
+    "cooking": {
+      "how": "Lipește o rețetă și alege porțiile: fiecare cantitate este recalculată. Pornește gramele ca să cântărești în loc să măsori cu căni.",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "bucătărie, copt, rețetă, căni, grame"
+    },
+    "build": {
+      "how": "Adună sau scade lungimi de ruletă. Răspunsul este rotunjit la fracția pe care o arată ruleta ta.",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "bricolaj, lemn, ruletă, picioare, inci"
+    },
+    "money": {
+      "how": "Împarte o notă cu bacșiș sau calculează un preț redus cu taxă.",
+      "ex1": "notă 86.40, bacșiș 18%, 3 persoane",
+      "ex2": "notă 120, bacșiș 20%, 4 persoane, total rotunjit în sus",
+      "ex3": "49.99 cu reducere de 25% și taxă de 8%",
+      "keywords": "notă, bacșiș, reducere, taxă, procent"
+    },
+    "school": {
+      "how": "Adună, scade, înmulțește sau împarte două fracții și vezi fiecare pas.",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "teme, fracții, pași"
+    },
+    "lab": {
+      "how": "Analiză exactă pentru polinoame, factori primi, multe cifre din π, e și rădăcini, și matrici mici.",
+      "ex1": "derivata lui 3x^2 − x/2 + 5",
+      "ex2": "factorii primi ai lui 360",
+      "ex3": "primele 50 de zecimale ale lui π",
+      "keywords": "analiză, numere prime, matrice, cifre, pi"
+    },
+    "discrete": {
+      "how": "Scrie un argument cu litere și vezi dacă ultima linie chiar rezultă. Se încearcă toate cazurile, așa că răspunsul este sigur.",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "logică, argument, demonstrație, tabel de adevăr, raționament"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "calculează o sumă exact",
+      "keywords": "adunare, fracții, exact, calcul"
+    },
+    "fraction-to-decimal": {
+      "title": "transformă o fracție în zecimal",
+      "keywords": "zecimal, împărțire, periodic"
+    },
+    "order-of-operations": {
+      "title": "calculează și vezi de ce",
+      "keywords": "ordinea operațiilor, mai întâi parantezele, pași, de ce"
+    },
+    "scale-recipe": {
+      "title": "dublează sau înjumătățește o rețetă",
+      "keywords": "porții, scalare, porție mai mare, jumătate"
+    },
+    "cups-to-grams": {
+      "title": "din căni în grame",
+      "keywords": "cântărire, conversie, făină, zahăr, unt, uncii"
+    },
+    "add-lengths": {
+      "title": "adună picioare și inci",
+      "keywords": "măsurare, lungime, lemn, tăiere, bricolaj"
+    },
+    "split-bill": {
+      "title": "împarte nota",
+      "keywords": "bacșiș, restaurant, împărțire, fiecare, notă"
+    },
+    "sale-price": {
+      "title": "care este prețul redus",
+      "keywords": "reducere, procent, taxă, ofertă"
+    },
+    "fraction-steps": {
+      "title": "adună fracții cu pașii",
+      "keywords": "teme, scădere, înmulțire, împărțire, arată calculul"
+    },
+    "simplify-fraction": {
+      "title": "simplifică o fracție",
+      "keywords": "reducere, numere mai mici, număr mixt"
+    },
+    "simplify-ratio": {
+      "title": "simplifică un raport",
+      "keywords": "raport, părți, împărțire"
+    },
+    "scale-ratio": {
+      "title": "păstrează raportul, schimbă o parte",
+      "keywords": "scalare, amestec, proporție, părți"
+    },
+    "polynomial-derivative": {
+      "title": "derivata unui polinom",
+      "keywords": "analiză, pantă, derivare, tangentă"
+    },
+    "prime-factors": {
+      "title": "factorii primi ai unui număr",
+      "keywords": "numere prime, factori, divizori"
+    },
+    "digits-of-pi": {
+      "title": "multe cifre din pi",
+      "keywords": "pi, e, rădăcină pătrată, cifre"
+    },
+    "check-argument": {
+      "title": "este corect acest argument?",
+      "keywords": "logică, argument, rezultă, valid, premise"
+    },
+    "truth-table": {
+      "title": "este mereu adevărat (tabel de adevăr)",
+      "keywords": "tabel de adevăr, mereu adevărat, logică"
+    },
+    "derivative": {
+      "title": "găsește o derivată",
+      "keywords": "pantă, rată de schimbare, derivare"
+    },
+    "integral": {
+      "title": "găsește o integrală",
+      "keywords": "arie, primitivă, integrare"
+    },
+    "partial-derivative": {
+      "title": "derivată parțială",
+      "keywords": "mai multe variabile, gradient"
+    }
+  },
+  "share": {
+    "button": "partajează",
+    "title": "partajează asta",
+    "picture": "partajează ca imagine",
+    "text": "partajează ca text",
+    "hint": "imaginea poartă semnul calcCalc.",
+    "failed": "nu am putut face imaginea. încearcă partajarea ca text.",
+    "noSheet": "partajarea nu este disponibilă aici. fă o captură de ecran a cardului."
+  },
+  "steps": {
+    "link": "pași",
+    "title": "calculul",
+    "start": "ai scris",
+    "answer": "răspuns",
+    "next": "pasul următor",
+    "count": "pasul {{n}} din {{total}}",
+    "more_one": "încă {{count}} pas",
+    "more_other": "încă {{count}} pași",
+    "rule": {
+      "brackets": {
+        "name": "mai întâi parantezele",
+        "why": "ce este în paranteze se face înaintea a ce este în afara lor. parantezele spun: fă mai întâi această parte."
+      },
+      "function": {
+        "name": "apoi funcțiile",
+        "why": "o rădăcină sau o funcție lucrează cu numărul de lângă ea, deci se termină înaintea calculelor din jur."
+      },
+      "percent": {
+        "name": "procentul devine număr",
+        "why": "un procent se face mai întâi număr: 15% înseamnă 15 din fiecare 100."
+      },
+      "power": {
+        "name": "puterile înainte de × ÷",
+        "why": "o putere înseamnă înmulțire repetată, deci se face înainte de înmulțire, împărțire, adunare și scădere."
+      },
+      "unary": {
+        "name": "semnul minus",
+        "why": "un semn minus în față schimbă semnul numărului înainte ca numărul să fie folosit."
+      },
+      "times-divide": {
+        "name": "× ÷ înainte de + −",
+        "why": "înmulțirea și împărțirea se fac înainte de adunare și scădere. este o regulă stabilită, așa că toți citesc aceeași linie la fel."
+      },
+      "plus-minus": {
+        "name": "+ − la final",
+        "why": "adunarea și scăderea vin la sfârșit, când tot restul e deja un număr simplu."
+      },
+      "left-to-right": {
+        "name": "de la stânga la dreapta",
+        "why": "doi pași de același fel așteaptă: cel din stânga merge primul."
+      }
+    }
+  },
+  "assist": {
+    "about": "aproximativ {{n}}",
+    "key": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "ori",
+      "divide": "împărțit la",
+      "over": "supra",
+      "percent": "procent",
+      "brackets": "paranteze",
+      "equals": "egal",
+      "clear": "șterge"
+    },
+    "why": {
+      "title": "de ce este aici?",
+      "try": "încearcă",
+      "hold": "ține apăsată o tastă ca să vezi la ce folosește",
+      "noMemo": "nu trebuie să ții minte cum. calculatorul face metoda. tu alegi când.",
+      "plus": {
+        "name": "plus",
+        "when": "două sacoșe de cumpărături, un singur total.",
+        "does": "pune sume la un loc, într-una singură."
+      },
+      "minus": {
+        "name": "minus",
+        "when": "aveai 50 și ai plătit 18. cât a rămas?",
+        "does": "scoate o sumă din alta."
+      },
+      "times": {
+        "name": "ori",
+        "when": "4 cutii cu câte 25 în fiecare.",
+        "does": "aceeași sumă, de mai multe ori."
+      },
+      "divide": {
+        "name": "împărțit la",
+        "when": "4 prieteni, o notă.",
+        "does": "împarte o sumă în mod egal."
+      },
+      "fraction": {
+        "name": "supra (o fracție)",
+        "when": "trei sferturi de cană, plus o optime.",
+        "does": "o parte dintr-un întreg. numărul de sus spune câte părți ai, cel de jos câte fac un întreg."
+      },
+      "brackets": {
+        "name": "paranteze",
+        "when": "adună mai întâi, apoi dublează tot.",
+        "does": "spune: calculează mai întâi această parte."
+      },
+      "power": {
+        "name": "putere",
+        "when": "dublare, de cinci ori la rând.",
+        "does": "înmulțire repetată: 2^5 este 2 × 2 × 2 × 2 × 2."
+      },
+      "percent": {
+        "name": "procent",
+        "when": "reducere de 15% la o etichetă de 80.",
+        "does": "atâtea din fiecare sută."
+      },
+      "root": {
+        "name": "rădăcină pătrată",
+        "when": "o podea pătrată cu 144 de plăci: câte sunt pe o latură?",
+        "does": "numărul care, înmulțit cu el însuși, dă acest număr."
+      },
+      "pi": {
+        "name": "pi",
+        "when": "cât măsoară în jurul unei mese rotunde?",
+        "does": "de câte ori lățimea unui cerc încape în jurul marginii: puțin mai mult de 3."
+      },
+      "equals": {
+        "name": "egal",
+        "when": "calculul e scris și vrei să păstrezi răspunsul.",
+        "does": "îl calculează și păstrează răspunsul, ca să poți continua de la el."
+      },
+      "ratio": {
+        "name": "la (un raport)",
+        "when": "3 părți de vopsea la 5 părți de apă.",
+        "does": "compară cantități: atât din asta la atât din cealaltă."
+      }
+    },
+    "unfinished": "încă nu e gata. continuă să scrii."
+  },
+  "logic": {
+    "title": "logică",
+    "argument": "verifică un argument",
+    "table": "tabel de adevăr",
+    "letters": "dă nume literelor",
+    "letterHint": "ce înseamnă {{letter}}",
+    "premises": "linii de pornire",
+    "so": "deci",
+    "line": "linia {{n}}",
+    "lastLine": "ultima linie",
+    "addLine": "adaugă o linie",
+    "removeLine": "șterge linia {{n}}",
+    "formula": "formulă",
+    "erase": "șterge",
+    "follows": "concluzia rezultă.",
+    "notFollows": "concluzia nu rezultă.",
+    "rule": "regulă",
+    "slip": "numele acestei greșeli",
+    "whyOne": "de ce: există un caz în care toate liniile de pornire sunt adevărate, și în el ultima linie este adevărată și ea.",
+    "whyMany": "de ce: în fiecare caz în care toate liniile de pornire sunt adevărate, și ultima linie este adevărată.",
+    "whyNone": "liniile de pornire nu pot fi niciodată toate adevărate împreună, deci niciun caz nu poate strica asta. rezultă, dar în gol.",
+    "checked": "s-au încercat toate cazurile: {{n}} în total.",
+    "broken": "toate liniile de pornire adevărate, ultima linie falsă:",
+    "case": "\"{{name}}\" este {{value}}",
+    "true": "adevărat",
+    "false": "fals",
+    "t": "A",
+    "f": "F",
+    "litOne": "rândul luminat este singurul care contează",
+    "litMany": "rândurile luminate sunt singurele care contează",
+    "litBreak": "rândul luminat este cel care strică asta",
+    "litNone": "niciun rând nu are toate liniile de pornire adevărate",
+    "showAll": "arată toate cazurile",
+    "showLit": "arată doar rândurile luminate",
+    "kind": {
+      "always": "mereu adevărat",
+      "never": "niciodată adevărat",
+      "sometimes": "uneori adevărat"
+    },
+    "kindSub": {
+      "always": "adevărat în fiecare caz. numele pentru asta este tautologie.",
+      "never": "fals în fiecare caz. numele pentru asta este contradicție.",
+      "sometimes": "adevărat în {{n}} din {{total}} cazuri."
+    },
+    "unfinished": "această linie nu este gata încă",
+    "empty": "scrie o linie sau atinge tastele de mai jos",
+    "tooMany": "sunt mai mult de 6 litere. 6 este maximul care încape.",
+    "say": {
+      "not": "nu este adevărat că {{a}}",
+      "and": "{{a}} și {{b}}",
+      "or": "{{a}} sau {{b}}",
+      "imp": "dacă {{a}}, atunci {{b}}",
+      "iff": "{{a}} exact când {{b}}"
+    },
+    "sample": {
+      "p": "plouă",
+      "q": "strada este udă",
+      "r": "iau umbrela"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "modus ponens",
+        "plain": "dacă primul lucru îl aduce pe al doilea, și primul este adevărat, atunci și al doilea este adevărat."
+      },
+      "modus-tollens": {
+        "name": "modus tollens",
+        "plain": "dacă primul lucru îl aduce pe al doilea, și al doilea nu este adevărat, atunci primul nu poate fi adevărat."
+      },
+      "hypothetical-syllogism": {
+        "name": "silogism ipotetic",
+        "plain": "un lanț: primul îl aduce pe al doilea, al doilea îl aduce pe al treilea, deci primul îl aduce pe al treilea."
+      },
+      "disjunctive-syllogism": {
+        "name": "silogism disjunctiv",
+        "plain": "unul din două lucruri este adevărat. nu este acesta, deci este celălalt."
+      },
+      "contraposition": {
+        "name": "contrapoziție",
+        "plain": "întoarce un dacă-atunci și pune \"nu\" la ambele părți: spune același lucru."
+      },
+      "affirming-the-consequent": {
+        "name": "afirmarea consecventului",
+        "plain": "partea cu atunci este adevărată, dar altceva ar fi putut s-o facă adevărată."
+      },
+      "denying-the-antecedent": {
+        "name": "negarea antecedentului",
+        "plain": "partea cu dacă nu este adevărată, dar partea cu atunci poate fi totuși adevărată din alt motiv."
+      }
+    },
+    "locked": {
+      "title": "acest exemplu este gratuit",
+      "body": "deblochează logica ca să scrii propriile exemple.",
+      "cta": "deblochează"
+    },
+    "waiting": "termină liniile ca să vezi dacă rezultă.",
+    "result": "rezultat"
   }
 }

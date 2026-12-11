@@ -27,15 +27,39 @@
     "lab": {
       "name": "實驗室",
       "blurb": "微積分、質數、矩陣、小數位數"
+    },
+    "discrete": {
+      "name": "邏輯",
+      "blurb": "檢查推理，真值表"
     }
   },
   "home": {
     "title": "工具箱",
-    "hint": "選一個工具",
     "settings": "設定",
     "pro": "calcCalc Pro",
     "proBlurb": "更多配色與實驗室",
-    "proTag": "pro"
+    "proTag": "pro",
+    "search": "你想做什麼？",
+    "allTools": "所有工具",
+    "fewerTools": "精簡工具",
+    "calmHint": "一次少看一點，用簡單的話，不計時。兩個空間都能用。",
+    "noMatch": "還沒有符合的。換個說法，或打開所有工具。",
+    "clear": "清除",
+    "calm": "安靜",
+    "space": {
+      "everyday": "日常",
+      "study": "學習"
+    },
+    "spaceHint": {
+      "everyday": "料理、帳單、動手做和快速算數",
+      "study": "課程內容，附上過程"
+    },
+    "about": {
+      "everyday": "快速工具，只給結果。",
+      "study": "課程內容。顯示過程，並寫出用到的規則。",
+      "calm": "一次只顯示四個。其他的都還在。",
+      "all": "全部都在這裡。"
+    }
   },
   "onboarding": {
     "s1": {
@@ -52,7 +76,57 @@
     },
     "next": "下一步",
     "start": "開始吧",
-    "skip": "略過"
+    "skip": "略過",
+    "back": "返回",
+    "tapToSkip": "點一下跳過",
+    "change": "修改",
+    "private": "你的回答只會存在這支手機裡。",
+    "who": {
+      "title": "給誰用？",
+      "me": "我自己",
+      "child": "我的孩子",
+      "students": "我的學生",
+      "studentsSub": "我在家裡教"
+    },
+    "level": {
+      "title": "你現在在哪個階段？",
+      "titleOther": "他們現在在哪個階段？",
+      "primary": "國小",
+      "primarySub": "大約 5 到 10 歲",
+      "middle": "國中",
+      "middleSub": "大約 11 到 13 歲",
+      "high": "高中",
+      "highSub": "大約 14 到 18 歲",
+      "college": "大學",
+      "adult": "成人，日常生活"
+    },
+    "purpose": {
+      "title": "你想用它做什麼？",
+      "any": "可複選",
+      "everyday": "日常算數",
+      "everydaySub": "料理、帳單、動手做",
+      "homework": "學校作業",
+      "college": "大學課程",
+      "collegeSub": "微積分、邏輯",
+      "teaching": "在家教學"
+    },
+    "assist": {
+      "title": "我覺得數字很難",
+      "body": "更安靜的畫面：一次少看一點，用簡單的話，不計時。可以和上面的任何選擇一起用。"
+    },
+    "setup": {
+      "title": "你的設定",
+      "home": "首頁會顯示",
+      "rest": "其他的都在「所有工具」裡，點一下就能打開。",
+      "look": "外觀",
+      "calm": "安靜檢視",
+      "on": "開",
+      "off": "關",
+      "calmBody": "一次四個 · 簡單的話 · 不計時",
+      "language": "語言",
+      "later": "這些之後都可以到設定裡修改",
+      "edit": "編輯"
+    }
   },
   "settings": {
     "title": "設定",
@@ -87,7 +161,16 @@
     "proGet": "解鎖所有配色與實驗室",
     "about": "關於",
     "version": "版本 {{v}}",
-    "selected": "已選取"
+    "selected": "已選取",
+    "setup": "你的設定",
+    "calmOn": "安靜檢視已開",
+    "calmOff": "安靜檢視已關",
+    "calmBody": "首頁一次只顯示四個，用簡單的話。",
+    "setupChange": "修改我的回答",
+    "feel": "手感",
+    "sound": "聲音",
+    "haptics": "點按回饋",
+    "feelBody": "輕輕的點擊聲，指尖也能感覺到震動。手機靜音時不會有聲音。"
   },
   "calc": {
     "clear": "AC",
@@ -98,7 +181,10 @@
       "syntax": "無法辨識",
       "divZero": "不能除以零",
       "overflow": "數值太大"
-    }
+    },
+    "repeating": "{{value}} 循環",
+    "repeatingPart": "{{value}}，然後 {{digits}} 循環",
+    "answer": "結果"
   },
   "cooking": {
     "title": "料理",
@@ -107,7 +193,11 @@
     "paste": "貼上食譜，每行一種食材",
     "grams": "公克",
     "from": "從",
-    "sample": "1 1/2 cups 麵粉\n2 tbsp 白糖\n¾ tsp 鹽\n1 個 雞蛋\n1/3 cup 奶油, 軟化"
+    "sample": "1 1/2 cups 麵粉\n2 tbsp 白糖\n¾ tsp 鹽\n1 個 雞蛋\n1/3 cup 奶油, 軟化",
+    "noDensity": "這一項沒有密度資料，所以維持原樣",
+    "factor": "{{to}} ÷ {{from}} = {{times}}。每個用量 × {{times}}。",
+    "sayFactor": "這份食譜是 {{from}}。你想要 {{to}}。所以每個用量都是原來的 {{times}} 倍。",
+    "was": "原本是 {{was}}"
   },
   "build": {
     "title": "動手做",
@@ -152,9 +242,24 @@
     "after": "折扣後",
     "final": "最終價格",
     "error": "輸入金額即可開始",
+    "uneven_one": "{{count}} 人付 {{amount}}",
     "uneven_other": "{{count}} 人各付 {{amount}}",
     "bad": "無法辨識這個金額",
-    "mode": "模式"
+    "mode": "模式",
+    "working": "計算過程",
+    "inWords": "用文字說",
+    "badCalm": "有一項還不是數字。請繼續輸入。",
+    "say": {
+      "bill": "帳單是 {{bill}}。",
+      "tip": "{{pct}}% 的小費是 {{tip}}。",
+      "total": "一共要付 {{total}}。",
+      "each_one": "一個人全付：{{each}}。",
+      "each_other": "{{count}} 人分攤，每人 {{each}}。",
+      "price": "價格是 {{price}}。",
+      "off": "折扣 {{pct}}% 能省 {{saved}}。",
+      "after": "所以要付 {{after}}。",
+      "tax": "再加 {{pct}}% 的稅，是 {{final}}。"
+    }
   },
   "school": {
     "title": "學習",
@@ -215,6 +320,7 @@
     "sqrtOf": "平方根：",
     "count": "小數位數",
     "badRadicand": "請輸入不小於 0 的數",
+    "digitsCount_one": "{{count}} 位數字",
     "digitsCount_other": "{{count}} 位數字",
     "size": "大小",
     "cell": "第 {{r}} 列，第 {{c}} 欄",
@@ -241,6 +347,383 @@
     "offline": "無法載入價格",
     "failed": "購買未成功",
     "nothingToRestore": "沒有可恢復的購買項目",
-    "save": "比月付省 {{pct}}%"
+    "save": "比月付省 {{pct}}%",
+    "f3": "邏輯：檢查推理，真值表"
+  },
+  "modules": {
+    "group": {
+      "everyday": "日常",
+      "study": "學習與經典"
+    },
+    "switch": "切換工具",
+    "current": "{{name}}，切換工具",
+    "close": "關閉",
+    "how": {
+      "title": "{{name}}怎麼用",
+      "try": "點一個範例試試",
+      "examples": "範例"
+    },
+    "calculator": {
+      "how": "輸入算式。結果保持精確，下面還有小數。",
+      "ex1": "1/3 + 1/6",
+      "ex2": "2 × (3 + 4) ÷ 5",
+      "ex3": "1 ÷ 7",
+      "keywords": "算數, 加法, 計算, 精確, 分數"
+    },
+    "cooking": {
+      "how": "貼上食譜並選好份數，每個用量都會依比例調整。打開公克，就可以秤重，不用量杯。",
+      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
+      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
+      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "keywords": "廚房, 烘焙, 食譜, 杯, 公克"
+    },
+    "build": {
+      "how": "把捲尺量出的長度相加或相減。結果會四捨五入到捲尺上看得到的分數。",
+      "ex1": "5' 3 3/8\" + 2' 4 1/2\"",
+      "ex2": "8' − 2' 7 5/16\"",
+      "ex3": "3/4\" + 5/8\"",
+      "keywords": "DIY, 木工, 捲尺, 英尺, 英吋"
+    },
+    "money": {
+      "how": "含小費分攤帳單，或算出含稅的折後價。",
+      "ex1": "帳單 86.40，小費 18%，3 人",
+      "ex2": "帳單 120，小費 20%，4 人，總額無條件進位",
+      "ex3": "49.99，減 25%，稅 8%",
+      "keywords": "帳單, 小費, 折扣, 稅, 百分比"
+    },
+    "school": {
+      "how": "兩個分數相加、相減、相乘或相除，每一步都看得到。",
+      "ex1": "3/4 + 5/6",
+      "ex2": "7/8 − 1/2",
+      "ex3": "2/3 ÷ 4/9",
+      "keywords": "作業, 分數, 步驟"
+    },
+    "lab": {
+      "how": "精確計算多項式的微積分、質因數、π、e 和平方根的很多位數，還有小矩陣。",
+      "ex1": "3x^2 − x/2 + 5 的導數",
+      "ex2": "360 的質因數",
+      "ex3": "π 的前 50 位小數",
+      "keywords": "微積分, 質數, 矩陣, 小數位數, 圓周率"
+    },
+    "discrete": {
+      "how": "用字母寫出一個推理，看最後一行是不是真的成立。每種情況都試過，所以結果是確定的。",
+      "ex1": "p → q, p ∴ q",
+      "ex2": "(p → q) ↔ (¬q → ¬p)",
+      "ex3": "p → q, q ∴ p",
+      "keywords": "邏輯, 推理, 證明, 真值表, 推論"
+    }
+  },
+  "tasks": {
+    "exact-sum": {
+      "title": "精確地算出結果",
+      "keywords": "加法, 分數, 精確, 計算"
+    },
+    "fraction-to-decimal": {
+      "title": "把分數變成小數",
+      "keywords": "小數, 除法, 循環"
+    },
+    "order-of-operations": {
+      "title": "算出結果，並看懂為什麼",
+      "keywords": "運算順序, 先算括號, 步驟, 為什麼"
+    },
+    "scale-recipe": {
+      "title": "食譜加倍或減半",
+      "keywords": "份數, 分量, 縮放, 多做一點, 一半"
+    },
+    "cups-to-grams": {
+      "title": "杯換算成公克",
+      "keywords": "秤重, 換算, 麵粉, 糖, 奶油, 盎司"
+    },
+    "add-lengths": {
+      "title": "英尺和英吋相加",
+      "keywords": "測量, 長度, 木頭, 裁切, DIY"
+    },
+    "split-bill": {
+      "title": "分帳",
+      "keywords": "小費, 餐廳, 分攤, 每人, 結帳"
+    },
+    "sale-price": {
+      "title": "折後價是多少",
+      "keywords": "折扣, 打折, 稅, 特價"
+    },
+    "fraction-steps": {
+      "title": "分數相加，附步驟",
+      "keywords": "作業, 減法, 乘法, 除法, 顯示過程"
+    },
+    "simplify-fraction": {
+      "title": "約分",
+      "keywords": "約分, 更小的數, 帶分數"
+    },
+    "simplify-ratio": {
+      "title": "化簡比",
+      "keywords": "比, 份, 分配"
+    },
+    "scale-ratio": {
+      "title": "比不變，改變一邊",
+      "keywords": "縮放, 混合, 比例, 份"
+    },
+    "polynomial-derivative": {
+      "title": "多項式的導數",
+      "keywords": "微積分, 斜率, 微分, 切線"
+    },
+    "prime-factors": {
+      "title": "一個數的質因數",
+      "keywords": "質數, 因數, 約數"
+    },
+    "digits-of-pi": {
+      "title": "π 的很多位",
+      "keywords": "π, e, 平方根, 小數位數"
+    },
+    "check-argument": {
+      "title": "這個推理對嗎？",
+      "keywords": "邏輯, 推理, 推出, 有效, 前提"
+    },
+    "truth-table": {
+      "title": "是不是永遠成立（真值表）",
+      "keywords": "真值表, 恆真, 邏輯"
+    },
+    "derivative": {
+      "title": "求導數",
+      "keywords": "斜率, 變化率, 微分"
+    },
+    "integral": {
+      "title": "求積分",
+      "keywords": "面積, 反導函數, 積分"
+    },
+    "partial-derivative": {
+      "title": "偏導數",
+      "keywords": "多個變數, 梯度"
+    }
+  },
+  "share": {
+    "button": "分享",
+    "title": "分享這個",
+    "picture": "分享為圖片",
+    "text": "分享為文字",
+    "hint": "圖片上有 calcCalc 標記。",
+    "failed": "無法產生圖片。請試試分享為文字。",
+    "noSheet": "這裡無法分享。請改為替這張卡片截圖。"
+  },
+  "steps": {
+    "link": "步驟",
+    "title": "計算過程",
+    "start": "你輸入的",
+    "answer": "結果",
+    "next": "下一步",
+    "count": "第 {{n}} 步，共 {{total}} 步",
+    "more_one": "還有 {{count}} 步",
+    "more_other": "還有 {{count}} 步",
+    "rule": {
+      "brackets": {
+        "name": "先算括號",
+        "why": "括號裡面的，比外面的先算。括號的意思就是：這一部分先做。"
+      },
+      "function": {
+        "name": "再算函數",
+        "why": "根號或函數只管緊鄰的那個數，所以比周圍的加減乘除先算完。"
+      },
+      "percent": {
+        "name": "百分數變成數",
+        "why": "百分數先變成數：15% 就是每 100 裡有 15。"
+      },
+      "power": {
+        "name": "次方比 × ÷ 先算",
+        "why": "次方就是重複地乘，所以比乘、除、加、減都先算。"
+      },
+      "unary": {
+        "name": "負號",
+        "why": "數前面的負號，會在使用這個數之前把它變成相反數。"
+      },
+      "times-divide": {
+        "name": "× ÷ 比 + − 先算",
+        "why": "乘和除比加和減先算。這是大家說好的規則，所以同一行算式，每個人讀出來都一樣。"
+      },
+      "plus-minus": {
+        "name": "+ − 最後算",
+        "why": "加和減放在最後，等其他部分都變成普通的數之後再算。"
+      },
+      "left-to-right": {
+        "name": "從左到右",
+        "why": "有兩個同一類的運算在等著：左邊的先算。"
+      }
+    }
+  },
+  "assist": {
+    "about": "約 {{n}}",
+    "key": {
+      "plus": "加",
+      "minus": "減",
+      "times": "乘",
+      "divide": "除",
+      "over": "分之",
+      "percent": "百分號",
+      "brackets": "括號",
+      "equals": "等於",
+      "clear": "清除"
+    },
+    "why": {
+      "title": "這個為什麼在這裡？",
+      "try": "試試看",
+      "hold": "長按一個鍵，看看它有什麼用",
+      "noMemo": "你不用記方法。計算機會用方法算。什麼時候用，由你決定。",
+      "plus": {
+        "name": "加",
+        "when": "兩袋東西，一個總數。",
+        "does": "把幾份數量合在一起。"
+      },
+      "minus": {
+        "name": "減",
+        "when": "你有 50，付了 18。還剩多少？",
+        "does": "從一個數量裡拿走另一個數量。"
+      },
+      "times": {
+        "name": "乘",
+        "when": "4 個盒子，每盒 25 個。",
+        "does": "同樣的數量，重複好幾份。"
+      },
+      "divide": {
+        "name": "除",
+        "when": "4 個朋友，一張帳單。",
+        "does": "把一個數量平均分開。"
+      },
+      "fraction": {
+        "name": "分之（分數）",
+        "when": "四分之三杯，再加八分之一。",
+        "does": "整體的一部分。上面是你有幾份，下面是幾份合成一個整體。"
+      },
+      "brackets": {
+        "name": "括號",
+        "when": "先加起來，再全部加倍。",
+        "does": "意思是：這一部分先算。"
+      },
+      "power": {
+        "name": "次方",
+        "when": "連續加倍，加倍五次。",
+        "does": "重複地乘：2^5 就是 2 × 2 × 2 × 2 × 2。"
+      },
+      "percent": {
+        "name": "百分數",
+        "when": "標價 80，打 15% 的折扣。",
+        "does": "每一百裡有多少。"
+      },
+      "root": {
+        "name": "平方根",
+        "when": "一塊正方形地板鋪了 144 塊磁磚：一條邊有幾塊？",
+        "does": "一個數自己乘自己，得到這個數，它就是這個數的平方根。"
+      },
+      "pi": {
+        "name": "π",
+        "when": "一張圓桌繞一圈有多長？",
+        "does": "圓的寬度繞著邊緣能放幾次：比 3 多一點。"
+      },
+      "equals": {
+        "name": "等於",
+        "when": "算式輸入好了，想留下結果。",
+        "does": "算出結果並留下來，你可以接著往下算。"
+      },
+      "ratio": {
+        "name": "比",
+        "when": "3 份顏料配 5 份水。",
+        "does": "比較數量：這個有多少，那個有多少。"
+      }
+    },
+    "unfinished": "還沒寫完。請繼續輸入。"
+  },
+  "logic": {
+    "title": "邏輯",
+    "argument": "檢查推理",
+    "table": "真值表",
+    "letters": "替字母取名",
+    "letterHint": "{{letter}} 代表什麼",
+    "premises": "前提",
+    "so": "所以",
+    "line": "第 {{n}} 行",
+    "lastLine": "結論",
+    "addLine": "新增一行",
+    "removeLine": "刪除第 {{n}} 行",
+    "formula": "公式",
+    "erase": "擦除",
+    "follows": "推得出。",
+    "notFollows": "推不出。",
+    "rule": "規則",
+    "slip": "這個錯誤的名字",
+    "whyOne": "原因：有一種情況，所有前提都為真，而這時結論也為真。",
+    "whyMany": "原因：每一種所有前提都為真的情況，結論也為真。",
+    "whyNone": "所有前提不可能同時為真，所以沒有情況能推翻它。結論推得出，但只是空的。",
+    "checked": "每種情況都試過了：一共 {{n}} 種。",
+    "broken": "所有前提為真，結論為假：",
+    "case": "「{{name}}」是{{value}}",
+    "true": "真",
+    "false": "假",
+    "t": "真",
+    "f": "假",
+    "litOne": "亮著的這一行才是關鍵",
+    "litMany": "亮著的這些行才是關鍵",
+    "litBreak": "亮著的這一行把它推翻了",
+    "litNone": "沒有哪一行的所有前提都為真",
+    "showAll": "顯示所有情況",
+    "showLit": "只顯示亮著的行",
+    "kind": {
+      "always": "永遠為真",
+      "never": "永遠為假",
+      "sometimes": "有時為真"
+    },
+    "kindSub": {
+      "always": "每種情況都為真。這種叫恆真式。",
+      "never": "每種情況都為假。這種叫矛盾式。",
+      "sometimes": "{{total}} 種情況裡，有 {{n}} 種為真。"
+    },
+    "unfinished": "這一行還沒寫完",
+    "empty": "輸入一行，或點下面的按鍵",
+    "tooMany": "超過 6 個字母了。最多只能放 6 個。",
+    "say": {
+      "not": "並非 {{a}}",
+      "and": "{{a}} 而且 {{b}}",
+      "or": "{{a}} 或者 {{b}}",
+      "imp": "如果 {{a}}，那麼 {{b}}",
+      "iff": "{{a}} 若且唯若 {{b}}"
+    },
+    "sample": {
+      "p": "下雨",
+      "q": "街道是濕的",
+      "r": "我帶傘"
+    },
+    "form": {
+      "modus-ponens": {
+        "name": "肯定前件",
+        "plain": "如果第一件事會帶來第二件事，而第一件事成立，那麼第二件事也成立。"
+      },
+      "modus-tollens": {
+        "name": "否定後件",
+        "plain": "如果第一件事會帶來第二件事，而第二件事不成立，那麼第一件事也不可能成立。"
+      },
+      "hypothetical-syllogism": {
+        "name": "假言三段論",
+        "plain": "一環扣一環：第一件帶來第二件，第二件帶來第三件，所以第一件帶來第三件。"
+      },
+      "disjunctive-syllogism": {
+        "name": "選言三段論",
+        "plain": "兩件事裡有一件成立。不是這一件，那就是另一件。"
+      },
+      "contraposition": {
+        "name": "逆否命題",
+        "plain": "把「如果……那麼……」前後對調，兩邊都加上「不」：意思不變。"
+      },
+      "affirming-the-consequent": {
+        "name": "肯定後件",
+        "plain": "「那麼」後面的部分是真的，但也可能是別的原因讓它成真。"
+      },
+      "denying-the-antecedent": {
+        "name": "否定前件",
+        "plain": "「如果」後面的部分不成立，但「那麼」的部分仍可能因為別的原因成立。"
+      }
+    },
+    "locked": {
+      "title": "這個範例是免費的",
+      "body": "解鎖邏輯，就能寫你自己的。",
+      "cta": "解鎖"
+    },
+    "waiting": "把這幾行寫完，就能看到推不推得出。",
+    "result": "結果"
   }
 }
