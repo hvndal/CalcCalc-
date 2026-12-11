@@ -42,7 +42,9 @@
       "expo-font",
       "expo-sqlite",
       "expo-sharing",
-      ["expo-audio", { "microphonePermission": false, "enableBackgroundPlayback": false }]
+      ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false, "enableBackgroundPlayback": false }],
+      "expo-asset",
+      "expo-status-bar"
     ],
     "experiments": { "typedRoutes": true, "reactCompiler": true }
   }

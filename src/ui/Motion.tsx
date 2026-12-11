@@ -3,12 +3,16 @@ import { type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { motion } from '../design/tokens';
 import { useSettings } from '../state/settings';
+import { shotStr } from '../shot/params';
+
+// Screenshot builds hold still, so a picture is never caught half-way through an entrance. `?motion=1` turns it back on for recordings.
+const SHOT_STILL = process.env.EXPO_PUBLIC_SHOT === '1' && shotStr('motion', '0') !== '1';
 
 /** Motion is cut to nothing when the phone asks for less of it, and to the bare minimum when calm is on. */
 function useQuiet(): 'off' | 'calm' | 'full' {
   const still = useReducedMotion();
   const calm = useSettings((s) => s.assist);
-  return still ? 'off' : calm ? 'calm' : 'full';
+  return still || SHOT_STILL ? 'off' : calm ? 'calm' : 'full';
 }
 
 /** Something arriving on a screen: it steps up into place. `index` staggers a list, top to bottom. */

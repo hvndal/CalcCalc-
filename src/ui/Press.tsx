@@ -10,11 +10,11 @@ const APressable = Animated.createAnimatedComponent(Pressable);
 export const SinkCtx = createContext<SharedValue<number> | null>(null);
 
 /** The press value and its handlers: down is quick and stepped, up bounces back once. Print-like, not floaty. */
-export function usePressMotion(kind: Feel = 'key') {
+export function usePressMotion(kind: Feel = 'key', feelOnDown = true) {
   const v = useSharedValue(0);
   const still = useReducedMotion();
   const onPressIn = () => {
-    feel(kind);
+    if (feelOnDown) feel(kind);
     v.set(still ? 1 : withTiming(1, { duration: motion.press.durationMs, easing: Easing.steps(2) }));
   };
   const onPressOut = () => {
@@ -44,13 +44,16 @@ interface Props extends Omit<PressableProps, 'style' | 'children'> {
 }
 
 /** Every tappable thing that is not a keycap: it gives under the finger, ticks, and comes back. */
-export function Press({ children, style, kind = 'open', sink, onPressIn, onPressOut, ...rest }: Props) {
-  const m = usePressMotion(kind);
+export function Press({ children, style, kind = 'open', sink, onPressIn, onPressOut, onPress, ...rest }: Props) {
+  // The face gives at once, but the tick and the sound wait for a real press: these sit in scrolling lists,
+  // and a touch that turns into a scroll must stay silent. (Keycaps answer on touch-down; see Key.)
+  const m = usePressMotion(kind, false);
   const nudge = useSinkStyle(sink ? null : m.v, motion.press.nudge);
   // the Pressable itself moves, so its children keep whatever layout its style gives them
   return (
     <APressable
       {...rest}
+      onPress={onPress ? (e) => { feel(kind); onPress(e); } : undefined}
       onPressIn={(e) => { m.onPressIn(); onPressIn?.(e); }}
       onPressOut={(e) => { m.onPressOut(); onPressOut?.(e); }}
       style={[style, nudge]}
