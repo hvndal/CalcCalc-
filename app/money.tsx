@@ -6,6 +6,7 @@ import { discount, tipSplit } from '../src/engine/money';
 import { resolveNumberSyntax } from '../src/engine/numberSyntax';
 import { formatMoney, parseAmount, unevenShares } from '../src/features/money';
 import { useSettings } from '../src/state/settings';
+import { useMode } from '../src/features/mode';
 import { i18n } from '../src/i18n';
 import { shotEnum, shotNum, shotStr } from '../src/shot/params';
 import type { ModuleExample } from '../src/modules/examples';
@@ -29,6 +30,41 @@ function Line({ label, value, big }: { label: string; value: string; big?: boole
       <Text variant={big ? 'bodyBold' : 'body'}>{label}</Text>
       <Text variant={big ? 'digits' : 'bodyBold'} style={DIG}>{value}</Text>
     </View>
+  );
+}
+
+/**
+ * How the answer was reached, under the result. Study: each line as a sum, with its name.
+ * Calm: the same thing as short sentences, one thought per line. Everyday: nothing, just the answer.
+ */
+function Reason({ sums, says }: { sums: readonly { name: string; sum: string }[]; says: readonly string[] }) {
+  const { t } = useTranslation();
+  const { space, calm } = useMode();
+  if (!calm && space !== 'study') return null;
+  return (
+    <Card style={{ padding: 14, marginTop: 10 }}>
+      <Text variant="micro" tone="soft" style={{ marginBottom: 6 }}>{t(calm ? 'money.inWords' : 'money.working')}</Text>
+      {calm
+        ? says.map((line, i) => <Text key={i} variant="body" style={{ marginBottom: 6 }}>{line}</Text>)
+        : sums.map((x, i) => (
+          <View key={i} style={{ marginBottom: 6 }}>
+            <Text variant="micro" tone="soft">{x.name}</Text>
+            <Text variant="bodyBold" style={DIG}>{x.sum}</Text>
+          </View>
+        ))}
+    </Card>
+  );
+}
+
+/** Nothing typed yet is a hint; something that does not read as a number is said plainly, and without red when calm is on. */
+function NotYet({ typed }: { typed: boolean }) {
+  const { t } = useTranslation();
+  const { fill } = useTheme();
+  const { calm } = useMode();
+  return (
+    <Card fill={fill} style={{ padding: 16 }}>
+      <Text variant="body" tone={typed && !calm ? 'danger' : 'soft'}>{typed ? t(calm ? 'money.badCalm' : 'money.bad') : t('money.error')}</Text>
+    </Card>
   );
 }
 
@@ -88,12 +124,21 @@ function Split({ seed }: { seed?: SplitSeed }) {
               }}
             />
           </View>
+          <Reason
+            sums={[
+              { name: t('money.tip'), sum: `${m(b!)} × ${tipText.trim()}% = ${m(out.tip)}` },
+              { name: t('money.total'), sum: `${m(b!)} + ${m(out.tip)} = ${m(out.total)}` },
+              { name: t('money.each'), sum: `${m(out.total)} ÷ ${people} = ${m(out.shares[0])}` },
+            ]}
+            says={[
+              t('money.say.bill', { bill: m(b!) }),
+              t('money.say.tip', { pct: tipText.trim(), tip: m(out.tip) }),
+              t('money.say.total', { total: m(out.total) }),
+              t('money.say.each', { count: people, each: m(out.shares[0]) }),
+            ]}
+          />
         </>
-      ) : (
-        <Card fill={fill} style={{ padding: 16 }}>
-          <Text variant="body" tone={bill.trim() || tipText.trim() ? 'danger' : 'soft'}>{bill.trim() || tipText.trim() ? t('money.bad') : t('money.error')}</Text>
-        </Card>
-      )}
+      ) : <NotYet typed={!!(bill.trim() || tipText.trim())} />}
     </>
   );
 }
@@ -142,12 +187,21 @@ function Discount({ seed }: { seed?: DiscountSeed }) {
               }}
             />
           </View>
+          <Reason
+            sums={[
+              { name: t('money.saved'), sum: `${m(p!)} × ${off.trim()}% = ${m(out.saved)}` },
+              { name: t('money.after'), sum: `${m(p!)} − ${m(out.saved)} = ${m(out.discounted)}` },
+              ...(tax.trim() && x && x.sign() !== 0 ? [{ name: t('money.final'), sum: `${m(out.discounted)} + ${tax.trim()}% = ${m(out.final)}` }] : []),
+            ]}
+            says={[
+              t('money.say.price', { price: m(p!) }),
+              t('money.say.off', { pct: off.trim(), saved: m(out.saved) }),
+              t('money.say.after', { after: m(out.discounted) }),
+              ...(tax.trim() && x && x.sign() !== 0 ? [t('money.say.tax', { pct: tax.trim(), final: m(out.final) })] : []),
+            ]}
+          />
         </>
-      ) : (
-        <Card fill={fill} style={{ padding: 16 }}>
-          <Text variant="body" tone={price.trim() || off.trim() ? 'danger' : 'soft'}>{price.trim() || off.trim() ? t('money.bad') : t('money.error')}</Text>
-        </Card>
-      )}
+      ) : <NotYet typed={!!(price.trim() || off.trim())} />}
     </>
   );
 }

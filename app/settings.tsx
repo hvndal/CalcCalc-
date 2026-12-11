@@ -7,6 +7,8 @@ import { colorways, geometry, type ColorwayId } from '../src/design/tokens';
 import { SUPPORTED } from '../src/i18n';
 import { filterLanguages, languageLabel } from '../src/i18n/languageNames';
 import { usePro } from '../src/state/pro';
+import { useMode } from '../src/features/mode';
+import { SPACES } from '../src/features/profile';
 import { useSettings, type ThemeChoice } from '../src/state/settings';
 import { Card, Pill, Row, Screen, Text, useTheme } from '../src/ui';
 
@@ -122,6 +124,7 @@ export default function Settings() {
   const version = Constants.expoConfig?.version ?? '1.0.0';
   const set = useSettings.getState().set;
   const assist = useSettings((s) => s.assist);
+  const { space } = useMode();
 
   return (
     <Screen title={t('settings.title')}>
@@ -135,6 +138,16 @@ export default function Settings() {
       </Section>
 
       <Section title={t('settings.setup')}>
+        {/* the same two choices as the tabs on Home, for someone looking for them here */}
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' }}>
+          {SPACES.map((sp, i) => (
+            <React.Fragment key={sp}>
+              {i ? <View style={{ width: 8 }} /> : null}
+              <Pill label={t(`home.space.${sp}`)} selected={space === sp} onPress={() => set({ space: sp })} />
+            </React.Fragment>
+          ))}
+        </View>
+        <Text variant="small" tone="soft" style={{ marginBottom: 10 }}>{t(`home.about.${space}`)}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' }}>
           <Pill label={t('settings.calmOn')} selected={assist} onPress={() => set({ assist: true })} />
           <View style={{ width: 8 }} />

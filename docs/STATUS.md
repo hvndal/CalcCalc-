@@ -96,3 +96,14 @@ Not done / not proven:
 - **The free logic screen says what it is.** A short "this example is free / unlock" strip sits right under the verdict, and the example's lines are drawn as text in dashed boxes instead of fields that will not type. Naming the letters still works without Pro.
 - **A task picked on Home is always used up** by the logic screen, so it cannot fire on a later visit.
 - **Small phones.** Home's everyday | study tabs shrink their drawing and word under 400pt wide and drop the drawing under 350pt. Checked in the browser at 375×667 (calculator with calm words under keys, logic, Home) and 320×568 (Home). On the web the word ends in "…" at 320; on a phone it should shrink instead (not seen on a phone).
+
+## Update 2026-12-11 (languages trimmed, modes in money and cooking)
+
+- **Languages.** 33 in the app, 34 store listings: Latin-script languages plus Japanese, Korean, Chinese (both) and Hebrew. Hindi, Russian, Ukrainian, Bulgarian, Greek, Thai and Arabic are gone from the app and the store files; a Hindi phone gets English (India). Listings already in App Store Connect are not touched by this and are the owner's to remove. `app.json` now lists the same languages; that takes a new build.
+- **Money by mode.** Study adds "the working" under the result (each line as a sum). Calm adds the same in short sentences and drops the red on a half-typed number. Everyday is unchanged.
+- **Cooking by mode.** Study shows the factor and each amount's sum; calm says it in a sentence and shows what each amount was.
+- **Settings** has the everyday / study choice next to the calm switch.
+- **Still the same in every mode:** build, school, lab.
+- **Release blocker:** about 310 strings per language are English-only. Translate once the wording stops changing (see PLAN §9).
+- Checked in a browser only. 746 tests pass.
+

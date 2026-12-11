@@ -190,7 +190,10 @@
     "grams": "grams",
     "from": "from",
     "sample": "1 1/2 cups flour\n2 tbsp sugar\n¾ tsp salt\n1 egg\n1/3 cup butter, softened",
-    "noDensity": "no density for this one, so it stays as written"
+    "noDensity": "no density for this one, so it stays as written",
+    "factor": "{{to}} ÷ {{from}} = {{times}}. every amount × {{times}}.",
+    "sayFactor": "the recipe makes {{from}}. you want {{to}}. so every amount is {{times}} times as big.",
+    "was": "was {{was}}"
   },
   "build": {
     "title": "build",
@@ -238,7 +241,21 @@
     "uneven_one": "{{count}} person pays {{amount}}",
     "uneven_other": "{{count}} people pay {{amount}}",
     "bad": "can't read that amount",
-    "mode": "mode"
+    "mode": "mode",
+    "working": "the working",
+    "inWords": "in words",
+    "badCalm": "one of these is not a number yet. keep going.",
+    "say": {
+      "bill": "the bill is {{bill}}.",
+      "tip": "a {{pct}}% tip adds {{tip}}.",
+      "total": "that makes {{total}} to pay.",
+      "each_one": "one person pays all of it: {{each}}.",
+      "each_other": "shared by {{count}}, that is {{each}} each.",
+      "price": "the price is {{price}}.",
+      "off": "{{pct}}% off takes away {{saved}}.",
+      "after": "so it costs {{after}}.",
+      "tax": "{{pct}}% tax on top makes {{final}}."
+    }
   },
   "school": {
     "title": "school",

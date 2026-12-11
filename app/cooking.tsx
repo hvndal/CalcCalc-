@@ -12,6 +12,7 @@ import { i18n } from '../src/i18n';
 import { Card, Key, Pill, Text, useTheme, withTool, ToolTitle } from '../src/ui';
 import { geometry } from '../src/design/tokens';
 import { shotEnum, shotNum, shotStr } from '../src/shot/params';
+import { useMode } from '../src/features/mode';
 
 
 function Cooking() {
@@ -25,14 +26,14 @@ function Cooking() {
   const lang = useSettings((s) => s.language) ?? i18n.language;
   const profile = useMemo(() => kitchenProfile(region, lang), [region, lang]);
 
-  const lines = useMemo(() => {
-    const f = Rat.of(to, from);
-    return text
-      .split('\n')
-      .map((l) => l.trim())
-      .filter(Boolean)
-      .map((l) => scaleLine(parseIngredientLine(l), f));
-  }, [text, from, to]);
+  const { space, calm } = useMode();
+  const factor = useMemo(() => Rat.of(to, from), [to, from]);
+  // the recipe as written, kept beside the scaled one so study and calm can show where each amount came from
+  const written = useMemo(() => text.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => parseIngredientLine(l)), [text]);
+  const lines = useMemo(() => written.map((l) => scaleLine(l, factor)), [written, factor]);
+  const kitchen = (q: Rat) => formatKitchen(toKitchenFraction(q));
+  const times = kitchen(factor);
+  const showFrom = (calm || space === 'study') && from !== to;
   // cups to grams: only volumes of ingredients the density table knows; the rest stay as written
   const weights = useMemo(() => (grams ? lines.map((l) => gramsForLine(l, profile)) : null), [grams, lines, profile]);
   const anyUnknown = weights?.some((w) => w.kind === 'unknown') ?? false;
@@ -79,8 +80,14 @@ function Cooking() {
         <View style={{ flexDirection: 'row', justifyContent: 'flex-end', marginTop: 8 }}>
           <Pill label={t('cooking.grams')} selected={grams} onPress={() => setGrams((g) => !g)} />
         </View>
+        {showFrom ? (
+          <Text variant="small" tone="soft" style={{ marginTop: 6 }}>
+            {calm ? t('cooking.sayFactor', { from, to, times }) : t('cooking.factor', { from, to, times })}
+          </Text>
+        ) : null}
         <Card fill={fill} style={{ padding: 16, marginTop: 4 }}>
           {lines.map((l, i) => {
+            const was = showFrom && written[i].qty ? kitchen(written[i].qty!) : null;
             const w = weights?.[i];
             const amount = `${l.qty ? formatKitchen(toKitchenFraction(l.qty)) : ''}${l.qtyMax ? `–${formatKitchen(toKitchenFraction(l.qtyMax))}` : ''}`;
             return (
@@ -103,6 +110,7 @@ function Cooking() {
                       {l.unit ? `${l.unit} ` : ''}
                       {l.name}
                       {w?.kind === 'unknown' ? ' *' : ''}
+                      {was ? <Text variant="small" tone="soft">{'  '}{calm ? t('cooking.was', { was }) : `${was} × ${times}`}</Text> : null}
                     </Text>
                   </>
                 )}
