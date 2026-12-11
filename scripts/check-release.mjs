@@ -3,11 +3,12 @@
 import { readFileSync } from 'node:fs';
 const app = JSON.parse(readFileSync(new URL('../app.json', import.meta.url), 'utf8')).expo;
 const env = process.env;
+const config = readFileSync(new URL('../src/config.ts', import.meta.url), 'utf8');
 const problems = [];
 const bid = app.ios?.bundleIdentifier ?? '';
 if (!bid || /^com\.example\./.test(bid)) problems.push(`ios.bundleIdentifier is a placeholder: "${bid}"`);
 for (const [k, label] of [['EXPO_PUBLIC_TERMS_URL', 'Terms of Use URL'], ['EXPO_PUBLIC_PRIVACY_URL', 'Privacy Policy URL'], ['EXPO_PUBLIC_SUPPORT_URL', 'Support URL']]) {
-  const v = env[k];
+  const v = env[k] ?? config.match(new RegExp(k + " \\?\\? '([^']+)'"))?.[1];
   if (!v) problems.push(`${label}: ${k} is not set`);
   else if (/example\.(com|org)/.test(v) || !/^https:\/\//.test(v)) problems.push(`${label} is a placeholder or not https: ${v}`);
 }
