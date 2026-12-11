@@ -170,7 +170,8 @@
     "feel": "dodir",
     "sound": "zvukovi",
     "haptics": "dodiri koje osjetiš",
-    "feelBody": "mali klikovi i kucanje pod prstom. zvukovi su isključeni kad je telefon na tihom."
+    "feelBody": "mali klikovi i kucanje pod prstom. zvukovi su isključeni kad je telefon na tihom.",
+    "appIcon": "ikona aplikacije"
   },
   "calc": {
     "clear": "AC",
@@ -254,6 +255,7 @@
       "tip": "napojnica od {{pct}}% dodaje {{tip}}.",
       "total": "ukupno se plaća {{total}}.",
       "each_one": "jedna osoba plaća sve: {{each}}.",
+      "each_few": "podijeljeno na {{count}} je {{each}} po osobi.",
       "each_other": "podijeljeno na {{count}} je {{each}} po osobi.",
       "price": "cijena je {{price}}.",
       "off": "popust od {{pct}}% oduzima {{saved}}.",
@@ -352,7 +354,8 @@
     "failed": "kupnja nije uspjela",
     "nothingToRestore": "nema se što vratiti",
     "save": "uštedi {{pct}}% u odnosu na mjesečno",
-    "f3": "logika: provjeri bilo koje zaključivanje, tablice istinitosti"
+    "f3": "logika: provjeri bilo koje zaključivanje, tablice istinitosti",
+    "f4": "pet dodatnih ikona aplikacije"
   },
   "modules": {
     "group": {
@@ -516,6 +519,7 @@
     "next": "sljedeći korak",
     "count": "korak {{n}} od {{total}}",
     "more_one": "još {{count}} korak",
+    "more_few": "još {{count}} koraka",
     "more_other": "još {{count}} koraka",
     "rule": {
       "brackets": {

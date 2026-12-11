@@ -170,7 +170,8 @@
     "feel": "berøring",
     "sound": "lyde",
     "haptics": "små tryk du kan mærke",
-    "feelBody": "små klik og et lille tryk under fingeren. lyde er slået fra, når telefonen er på lydløs."
+    "feelBody": "små klik og et lille tryk under fingeren. lyde er slået fra, når telefonen er på lydløs.",
+    "appIcon": "appikon"
   },
   "calc": {
     "clear": "AC",
@@ -350,7 +351,8 @@
     "failed": "købet gik ikke igennem",
     "nothingToRestore": "intet at gendanne",
     "save": "spar {{pct}} % i forhold til månedligt",
-    "f3": "logik: tjek alle argumenter, sandhedstabeller"
+    "f3": "logik: tjek alle argumenter, sandhedstabeller",
+    "f4": "fem ekstra appikoner"
   },
   "modules": {
     "group": {

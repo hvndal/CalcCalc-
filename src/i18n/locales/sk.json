@@ -170,7 +170,8 @@
     "feel": "dotyk",
     "sound": "zvuky",
     "haptics": "ťuknutia, ktoré pocítite",
-    "feelBody": "malé cvaknutia a ťuknutia pod prstom. zvuky sú vypnuté, keď je telefón stlmený."
+    "feelBody": "malé cvaknutia a ťuknutia pod prstom. zvuky sú vypnuté, keď je telefón stlmený.",
+    "appIcon": "ikona aplikácie"
   },
   "calc": {
     "clear": "AC",
@@ -254,6 +255,8 @@
       "tip": "sprepitné {{pct}} % pridá {{tip}}.",
       "total": "spolu sa platí {{total}}.",
       "each_one": "jeden človek platí všetko: {{each}}.",
+      "each_few": "rozdelené medzi {{count}} je to {{each}} na osobu.",
+      "each_many": "rozdelené medzi {{count}} je to {{each}} na osobu.",
       "each_other": "rozdelené medzi {{count}} je to {{each}} na osobu.",
       "price": "cena je {{price}}.",
       "off": "zľava {{pct}} % uberie {{saved}}.",
@@ -354,7 +357,8 @@
     "failed": "nákup sa nepodaril",
     "nothingToRestore": "nie je čo obnoviť",
     "save": "ušetríte {{pct}} % oproti mesačnému",
-    "f3": "logika: overte akýkoľvek úsudok, pravdivostné tabuľky"
+    "f3": "logika: overte akýkoľvek úsudok, pravdivostné tabuľky",
+    "f4": "päť ďalších ikon aplikácie"
   },
   "modules": {
     "group": {
@@ -518,6 +522,8 @@
     "next": "ďalší krok",
     "count": "krok {{n}} z {{total}}",
     "more_one": "ešte {{count}} krok",
+    "more_few": "ešte {{count}} kroky",
+    "more_many": "ešte {{count}} kroku",
     "more_other": "ešte {{count}} krokov",
     "rule": {
       "brackets": {

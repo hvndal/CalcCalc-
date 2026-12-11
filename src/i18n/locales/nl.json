@@ -170,7 +170,8 @@
     "feel": "aanraking",
     "sound": "geluiden",
     "haptics": "tikjes die je voelt",
-    "feelBody": "kleine klikjes en een tikje onder je vinger. geluiden blijven uit als de telefoon op stil staat."
+    "feelBody": "kleine klikjes en een tikje onder je vinger. geluiden blijven uit als de telefoon op stil staat.",
+    "appIcon": "app-pictogram"
   },
   "calc": {
     "clear": "AC",
@@ -350,7 +351,8 @@
     "failed": "aankoop is niet gelukt",
     "nothingToRestore": "niets om te herstellen",
     "save": "bespaar {{pct}}% t.o.v. maandelijks",
-    "f3": "logica: elke redenering controleren, waarheidstabellen"
+    "f3": "logica: elke redenering controleren, waarheidstabellen",
+    "f4": "vijf extra app-pictogrammen"
   },
   "modules": {
     "group": {

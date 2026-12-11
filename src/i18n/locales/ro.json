@@ -170,7 +170,8 @@
     "feel": "atingere",
     "sound": "sunete",
     "haptics": "vibrații la atingere",
-    "feelBody": "clicuri mici și o bătaie sub deget. sunetele rămân oprite când telefonul este pe silențios."
+    "feelBody": "clicuri mici și o bătaie sub deget. sunetele rămân oprite când telefonul este pe silențios.",
+    "appIcon": "pictograma aplicației"
   },
   "calc": {
     "clear": "AC",
@@ -254,6 +255,7 @@
       "tip": "bacșișul de {{pct}}% adaugă {{tip}}.",
       "total": "în total, de plătit: {{total}}.",
       "each_one": "o persoană plătește tot: {{each}}.",
+      "each_few": "împărțit la {{count}}, fiecare plătește {{each}}.",
       "each_other": "împărțit la {{count}}, fiecare plătește {{each}}.",
       "price": "prețul este {{price}}.",
       "off": "reducerea de {{pct}}% scade {{saved}}.",
@@ -352,7 +354,8 @@
     "failed": "achiziția nu a reușit",
     "nothingToRestore": "nimic de restaurat",
     "save": "economisești {{pct}}% față de lunar",
-    "f3": "logică: verifică orice argument, tabele de adevăr"
+    "f3": "logică: verifică orice argument, tabele de adevăr",
+    "f4": "încă cinci pictograme pentru aplicație"
   },
   "modules": {
     "group": {
@@ -516,7 +519,8 @@
     "next": "pasul următor",
     "count": "pasul {{n}} din {{total}}",
     "more_one": "încă {{count}} pas",
-    "more_other": "încă {{count}} pași",
+    "more_few": "încă {{count}} pași",
+    "more_other": "încă {{count}} de pași",
     "rule": {
       "brackets": {
         "name": "mai întâi parantezele",

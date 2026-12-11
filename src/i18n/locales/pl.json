@@ -170,7 +170,8 @@
     "feel": "dotyk",
     "sound": "dźwięki",
     "haptics": "dotknięcia, które czujesz",
-    "feelBody": "małe kliknięcia i stuknięcie pod palcem. dźwięki są wyłączone, gdy telefon jest w trybie cichym."
+    "feelBody": "małe kliknięcia i stuknięcie pod palcem. dźwięki są wyłączone, gdy telefon jest w trybie cichym.",
+    "appIcon": "ikona aplikacji"
   },
   "calc": {
     "clear": "AC",
@@ -254,6 +255,8 @@
       "tip": "napiwek {{pct}}% dodaje {{tip}}.",
       "total": "razem do zapłaty: {{total}}.",
       "each_one": "jedna osoba płaci całość: {{each}}.",
+      "each_few": "podział na {{count}}: {{each}} na osobę.",
+      "each_many": "podział na {{count}}: {{each}} na osobę.",
       "each_other": "podział na {{count}}: {{each}} na osobę.",
       "price": "cena to {{price}}.",
       "off": "rabat {{pct}}% zabiera {{saved}}.",
@@ -354,7 +357,8 @@
     "failed": "zakup nie powiódł się",
     "nothingToRestore": "nie ma czego przywracać",
     "save": "oszczędź {{pct}}% względem planu miesięcznego",
-    "f3": "logika: sprawdź dowolne rozumowanie, tabele prawdy"
+    "f3": "logika: sprawdź dowolne rozumowanie, tabele prawdy",
+    "f4": "pięć dodatkowych ikon aplikacji"
   },
   "modules": {
     "group": {
@@ -518,6 +522,8 @@
     "next": "następny krok",
     "count": "krok {{n}} z {{total}}",
     "more_one": "{{count}} krok więcej",
+    "more_few": "{{count}} kroki więcej",
+    "more_many": "{{count}} kroków więcej",
     "more_other": "więcej kroków: {{count}}",
     "rule": {
       "brackets": {

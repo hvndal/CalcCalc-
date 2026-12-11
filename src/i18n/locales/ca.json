@@ -170,7 +170,8 @@
     "feel": "tacte",
     "sound": "sons",
     "haptics": "tocs que es noten",
-    "feelBody": "petits clics i un toc sota el dit. els sons callen quan el telèfon és en silenci."
+    "feelBody": "petits clics i un toc sota el dit. els sons callen quan el telèfon és en silenci.",
+    "appIcon": "icona de l'app"
   },
   "calc": {
     "clear": "AC",
@@ -243,6 +244,7 @@
     "final": "preu final",
     "error": "introdueix un import per començar",
     "uneven_one": "{{count}} persona paga {{amount}}",
+    "uneven_many": "{{count}} persones paguen {{amount}}",
     "uneven_other": "{{count}} persones paguen {{amount}}",
     "bad": "no entenc aquest import",
     "mode": "mode",
@@ -254,6 +256,7 @@
       "tip": "{{pct}}% de propina afegeix {{tip}}.",
       "total": "en total són {{total}} a pagar.",
       "each_one": "una persona ho paga tot: {{each}}.",
+      "each_many": "repartit entre {{count}}, són {{each}} cadascú.",
       "each_other": "repartit entre {{count}}, són {{each}} cadascú.",
       "price": "el preu és {{price}}.",
       "off": "{{pct}}% de descompte treu {{saved}}.",
@@ -321,6 +324,7 @@
     "count": "decimals",
     "badRadicand": "introdueix un nombre, 0 o més",
     "digitsCount_one": "{{count}} dígit",
+    "digitsCount_many": "{{count}} dígits",
     "digitsCount_other": "{{count}} dígits",
     "size": "mida",
     "cell": "fila {{r}}, columna {{c}}",
@@ -350,7 +354,8 @@
     "failed": "la compra no s'ha completat",
     "nothingToRestore": "no hi ha res a restaurar",
     "save": "estalvia un {{pct}}% respecte al pla mensual",
-    "f3": "lògica: comprova qualsevol argument, taules de veritat"
+    "f3": "lògica: comprova qualsevol argument, taules de veritat",
+    "f4": "cinc icones d'app més"
   },
   "modules": {
     "group": {
@@ -514,6 +519,7 @@
     "next": "pas següent",
     "count": "pas {{n}} de {{total}}",
     "more_one": "{{count}} pas més",
+    "more_many": "{{count}} passos més",
     "more_other": "{{count}} passos més",
     "rule": {
       "brackets": {

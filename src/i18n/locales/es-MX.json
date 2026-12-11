@@ -170,7 +170,8 @@
     "feel": "tacto",
     "sound": "sonidos",
     "haptics": "toques que se notan",
-    "feelBody": "pequeños clics y un toque bajo el dedo. los sonidos se quedan apagados si el móvil está en silencio."
+    "feelBody": "pequeños clics y un toque bajo el dedo. los sonidos se quedan apagados si el móvil está en silencio.",
+    "appIcon": "icono de la app"
   },
   "calc": {
     "clear": "AC",
@@ -243,6 +244,7 @@
     "final": "precio final",
     "error": "ingresa un monto para empezar",
     "uneven_one": "{{count}} persona paga {{amount}}",
+    "uneven_many": "{{count}} personas pagan {{amount}}",
     "uneven_other": "{{count}} personas pagan {{amount}}",
     "bad": "no entiendo ese monto",
     "mode": "modo",
@@ -254,6 +256,7 @@
       "tip": "una propina del {{pct}}% suma {{tip}}.",
       "total": "eso hace {{total}} que pagar.",
       "each_one": "una persona paga todo: {{each}}.",
+      "each_many": "repartido entre {{count}}, son {{each}} cada uno.",
       "each_other": "repartido entre {{count}}, son {{each}} cada uno.",
       "price": "el precio es {{price}}.",
       "off": "un {{pct}}% de descuento quita {{saved}}.",
@@ -321,6 +324,7 @@
     "count": "decimales",
     "badRadicand": "ingresa un número, 0 o más",
     "digitsCount_one": "{{count}} dígito",
+    "digitsCount_many": "{{count}} dígitos",
     "digitsCount_other": "{{count}} dígitos",
     "size": "tamaño",
     "cell": "fila {{r}}, columna {{c}}",
@@ -350,7 +354,8 @@
     "failed": "la compra no se completó",
     "nothingToRestore": "no hay nada que restaurar",
     "save": "ahorra {{pct}}% frente al plan mensual",
-    "f3": "lógica: comprueba cualquier argumento, tablas de verdad"
+    "f3": "lógica: comprueba cualquier argumento, tablas de verdad",
+    "f4": "cinco iconos de app más"
   },
   "modules": {
     "group": {
@@ -514,6 +519,7 @@
     "next": "siguiente paso",
     "count": "paso {{n}} de {{total}}",
     "more_one": "{{count}} paso más",
+    "more_many": "{{count}} pasos más",
     "more_other": "{{count}} pasos más",
     "rule": {
       "brackets": {

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ScrollView, TextInput, View } from 'react-native';
+import { Image, ScrollView, TextInput, View } from 'react-native';
 import { Press } from '../src/ui/Press';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { colorways, geometry, type ColorwayId } from '../src/design/tokens';
 import { SUPPORTED } from '../src/i18n';
 import { filterLanguages, languageLabel } from '../src/i18n/languageNames';
+import { canChangeIcon, currentIcon, setIcon } from '../src/feel/appIcon';
 import { usePro } from '../src/state/pro';
 import { useMode } from '../src/features/mode';
 import { SPACES } from '../src/features/profile';
@@ -116,6 +117,50 @@ function Swatch({ id }: { id: ColorwayId }) {
   );
 }
 
+const ICON_PICTURES: Record<ColorwayId, number> = {
+  zine: require('../assets/icons/zine.png'),
+  blueprint: require('../assets/icons/blueprint.png'),
+  strawberry: require('../assets/icons/strawberry.png'),
+  mint: require('../assets/icons/mint.png'),
+  butter: require('../assets/icons/butter.png'),
+  slate: require('../assets/icons/slate.png'),
+};
+
+/** One Home Screen icon per colourway. The phone keeps the choice; we only ask it. */
+function AppIcons() {
+  const { t } = useTranslation();
+  const { t: th } = useTheme();
+  const isPro = usePro((s) => s.isPro);
+  const [current, setCurrent] = useState<ColorwayId>(() => currentIcon());
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -4 }}>
+      {(Object.keys(colorways) as ColorwayId[]).map((id) => {
+        const selected = current === id;
+        const locked = colorways[id].pro && !isPro;
+        const label = t(`settings.cw_${id}`);
+        return (
+          <Press
+            key={id}
+            accessibilityRole="button"
+            accessibilityState={{ selected }}
+            accessibilityLabel={locked ? `${label}, ${t('settings.proTag')}` : label}
+            onPress={() => (locked ? router.push('/paywall') : void setIcon(id).then(setCurrent))}
+            style={{ width: '33.33%', padding: 4, minHeight: geometry.hit, alignItems: 'center' }}
+          >
+            <Image
+              source={ICON_PICTURES[id]}
+              accessibilityIgnoresInvertColors
+              style={{ width: 68, height: 68, borderRadius: 16, borderColor: th.border, borderWidth: selected ? 4 : geometry.border }}
+            />
+            <Text variant="small" style={{ marginTop: 4 }}>{selected ? `✓ ${label}` : label}</Text>
+            {locked ? <Text variant="micro" tone="soft">{t('settings.proTag')}</Text> : null}
+          </Press>
+        );
+      })}
+    </View>
+  );
+}
+
 export default function Settings() {
   const { t } = useTranslation();
   const { fill } = useTheme();
@@ -197,6 +242,12 @@ export default function Settings() {
           {(Object.keys(colorways) as ColorwayId[]).map((id) => <Swatch key={id} id={id} />)}
         </View>
       </Section>
+
+      {canChangeIcon() ? (
+        <Section title={t('settings.appIcon')}>
+          <AppIcons />
+        </Section>
+      ) : null}
 
       <Section title={t('settings.about')}>
         <Text variant="body">{t('app.name')}</Text>

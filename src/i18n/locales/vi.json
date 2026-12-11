@@ -170,7 +170,8 @@
     "feel": "cảm ứng",
     "sound": "âm thanh",
     "haptics": "rung khi chạm",
-    "feelBody": "tiếng tách nhỏ và một cú rung dưới ngón tay. âm thanh vẫn tắt khi điện thoại ở chế độ im lặng."
+    "feelBody": "tiếng tách nhỏ và một cú rung dưới ngón tay. âm thanh vẫn tắt khi điện thoại ở chế độ im lặng.",
+    "appIcon": "biểu tượng ứng dụng"
   },
   "calc": {
     "clear": "AC",
@@ -350,7 +351,8 @@
     "failed": "giao dịch mua không thành công",
     "nothingToRestore": "không có gì để khôi phục",
     "save": "tiết kiệm {{pct}}% so với gói tháng",
-    "f3": "logic: kiểm tra mọi lập luận, bảng chân trị"
+    "f3": "logic: kiểm tra mọi lập luận, bảng chân trị",
+    "f4": "thêm năm biểu tượng ứng dụng"
   },
   "modules": {
     "group": {

@@ -149,3 +149,39 @@ Type check clean, lint 0 errors, 746 tests pass, `expo-doctor` 20/20, web and iO
 - **Store pictures in local languages.** All 290 store screenshots (32 languages) are re-rendered from the current, translated app. The six product-page pictures also exist in German, French, Spanish (Spain and Mexico), Brazilian Portuguese, Italian, Japanese, Korean and Simplified Chinese under `store/screenshots-art/<locale>/` (JPEG), from `store/screenshots-art/captions.json` and `screens/<language>/`.
 - **Bug fixed on the way.** The recipe reader ignored the language's decimal mark, so "2,5 dl" in Finnish scaled as 2 and left ",5" in the name. It now reads amounts the way the language writes them and still accepts a pasted "1.5".
 - **Seen, not fixed.** In Hebrew the school fraction sum is mirrored (reads right to left). Maths is normally written left to right in Hebrew, so this needs a decision.
+
+## Update 2026-12-11, late night (app icons for Pro, search words, final check)
+
+**App icons for Pro.** Pro now includes five Home Screen icons, one per Pro colourway (blueprint, strawberry, mint, butter, slate). The free colourway keeps the built-in icon.
+
+- Settings has an "app icon" section with all six. A locked icon opens the Pro screen, like a locked colourway. The Pro screen lists "five more app icons".
+- The choice only appears where the phone can change its icon. The web build and Expo Go show neither the section nor the Pro-screen line.
+- The phone remembers the icon; the app keeps no copy. An icon chosen during Pro stays if Pro lapses.
+- Pieces: package `expo-alternate-app-icons` 11.0.0 with its plugin entry in `app.json`; `src/feel/appIcon.ts`; pictures drawn by `node scripts/make-app-icons.mjs` into `assets/brand/icons/` (light and dark; the tinted look reuses the main icon's) and small previews in `assets/icons/`. Board: `docs/screens/p9-app-icons.png`.
+- Checked here: a test-generated iOS project contains the five icon sets and the build setting that registers them; six new tests; the section and the locked tap in the web build (`docs/screens/p9-settings-icons-*.png`).
+- **Unproven:** the package's native code has not been compiled against this Expo version, and switching an icon has not been tried on a phone. Both need a device build.
+
+**Search words (owner asked for subtitles and keywords people actually type).** Subtitle and keywords are rewritten in all 34 store languages, from the App Store's own search suggestions in each country.
+
+- Tool: `python3 scripts/store-search-hints.py <storefront> <term>...` prints what the store suggests for a typed word. A subtitle word was kept when typing it makes the store suggest "<word> calculator" or "<word> converter".
+- United States: name "calcCalc: Fraction Calculator", subtitle "Tip, Percent, Recipe & Inches", keywords `percentage,discount,feet,construction,converter,decimal,split,bill,tax,scaler,kitchen,cup,gram,prime`. Together these cover the suggested phrases fraction calculator, tip calculator, percent / percentage calculator, percent off, discount calculator, feet inch calculator, construction calculator, recipe scaler, kitchen converter, cups to grams, decimal to fraction, split bill, tax calculator.
+- United Kingdom and Australia lead with "Percentage, Discount & Recipes", because their stores do not suggest a tip calculator; "vat" (UK) and "gst" (Australia, Canada) are keywords.
+- Custom product pages use the new United States keywords (`store/cpp/*.json`, `docs/STORE_UPLOAD.md` section 3.8).
+- Limits: a suggestion shows that people type a phrase, not how many. Nothing here measures ranking. A new app is likely to appear first for the narrower phrases (feet inch, recipe scaler, cups to grams), not at the top of "tip calculator". Small stores (Danish, Norwegian, Finnish, Czech, Slovak, Croatian, Slovenian, Romanian, Hungarian, Malay, Catalan) return few suggestions, so those listings are best guesses.
+
+**Store descriptions.** Every language now says Pro can be bought once or by subscription, and mentions app icons.
+
+**Bug fixed: plural forms.** Czech, Polish, Slovak, Croatian, Romanian and Hebrew lacked some counted forms of "3 more steps" and "shared by 3", so those counts would have appeared in English. The forms are added, and `check-locales` now fails when a language lacks a form it needs.
+
+**Scripts that lived outside the repo are now in `scripts/`:** `shoot-screens.js` (photograph screens from a web export), `click-sweep.js` (tap everything, report errors), `art-screen-jobs.mjs`, `merge-translations.py`, `store-search-hints.py`, `make-app-icons.mjs`.
+
+**Final check.** Type check clean; lint 0 errors (6 old warnings); 752 tests pass in 28 suites; `expo-doctor` 20/20; web and iOS bundles export; `check-locales`, `check-store-metadata` (34 languages, 5 custom pages), `check-store-shots` (290 files) and `check-captions` pass. A normal web build (no screenshot flag) opens Settings and the Pro screen without errors and without the icon choice. SWEEP_LINE
+
+**Still open (owner).**
+
+- TestFlight: run `npx eas-cli build -p ios --profile production` once in a terminal and sign in to Apple when asked, so the signing certificate exists.
+- Purchases: create the three products (monthly, yearly, one-time) in App Store Connect and RevenueCat, then set `EXPO_PUBLIC_REVENUECAT_IOS_KEY`. `npm run check-release` says NOT READY only for this.
+- A device pass: app icons, taps you can feel, sound, long-press, picture sharing, a sandbox purchase.
+- Translations and store text have not been read by native speakers.
+- The licence for generated pictures and sounds in a paid app is unconfirmed.
+- Hebrew: the school fraction sum is mirrored; needs a decision.

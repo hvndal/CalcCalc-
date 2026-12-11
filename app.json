@@ -44,7 +44,14 @@
       "expo-sharing",
       ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false, "enableBackgroundPlayback": false }],
       "expo-asset",
-      "expo-status-bar"
+      "expo-status-bar",
+      ["expo-alternate-app-icons", [
+        { "name": "Blueprint", "ios": { "light": "./assets/brand/icons/blueprint.png", "dark": "./assets/brand/icons/blueprint-dark.png", "tinted": "./assets/brand/icon-tinted-1024.png" } },
+        { "name": "Strawberry", "ios": { "light": "./assets/brand/icons/strawberry.png", "dark": "./assets/brand/icons/strawberry-dark.png", "tinted": "./assets/brand/icon-tinted-1024.png" } },
+        { "name": "Mint", "ios": { "light": "./assets/brand/icons/mint.png", "dark": "./assets/brand/icons/mint-dark.png", "tinted": "./assets/brand/icon-tinted-1024.png" } },
+        { "name": "Butter", "ios": { "light": "./assets/brand/icons/butter.png", "dark": "./assets/brand/icons/butter-dark.png", "tinted": "./assets/brand/icon-tinted-1024.png" } },
+        { "name": "Slate", "ios": { "light": "./assets/brand/icons/slate.png", "dark": "./assets/brand/icons/slate-dark.png", "tinted": "./assets/brand/icon-tinted-1024.png" } }
+      ]]
     ],
     "experiments": { "typedRoutes": true, "reactCompiler": true },
     "extra": { "eas": { "projectId": "090fcd75-d67a-4a88-b614-636bca9f862d" } },

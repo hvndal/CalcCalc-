@@ -170,7 +170,8 @@
     "feel": "toucher",
     "sound": "sons",
     "haptics": "des tapotements que tu sens",
-    "feelBody": "de petits clics et un tapotement sous ton doigt. les sons restent coupés quand le téléphone est en silencieux."
+    "feelBody": "de petits clics et un tapotement sous ton doigt. les sons restent coupés quand le téléphone est en silencieux.",
+    "appIcon": "icône de l'app"
   },
   "calc": {
     "clear": "AC",
@@ -243,6 +244,7 @@
     "final": "prix final",
     "error": "saisis un montant pour commencer",
     "uneven_one": "{{count}} personne paie {{amount}}",
+    "uneven_many": "{{count}} personnes paient {{amount}}",
     "uneven_other": "{{count}} personnes paient {{amount}}",
     "bad": "montant illisible",
     "mode": "mode",
@@ -254,6 +256,7 @@
       "tip": "un pourboire de {{pct}} % ajoute {{tip}}.",
       "total": "cela fait {{total}} à payer.",
       "each_one": "une personne paie tout : {{each}}.",
+      "each_many": "partagé entre {{count}}, cela fait {{each}} chacun.",
       "each_other": "partagé entre {{count}}, cela fait {{each}} chacun.",
       "price": "le prix est de {{price}}.",
       "off": "{{pct}} % de remise enlève {{saved}}.",
@@ -321,6 +324,7 @@
     "count": "décimales",
     "badRadicand": "saisis un nombre, 0 ou plus",
     "digitsCount_one": "{{count}} chiffre",
+    "digitsCount_many": "{{count}} chiffres",
     "digitsCount_other": "{{count}} chiffres",
     "size": "taille",
     "cell": "ligne {{r}}, colonne {{c}}",
@@ -350,7 +354,8 @@
     "failed": "l'achat n'a pas abouti",
     "nothingToRestore": "rien à restaurer",
     "save": "économise {{pct}} % par rapport au mensuel",
-    "f3": "logique : vérifier tout raisonnement, tables de vérité"
+    "f3": "logique : vérifier tout raisonnement, tables de vérité",
+    "f4": "cinq icônes d'app en plus"
   },
   "modules": {
     "group": {
@@ -514,6 +519,7 @@
     "next": "étape suivante",
     "count": "étape {{n}} sur {{total}}",
     "more_one": "{{count}} étape de plus",
+    "more_many": "{{count}} étapes de plus",
     "more_other": "{{count}} étapes de plus",
     "rule": {
       "brackets": {

@@ -170,7 +170,8 @@
     "feel": "touch",
     "sound": "sounds",
     "haptics": "taps you can feel",
-    "feelBody": "small clicks and a tap under your finger. sounds stay off when the phone is on silent."
+    "feelBody": "small clicks and a tap under your finger. sounds stay off when the phone is on silent.",
+    "appIcon": "app icon"
   },
   "calc": {
     "clear": "AC",
@@ -350,7 +351,8 @@
     "failed": "purchase didn't go through",
     "nothingToRestore": "nothing to restore",
     "save": "save {{pct}}% vs monthly",
-    "f3": "logic: check any argument, truth tables"
+    "f3": "logic: check any argument, truth tables",
+    "f4": "five more app icons"
   },
   "modules": {
     "group": {

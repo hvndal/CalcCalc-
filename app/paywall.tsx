@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { purchases } from '../src/entitlements/purchases';
+import { canChangeIcon } from '../src/feel/appIcon';
 import type { PlanOffer } from '../src/entitlements/types';
 import { usePro } from '../src/state/pro';
 import { Card, Key, Text, useTheme } from '../src/ui';
@@ -14,6 +15,8 @@ import { TERMS_URL, PRIVACY_URL } from '../src/config';
 
 /** Only features that actually ship. Keep in sync with the app, not with marketing. */
 const FEATURES = ['paywall.f1', 'paywall.f3', 'paywall.f2'] as const;
+/** The Home Screen icons exist only where the phone can change its icon. */
+const ICONS = 'paywall.f4' as const;
 
 export default function Paywall() {
   const { t } = useTranslation();
@@ -55,7 +58,7 @@ export default function Paywall() {
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
         <Text variant="small" tone="accent" onPress={() => router.back()} accessibilityRole="button" style={{ minHeight: 44, textAlignVertical: 'center' as const }}>{t('paywall.notNow')}</Text>
         <Text variant="h1" style={{ marginVertical: 8 }}>{t('paywall.title')}</Text>
-        {FEATURES.map((k) => (
+        {[...FEATURES, ...(canChangeIcon() ? [ICONS] : [])].map((k) => (
           <Text key={k} variant="body" style={{ marginBottom: 4 }}>• {t(k)}</Text>
         ))}
         <View style={{ marginTop: 16 }}>

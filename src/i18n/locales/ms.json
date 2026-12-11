@@ -170,7 +170,8 @@
     "feel": "sentuhan",
     "sound": "bunyi",
     "haptics": "ketikan yang dapat dirasa",
-    "feelBody": "klik kecil dan ketukan di bawah jari anda. bunyi kekal mati apabila telefon dalam mod senyap."
+    "feelBody": "klik kecil dan ketukan di bawah jari anda. bunyi kekal mati apabila telefon dalam mod senyap.",
+    "appIcon": "ikon app"
   },
   "calc": {
     "clear": "AC",
@@ -350,7 +351,8 @@
     "failed": "pembelian tidak berjaya",
     "nothingToRestore": "tiada apa untuk dipulihkan",
     "save": "jimat {{pct}}% berbanding bulanan",
-    "f3": "logik: semak sebarang hujah, jadual kebenaran"
+    "f3": "logik: semak sebarang hujah, jadual kebenaran",
+    "f4": "lima lagi ikon app"
   },
   "modules": {
     "group": {

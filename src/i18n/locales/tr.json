@@ -170,7 +170,8 @@
     "feel": "dokunuş",
     "sound": "sesler",
     "haptics": "hissedilen dokunuşlar",
-    "feelBody": "küçük tıklamalar ve parmağının altında hafif bir titreşim. telefon sessizdeyken sesler kapalı kalır."
+    "feelBody": "küçük tıklamalar ve parmağının altında hafif bir titreşim. telefon sessizdeyken sesler kapalı kalır.",
+    "appIcon": "uygulama simgesi"
   },
   "calc": {
     "clear": "AC",
@@ -350,7 +351,8 @@
     "failed": "satın alma tamamlanamadı",
     "nothingToRestore": "geri yüklenecek bir şey yok",
     "save": "aylığa göre %{{pct}} tasarruf",
-    "f3": "mantık: her argümanı kontrol et, doğruluk tabloları"
+    "f3": "mantık: her argümanı kontrol et, doğruluk tabloları",
+    "f4": "beş uygulama simgesi daha"
   },
   "modules": {
     "group": {

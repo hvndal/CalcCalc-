@@ -170,7 +170,8 @@
     "feel": "toque",
     "sound": "sons",
     "haptics": "toques que você sente",
-    "feelBody": "cliques leves e uma batida sob o dedo. os sons ficam desligados quando o celular está no silencioso."
+    "feelBody": "cliques leves e uma batida sob o dedo. os sons ficam desligados quando o celular está no silencioso.",
+    "appIcon": "ícone do app"
   },
   "calc": {
     "clear": "AC",
@@ -243,6 +244,7 @@
     "final": "preço final",
     "error": "digite um valor para começar",
     "uneven_one": "{{count}} pessoa paga {{amount}}",
+    "uneven_many": "{{count}} pessoas pagam {{amount}}",
     "uneven_other": "{{count}} pessoas pagam {{amount}}",
     "bad": "não consegui ler esse valor",
     "mode": "modo",
@@ -254,6 +256,7 @@
       "tip": "uma gorjeta de {{pct}}% soma {{tip}}.",
       "total": "dá {{total}} para pagar.",
       "each_one": "uma pessoa paga tudo: {{each}}.",
+      "each_many": "dividido por {{count}}, dá {{each}} para cada um.",
       "each_other": "dividido por {{count}}, dá {{each}} para cada um.",
       "price": "o preço é {{price}}.",
       "off": "{{pct}}% de desconto tira {{saved}}.",
@@ -321,6 +324,7 @@
     "count": "casas decimais",
     "badRadicand": "digite um número, 0 ou mais",
     "digitsCount_one": "{{count}} dígito",
+    "digitsCount_many": "{{count}} dígitos",
     "digitsCount_other": "{{count}} dígitos",
     "size": "tamanho",
     "cell": "linha {{r}}, coluna {{c}}",
@@ -350,7 +354,8 @@
     "failed": "a compra não foi concluída",
     "nothingToRestore": "nada para restaurar",
     "save": "economize {{pct}}% em relação ao mensal",
-    "f3": "lógica: confira qualquer argumento, tabelas-verdade"
+    "f3": "lógica: confira qualquer argumento, tabelas-verdade",
+    "f4": "mais cinco ícones do app"
   },
   "modules": {
     "group": {
@@ -514,6 +519,7 @@
     "next": "próximo passo",
     "count": "passo {{n}} de {{total}}",
     "more_one": "mais {{count}} passo",
+    "more_many": "mais {{count}} passos",
     "more_other": "mais {{count}} passos",
     "rule": {
       "brackets": {

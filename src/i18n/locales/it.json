@@ -170,7 +170,8 @@
     "feel": "tatto",
     "sound": "suoni",
     "haptics": "tocchi che senti",
-    "feelBody": "piccoli clic e un tocco sotto il dito. i suoni restano spenti quando il telefono è in silenzioso."
+    "feelBody": "piccoli clic e un tocco sotto il dito. i suoni restano spenti quando il telefono è in silenzioso.",
+    "appIcon": "icona dell'app"
   },
   "calc": {
     "clear": "AC",
@@ -243,6 +244,7 @@
     "final": "prezzo finale",
     "error": "inserisci un importo per iniziare",
     "uneven_one": "{{count}} persona paga {{amount}}",
+    "uneven_many": "{{count}} persone pagano {{amount}}",
     "uneven_other": "{{count}} persone pagano {{amount}}",
     "bad": "non riesco a leggere l'importo",
     "mode": "modalità",
@@ -254,6 +256,7 @@
       "tip": "una mancia del {{pct}}% aggiunge {{tip}}.",
       "total": "fanno {{total}} da pagare.",
       "each_one": "una persona paga tutto: {{each}}.",
+      "each_many": "diviso tra {{count}}, fanno {{each}} a testa.",
       "each_other": "diviso tra {{count}}, fanno {{each}} a testa.",
       "price": "il prezzo è {{price}}.",
       "off": "il {{pct}}% di sconto toglie {{saved}}.",
@@ -321,6 +324,7 @@
     "count": "decimali",
     "badRadicand": "inserisci un numero, 0 o più",
     "digitsCount_one": "{{count}} cifra",
+    "digitsCount_many": "{{count}} cifre",
     "digitsCount_other": "{{count}} cifre",
     "size": "dimensione",
     "cell": "riga {{r}}, colonna {{c}}",
@@ -350,7 +354,8 @@
     "failed": "acquisto non riuscito",
     "nothingToRestore": "niente da ripristinare",
     "save": "risparmia il {{pct}}% rispetto al mensile",
-    "f3": "logica: controlla ogni ragionamento, tabelle di verità"
+    "f3": "logica: controlla ogni ragionamento, tabelle di verità",
+    "f4": "altre cinque icone dell'app"
   },
   "modules": {
     "group": {
@@ -514,6 +519,7 @@
     "next": "passaggio successivo",
     "count": "passaggio {{n}} di {{total}}",
     "more_one": "{{count}} passaggio in più",
+    "more_many": "{{count}} passaggi in più",
     "more_other": "{{count}} passaggi in più",
     "rule": {
       "brackets": {
