@@ -3,10 +3,10 @@ calcCalc garde les fractions en fractions. Tapez 1 ÷ 3 et vous obtenez 1/3 à c
 AU PROGRAMME
 • Calculatrice : fractions exactes et décimaux côte à côte.
 • Cuisine : adaptez une recette, convertissez tasses, cuillères, grammes et millilitres (tasses métriques, US et impériales).
-• Bricolage : additionnez, soustrayez et divisez par deux des fractions de pouce, arrondi au 1/16, pouces en millimètres.
-• Argent : pourboire, partage de l’addition, rabais, variation en pourcentage.
+• Bricolage : additionnez et soustrayez des fractions de pouce, arrondi au 1/16, pouces en millimètres.
+• Argent : pourboire, partage de l’addition, rabais.
 • École : les fractions avec le calcul détaillé, étape par étape.
-• Laboratoire : dérivées et primitives de polynômes, facteurs premiers, décimales de pi et des racines carrées, matrices exactes.
+• Laboratoire (calcCalc Pro) : dérivées et primitives de polynômes, facteurs premiers, décimales de pi et des racines carrées, matrices exactes.
 
 Pas de compte, pas de publicité. Tout fonctionne sur votre appareil, hors connexion.
 

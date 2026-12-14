@@ -349,6 +349,8 @@
     "f2": "labor: analysis, primzahlen, matrizen, nachkommastellen",
     "offline": "preise konnten nicht geladen werden",
     "failed": "kauf nicht abgeschlossen",
+    "restoreFailed": "Store nicht erreichbar, bitte versuche es erneut",
+    "renewal": "Abos verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ende der Laufzeit gekündigt werden. Verwalte sie in deinen Apple-Account-Einstellungen.",
     "nothingToRestore": "nichts wiederherzustellen",
     "save": "{{pct}} % sparen gegenüber monatlich",
     "f3": "Logik: jedes Argument prüfen, Wahrheitstabellen",

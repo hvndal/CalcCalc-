@@ -352,6 +352,8 @@
     "f2": "laboratorio: analisi, numeri primi, matrici, cifre",
     "offline": "impossibile caricare i prezzi",
     "failed": "acquisto non riuscito",
+    "restoreFailed": "impossibile contattare lo store, riprova",
+    "renewal": "Gli abbonamenti si rinnovano automaticamente se non vengono annullati almeno 24 ore prima della fine del periodo. Gestiscili nelle impostazioni del tuo Account Apple.",
     "nothingToRestore": "niente da ripristinare",
     "save": "risparmia il {{pct}}% rispetto al mensile",
     "f3": "logica: controlla ogni ragionamento, tabelle di verità",

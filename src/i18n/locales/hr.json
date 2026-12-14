@@ -352,6 +352,8 @@
     "f2": "laboratorij: analiza, prosti brojevi, matrice, znamenke",
     "offline": "cijene se nisu mogle učitati",
     "failed": "kupnja nije uspjela",
+    "restoreFailed": "nije moguće povezati se s trgovinom, pokušajte ponovno",
+    "renewal": "Pretplate se automatski obnavljaju osim ako se ne otkažu najmanje 24 sata prije isteka razdoblja. Upravljajte njima u postavkama svojeg Apple računa.",
     "nothingToRestore": "nema se što vratiti",
     "save": "uštedi {{pct}}% u odnosu na mjesečno",
     "f3": "logika: provjeri bilo koje zaključivanje, tablice istinitosti",

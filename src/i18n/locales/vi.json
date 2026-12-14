@@ -349,6 +349,8 @@
     "f2": "phòng lab: giải tích, số nguyên tố, ma trận, chữ số",
     "offline": "không tải được giá",
     "failed": "giao dịch mua không thành công",
+    "restoreFailed": "không kết nối được cửa hàng, thử lại",
+    "renewal": "Gói đăng ký tự động gia hạn trừ khi bạn hủy ít nhất 24 giờ trước khi kỳ hạn kết thúc. Quản lý trong cài đặt Tài khoản Apple của bạn.",
     "nothingToRestore": "không có gì để khôi phục",
     "save": "tiết kiệm {{pct}}% so với gói tháng",
     "f3": "logic: kiểm tra mọi lập luận, bảng chân trị",

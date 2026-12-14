@@ -1,6 +1,9 @@
 import type { PlanOffer, PurchasesAdapter } from './types';
 
-/** Used on web, in Expo Go and in jest — never talks to a store. Prices are placeholders. */
+/**
+ * Used only in development, Expo Go and the screenshot build. It never talks to a store and grants
+ * Pro for free, so it must never be selected in a release build. Prices are placeholders.
+ */
 let pro = false;
 export const mockAdapter: PurchasesAdapter = {
   async configure() {},
@@ -20,5 +23,25 @@ export const mockAdapter: PurchasesAdapter = {
   },
   async restore() {
     return pro;
+  },
+};
+
+/**
+ * A release build with no store key: no prices, no purchase and no Pro. The paywall shows
+ * "couldn't load prices". This is the only safe answer when the store cannot be configured.
+ */
+export const unavailableAdapter: PurchasesAdapter = {
+  async configure() {},
+  async isPro() {
+    return false;
+  },
+  async getOffers(): Promise<PlanOffer[]> {
+    return [];
+  },
+  async purchase() {
+    return false;
+  },
+  async restore() {
+    return false;
   },
 };

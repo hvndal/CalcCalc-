@@ -22,7 +22,6 @@ const MONO = { fontFamily: 'CourierPrime_700Bold' } as const;
 /** Course symbols (∧ → ∫ ...) need the one face that has them all. */
 const SYMBOLS = { fontFamily: 'JetBrainsMono_700Bold' } as const;
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const DESK = require('../assets/art/desk.jpg');
 
 export default function Home() {
@@ -188,8 +187,11 @@ export default function Home() {
     <SafeAreaView style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text variant="h1">{t('home.title')}</Text>
-          <Press accessibilityRole="button" accessibilityLabel={t('home.settings')} onPress={() => router.push('/settings')} style={{ minHeight: geometry.hit, minWidth: geometry.hit, justifyContent: 'center', alignItems: 'flex-end' }}>
+          {/* the title takes the room the settings link leaves; a long title wraps to a second line, and shrinks only if two lines are not enough */}
+          <View style={{ flex: 1, flexShrink: 1, minWidth: 0, marginEnd: 12 }}>
+            <Text variant="h1" accessibilityRole="header" numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>{t('home.title')}</Text>
+          </View>
+          <Press accessibilityRole="button" accessibilityLabel={t('home.settings')} onPress={() => router.push('/settings')} style={{ minHeight: geometry.hit, minWidth: geometry.hit, flexShrink: 0, justifyContent: 'center', alignItems: 'flex-end' }}>
             <Text variant="small" tone="accent">{t('home.settings')}</Text>
           </Press>
         </View>

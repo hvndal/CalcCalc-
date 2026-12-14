@@ -352,6 +352,8 @@
     "f2": "laboratório: cálculo, primos, matrizes, dígitos",
     "offline": "não foi possível carregar os preços",
     "failed": "a compra não foi concluída",
+    "restoreFailed": "não foi possível conectar à loja, tente novamente",
+    "renewal": "As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período. Gerencie-as nas configurações da sua Conta Apple.",
     "nothingToRestore": "nada para restaurar",
     "save": "economize {{pct}}% em relação ao mensal",
     "f3": "lógica: confira qualquer argumento, tabelas-verdade",

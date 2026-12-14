@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
@@ -8,6 +8,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { I18nextProvider } from 'react-i18next';
 import { useSettings } from '../src/state/settings';
 import { usePro } from '../src/state/pro';
+import { purchases } from '../src/entitlements/purchases';
 import { ThemeProvider, useTheme } from '../src/ui/theme';
 import { i18n, initI18n } from '../src/i18n';
 import { setSoundOn } from '../src/feel/sound';
@@ -49,11 +50,12 @@ export default function RootLayout() {
   const [fontsLoaded] = useFonts(FONTS);
   const ready = hydrated && fontsLoaded;
   useEffect(() => {
-    usePro.getState().refresh();
+    // the store must be configured before any entitlement check; a failed setup still lets the app open
+    purchases.configure().catch(() => {}).then(() => usePro.getState().refresh());
   }, []);
   // Screenshot pipeline only: built with EXPO_PUBLIC_SHOT=1 (never set for store builds).
   // The state is applied before the first screen renders (screens seed their fixtures from the URL).
-  const shot = process.env.EXPO_PUBLIC_SHOT === '1' && typeof window !== 'undefined';
+  const shot = process.env.EXPO_PUBLIC_SHOT === '1' && Platform.OS === 'web' && typeof window !== 'undefined';
   const [shotApplied, setShotApplied] = useState(!shot);
   useEffect(() => {
     if (!shot || !ready || shotApplied) return;

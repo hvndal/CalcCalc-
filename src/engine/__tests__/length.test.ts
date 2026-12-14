@@ -25,7 +25,7 @@ describe('parseLength', () => {
     expect(parseLength('2,5"', de)!.toString()).toBe('5/2');
   });
   test('rejects garbage and empties', () => {
-    for (const bad of ['', '   ', 'abc', '5 apples', "5' x", '1m 20', '5" 3', '--3']) expect([bad, parseLength(bad)]).toEqual([bad, null]);
+    for (const bad of ['', '   ', 'abc', '5 apples', "5' x", '1m 20', '5" 3', '--3', '-', '−', ' - ']) expect([bad, parseLength(bad)]).toEqual([bad, null]);
   });
 });
 

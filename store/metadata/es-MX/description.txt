@@ -3,10 +3,10 @@ calcCalc mantiene las fracciones como fracciones. Escribe 1 ÷ 3 y verás 1/3 ju
 QUÉ INCLUYE
 • Calculadora: fracciones exactas y decimales lado a lado.
 • Cocina: ajusta una receta, convierte tazas, cucharas, gramos y mililitros (tazas de EE. UU., Reino Unido, Australia y métricas).
-• Bricolaje: suma, resta y divide a la mitad fracciones de pulgada, redondea a 1/16, convierte pulgadas y milímetros.
-• Dinero: propina, dividir la cuenta, descuentos, cambio porcentual.
+• Bricolaje: suma y resta fracciones de pulgada, redondea a 1/16, convierte pulgadas y milímetros.
+• Dinero: propina, dividir la cuenta, descuentos.
 • Escuela: fracciones con el procedimiento paso a paso.
-• Laboratorio: derivadas e integrales de polinomios, factores primos, dígitos de pi y de raíces cuadradas, matrices exactas.
+• Laboratorio (calcCalc Pro): derivadas e integrales de polinomios, factores primos, dígitos de pi y de raíces cuadradas, matrices exactas.
 
 Sin cuenta y sin anuncios. Todo funciona en tu dispositivo, sin conexión.
 

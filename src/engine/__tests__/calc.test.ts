@@ -62,12 +62,37 @@ describe('calculator: numbers, fractions, constants', () => {
     expect(rat('2 500/4', { syntax: resolveNumberSyntax('fr', 'FR') })).toBe('625');
     expect(rat('1 500/3', { syntax: resolveNumberSyntax('fr', 'FR') })).toBe('500');
   });
-  test('leading marks; "e" is Euler\'s number, so 2e3 is 2·e·3', () => {
+  test('leading marks; "e" is Euler\'s number unless digits-e-digits is scientific notation', () => {
     expect(rat('.5+.25')).toBe('3/4');
-    expect(num('2e3')).toBeCloseTo(6 * Math.E, 12);
-    expect(num('2e+3')).toBeCloseTo(2 * Math.E + 3, 12);
+    expect(rat('1e3')).toBe('1000');
+    expect(rat('1E3')).toBe('1000');
+    expect(rat('2e10')).toBe('20000000000');
+    expect(rat('1.5e3')).toBe('1500');
+    expect(rat('2e0')).toBe('2');
+    expect(rat('1e3/4')).toBe('250');
+    expect(num('2e+3')).toBeCloseTo(2 * Math.E + 3, 12); // signed forms are unchanged: 2·e + 3
+    expect(num('2e-3')).toBeCloseTo(2 * Math.E - 3, 12); // 2·e − 3
     expect(num('2e')).toBeCloseTo(2 * Math.E, 12);
     expect(val('2e').kind).toBe('approx');
+    // a mixed number: the Unicode fraction slash (U+2044) reads like "/", and an exponent glued to the denominator scales it
+    expect(rat('1 1⁄2')).toBe('3/2');
+    expect(rat('2 1⁄2')).toBe('5/2');
+    expect(rat('1 1/2e3')).toBe('2001/2000'); // 1 + 1/2000, as 1/2e3 is 1/2000
+    expect(rat('2 1/2e3')).toBe('4001/2000');
+    expect(rat('1 1⁄2e3')).toBe('2001/2000');
+    expect(rat('1 1/2E3')).toBe('2001/2000');
+    expect(rat('1 1/2e0')).toBe('3/2');
+    expect(num('1 1/2e')).toBeCloseTo(1.5 * Math.E, 12); // no digits after e: the e is the constant, as before
+    expect(code('1 1/0e3')).toBe('divByZero');
+    expect(code('1 1/2e10001')).toBe('overflow');
+  });
+  test('fraction slash U+2044 is division, like "/" and U+2215', () => {
+    expect(rat('1⁄2')).toBe('1/2');
+    expect(rat('3⁄4 + 1')).toBe('7/4');
+    expect(rat('1∕2')).toBe('1/2');
+  });
+  test('tiny approximate results are not flushed to 0', () => {
+    expect(num('1/2^1000*e') / (2 ** -1000 * Math.E)).toBeCloseTo(1, 12);
   });
   test('constants times parentheses', () => {
     expect(val('2pi(3)')).toMatchObject({ kind: 'pi' });
@@ -132,7 +157,7 @@ describe('calculator: errors and abuse', () => {
   test.each([
     ['1/0', 'divByZero'], ['5 mod 0', 'divByZero'], ['0^-1', 'divByZero'], ['tan(90)', 'domain'], ['asin(2)', 'domain'], ['acos(-3)', 'domain'], ['(-1)!', 'domain'], ['0.5!', 'domain'],
     ['ln(-1)', 'domain'], ['(-8)^(1/2)', 'domain'], ['sqrt(-4)', 'domain'], ['√-4', 'domain'], ['gcd(1/2,3)', 'domain'],
-    ['1001!', 'overflow'], ['2^10001', 'overflow'], ['9^9999^9999', 'overflow'], ['(9^9999)^9999', 'overflow'], ['1000!!', 'overflow'],
+    ['1001!', 'overflow'], ['2^10001', 'overflow'], ['1e10001', 'overflow'], ['9^9999^9999', 'overflow'], ['(9^9999)^9999', 'overflow'], ['1000!!', 'overflow'],
     ['1+', 'syntax'], ['3 4', 'syntax'], ['()', 'syntax'], ['*2', 'syntax'], ['2$', 'syntax'], ['sqrt', 'syntax'], ['abs()', 'syntax'], ['mod(1)', 'syntax'], ['foo', 'syntax'],
     ['1)', 'unbalanced'], ['((1)', 'unbalanced'], ['sqrt(4', 'unbalanced'], ['(1+', 'unbalanced'],
     ['bar(1)', 'unknownFunction'], ['   ', 'empty'], [' ', 'empty'],

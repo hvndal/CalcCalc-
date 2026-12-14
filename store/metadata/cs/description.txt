@@ -3,10 +3,10 @@ calcCalc nechává zlomky zlomky. Zadejte 1 ÷ 3 a uvidíte 1/3 vedle desetinné
 CO OBSAHUJE
 • Kalkulačka: přesné zlomky a desetinná čísla vedle sebe.
 • Vaření: přepočítejte recept, převádějte hrnky, lžíce, gramy a mililitry (americké, britské, australské a metrické hrnky).
-• Kutilství: sčítejte, odčítejte a půlte zlomky palců, zaokrouhlujte na 1/16, převádějte palce na milimetry.
-• Peníze: spropitné, rozdělení účtu, slevy, procentní změna.
+• Kutilství: sčítejte a odčítejte zlomky palců, zaokrouhlujte na 1/16, převádějte palce na milimetry.
+• Peníze: spropitné, rozdělení účtu, slevy.
 • Škola: zlomky s postupem výpočtu krok za krokem.
-• Laboratoř: derivace a integrály polynomů, prvočinitelé, číslice pí a odmocnin, přesné matice.
+• Laboratoř (calcCalc Pro): derivace a integrály polynomů, prvočinitelé, číslice pí a odmocnin, přesné matice.
 
 Bez účtu a bez reklam. Vše běží ve vašem zařízení, i offline.
 

@@ -2,14 +2,12 @@ import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-aud
 
 export type SoundName = 'key' | 'equals' | 'toggle' | 'correct';
 
-/* eslint-disable @typescript-eslint/no-require-imports */
 const FILES: Record<SoundName, number> = {
   key: require('../../assets/sounds/key.mp3'),
   equals: require('../../assets/sounds/equals.mp3'),
   toggle: require('../../assets/sounds/toggle.mp3'),
   correct: require('../../assets/sounds/correct.mp3'),
 };
-/* eslint-enable @typescript-eslint/no-require-imports */
 
 // Quiet on purpose: these sit under the touch, they are not the point of it.
 const VOLUME: Record<SoundName, number> = { key: 0.35, equals: 0.5, toggle: 0.35, correct: 0.5 };

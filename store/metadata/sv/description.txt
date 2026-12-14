@@ -3,10 +3,10 @@ calcCalc låter bråk förbli bråk. Skriv 1 ÷ 3 så får du 1/3 bredvid decima
 DET HÄR INGÅR
 • Miniräknare: exakta bråk och decimaltal sida vid sida.
 • Matlagning: skala ett recept, räkna om koppar, skedar, gram och milliliter (amerikanska, brittiska, australiska och metriska koppar).
-• Pyssel: addera, subtrahera och halvera tumbråk, avrunda till 1/16, räkna om tum och millimeter.
-• Pengar: dricks, dela notan, rabatter, procentuell förändring.
+• Pyssel: addera och subtrahera tumbråk, avrunda till 1/16, räkna om tum och millimeter.
+• Pengar: dricks, dela notan, rabatter.
 • Skola: bråk med uträkningen steg för steg.
-• Labb: derivator och integraler av polynom, primtalsfaktorer, decimaler av pi och kvadratrötter, exakta matriser.
+• Labb (calcCalc Pro): derivator och integraler av polynom, primtalsfaktorer, decimaler av pi och kvadratrötter, exakta matriser.
 
 Inget konto och inga annonser. Allt körs på din enhet, även offline.
 

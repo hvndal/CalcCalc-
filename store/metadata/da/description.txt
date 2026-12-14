@@ -3,10 +3,10 @@ calcCalc lader brøker forblive brøker. Skriv 1 ÷ 3, og du får 1/3 ved siden 
 DET INDEHOLDER
 • Lommeregner: eksakte brøker og decimaltal side om side.
 • Madlavning: skalér en opskrift, omregn kopper, skeer, gram og milliliter (amerikanske, britiske, australske og metriske kopper).
-• Hobby: læg tommebrøker sammen, træk dem fra og halvér dem, afrund til 1/16, omregn tommer og millimeter.
-• Penge: drikkepenge, del regningen, rabatter, procentvis ændring.
+• Hobby: læg tommebrøker sammen og træk dem fra, afrund til 1/16, omregn tommer og millimeter.
+• Penge: drikkepenge, del regningen, rabatter.
 • Skole: brøker med udregningen vist trin for trin.
-• Laboratorium: afledte og integraler af polynomier, primfaktorer, decimaler af pi og kvadratrødder, eksakte matricer.
+• Laboratorium (calcCalc Pro): afledte og integraler af polynomier, primfaktorer, decimaler af pi og kvadratrødder, eksakte matricer.
 
 Ingen konto og ingen reklamer. Alt kører på din enhed, også offline.
 

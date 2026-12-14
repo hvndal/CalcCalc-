@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { colorways, DEFAULT_COLORWAY, type ColorwayId } from '../design/tokens';
 
 /**
@@ -26,8 +27,9 @@ function load(): Native | null {
   return native;
 }
 
-// Screenshot builds only (EXPO_PUBLIC_SHOT=1, never set for the store): pretend, so the choice can be pictured.
-const SHOT = process.env.EXPO_PUBLIC_SHOT === '1';
+// Screenshot web bundle only (EXPO_PUBLIC_SHOT=1, never set for the store): pretend, so the choice can be pictured.
+// Gated on the platform, not on `window`: React Native can define `window`, and a phone must never fake the icon.
+const SHOT = Platform.OS === 'web' && process.env.EXPO_PUBLIC_SHOT === '1';
 let shotIcon: ColorwayId = DEFAULT_COLORWAY;
 
 /** The build knows each icon by its colourway id with a capital (app.json). The free colourway is the built-in icon, which has no name. */

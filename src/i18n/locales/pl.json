@@ -355,6 +355,8 @@
     "f2": "laboratorium: rachunek różniczkowy, liczby pierwsze, macierze, cyfry",
     "offline": "nie udało się wczytać cen",
     "failed": "zakup nie powiódł się",
+    "restoreFailed": "nie udało się połączyć ze sklepem, spróbuj ponownie",
+    "renewal": "Subskrypcje odnawiają się automatycznie, chyba że zostaną anulowane co najmniej 24 godziny przed końcem okresu. Zarządzaj nimi w ustawieniach konta Apple.",
     "nothingToRestore": "nie ma czego przywracać",
     "save": "oszczędź {{pct}}% względem planu miesięcznego",
     "f3": "logika: sprawdź dowolne rozumowanie, tabele prawdy",

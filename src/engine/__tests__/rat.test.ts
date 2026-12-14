@@ -32,3 +32,8 @@ it('toFixed', () => {
   expect(toFixed(Rat.of(5), 0)).toBe('5');
 });
 it('toNumber', () => { expect(Rat.of(1, 3).toNumber()).toBeCloseTo(0.3333333333, 9); });
+it('toNumber keeps tiny values instead of returning 0', () => {
+  expect(Rat.of(1, 2n ** 1000n).toNumber()).toBe(2 ** -1000); // about 9.33e-302
+  expect(Rat.of(1, 2n ** 1060n).toNumber()).toBe(2 ** -1060);
+  expect(Rat.of(-3, 2n ** 1000n).toNumber()).toBe(-3 * 2 ** -1000);
+});

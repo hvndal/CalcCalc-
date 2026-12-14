@@ -4,9 +4,9 @@
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/metro-runtime": "~58.0.18",
-    "@expo/ui": "~58.1.1",
+    "@expo/ui": "~58.1.2",
     "@formatjs/intl-pluralrules": "^7.2.1",
-    "expo": "~58.1.2",
+    "expo": "~58.1.3",
     "expo-alternate-app-icons": "11.0.0",
     "expo-asset": "~58.0.21",
     "expo-audio": "~58.0.12",
@@ -18,10 +18,10 @@
     "expo-image": "~58.0.19",
     "expo-linking": "~58.0.17",
     "expo-localization": "~58.0.5",
-    "expo-router": "~58.0.35",
+    "expo-router": "~58.1.0",
     "expo-sharing": "~58.0.24",
     "expo-splash-screen": "~58.0.15",
-    "expo-sqlite": "~58.0.18",
+    "expo-sqlite": "~58.0.19",
     "expo-status-bar": "~58.0.6",
     "expo-symbols": "~58.0.5",
     "expo-system-ui": "~58.0.7",
@@ -63,7 +63,8 @@
     "contrast": "node --experimental-strip-types scripts/contrast.mjs",
     "export:web": "expo export -p web",
     "brand": "node --experimental-strip-types scripts/brand/build-brand.mjs && node scripts/brand/render-icons.mjs",
-    "check-release": "node scripts/check-release.mjs"
+    "check-release": "node scripts/check-release.mjs",
+    "check:content": "node scripts/check-locales.mjs && node scripts/check-captions.mjs && node scripts/check-store-shots.mjs && node scripts/check-store-metadata.mjs"
   },
   "private": true
 }

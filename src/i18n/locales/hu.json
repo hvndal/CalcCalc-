@@ -349,6 +349,8 @@
     "f2": "labor: analízis, prímek, mátrixok, számjegyek",
     "offline": "nem sikerült betölteni az árakat",
     "failed": "a vásárlás nem sikerült",
+    "restoreFailed": "nem sikerült kapcsolódni az áruházhoz, próbálja újra",
+    "renewal": "Az előfizetések automatikusan megújulnak, hacsak legalább 24 órával a időszak vége előtt le nem mondja őket. Kezelésük az Apple-fiók beállításaiban történik.",
     "nothingToRestore": "nincs mit visszaállítani",
     "save": "{{pct}}% megtakarítás a havihoz képest",
     "f3": "logika: bármilyen érvelés ellenőrzése, igazságtáblázatok",

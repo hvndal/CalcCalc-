@@ -349,6 +349,8 @@
     "f2": "labben: kalkulus, primtall, matriser, sifre",
     "offline": "kunne ikke laste priser",
     "failed": "kjøpet gikk ikke gjennom",
+    "restoreFailed": "fikk ikke kontakt med butikken, prøv igjen",
+    "renewal": "Abonnementer fornyes automatisk med mindre de sies opp minst 24 timer før perioden utløper. Administrer dem i innstillingene for Apple-kontoen din.",
     "nothingToRestore": "ingenting å gjenopprette",
     "save": "spar {{pct}} % mot månedlig",
     "f3": "logikk: sjekk alle argumenter, sannhetstabeller",

@@ -349,6 +349,8 @@
     "f2": "laboratuvar: analiz, asal sayılar, matrisler, basamaklar",
     "offline": "fiyatlar yüklenemedi",
     "failed": "satın alma tamamlanamadı",
+    "restoreFailed": "mağazaya bağlanılamadı, tekrar deneyin",
+    "renewal": "Abonelikler, dönem bitmeden en az 24 saat önce iptal edilmediği sürece otomatik yenilenir. Apple Hesabı ayarlarınızdan yönetin.",
     "nothingToRestore": "geri yüklenecek bir şey yok",
     "save": "aylığa göre %{{pct}} tasarruf",
     "f3": "mantık: her argümanı kontrol et, doğruluk tabloları",

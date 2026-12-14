@@ -6,7 +6,7 @@ Updated on every push. "Done" = exists, checked, pushed.
 - Design system, logo/icons, poster, Figma + Express exports
 - Exact engine (bigint rationals): parser, locale number syntax, formatting, units, cooking (64 densities, region cups), inch fractions, money, school steps, lab — 385 tests green, `tsc` clean, lint 0 errors
 - Screens: Calculator, Cooking, Build, Money, School, Lab (Pro), Settings (language/region/theme/colourway), onboarding, paywall
-- Pro = Lab + extra colourways (paywall lists only these); everything else free
+- Pro = logic, lab, the five extra colourways and their five app icons (the paywall lists four lines, `paywall.f1` to `f4`); everything else free
 - 40 in-app locales (checked by `scripts/check-locales.mjs`), script-aware fonts, RTL, plural data
 - Store pack: `store/metadata` (50 App Store Connect locales, `check-store-metadata` passes), 5 custom product pages, `docs/STORE_UPLOAD.md`
 - Store screenshots: 338 PNGs (1320×2868, no alpha, 38 locales), `manifest.json`, `store/UPLOAD_RUNBOOK_FOR_LLM.md` for a manual uploader
@@ -145,7 +145,7 @@ Type check clean, lint 0 errors, 746 tests pass, `expo-doctor` 20/20, web and iO
 - **Translations.** The 320 strings that were English-only are translated in all 32 other languages (machine translation by a smaller model, checked for missing strings and placeholders, not read by native speakers). Recipe examples stay in English because the recipe reader only knows English ingredient names. `check-locales` passes for every language.
 - **Build set-up.** Bundle id is `tech.mander.calccalc`. The project is registered on the owner's Expo account (`@hermanify/calccalc`), with `eas.json` and `.easignore`.
 - **TestFlight is blocked on two owner steps.** (1) Apple signing: `eas build -p ios --profile production` must be run once interactively so Expo can create the certificate and profile with the owner's Apple sign-in; a non-interactive build stops with "Credentials are not set up". (2) `EXPO_PUBLIC_REVENUECAT_IOS_KEY` is not set, so a build made now would use mock purchases; fine for a first TestFlight look, not for review.
-- **Pricing (owner, 2026-12-11): monthly, yearly and one-time.** The Pro screen shows all three; the one-time option is RevenueCat's `lifetime` package in the current offering, unlocking the same `pro` entitlement. Prices on screen come from the store; $3.99 / $24.99 / $39.99 in the mock are placeholders. The English store descriptions say so; descriptions in other languages still describe subscriptions only.
+- **Pricing (owner, 2026-12-11): monthly, yearly and one-time.** The Pro screen shows all three; the one-time option is RevenueCat's `lifetime` package in the current offering, unlocking the same `pro` entitlement. Prices on screen come from the store; $3.99 / $24.99 / $39.99 in the mock are placeholders. The store text has no prices. All 34 `store/metadata/*/description.txt` files now name the one-time option and app icons (grep on 2026-12-14; see "Store descriptions" in the late-night update).
 - **Store pictures in local languages.** All 290 store screenshots (32 languages) are re-rendered from the current, translated app. The six product-page pictures also exist in German, French, Spanish (Spain and Mexico), Brazilian Portuguese, Italian, Japanese, Korean and Simplified Chinese under `store/screenshots-art/<locale>/` (JPEG), from `store/screenshots-art/captions.json` and `screens/<language>/`.
 - **Bug fixed on the way.** The recipe reader ignored the language's decimal mark, so "2,5 dl" in Finnish scaled as 2 and left ",5" in the name. It now reads amounts the way the language writes them and still accepts a pasted "1.5".
 - **Seen, not fixed.** In Hebrew the school fraction sum is mirrored (reads right to left). Maths is normally written left to right in Hebrew, so this needs a decision.
@@ -185,3 +185,58 @@ Type check clean, lint 0 errors, 746 tests pass, `expo-doctor` 20/20, web and iO
 - Translations and store text have not been read by native speakers.
 - The licence for generated pictures and sounds in a paid app is unconfirmed.
 - Hebrew: the school fraction sum is mirrored; needs a decision.
+
+## Update 2026-12-14 (TestFlight audit and fixes)
+
+**What was done.** A read-only audit of the whole app (nine areas, 110 findings) was followed by fixes for the confirmed findings. The fixes were reviewed adversarially (10 agents, 31 findings), and the findings from that review were fixed in a second round. Nothing here is verified on a phone.
+
+**Fixed.**
+- **Purchases.** `configure()` was never called, and a build with no RevenueCat key granted Pro through the mock. Now the real store is used when the iOS key is set. The mock is used only in dev, Expo Go and the screenshot build. Any other build shows no prices and grants no Pro. The web build no longer grants Pro. Trial eligibility compared against the wrong enum value. A cancelled purchase no longer shows an error. The paywall shows renewal terms, and a restore with no store connection says so.
+- **Pro state and storage.** A purchase made during the launch check is no longer overwritten by that check. An unreadable saved settings blob is no longer overwritten silently, and a failed write retries a checked read first.
+- **App icons (ITMS-90717).** iOS refuses icon PNGs with transparency. `plugins/opaque-app-icons.js` rewrites every icon PNG to opaque RGB at prebuild. All 18 PNGs were checked pixel-for-pixel against the originals.
+- **Packages.** `expo-router`, `expo`, `expo-sqlite` and `@expo/ui` were moved to the versions `expo-doctor` accepts (20/20).
+- **Engine.** Cups-to-grams regressions from the first density change are fixed: "1 cup butter softened" is 227 g again, "sesame oil" is vegetable oil, and "ice cream" and "cream of tartar" no longer convert. Also fixed: `1e3` is scientific notation, the mixed fraction accepts the U+2044 slash, a large exponent overflows instead of returning a wrong value, the discount is clamped to 0 to 100 and the money screen shows the clamped figure, tiny results no longer underflow to zero, and a lone sign is no longer read as a length.
+- **Layout and accessibility.** The home title wraps to a second line before it shrinks, so Italian, Polish and Portuguese titles are no longer cut. The calculator art sits on the start edge. The fraction/mixed toggle is a 44-point switch whose name is the text it shows. Stepper changes are spoken on iOS, and a press at the limit announces nothing. The answer after "=" is spoken on iOS.
+- **Store copy and docs.** "Percent change" and "halve" were removed from all 34 descriptions and from promo text in 11 languages. The Lab line names the Pro feature. The zh-Hant "carry" became "round". Docs now list the four paywall lines and the real Pro set.
+- **Hebrew store shot 01 retaken.** The calculator art had overlapped the fraction. The new image is in `store/screenshots/he/iphone-6.9/01-fractions-exact.png`.
+- **Release check.** `scripts/check-release.mjs` now fails if a root `.env*` file sets `EXPO_PUBLIC_SHOT`.
+- **Website (separate repo).** The calcCalc page on mander.tech shows a hero picture and "Coming soon · iPhone" (manderlabs commit `e732c41`, pushed to `main`). No store link exists, so none was added.
+
+**Checks run after the fixes.**
+- Type check: exit 0.
+- Jest: 776 tests in 30 suites, all pass.
+- Lint: 0 errors, 2 warnings that predate this work.
+- `expo-doctor`: 20/20.
+- `npm run check:content` and `check-store-metadata`: 0 errors, 0 warnings, 34 locales.
+- `npm run check-release`: NOT READY only because `EXPO_PUBLIC_REVENUECAT_IOS_KEY` is unset. That is expected until the owner sets it.
+- The web screenshot export built.
+
+**Not verified on a device.** VoiceOver and TalkBack speech, sandbox purchases, the iOS title wrap at 375 points, switching app icons, and the tab-switch behaviour in the shipped build.
+
+**Known risk to check first.** On Android, "=" no longer calls `announceForAccessibility`, and Android relies on the polite live region. That region may not speak an answer that has not changed on screen, so TalkBack may now be silent after "=". TestFlight is iOS, so this does not block it, but it must be checked before any Android release.
+
+**Open, known, not fixed.**
+- An approximate result put back into the calculator on "=" becomes a rounded decimal (`ln(2)` re-enters as 8664339757/12500000000). This is pre-existing.
+- An approximate result with a large exponent prints `e+21`, which the tokenizer cannot read back.
+- `(pi mod pi)^-1` reports overflow where it should report divide-by-zero.
+- Contrast: several accent pills and Night accent text are below 4.5:1 (for example zine and blueprint 4.32:1, butter 2.11:1 on the accent). Fixing it would change the look and make the store art stale, so it is a design decision.
+- A price minus the saved amount can differ from the "after" figure by a cent, because each is rounded separately.
+- Density lines that still convert to the wrong food: "cream of mushroom soup" and "cream of wheat" (heavy cream), "pumpkin seeds" and "pumpkin pie spice" (pumpkin purée), "butter lettuce" and "cocoa butter" (butter), "almond paste" (almonds), "sugar cookie dough" (sugar). "Chickpea flour" and "barley flour" use all-purpose flour's 120 g.
+- Web: the title does not shrink, because react-native-web ignores `adjustsFontSizeToFit`.
+- The fraction spoken form needs new strings.
+- Store copy counts disagree: `store/metadata/README.md` says 50 locales and `docs/ARCHITECTURE.md` says 40 in-app locale files. There are 34 store description folders and 33 in-app locale files.
+
+**Owner steps before TestFlight.**
+1. Run `npx eas-cli build -p ios --profile production` once in a terminal, signing in to Apple when asked, so the distribution certificate exists.
+2. Create the monthly, yearly and one-time products in App Store Connect and RevenueCat, then set `EXPO_PUBLIC_REVENUECAT_IOS_KEY`. Set the lifetime price in `docs/STORE_UPLOAD.md` section 3.6.
+3. Add the App Store Connect app ID to `submit.production` in `eas.json` (it is missing).
+4. Decide the privacy manifest. `app.json` declares purchase history under an Analytics purpose, which contradicts the "no data collected" and no-analytics store claims. Fix whichever is wrong before submission.
+5. Decide whether the Slovenian listing stays. It has store copy but no in-app Slovenian.
+6. Decide the Hebrew school fraction layout (it is mirrored).
+7. Confirm the licence for generated pictures and sounds in a paid app.
+8. Have native speakers read the translations and store text.
+9. Test on a device: icons, haptics, sound, long-press, sharing, and a sandbox purchase.
+
+**HawkScan.** Not run. The post-change hook asked for a scan of commit `11e5aa7`, but `HAWK_API_KEY` is not set and this app is an Expo mobile app with no running HTTP service, so there is nothing to scan dynamically.
+
+**Screenshots in this commit.** `docs/screens/audit-2026-12-14/` holds the paywall in English and German, the locked and Pro logic screens, and the Hebrew calculator store shot. Not yet captured: the Settings dark row and the German home at 375 points.

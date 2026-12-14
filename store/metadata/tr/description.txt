@@ -3,10 +3,10 @@ calcCalc kesirleri kesir olarak tutar. 1 ÷ 3 yaz, ondalık değerinin yanında 
 İÇİNDE NELER VAR
 • Hesap makinesi: tam kesirler ve ondalık sayılar yan yana.
 • Yemek: bir tarifi büyüt veya küçült; bardak, kaşık, gram ve mililitre dönüştür (ABD, Birleşik Krallık, Avustralya ve metrik bardaklar).
-• Tamirat: inç kesirlerini topla, çıkar ve ikiye böl, 1/16’ya yuvarla, inç ile milimetre arasında dönüştür.
-• Para: bahşiş, hesabı bölme, indirimler, yüzde değişim.
+• Tamirat: inç kesirlerini topla ve çıkar, 1/16’ya yuvarla, inç ile milimetre arasında dönüştür.
+• Para: bahşiş, hesabı bölme, indirimler.
 • Okul: kesirler, işlem adımları adım adım gösterilerek.
-• Laboratuvar: polinomların türev ve integralleri, asal çarpanlar, pi ve karekök basamakları, tam matrisler.
+• Laboratuvar (calcCalc Pro): polinomların türev ve integralleri, asal çarpanlar, pi ve karekök basamakları, tam matrisler.
 
 Hesap yok, reklam yok. Her şey cihazında çalışır, çevrimdışı da.
 

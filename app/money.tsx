@@ -2,7 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Rat } from '../src/engine/rat';
-import { discount, tipSplit } from '../src/engine/money';
+import { clampPct, discount, tipSplit } from '../src/engine/money';
+import { formatRatDecimal } from '../src/engine/format';
 import { resolveNumberSyntax } from '../src/engine/numberSyntax';
 import { formatMoney, parseAmount, unevenShares } from '../src/features/money';
 import { useSettings } from '../src/state/settings';
@@ -157,6 +158,8 @@ function Discount({ seed }: { seed?: DiscountSeed }) {
   const x = tax.trim() ? parseAmount(tax, syntax) : Rat.ZERO;
   const out = useMemo(() => (p && d && x ? discount(p, d, x) : null), [p, d, x]);
   const m = (r: Rat) => formatMoney(r, syntax);
+  // The percentage the working lines print: what was typed, unless the engine clamps it (to 0..100), then the value used.
+  const offShown = d && !clampPct(d).eq(d) ? formatRatDecimal(clampPct(d), 0, syntax) : off.trim();
 
   return (
     <>
@@ -180,7 +183,7 @@ function Discount({ seed }: { seed?: DiscountSeed }) {
                 title: t('money.discount'),
                 lines: [
                   { label: t('money.price'), value: m(p!) },
-                  { label: `${t('money.saved')} (${off.trim()}%)`, value: m(out.saved) },
+                  { label: `${t('money.saved')} (${offShown}%)`, value: m(out.saved) },
                   { label: t('money.after'), value: m(out.discounted) },
                   { label: t('money.final'), value: m(out.final), big: true },
                 ],
@@ -189,13 +192,13 @@ function Discount({ seed }: { seed?: DiscountSeed }) {
           </View>
           <Reason
             sums={[
-              { name: t('money.saved'), sum: `${m(p!)} × ${off.trim()}% = ${m(out.saved)}` },
+              { name: t('money.saved'), sum: `${m(p!)} × ${offShown}% = ${m(out.saved)}` },
               { name: t('money.after'), sum: `${m(p!)} − ${m(out.saved)} = ${m(out.discounted)}` },
               ...(tax.trim() && x && x.sign() !== 0 ? [{ name: t('money.final'), sum: `${m(out.discounted)} + ${tax.trim()}% = ${m(out.final)}` }] : []),
             ]}
             says={[
               t('money.say.price', { price: m(p!) }),
-              t('money.say.off', { pct: off.trim(), saved: m(out.saved) }),
+              t('money.say.off', { pct: offShown, saved: m(out.saved) }),
               t('money.say.after', { after: m(out.discounted) }),
               ...(tax.trim() && x && x.sign() !== 0 ? [t('money.say.tax', { pct: tax.trim(), final: m(out.final) })] : []),
             ]}

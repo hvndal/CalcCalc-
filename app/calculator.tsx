@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ScrollView, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { calculate } from '../src/engine/parse';
@@ -8,8 +8,10 @@ import { resolveNumberSyntax } from '../src/engine/numberSyntax';
 import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
 import { shotStr } from '../src/shot/params';
+import { geometry } from '../src/design/tokens';
 import { ModuleHeader } from '../src/modules/switcher/ModuleHeader';
-import { Art, Card, DecimalView, Key, ShareLink, Text, useTheme, withTool } from '../src/ui';
+import { Art, Card, DecimalView, Key, Press, ShareLink, Text, useTheme, withTool } from '../src/ui';
+import { decimalSpoken } from '../src/ui/decimalText';
 import type { ShareCard } from '../src/features/share';
 import { ExactView } from '../src/ui/Fraction';
 import { Land } from '../src/ui/Motion';
@@ -77,7 +79,14 @@ function Calculator() {
   const press = (k: KeyDef) => {
     if (k.fn === 'ac') { setExpr(''); setCommitted(false); return; }
     if (k.fn === 'eq') {
-      if (res.ok && shown) { if (!committed) setLastSum(expr); setExpr(shown.plain); setCommitted(true); setLanded((n) => n + 1); feel('land'); }
+      if (res.ok && shown) {
+        if (!committed) setLastSum(expr);
+        setExpr(shown.plain); setCommitted(true); setLanded((n) => n + 1); feel('land');
+        // the answer, then its decimal in words when it is not a whole number. iOS has no live region that speaks it,
+        // so it is announced here; Android speaks it through the polite live region below, and announcing it too would say it twice
+        const whole = shown.exact.type === 'integer' || shown.exact.type === 'approx';
+        if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(whole ? shown.plain : `${shown.plain}, ${decimalSpoken(shown.decimal, (k, v) => t(k, v ?? {}))}`);
+      }
       return;
     }
     let ins = k.ins ?? k.l;
@@ -100,7 +109,7 @@ function Calculator() {
         <Card fill={fill} style={{ padding: 16, minHeight: 190, justifyContent: 'space-between' }}>
           {/* decoration only: it goes away as soon as the sum or the answer needs the room */}
           {roomForArt ? (
-            <View pointerEvents="none" style={{ position: 'absolute', left: 10, bottom: 8, opacity: 0.55 }}>
+            <View pointerEvents="none" style={{ position: 'absolute', start: 10, bottom: 8, opacity: 0.55 }}>
               <Art kind="calculator" size={62} />
             </View>
           ) : null}
@@ -108,7 +117,8 @@ function Calculator() {
             <Text variant="digitsSmall" style={{ fontFamily: 'CourierPrime_400Regular' }} accessibilityLabel={expr}>{expr || '0'}</Text>
           </ScrollView>
           {working ? <WorkingLines steps={working} /> : null}
-          <View style={{ alignItems: 'flex-end' }}>
+          {/* polite only once "=" has given an answer: while typing, the preview would be read on every key */}
+          <View style={{ alignItems: 'flex-end' }} accessibilityLiveRegion={committed ? 'polite' : 'none'}>
             {shown ? (
               <>
                 {/* starts at the leading digits; a number too long even at the smallest size scrolls, it is never clipped */}
@@ -136,9 +146,17 @@ function Calculator() {
             {share ? <ShareLink card={share} hero={shown ? <ExactView form={shown.exact} size={shareSize} /> : undefined} /> : null}
             <StepsLink steps={steps} answer={committed ? expr : shown?.plain ?? ''} mode={mode} />
           </View>
-          <Text variant="small" tone="accent" accessibilityRole="button" onPress={() => setMixed((m) => !m)}>
-            {mixed ? '1 ½ → 3/2' : '3/2 → 1 ½'}
-          </Text>
+          {/* a 44pt touch area: an on/off switch for fraction or mixed-number form. Its name is the text it shows, so the label matches what is seen */}
+          <Press
+            accessibilityRole="switch"
+            accessibilityState={{ checked: mixed }}
+            onPress={() => setMixed((m) => !m)}
+            style={{ minHeight: geometry.hit, minWidth: geometry.hit, justifyContent: 'center', alignItems: 'flex-end' }}
+          >
+            <Text variant="small" tone="accent">
+              {mixed ? '1 ½ → 3/2' : '3/2 → 1 ½'}
+            </Text>
+          </Press>
         </View>
         {mode.calm ? <Text variant="micro" tone="soft" style={{ textAlign: 'center' }}>{t('assist.why.hold')}</Text> : null}
         <View style={{ flex: 1, marginTop: mode.calm ? 2 : 8 }}>

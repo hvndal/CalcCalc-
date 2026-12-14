@@ -18,7 +18,7 @@ CalcCalc is an **offline iOS calculator toolbox** built with **Expo (React Nativ
 ## 0.1 As built in v1 (supersedes anything below that disagrees)
 
 * **Free:** Calculator, Cooking, Build, Money, School, all languages, Night theme, the default colourway. Nothing essential is gated.
-* **Pro ($3.99/month or $24.99/year, no lifetime):** the **Lab** (calculus, primes, matrices, digits) and the extra **colourways**. The paywall lists only these two things. The store text must say the same (Guideline 2.3.2). The tables in 2.1 that put cups-to-grams, stacked discounts and step-by-step working on the Pro side are **not** what shipped: those are free.
+* **Pro** (monthly and yearly subscriptions, plus a one-time `calccalc.pro.lifetime` purchase; prices are placeholders: the mock in `src/entitlements/mock.ts` uses $3.99 / $24.99 / $39.99, and no lifetime price is set in the repo): the **logic** checker (`app/discrete.tsx`), the **Lab** (calculus, primes, matrices, digits), the extra **colourways** and five app icons. The paywall lists four lines (`paywall.f1` to `f4` in `src/i18n/locales/en.json`); `f4` (the icons) shows only where the phone can change its app icon. The store text must say the same (Guideline 2.3.2). The tables in 2.1 that put cups-to-grams, stacked discounts and step-by-step working on the Pro side are **not** what shipped: those are free.
 * **Paywall rules applied (App Review findings):** the billed price is the largest text; the savings badge is smaller and below it; a trial line shows only when the store says the user is eligible, with the store's own wording; Restore, Terms of Use and Privacy Policy are on screen.
 * **Purchases:** `src/entitlements` has a mock adapter (web, Expo Go, jest) and a RevenueCat adapter with `deviceIdentifierCollectionMode: MANUAL_ONLY`. Without `EXPO_PUBLIC_REVENUECAT_IOS_KEY` the mock is used; `npm run check-release` fails in that case.
 * **iPhone only** (`supportsTablet: false`).
@@ -76,7 +76,7 @@ Five slides, one-handed, ~30 seconds, **everything skippable**, no account, no p
 ### 2.4 Pro onboarding = "easy as hell"
 * **One screen, one tap.** Big button: **"Start 7 days free"** → Apple's purchase sheet → unlocked instantly (confetti of pixel squares). No sign-up, no email.
 * Shows exactly: price, billing period, what happens after the trial, "Cancel anytime in Settings".
-* Plan switch is a single pill row: **Monthly $3.99** · **Yearly $24.99 (save 48 %)**. (Optional **Lifetime** behind "More plans" — see §15.)
+* Plan choice: the paywall shows one card per store offer on the same screen, yearly first (selected by default), then monthly and the one-time `lifetime` option; there is no "More plans". Prices come from the store; the mock prices ($3.99 / $24.99 / $39.99) are placeholders. Price and trial questions remain open in §15.
 * Always visible: **Restore purchases**, **Terms**, **Privacy**.
 * The screen highlights the *section the user came from* (e.g. came from Cooking → density conversion preview on top).
 * Family Sharing on. Offer-code redemption supported.

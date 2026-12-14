@@ -3,10 +3,10 @@ calcCalc keeps fractions as fractions. Type 1 ÷ 3 and you get 1/3 next to its d
 INSIDE
 • Calculator: exact fractions and decimals side by side.
 • Cooking: scale a recipe, convert cups, spoons, grams and millilitres (UK, US, Australian and metric cups).
-• DIY: add, subtract and halve inch fractions, round to 1/16, convert inches and millimetres.
-• Money: tip, split the bill, discounts, percent change.
+• DIY: add and subtract inch fractions, round to 1/16, convert inches and millimetres.
+• Money: tip, split the bill, discounts.
 • School: fractions with the working shown step by step.
-• Lab: derivatives and integrals of polynomials, prime factors, digits of pi and square roots, exact matrices.
+• Lab (calcCalc Pro): derivatives and integrals of polynomials, prime factors, digits of pi and square roots, exact matrices.
 
 No account and no ads. Everything runs on your device, offline.
 

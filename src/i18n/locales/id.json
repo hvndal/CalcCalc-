@@ -349,6 +349,8 @@
     "f2": "lab: kalkulus, bilangan prima, matriks, digit",
     "offline": "harga gagal dimuat",
     "failed": "pembelian gagal",
+    "restoreFailed": "tidak dapat terhubung ke toko, coba lagi",
+    "renewal": "Langganan diperpanjang otomatis kecuali dibatalkan setidaknya 24 jam sebelum periode berakhir. Kelola di pengaturan Akun Apple Anda.",
     "nothingToRestore": "tidak ada yang dipulihkan",
     "save": "hemat {{pct}}% dibanding bulanan",
     "f3": "logika: cek argumen apa saja, tabel kebenaran",

@@ -349,6 +349,8 @@
     "f2": "laboratorio: analyysi, alkuluvut, matriisit, desimaalit",
     "offline": "hintoja ei voitu ladata",
     "failed": "osto ei onnistunut",
+    "restoreFailed": "kauppaan ei saatu yhteyttä, yritä uudelleen",
+    "renewal": "Tilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen jakson päättymistä. Hallitse niitä Apple-tilisi asetuksissa.",
     "nothingToRestore": "ei palautettavaa",
     "save": "säästä {{pct}} % kuukausihintaan verrattuna",
     "f3": "logiikka: tarkista mikä tahansa päättely, totuustaulut",

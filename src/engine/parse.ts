@@ -6,7 +6,7 @@ import type { CalcErrorCode, CalcResult, Value } from './value';
 import { digitsToRat, isSpaceChar, normalizeDigits, scanNumber, UNICODE_FRACTIONS } from './format';
 import {
   CalcError, isCalcError, workOf, absV, add, approxV, cbrtV, div, expV, factorial, gcdV, intV, inverseTrigV, lcmV,
-  lnV, log10V, maxV, minV, mod, mul, neg, piV, pow, roundingV, sqrtV, sub, trigV,
+  lnV, log10V, maxV, minV, MAX_EXP, mod, mul, neg, piV, pow, roundingV, sqrtV, sub, trigV,
 } from './ops';
 
 export interface CalcOptions { syntax?: NumberSyntax; angle?: 'deg' | 'rad' }
@@ -36,7 +36,9 @@ type Tok =
   | { t: 'ident'; name: string; pos: number }
   | { t: 'lp' | 'rp' | 'comma' | 'fact' | 'pct' | 'sqrt' | 'pi' | 'eof'; pos: number };
 
-const MIXED = /(\d+)[   ]+([1-9]\d*)\/(\d+)/y;
+const MIXED = /(\d+)[   ]+([1-9]\d*)[\/⁄](\d+)/y;
+/** Scientific-notation exponent glued to a number: "1e3" is 1000. Unsigned only: "2e" and "2e-3" stay 2·e. */
+const EXP_SUFFIX = /[eE]\d+/y;
 const isLetter = (c: string) => (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
 const isDigitCh = (c: string | undefined) => c !== undefined && c >= '0' && c <= '9';
 const CONSTS = new Set(['pi', 'e']);
@@ -61,11 +63,19 @@ function tokenize(src: string, syn: NumberSyntax): Tok[] {
         MIXED.lastIndex = i;
         const m = MIXED.exec(s);
         if (m && !(m[2].length === 3 && m[1].length <= 3 && m[1][0] !== '0')) {
-          const k = i + m[0].length;
+          let k = i + m[0].length;
+          // An exponent glued to the denominator scales it: "1 1/2e3" is 1 + 1/2000, as "1/2e3" is 1/2000.
+          EXP_SUFFIX.lastIndex = k;
+          const ex = EXP_SUFFIX.exec(s);
+          const exp = ex ? BigInt(ex[0].slice(1)) : 0n;
+          if (ex) k += ex[0].length;
           const nx = s[k];
-          if (nx !== '/' && nx !== '^' && !(( nx === '.' || nx === ',') && isDigitCh(s[k + 1]))) {
+          if (nx !== '/' && nx !== '⁄' && nx !== '^' && !(( nx === '.' || nx === ',') && isDigitCh(s[k + 1]))) {
             const zero = /^0+$/.test(m[3]);
-            toks.push({ t: 'num', v: zero ? Rat.ZERO : Rat.of(m[1]).add(Rat.of(m[2]).div(Rat.of(m[3]))), pos: i, err: zero ? 'divByZero' : undefined });
+            const over = exp > BigInt(MAX_EXP);
+            const den = Rat.of(m[3]).mul(Rat.of(10).pow(over ? 0 : Number(exp)));
+            const mv = zero || over ? Rat.ZERO : Rat.of(m[1]).add(Rat.of(m[2]).div(den));
+            toks.push({ t: 'num', v: mv, pos: i, err: zero ? 'divByZero' : over ? 'overflow' : undefined });
             i = k;
             continue;
           }
@@ -76,13 +86,21 @@ function tokenize(src: string, syn: NumberSyntax): Tok[] {
       if (!sc) throw new CalcError('syntax', i);
       let v = digitsToRat(sc.int, sc.frac);
       let end = sc.end;
-      if (sc.frac === '') { // "1½", "1 ½"
+      let err: CalcErrorCode | undefined;
+      EXP_SUFFIX.lastIndex = end;
+      const ex = EXP_SUFFIX.exec(s);
+      if (ex) {
+        end += ex[0].length;
+        const exp = BigInt(ex[0].slice(1));
+        if (exp > BigInt(MAX_EXP)) { v = Rat.ZERO; err = 'overflow'; } // reported when the parser reaches it, like a divByZero
+        else v = v.mul(Rat.of(10).pow(Number(exp)));
+      } else if (sc.frac === '') { // "1½", "1 ½"
         let k = end;
         while (isSpaceChar(s[k])) k++;
         const uf = UNICODE_FRACTIONS[s[k]];
         if (uf) { v = v.add(Rat.of(uf[0], uf[1])); end = k + 1; }
       }
-      toks.push({ t: 'num', v, pos: i });
+      toks.push({ t: 'num', v, pos: i, err });
       i = end;
       continue;
     }
@@ -105,7 +123,7 @@ function tokenize(src: string, syn: NumberSyntax): Tok[] {
       case '+': toks.push({ t: 'op', op: '+', pos: i - 1 }); break;
       case '-': case '−': case '–': case '‒': toks.push({ t: 'op', op: '-', pos: i - 1 }); break;
       case '*': case '×': case '·': case '⋅': case '∙': toks.push({ t: 'op', op: '*', pos: i - 1 }); break;
-      case '/': case '÷': case ':': case '∕': toks.push({ t: 'op', op: '/', pos: i - 1 }); break;
+      case '/': case '÷': case ':': case '∕': case '⁄': toks.push({ t: 'op', op: '/', pos: i - 1 }); break;
       case '^': toks.push({ t: 'op', op: '^', pos: i - 1 }); break;
       case '!': toks.push({ t: 'fact', pos: i - 1 }); break;
       case '%': toks.push({ t: 'pct', pos: i - 1 }); break;

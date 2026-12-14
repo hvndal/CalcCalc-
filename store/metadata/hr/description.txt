@@ -3,10 +3,10 @@ calcCalc čuva razlomke kao razlomke. Upiši 1 ÷ 3 i vidjet ćeš 1/3 uz decima
 ŠTO SADRŽI
 • Kalkulator: točni razlomci i decimalni brojevi jedni uz druge.
 • Kuhanje: prilagodi recept, pretvori šalice, žlice, grame i mililitre (američke, britanske, australske i metričke šalice).
-• Uradi sam: zbrajaj, oduzimaj i raspolovi razlomke inča, zaokruži na 1/16, pretvori inče u milimetre.
-• Novac: napojnica, podjela računa, popusti, postotna promjena.
+• Uradi sam: zbrajaj i oduzimaj razlomke inča, zaokruži na 1/16, pretvori inče u milimetre.
+• Novac: napojnica, podjela računa, popusti.
 • Škola: razlomci s prikazanim postupkom korak po korak.
-• Laboratorij: derivacije i integrali polinoma, prosti faktori, znamenke broja pi i korijena, točne matrice.
+• Laboratorij (calcCalc Pro): derivacije i integrali polinoma, prosti faktori, znamenke broja pi i korijena, točne matrice.
 
 Bez računa i bez oglasa. Sve radi na tvom uređaju, čak i izvan mreže.
 

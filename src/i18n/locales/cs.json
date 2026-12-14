@@ -355,6 +355,8 @@
     "f2": "laboratoř: analýza, prvočísla, matice, číslice",
     "offline": "ceny se nepodařilo načíst",
     "failed": "nákup se nezdařil",
+    "restoreFailed": "nepodařilo se spojit s obchodem, zkuste to znovu",
+    "renewal": "Předplatná se automaticky obnovují, pokud je nezrušíte nejméně 24 hodin před koncem období. Spravujte je v nastavení svého účtu Apple.",
     "nothingToRestore": "není co obnovit",
     "save": "ušetři {{pct}} % oproti měsíčnímu",
     "f3": "logika: ověř jakýkoli úsudek, pravdivostní tabulky",

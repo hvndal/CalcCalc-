@@ -74,6 +74,7 @@ export function parseLength(text: string, syntax?: NumberSyntax): Rat | null {
     segments++;
     while (s[pos] === ' ' || s[pos] === ',') pos++;
   }
+  if (segments === 0) return null; // a lone sign ("-", "−") has no length
   return negative ? total.neg() : total;
 }
 

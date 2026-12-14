@@ -27,9 +27,9 @@ Not every locale should be shipped. A localized listing makes the product page d
 
 ## What the descriptions claim (and the gate)
 
-Every description claims only what the engine in `src/engine` can do (exact fractions, repeating-decimal marking, region cup sizes, inch fractions and rounding to 1/16, tip/split/discount/percent change, step-by-step fraction work, polynomial derivative/integral, prime factors, digits of pi and square roots, exact matrices). The matching screens must exist in the build you submit. See the "claim -> must ship" table in `docs/STORE_UPLOAD.md` section 6.
+Every description claims only what the engine in `src/engine` can do (exact fractions, repeating-decimal marking, region cup sizes, inch fractions and rounding to 1/16, tip/split/discount, step-by-step fraction work, polynomial derivative/integral, prime factors, digits of pi and square roots, exact matrices). The matching screens must exist in the build you submit. See the "claim -> must ship" table in `docs/STORE_UPLOAD.md` section 6.
 
-Deliberately **not** claimed: saved recipes, history/tape, share-as-image, alternate app icons, any number of colorways, a free trial, any price, any in-app language count, "no data collected".
+Deliberately **not** claimed: saved recipes, history/tape, share-as-image, any number of colorways, a free trial, any price, any in-app language count, "no data collected".
 
 ## Rules the validator enforces
 

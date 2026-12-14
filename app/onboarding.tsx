@@ -110,7 +110,7 @@ export default function Onboarding() {
     </View>
   );
   const dots = step < 4 ? (
-    <View style={{ flexDirection: 'row', marginBottom: 12 }} accessibilityLabel={`${step} / 3`}>
+    <View style={{ flexDirection: 'row', marginBottom: 12 }} accessible accessibilityRole="progressbar" accessibilityValue={{ min: 1, max: 3, now: step, text: `${step} / 3` }}>
       {[1, 2, 3].map((d) => (
         <View key={d} style={{ width: 26, height: 6, marginEnd: 7, borderWidth: geometry.borderThin, borderColor: th.border, backgroundColor: d === step ? accent : th.surface }} />
       ))}
@@ -209,8 +209,9 @@ export default function Onboarding() {
       </ScrollView>
       <View style={{ paddingHorizontal: 20, paddingBottom: 20 }}>
         {step === 1 ? <Text variant="micro" tone="soft" style={{ textAlign: 'center', marginBottom: 10 }}>{t('onboarding.private')}</Text> : null}
-        <View style={{ height: 60, flexDirection: 'row' }}>
-          {step > 1 ? <Key kind="ghost" label={t('onboarding.back')} onPress={() => setStep(step - 1)} style={{ flex: 0.6 }} /> : null}
+        <View style={{ minHeight: 60, flexDirection: 'row' }}>
+          {/* ghost 0.75 : primary 1 gives the Back label a box of about 106pt (fi 'takaisin' 96pt) and the primary label about 144pt (widest Latin label 137pt, Pixelify Bold) */}
+          {step > 1 ? <Key kind="ghost" label={t('onboarding.back')} onPress={() => setStep(step - 1)} style={{ flex: 0.75 }} /> : null}
           <Key kind="primary" label={t(step === 4 ? 'onboarding.start' : 'onboarding.next')} onPress={() => (step === 4 ? finish() : setStep(step + 1))} />
         </View>
       </View>

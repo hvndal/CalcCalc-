@@ -349,6 +349,8 @@
     "f2": "lab: calculus, primes, matrices, digits",
     "offline": "couldn't load prices",
     "failed": "purchase didn't go through",
+    "restoreFailed": "couldn't reach the store, try again",
+    "renewal": "Subscriptions renew automatically unless cancelled at least 24 hours before the period ends. Manage them in your Apple Account settings.",
     "nothingToRestore": "nothing to restore",
     "save": "save {{pct}}% vs monthly",
     "f3": "logic: check any argument, truth tables",

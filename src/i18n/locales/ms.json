@@ -349,6 +349,8 @@
     "f2": "makmal: kalkulus, nombor perdana, matriks, digit",
     "offline": "tidak dapat memuatkan harga",
     "failed": "pembelian tidak berjaya",
+    "restoreFailed": "tidak dapat berhubung dengan kedai, cuba lagi",
+    "renewal": "Langganan diperbaharui secara automatik melainkan dibatalkan sekurang-kurangnya 24 jam sebelum tempoh tamat. Urus dalam tetapan Akaun Apple anda.",
     "nothingToRestore": "tiada apa untuk dipulihkan",
     "save": "jimat {{pct}}% berbanding bulanan",
     "f3": "logik: semak sebarang hujah, jadual kebenaran",

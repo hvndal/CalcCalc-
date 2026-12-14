@@ -3,10 +3,10 @@ calcCalc giữ phân số là phân số. Gõ 1 ÷ 3 và bạn thấy 1/3 cạnh
 BÊN TRONG CÓ GÌ
 • Máy tính: phân số chính xác và số thập phân đặt cạnh nhau.
 • Nấu ăn: nhân hoặc chia công thức, đổi cốc, thìa, gam và mililit (cốc của Mỹ, Anh, Úc và hệ mét).
-• DIY: cộng, trừ và chia đôi phân số inch, làm tròn đến 1/16, đổi giữa inch và milimét.
-• Tiền bạc: tiền boa, chia hóa đơn, giảm giá, phần trăm thay đổi.
+• DIY: cộng và trừ phân số inch, làm tròn đến 1/16, đổi giữa inch và milimét.
+• Tiền bạc: tiền boa, chia hóa đơn, giảm giá.
 • Trường học: phân số kèm lời giải từng bước.
-• Phòng thí nghiệm: đạo hàm và tích phân của đa thức, phân tích thừa số nguyên tố, các chữ số của pi và căn bậc hai, ma trận chính xác.
+• Phòng thí nghiệm (calcCalc Pro): đạo hàm và tích phân của đa thức, phân tích thừa số nguyên tố, các chữ số của pi và căn bậc hai, ma trận chính xác.
 
 Không cần tài khoản, không có quảng cáo. Mọi thứ chạy trên thiết bị của bạn, kể cả khi ngoại tuyến.
 

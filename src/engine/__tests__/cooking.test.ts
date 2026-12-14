@@ -149,6 +149,46 @@ describe('densities', () => {
     expect(findDensityKey('confectioners’ sugar')).toBe('powdered sugar'); // curly apostrophe is folded
     expect(findDensityKey("confectioners' sugar")).toBe('powdered sugar');
   });
+  test('the head noun (the last word) decides, not a modifier earlier in the name', () => {
+    expect(findDensityKey('sesame oil')).toBe('vegetable oil'); // not sesame seeds
+    expect(findDensityKey('almond milk')).toBe('milk'); // not almonds
+    expect(findDensityKey('dark brown sugar')).toBe('brown sugar');
+    expect(findDensityKey('cream cheese spread')).toBe('cream cheese'); // a multi-word alias may match mid-name
+    expect(findDensityKey('cream of tartar')).toBeNull(); // "cream" is not the head here
+    expect(findDensityKey('ice cream')).toBeNull(); // would otherwise be heavy cream; no density row exists
+    expect(findDensityKey('vanilla ice creams')).toBeNull();
+    expect(convertIngredient(R('1'), 'cup', 'g', 'sesame oil')!.toString()).toBe('218');
+    expect(convertIngredient(R('1'), 'cup', 'g', 'almond milk')!.toString()).toBe('245');
+    expect(convertIngredient(R('1'), 'cup', 'g', 'dark brown sugar')!.toString()).toBe('213');
+    expect(convertIngredient(R('1'), 'cup', 'g', 'ice cream')).toBeNull();
+  });
+  test('a line whose last word is not a food keeps its HEAD grams (the longest alias anywhere in the name)', () => {
+    const grams = (line: string) => { const l = p(line); return convertIngredient(l.qty!, l.unit!, 'g', l.name)?.toString() ?? null; };
+    expect(grams('1 cup butter softened')).toBe('227');
+    expect(grams('1 cup butter melted')).toBe('227');
+    expect(grams('1 cup flour sifted')).toBe('120');
+    expect(grams('1 cup flour for dusting')).toBe('120');
+    expect(grams('1 cup pecan halves')).toBe('109');
+    expect(grams('1 cup milk powder')).toBe('245');
+    expect(grams('1 cup sesame oil')).toBe('218'); // the head noun wins over "sesame"
+    expect(grams('1 cup almond milk')).toBe('245'); // the head noun wins over "almond"
+    expect(grams('1 cup dark brown sugar')).toBe('213');
+    expect(grams('1 cup ice cream')).toBeNull(); // would be heavy cream
+    expect(grams('1 tsp cream of tartar')).toBeNull(); // would be heavy cream
+    expect(findDensityKey('cream of tartars')).toBeNull();
+    expect(findDensityKey('vanilla ice cream softened')).toBeNull();
+  });
+  test('a comma or bracket clause is cut off first, so a modifier in it does not decide', () => {
+    expect(findDensityKey('sesame oil, divided')).toBe('vegetable oil');
+    expect(findDensityKey('sesame oil (toasted)')).toBe('vegetable oil');
+    expect(findDensityKey('almond milk, unsweetened')).toBe('milk');
+    expect(findDensityKey('cream cheese, softened')).toBe('cream cheese');
+    expect(findDensityKey('cream of tartar, sifted')).toBeNull();
+    expect(findDensityKey('ice cream, softened')).toBeNull();
+    expect(findDensityKey('flour, sifted')).toBe('all-purpose flour');
+    expect(findDensityKey('walnuts, toasted')).toBe('walnuts');
+    expect(convertIngredient(R('1'), 'cup', 'g', 'almond milk, unsweetened')!.toString()).toBe('245');
+  });
   test('convertIngredient', () => {
     expect(convertIngredient(R('1'), 'cup', 'g', 'flour', REGIONS.us)!.toString()).toBe('120');
     expect(convertIngredient(R('2'), 'cup', 'g', 'sugar')!.toString()).toBe('400');

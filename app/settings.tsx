@@ -4,7 +4,7 @@ import { Press } from '../src/ui/Press';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
 import { useTranslation } from 'react-i18next';
-import { colorways, geometry, type ColorwayId } from '../src/design/tokens';
+import { colorways, geometry, palette, type ColorwayId } from '../src/design/tokens';
 import { SUPPORTED } from '../src/i18n';
 import { filterLanguages, languageLabel } from '../src/i18n/languageNames';
 import { canChangeIcon, currentIcon, setIcon } from '../src/feel/appIcon';
@@ -55,7 +55,8 @@ function LanguagePicker() {
           borderBottomWidth: 1, borderBottomColor: th.dotInactive,
         }}
       >
-        <Text variant="body">{label}</Text>
+        {/* the selected row is a pastel fill in both themes, so its label takes the dark ink (ink on each fill is contrast-checked) */}
+        <Text variant="body" style={selected ? { color: palette.ink } : undefined}>{label}</Text>
         {selected ? <Text variant="bodyBold" tone="accent" accessibilityLabel={t('settings.selected')}>✓</Text> : <View />}
       </Press>
     );

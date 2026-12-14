@@ -3,10 +3,10 @@ calcCalc laat breuken breuken blijven. Typ 1 ÷ 3 en je ziet 1/3 naast de decima
 WAT ZIT ERIN
 • Rekenmachine: exacte breuken en decimalen naast elkaar.
 • Koken: schaal een recept, reken kopjes, lepels, grammen en milliliters om (Amerikaanse, Britse, Australische en metrische kopjes).
-• Klussen: inchbreuken optellen, aftrekken en halveren, afronden op 1/16, inches en millimeters omrekenen.
-• Geld: fooi, de rekening splitsen, kortingen, procentuele verandering.
+• Klussen: inchbreuken optellen en aftrekken, afronden op 1/16, inches en millimeters omrekenen.
+• Geld: fooi, de rekening splitsen, kortingen.
 • School: breuken met de uitwerking stap voor stap.
-• Lab: afgeleiden en integralen van veeltermen, priemfactoren, cijfers van pi en wortels, exacte matrices.
+• Lab (calcCalc Pro): afgeleiden en integralen van veeltermen, priemfactoren, cijfers van pi en wortels, exacte matrices.
 
 Geen account en geen advertenties. Alles draait op je toestel, ook offline.
 

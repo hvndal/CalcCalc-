@@ -349,6 +349,8 @@
     "f2": "labb: analys, primtal, matriser, decimaler",
     "offline": "kunde inte läsa in priser",
     "failed": "köpet gick inte igenom",
+    "restoreFailed": "kunde inte nå butiken, försök igen",
+    "renewal": "Prenumerationer förnyas automatiskt om de inte avslutas minst 24 timmar före periodens slut. Hantera dem i inställningarna för ditt Apple-konto.",
     "nothingToRestore": "inget att återställa",
     "save": "spara {{pct}} % jämfört med månadsvis",
     "f3": "logik: kolla alla resonemang, sanningstabeller",

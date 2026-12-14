@@ -1,5 +1,5 @@
 import { Rat } from '../rat';
-import { roundMinor, tipSplit, discount, percentOf, percentChange, markup, margin } from '../money';
+import { clampPct, roundMinor, tipSplit, discount, percentOf, percentChange, markup, margin } from '../money';
 
 const R = (s: string) => Rat.of(s);
 const sum = (xs: Rat[]) => xs.reduce((a, b) => a.add(b), Rat.ZERO);
@@ -58,4 +58,18 @@ test('discount, percent helpers, markup, margin', () => {
   expect(markup(R('40'), R('25')).toString()).toBe('50');
   expect(margin(R('50'), R('40'))!.toString()).toBe('20');
   expect(margin(Rat.ZERO, R('1'))).toBeNull();
+});
+
+test('clampPct holds a percentage to 0..100; the card shows this value', () => {
+  expect(clampPct(R('150')).eq(R('100'))).toBe(true);
+  expect(clampPct(R('-10')).eq(Rat.ZERO)).toBe(true);
+  expect(clampPct(R('25.5')).eq(R('25.5'))).toBe(true);
+  expect(clampPct(R('100')).eq(R('100'))).toBe(true);
+});
+
+test('discount is clamped to 0..100 percent, so the price never goes negative', () => {
+  const over = discount(R('49.99'), R('150'));
+  expect([over.discounted.eq(Rat.ZERO), over.saved.eq(R('49.99'))]).toEqual([true, true]);
+  expect(discount(R('49.99'), R('100')).final.eq(Rat.ZERO)).toBe(true);
+  expect(discount(R('49.99'), R('-10')).discounted.eq(R('49.99'))).toBe(true);
 });

@@ -317,14 +317,41 @@ const ALIAS_TO_KEY: Map<string, string> = (() => {
 })();
 const ALIASES_LONGEST_FIRST = [...ALIAS_TO_KEY.keys()].sort((a, b) => b.length - a.length);
 
-/** Finds the density key for a free-text ingredient name ("Unsalted Butter", "2% milk", "chopped walnuts"). */
+/**
+ * Phrases with no density row of their own. Each contains another food's alias ("ice cream" ends in "cream", which is
+ * heavy cream; "cream of tartar" starts with it), so the name resolves to null rather than to the wrong food.
+ */
+const NO_DENSITY_PHRASES = ['ice cream', 'cream of tartar'];
+
+/**
+ * Finds the density key for a free-text ingredient name ("Unsalted Butter", "2% milk", "chopped walnuts").
+ * The ingredient is the clause before any comma, semicolon or bracket ("sesame oil, divided"), so that clause is tried
+ * first. For each candidate, in order: the name or a plural variant is an alias; no NO_DENSITY_PHRASES; the head noun
+ * (the longest alias that ends the name: "sesame oil" is oil, "almond milk" is milk, "dark brown sugar" is brown sugar).
+ * Only then the longest alias that appears as a whole word anywhere in the whole name ("flour sifted", "pecan halves").
+ */
 export function findDensityKey(ingredient: string): string | null {
   const n = normName(ingredient);
   if (!n) return null;
-  const variants = [n, n.replace(/ies$/, 'y'), n.replace(/es$/, ''), n.replace(/s$/, '')];
-  for (const v of variants) {
-    const hit = ALIAS_TO_KEY.get(v);
-    if (hit) return hit;
+  const head = n.split(/[,;(]/)[0].trim();
+  const candidates = head && head !== n ? [head, n] : [n];
+  const variantsOf = (x: string) => [x, x.replace(/ies$/, 'y'), x.replace(/es$/, ''), x.replace(/s$/, '')];
+  for (const c of candidates) {
+    for (const v of variantsOf(c)) {
+      const hit = ALIAS_TO_KEY.get(v);
+      if (hit) return hit;
+    }
+  }
+  for (const c of candidates) {
+    for (const v of variantsOf(c)) {
+      if (NO_DENSITY_PHRASES.some((p) => ` ${v} `.includes(` ${p} `))) return null;
+    }
+  }
+  for (const c of candidates) {
+    for (const v of variantsOf(c)) {
+      const padded = ` ${v} `;
+      for (const a of ALIASES_LONGEST_FIRST) if (padded.endsWith(` ${a} `)) return ALIAS_TO_KEY.get(a)!;
+    }
   }
   const padded = ` ${n} `;
   for (const a of ALIASES_LONGEST_FIRST) if (padded.includes(` ${a} `)) return ALIAS_TO_KEY.get(a)!;

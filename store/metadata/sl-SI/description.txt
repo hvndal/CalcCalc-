@@ -3,10 +3,10 @@ calcCalc ohrani ulomke kot ulomke. Vpiši 1 ÷ 3 in videl boš 1/3 ob decimalnem
 KAJ VSEBUJE
 • Kalkulator: točni ulomki in decimalna števila drug ob drugem.
 • Kuhanje: prilagodi recept, pretvori skodelice, žlice, grame in mililitre (ameriške, britanske, avstralske in metrične skodelice).
-• Naredi sam: seštevaj, odštevaj in razpolovi ulomke palca, zaokroži na 1/16, pretvori palce v milimetre.
-• Denar: napitnina, delitev računa, popusti, odstotna sprememba.
+• Naredi sam: seštevaj in odštevaj ulomke palca, zaokroži na 1/16, pretvori palce v milimetre.
+• Denar: napitnina, delitev računa, popusti.
 • Šola: ulomki s prikazanim postopkom korak za korakom.
-• Laboratorij: odvodi in integrali polinomov, praštevilski faktorji, števke števila pi in korenov, točne matrike.
+• Laboratorij (calcCalc Pro): odvodi in integrali polinomov, praštevilski faktorji, števke števila pi in korenov, točne matrike.
 
 Brez računa in brez oglasov. Vse deluje na tvoji napravi, tudi brez povezave.
 

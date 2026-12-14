@@ -48,3 +48,35 @@ describe('app icons', () => {
     await expect(setIcon('mint')).resolves.toBe(DEFAULT_COLORWAY);
   });
 });
+
+// The screenshot flag must never fake the picker on a phone, even when it is set in the environment.
+describe('screenshot flag', () => {
+  let saved: string | undefined;
+  beforeEach(() => {
+    saved = process.env.EXPO_PUBLIC_SHOT;
+    process.env.EXPO_PUBLIC_SHOT = '1';
+  });
+  afterEach(() => {
+    if (saved === undefined) delete process.env.EXPO_PUBLIC_SHOT;
+    else process.env.EXPO_PUBLIC_SHOT = saved;
+    jest.dontMock('react-native');
+    jest.resetModules();
+  });
+
+  it('does not fake the picker on iOS', () => {
+    jest.isolateModules(() => {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- must load after the environment is set
+      const fresh = require('../appIcon') as typeof import('../appIcon');
+      expect(fresh.canChangeIcon()).toBe(false);
+    });
+  });
+
+  it('fakes the picker on the web screenshot bundle', () => {
+    jest.doMock('react-native', () => ({ Platform: { OS: 'web' } }));
+    jest.isolateModules(() => {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- must load after the platform is mocked
+      const fresh = require('../appIcon') as typeof import('../appIcon');
+      expect(fresh.canChangeIcon()).toBe(true);
+    });
+  });
+});

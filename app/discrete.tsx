@@ -1,6 +1,6 @@
 import { Land } from '../src/ui/Motion';
 import React, { useMemo, useState } from 'react';
-import { TextInput, View } from 'react-native';
+import { Keyboard, TextInput, View } from 'react-native';
 import { Press } from '../src/ui/Press';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -144,12 +144,11 @@ function Locked() {
   const { t } = useTranslation();
   const { fill } = useTheme();
   return (
-    <Card fill={fill} style={{ paddingHorizontal: 12, paddingVertical: 10, marginBottom: 12, flexDirection: 'row', alignItems: 'center' }}>
-      <View style={{ flex: 1, marginEnd: 10 }}>
-        <Text variant="bodyBold">{t('logic.locked.title')}</Text>
-        <Text variant="small" tone="soft">{t('logic.locked.body')}</Text>
-      </View>
-      <View style={{ width: 96, height: 48 }}>
+    <Card fill={fill} style={{ paddingHorizontal: 12, paddingVertical: 10, marginBottom: 12 }}>
+      <Text variant="bodyBold">{t('logic.locked.title')}</Text>
+      <Text variant="small" tone="soft">{t('logic.locked.body')}</Text>
+      {/* full width, so the label has room in every language */}
+      <View style={{ height: 48, marginTop: 8 }}>
         <Key kind="primary" label={t('logic.locked.cta')} onPress={() => router.push('/paywall')} style={{ margin: 0 }} />
       </View>
     </Card>
@@ -352,19 +351,25 @@ function Discrete() {
     setTab(next.tab);
   };
   const first = seedOf(0, 0);
+  const switchTab = (next: Tab) => {
+    Keyboard.dismiss();
+    setTab(next);
+  };
   const forArgument = seed.tab === 'argument' ? seed : { ...first, n: seed.n };
   const forTable = seed.tab === 'table' ? seed : { ...seedOf(1, seed.n), n: seed.n };
   return (
     <Screen title={t('logic.title')} moduleId="discrete" onExample={applyExample}>
       {locked ? null : (
         <Row style={{ marginBottom: 8 }}>
-          <Pill label={t('logic.argument')} selected={tab === 'argument'} onPress={() => setTab('argument')} />
-          <Pill label={t('logic.table')} selected={tab === 'table'} onPress={() => setTab('table')} />
+          <Pill label={t('logic.argument')} selected={tab === 'argument'} onPress={() => switchTab('argument')} />
+          <Pill label={t('logic.table')} selected={tab === 'table'} onPress={() => switchTab('table')} />
         </Row>
       )}
-      {locked || tab === 'argument'
-        ? <Argument key={`a${forArgument.n}`} seed={locked ? first : forArgument} locked={locked} />
-        : <TruthTableTab key={`t${forTable.n}`} seed={forTable} />}
+      {/* The argument stays mounted while the table is shown, so typed premises and the conclusion survive a tab switch. */}
+      <View style={{ display: locked || tab === 'argument' ? 'flex' : 'none' }}>
+        <Argument key={`a${forArgument.n}`} seed={locked ? first : forArgument} locked={locked} />
+      </View>
+      {locked || tab === 'argument' ? null : <TruthTableTab key={`t${forTable.n}`} seed={forTable} />}
     </Screen>
   );
 }

@@ -3,10 +3,10 @@ calcCalc manté les fraccions com a fraccions. Escriu 1 ÷ 3 i veuràs 1/3 al co
 QUÈ INCLOU
 • Calculadora: fraccions exactes i decimals un al costat de l’altre.
 • Cuina: escala una recepta, converteix tasses, culleres, grams i mil·lilitres (tasses dels EUA, del Regne Unit, d’Austràlia i mètriques).
-• Bricolatge: suma, resta i divideix per la meitat fraccions de polzada, arrodoneix a 1/16, converteix polzades i mil·límetres.
-• Diners: propina, dividir el compte, descomptes, variació percentual.
+• Bricolatge: suma i resta fraccions de polzada, arrodoneix a 1/16, converteix polzades i mil·límetres.
+• Diners: propina, dividir el compte, descomptes.
 • Escola: fraccions amb el desenvolupament pas a pas.
-• Laboratori: derivades i integrals de polinomis, factors primers, xifres de pi i d’arrels quadrades, matrius exactes.
+• Laboratori (calcCalc Pro): derivades i integrals de polinomis, factors primers, xifres de pi i d’arrels quadrades, matrius exactes.
 
 Sense compte i sense anuncis. Tot funciona al teu dispositiu, també sense connexió.
 

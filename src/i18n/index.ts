@@ -3,7 +3,6 @@ import { initReactI18next } from 'react-i18next';
 import { getLocales } from 'expo-localization';
 import { LOCALES } from './locales';
 import { ensurePluralRules } from './polyfills';
-import { baseLang } from './fontPolicy';
 
 ensurePluralRules();
 

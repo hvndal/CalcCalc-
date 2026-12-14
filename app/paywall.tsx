@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Linking, ScrollView, View } from 'react-native';
 import { Press } from '../src/ui/Press';
 import { router } from 'expo-router';
@@ -10,7 +10,6 @@ import type { PlanOffer } from '../src/entitlements/types';
 import { usePro } from '../src/state/pro';
 import { Card, Key, Text, useTheme } from '../src/ui';
 
-// TODO(release): replace with the real hosted pages before submission (check-release fails on example.com).
 import { TERMS_URL, PRIVACY_URL } from '../src/config';
 
 /** Only features that actually ship. Keep in sync with the app, not with marketing. */
@@ -25,9 +24,21 @@ export default function Paywall() {
   const [sel, setSel] = useState<PlanOffer['id']>('yearly');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  /** A second tap while a purchase is in flight must not start another one. */
+  const busyRef = useRef(false);
 
   useEffect(() => {
-    purchases.getOffers().then(setOffers).catch(() => setMsg(t('paywall.offline')));
+    let alive = true;
+    purchases
+      .getOffers()
+      .then((list) => {
+        if (!alive) return;
+        setOffers(list);
+        if (list.length === 0) setMsg(t('paywall.offline'));
+        else setSel((cur) => (list.some((o) => o.id === cur) ? cur : list[0].id));
+      })
+      .catch(() => { if (alive) setMsg(t('paywall.offline')); });
+    return () => { alive = false; };
   }, [t]);
 
   const offer = offers.find((o) => o.id === sel);
@@ -35,28 +46,54 @@ export default function Paywall() {
   const yearly = offers.find((o) => o.id === 'yearly');
   const savePct = monthly && yearly ? Math.round((1 - yearly.price / (monthly.price * 12)) * 100) : 0;
 
+  const goBack = () => {
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  };
   const done = (ok: boolean) => {
     if (ok) {
       usePro.getState().setPro(true);
-      router.back();
+      goBack();
     }
   };
   const buy = async () => {
+    if (busyRef.current) return;
+    if (!offer) { setMsg(t('paywall.offline')); return; }
+    busyRef.current = true;
     setBusy(true);
-    try { done(await purchases.purchase(sel)); } catch { setMsg(t('paywall.failed')); } finally { setBusy(false); }
+    setMsg(null);
+    try {
+      // a cancelled sheet comes back as false and shows nothing; a real failure throws
+      done(await purchases.purchase(sel));
+    } catch {
+      setMsg(t('paywall.failed'));
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
   };
   const restore = async () => {
+    if (busyRef.current) return;
+    // no offers means the store never answered: do not report 'nothing to restore' for it
+    if (offers.length === 0) { setMsg(t('paywall.offline')); return; }
+    busyRef.current = true;
     setBusy(true);
+    setMsg(null);
     try {
       const ok = await purchases.restore();
       if (ok) done(true); else setMsg(t('paywall.nothingToRestore'));
-    } catch { setMsg(t('paywall.failed')); } finally { setBusy(false); }
+    } catch {
+      setMsg(t('paywall.restoreFailed'));
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
   };
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
-        <Text variant="small" tone="accent" onPress={() => router.back()} accessibilityRole="button" style={{ minHeight: 44, textAlignVertical: 'center' as const }}>{t('paywall.notNow')}</Text>
+        <Text variant="small" tone="accent" onPress={goBack} accessibilityRole="button" style={{ minHeight: 44, textAlignVertical: 'center' as const }}>{t('paywall.notNow')}</Text>
         <Text variant="h1" style={{ marginVertical: 8 }}>{t('paywall.title')}</Text>
         {[...FEATURES, ...(canChangeIcon() ? [ICONS] : [])].map((k) => (
           <Text key={k} variant="body" style={{ marginBottom: 4 }}>• {t(k)}</Text>
@@ -74,10 +111,11 @@ export default function Paywall() {
             </Press>
           ))}
         </View>
-        {offer?.trialEligible && offer.trialDescription ? <Text variant="small" tone="soft">{offer.trialDescription}</Text> : null}
+        {/* Store rule: subscriptions must say how they renew and how to cancel, next to the purchase. */}
+        {offer && offer.id !== 'lifetime' ? <Text variant="micro" tone="soft" style={{ marginTop: 8 }}>{t('paywall.renewal')}</Text> : null}
         {msg ? <Text variant="small" tone="danger" style={{ marginTop: 8 }}>{msg}</Text> : null}
         <View style={{ height: 64, flexDirection: 'row', marginTop: 12, opacity: busy ? 0.5 : 1 }}>
-          <Key kind="primary" label={t('paywall.continue')} onPress={buy} />
+          <Key kind="primary" label={t('paywall.continue')} onPress={buy} disabled={busy || !offer} />
         </View>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 20 }}>
           <Text variant="small" tone="accent" onPress={restore} accessibilityRole="button" style={{ minHeight: 44, textAlignVertical: 'center' as const }}>{t('paywall.restore')}</Text>

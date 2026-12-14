@@ -3,10 +3,10 @@ calcCalc păstrează fracțiile ca fracții. Scrie 1 ÷ 3 și vezi 1/3 lângă v
 CE CONȚINE
 • Calculator: fracții exacte și numere zecimale alăturate.
 • Gătit: scalează o rețetă, convertește căni, linguri, grame și mililitri (căni americane, britanice, australiene și metrice).
-• Bricolaj: adună, scade și înjumătățește fracții de inci, rotunjește la 1/16, convertește inci în milimetri.
-• Bani: bacșiș, împărțirea notei, reduceri, variație procentuală.
+• Bricolaj: adună și scade fracții de inci, rotunjește la 1/16, convertește inci în milimetri.
+• Bani: bacșiș, împărțirea notei, reduceri.
 • Școală: fracții cu rezolvarea arătată pas cu pas.
-• Laborator: derivate și integrale de polinoame, factori primi, cifrele lui pi și ale radicalilor, matrice exacte.
+• Laborator (calcCalc Pro): derivate și integrale de polinoame, factori primi, cifrele lui pi și ale radicalilor, matrice exacte.
 
 Fără cont și fără reclame. Totul rulează pe dispozitivul tău, chiar și offline.
 

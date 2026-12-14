@@ -119,7 +119,7 @@ Nothing in this repo can do these for you.
 - [ ] **Apple Developer Program** membership (paid), as an individual or organisation. The **Account Holder** accepts the Paid Apps agreement and sets up banking and tax. Needed before any in-app purchase can be sold.
 - [ ] **Bundle ID**: replace `com.example.calccalc` in `app.json` (`ios.bundleIdentifier`) with `<BUNDLE_ID>` (for example `com.<yourdomain>.calccalc`), register it in Certificates, Identifiers & Profiles, create the App Store Connect app record with the same ID. The `check-release` script refuses placeholders.
 - [ ] **App Store Connect app record**: name `calcCalc: Fraction Calculator` (check it is available; names are unique across the store), primary language, SKU `<SKU>`.
-- [ ] **RevenueCat**: create the project, add the iOS app, App Store Connect API key/In-App Purchase key, products and an offering; put the public SDK key in EAS secrets as `<REVENUECAT_IOS_PUBLIC_KEY>` (never commit it). Entitlement id `pro`; products per `docs/ARCHITECTURE.md`: `calccalc.pro.monthly`, `calccalc.pro.yearly` (placeholders until created).
+- [ ] **RevenueCat**: create the project, add the iOS app, App Store Connect API key/In-App Purchase key, products and an offering; put the public SDK key in EAS secrets as `<REVENUECAT_IOS_PUBLIC_KEY>` (never commit it). Entitlement id `pro`; products per `docs/ARCHITECTURE.md`: `calccalc.pro.monthly`, `calccalc.pro.yearly`, `calccalc.pro.lifetime` (placeholders until created). Attach the lifetime product to entitlement `pro` and to the current offering's `lifetime` package: `src/entitlements/purchases.ts` reads `cur.lifetime`, so without it the paywall never shows the one-time option.
 - [ ] **Host three public pages**: Terms of Use (only if using a custom EULA), **Privacy Policy** (required, `EXPO_PUBLIC_PRIVACY_URL`), **Support** with a real contact (`EXPO_PUBLIC_SUPPORT_URL`). `src/config.ts` currently points at `https://example.com/calccalc/...` placeholders; do not submit with them. The privacy policy must be true: it must mention RevenueCat processing anonymous purchase data. Do not claim "no data collected".
 - [ ] **Support email** and (optional) Marketing URL.
 - [ ] **EAS**: `eas init`, an Expo account, build profiles, an App Store Connect API key for `eas submit` (this repo has not run `eas init`; `docs/STATUS.md` says not to without a go-ahead).
@@ -127,7 +127,7 @@ Nothing in this repo can do these for you.
 - [ ] **Copyright holder name** for the Copyright field: `<COPYRIGHT_HOLDER>`.
 - [ ] **Native-speaker review** of every locale you actually ship (`store/metadata/README.md`: 46 of 50 are machine-translated and unreviewed).
 - [ ] Real **screenshots** from the other step, rendered from a build that contains every feature shown.
-- [ ] Decide: free trial or not, final prices, Lifetime or not (`docs/ARCHITECTURE.md` section 15 is still open on these). The store text contains **no prices and no trial wording**, so nothing there depends on the decision; the paywall and the subscription records must match each other.
+- [ ] Decide: free trial or not, final prices including the lifetime price `<PRICE_LIFETIME>` (Lifetime is in: owner decision of 2026-12-11 in `docs/STATUS.md`; `docs/ARCHITECTURE.md` section 15 is still open on prices and trial). The store text contains **no prices and no trial wording**, so nothing there depends on the decision; the paywall and the subscription records must match each other.
 
 ---
 
@@ -180,7 +180,7 @@ Create version `1.0` (matches `app.json` `version`). Each localization is added 
 | Version Release | manual / automatic / scheduled (EAS `release.automaticRelease`) | |
 | Routing App Coverage, Game Center, iMessage | n/a | |
 
-**Review notes text** (adapt): "calcCalc is an offline calculator toolbox with no accounts. The free tools (calculator, cooking, DIY, money, school) need no sign-in. The Lab and extra colorways are unlocked by the auto-renewable subscription 'calcCalc Pro'; please use the sandbox account provided by App Store Connect to purchase. 'Restore purchases' is on the paywall. Deep links calccalc://cooking, calccalc://build, calccalc://money, calccalc://school and calccalc://lab (used by custom product pages) open the matching screen."
+**Review notes text** (adapt): "calcCalc is an offline calculator toolbox with no accounts. The free tools (calculator, cooking, DIY, money, school) need no sign-in. The Lab, logic, extra colorways and app icons are unlocked by the auto-renewable subscriptions in the 'calcCalc Pro' group, or by the one-time 'calcCalc Pro Lifetime' purchase; please use the sandbox account provided by App Store Connect to purchase. 'Restore purchases' is on the paywall. Deep links calccalc://cooking, calccalc://build, calccalc://money, calccalc://school and calccalc://lab (used by custom product pages) open the matching screen."
 
 ### 3.5 App Privacy (sidebar App Privacy)
 
@@ -210,10 +210,20 @@ Answers must match `app.json > ios.privacyManifests`:
 | Family Sharing | optional (ARCHITECTURE suggests on) | same |
 | Introductory offer (trial) | only if you decided to ship one; the paywall text must then say it exactly | same |
 
-3. **Localizations** for each subscription (display name + description). Suggested en-US text: display name `calcCalc Pro Monthly` / `calcCalc Pro Yearly`; description `Lab and extra colorways` (23 characters; keep it short, the limit is believed to be 45; **unverified**). Translate the description per shipped language, ASCII-safe or short, and do not put prices or the word "free" in them. Do not promise features that are not shipped.
-4. **Review Information**: upload a **screenshot of the paywall** (one per subscription; the same file is fine) and write Review Notes: where the paywall is reached (Home > the Pro card, or any locked tile) and what the subscription unlocks.
-5. **Submit with the app**: the first time, subscriptions must be attached to the app version (on the version page, "In-App Purchases and Subscriptions" section: add both) so they are reviewed with it.
-6. **Paywall checklist** (also `docs/ARCHITECTURE.md`): billed price largest, billing period, what is unlocked, renewal and cancellation sentence, Restore purchases, **Terms of Use** link, **Privacy Policy** link, shipped features only (`docs/STATUS.md` still flags "saved recipes and history" and "all colorways" lines on the paywall: they must ship or be removed before submission).
+**Then create the one-time lifetime product** (App Store Connect: Monetization > In-App Purchases > +, type Non-Consumable; **UI path unverified**). It is a non-consumable in-app purchase, not a subscription, so it stays outside the group, has no duration or group rank, and never renews.
+
+| | Lifetime |
+|---|---|
+| Type | Non-consumable in-app purchase |
+| Reference name (internal) | `Pro Lifetime` (suggested) |
+| Product ID | `calccalc.pro.lifetime` (from `docs/ARCHITECTURE.md`, placeholder until you create it; must equal the RevenueCat product for the `lifetime` package) |
+| Price | `<PRICE_LIFETIME>` (**TODO for the owner:** no price is decided in the repo. `src/entitlements/mock.ts` uses $39.99 and `docs/STATUS.md` calls the mock prices placeholders; `docs/ARCHITECTURE.md` section 15 gives $49.99 only as an example) |
+| Availability | same as the subscriptions |
+
+3. **Localizations** for each subscription and the lifetime product (display name + description). Suggested en-US text: display name `calcCalc Pro Monthly` / `calcCalc Pro Yearly` / `calcCalc Pro Lifetime`; description `Colorways, logic, lab and app icons` (35 characters; keep it short, the limit is believed to be 45; **unverified**). The wording follows the paywall's four lines (all colorways, logic, the lab, five app icons). The same description works for the lifetime product. Translate the description per shipped language, ASCII-safe or short, and do not put prices or the word "free" in them. Do not promise features that are not shipped.
+4. **Review Information**: upload a **screenshot of the paywall** (one per product: both subscriptions and the lifetime product; the same file is fine) and write Review Notes: where the paywall is reached (Home > the Pro card, or any locked tile) and what the subscriptions and the lifetime product unlock.
+5. **Submit with the app**: the first time, the subscriptions and the lifetime product must be attached to the app version (on the version page, "In-App Purchases and Subscriptions" section: add all three) so they are reviewed with it.
+6. **Paywall checklist** (also `docs/ARCHITECTURE.md`): billed price largest, billing period, what is unlocked, renewal and cancellation sentence, Restore purchases, **Terms of Use** link, **Privacy Policy** link, shipped features only: check that the four paywall lines (`paywall.f1` to `f4` in `src/i18n/locales/en.json`: all colorways, lab, logic, five more app icons; rendered in the order f1, f3, f2, f4) match the store copy, i.e. every `store/metadata/*/description.txt` names the same four things. `f4` shows only where the native icon module reports support (`canChangeIcon()` in `src/feel/appIcon.ts`), so a device build shows four lines, while the web build and Expo Go show three.
 
 ### 3.7 Localization steps
 
@@ -271,7 +281,7 @@ Version page > Add for Review > Submit to App Review. Before pressing it run the
 | Screenshots, app previews | **no** | yes (or App Store Connect API) |
 | Custom product pages (pages, promo, screenshots, deep link, keywords) | **no** | yes (or App Store Connect API) |
 | App Privacy questionnaire | **no** | yes |
-| Subscription group, 2 products, prices, localizations, review screenshot | **no** | yes (RevenueCat links them by product ID) |
+| Subscription group, 2 subscriptions, the lifetime product, prices, localizations, review screenshot | **no** | yes (RevenueCat links them by product ID) |
 | Pricing and availability, Small Business Program, banking/tax | **no** | yes |
 | EULA text | **no** | yes (only if custom) |
 | TestFlight setup | **no** | yes (builds come from `eas submit`) |
@@ -299,16 +309,16 @@ The store text describes what `src/engine` can do. Do not submit until each ship
 |---|---|---|
 | exact fractions + decimals side by side; repeating decimal marked | `/calculator` | screen exists; `docs/STATUS.md` says calculator done |
 | cooking: scale, cups/spoons/grams/ml, US/UK/AU/metric cups, 20 ml AU tablespoon | `/cooking` + region profile in `src/engine/units.ts` | cooking screen exists; engine has region profiles; grams-by-ingredient conversion is in the engine (`convertIngredient`); confirm the screen exposes the unit conversions the text lists |
-| DIY: add/subtract/halve inch fractions, round to 1/16, inches <-> mm | `/build` | `app/build.tsx` appears in the working tree (uncommitted); engine `length.ts` done |
-| Money: tip, split, discounts, percent change | `/money` | `app/money.tsx` in working tree; engine `money.ts` done |
+| DIY: add/subtract inch fractions, round to 1/16, inches <-> mm | `/build` | `app/build.tsx` appears in the working tree (uncommitted); engine `length.ts` done |
+| Money: tip, split, discounts | `/money` | `app/money.tsx` in working tree; engine `money.ts` done |
 | School: step-by-step fractions | `/school` | `app/school.tsx` in working tree; engine `school.ts` done |
 | Lab: polynomial derivative/integral, prime factors, digits of pi and square roots, exact matrices | `/lab` | `app/lab.tsx` in working tree; the engine's calculus is **polynomials in x only** (derivative, antiderivative, definite integral, tangent line); matrices are add/multiply/transpose/determinant/inverse/rank; no general calculus |
 | no account, no ads, offline | no ad SDK, no sign-in; paywall/restore online | true as designed |
-| Pro = lab + extra colorways; everything else works without it | entitlement gating matches | `docs/ARCHITECTURE.md` section 2.1 draws a finer free/Pro line (e.g. cooking cups-to-grams by ingredient, stacked discounts, step-by-step working are listed as Pro there); the store text follows the owner's brief ("Pro unlocks lab + extra colorways, removes nothing essential"). **Reconcile before submission**: if any listed tool is Pro-gated, the description (Guideline 2.3.2) must say so |
-| paywall lines `f1`..`f3` | "saved recipes and history", "all colorways" | `docs/STATUS.md` flags these as unshipped; not claimed in the store text, but remove or ship them in the paywall |
+| Pro = logic, lab, extra colorways and app icons; everything else works without it | entitlement gating matches: `pro: true` on `discrete` (logic) and `lab` in `src/modules/registry.ts`; `app/discrete.tsx` keeps its first example readable without Pro (editing lines and the truth table need Pro); `app/lab.tsx` shows its Locked view; the five extra colorways are `pro: true` in `src/design/tokens.ts`; the five Pro app icons are locked in `app/settings.tsx` | `docs/ARCHITECTURE.md` section 2.1 draws a finer free/Pro line (e.g. cooking cups-to-grams by ingredient, stacked discounts, step-by-step working are listed as Pro there); the store text follows the Pro set the paywall lists (`paywall.f1` to `f4`); the earlier brief quoted here named only lab and colorways. **Reconcile before submission**: if any listed tool is Pro-gated, the description (Guideline 2.3.2) must say so |
+| paywall lines `f1`..`f4` (`src/i18n/locales/en.json`, rendered by `app/paywall.tsx`) | "all colorways", "lab: calculus, primes, matrices, digits", "logic: check any argument, truth tables", "five more app icons" (f4 only where the phone can change its icon) | rendered in the working tree: all four keys are shown; no line about saved recipes or history exists in the paywall keys |
 | any localization | in-app translation for that language | in progress by another step; see `store/metadata/README.md` |
 
-Not claimed anywhere: saved recipes, history/tape, share-as-image, alternate icons, a trial, prices, a language count.
+Not claimed anywhere: saved recipes, history/tape, share-as-image, a trial, prices, a language count.
 
 ---
 
@@ -318,7 +328,7 @@ Not claimed anywhere: saved recipes, history/tape, share-as-image, alternate ico
 - [ ] Native review done for every shipped non-English locale.
 - [ ] `src/config.ts` URLs are real (not `example.com`); `app.json` bundle id is real; `check-release` passes.
 - [ ] Screenshots from the final build; both required sizes; no alpha; slot order per `store/screenshots/PLAN.md`.
-- [ ] Subscription group + 2 products exist, attached to the version, review screenshot + notes added, prices set, Pro purchased once in sandbox.
+- [ ] Subscription group + 2 subscriptions + 1 non-consumable lifetime product exist, all three attached to the version, review screenshot + notes added, prices set, Pro purchased once in sandbox (monthly, yearly and lifetime).
 - [ ] App Privacy answers saved and match the privacy manifest and RevenueCat's guidance; privacy policy mentions RevenueCat.
 - [ ] Age rating computed 4+.
 - [ ] Small Business Program enrolment requested.

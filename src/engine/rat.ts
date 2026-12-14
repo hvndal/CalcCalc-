@@ -72,8 +72,10 @@ export class Rat {
   toNumber(): number {
     const neg = this.n < 0n, n = neg ? -this.n : this.n;
     const bits = (x: bigint) => x.toString(2).length;
-    const shift = BigInt(Math.max(0, bits(this.d) - bits(n) + 60));
-    const q = Number((n << shift) / this.d) / Math.pow(2, Number(shift));
+    const shift = Math.max(0, bits(this.d) - bits(n) + 60);
+    let q = Number((n << BigInt(shift)) / this.d);
+    // Undo the shift in steps of at most 2^1000: Math.pow(2, shift) is Infinity from shift 1024, which made tiny values 0.
+    for (let s = shift; s > 0; s -= 1000) q /= Math.pow(2, Math.min(s, 1000));
     return neg ? -q : q;
   }
   toString(): string { return this.d === 1n ? `${this.n}` : `${this.n}/${this.d}`; }

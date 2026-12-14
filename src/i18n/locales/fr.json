@@ -352,6 +352,8 @@
     "f2": "labo : analyse, nombres premiers, matrices, décimales",
     "offline": "impossible de charger les prix",
     "failed": "l'achat n'a pas abouti",
+    "restoreFailed": "impossible de joindre la boutique, réessayez",
+    "renewal": "Les abonnements se renouvellent automatiquement sauf résiliation au moins 24 heures avant la fin de la période. Gérez-les dans les réglages de votre compte Apple.",
     "nothingToRestore": "rien à restaurer",
     "save": "économise {{pct}} % par rapport au mensuel",
     "f3": "logique : vérifier tout raisonnement, tables de vérité",

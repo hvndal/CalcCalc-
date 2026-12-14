@@ -352,6 +352,8 @@
     "f2": "laboratorio: cálculo, primos, matrices, decimales",
     "offline": "no se pudieron cargar los precios",
     "failed": "la compra no se completó",
+    "restoreFailed": "no se pudo conectar con la tienda, intenta de nuevo",
+    "renewal": "Las suscripciones se renuevan automáticamente a menos que se cancelen al menos 24 horas antes de que termine el periodo. Administra tus suscripciones en los ajustes de tu cuenta de Apple.",
     "nothingToRestore": "no hay nada que restaurar",
     "save": "ahorra {{pct}}% frente al plan mensual",
     "f3": "lógica: comprueba cualquier argumento, tablas de verdad",

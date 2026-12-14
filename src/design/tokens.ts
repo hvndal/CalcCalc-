@@ -180,7 +180,7 @@ export const motion = {
 } as const;
 
 /** Pairs the app actually uses — scripts/contrast.mjs asserts these (WCAG AA). */
-export const contrastPairs: Array<{ name: string; fg: string; bg: string; min: number }> = [
+export const contrastPairs: { name: string; fg: string; bg: string; min: number }[] = [
   { name: 'ink on paper', fg: palette.ink, bg: palette.paper, min: 7 },
   { name: 'inkSoft on paper', fg: palette.inkSoft, bg: palette.paper, min: 4.5 },
   { name: 'ink on blueFill', fg: palette.ink, bg: palette.blueFill, min: 7 },

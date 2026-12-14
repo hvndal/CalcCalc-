@@ -3,10 +3,10 @@ calcCalc pitää murtoluvut murtolukuina. Kirjoita 1 ÷ 3 ja näet 1/3 desimaali
 SISÄLTÖ
 • Laskin: tarkat murtoluvut ja desimaaliluvut rinnakkain.
 • Ruoanlaitto: skaalaa resepti, muunna kupit, lusikat, grammat ja millilitrat (yhdysvaltalaiset, brittiläiset, australialaiset ja metriset kupit).
-• Tee itse: laske yhteen, vähennä ja puolita tuumamurtoja, pyöristä 1/16:aan, muunna tuumat ja millimetrit.
-• Raha: tippi, laskun jako, alennukset, prosentuaalinen muutos.
+• Tee itse: laske yhteen ja vähennä tuumamurtoja, pyöristä 1/16:aan, muunna tuumat ja millimetrit.
+• Raha: tippi, laskun jako, alennukset.
 • Koulu: murtoluvut laskuvaiheet näyttäen, askel askeleelta.
-• Laboratorio: polynomien derivaatat ja integraalit, alkutekijät, piin ja neliöjuurten desimaalit, tarkat matriisit.
+• Laboratorio (calcCalc Pro): polynomien derivaatat ja integraalit, alkutekijät, piin ja neliöjuurten desimaalit, tarkat matriisit.
 
 Ei tiliä eikä mainoksia. Kaikki toimii laitteellasi, myös ilman verkkoyhteyttä.
 

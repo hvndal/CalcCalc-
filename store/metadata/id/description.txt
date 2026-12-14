@@ -3,10 +3,10 @@ calcCalc menjaga pecahan tetap pecahan. Ketik 1 ÷ 3 dan Anda melihat 1/3 di sam
 ISINYA
 • Kalkulator: pecahan eksak dan desimal berdampingan.
 • Memasak: skalakan resep, konversi cangkir, sendok, gram, dan mililiter (cangkir AS, Inggris, Australia, dan metrik).
-• DIY: jumlahkan, kurangkan, dan bagi dua pecahan inci, bulatkan ke 1/16, konversi inci dan milimeter.
-• Uang: tip, membagi tagihan, diskon, perubahan persen.
+• DIY: jumlahkan dan kurangkan pecahan inci, bulatkan ke 1/16, konversi inci dan milimeter.
+• Uang: tip, membagi tagihan, diskon.
 • Sekolah: pecahan dengan langkah pengerjaan satu per satu.
-• Lab: turunan dan integral polinomial, faktor prima, digit pi dan akar kuadrat, matriks eksak.
+• Lab (calcCalc Pro): turunan dan integral polinomial, faktor prima, digit pi dan akar kuadrat, matriks eksak.
 
 Tanpa akun dan tanpa iklan. Semuanya berjalan di perangkat Anda, bahkan saat offline.
 

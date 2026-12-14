@@ -35,9 +35,15 @@ export function tipSplit(o: { bill: Rat; tipPct: Rat; people: number; roundTotal
   return { tip, total, shares };
 }
 
-/** Exact (unrounded) results; callers round for display. */
+/** A discount percentage held to 0..100: above 100 would make the price negative, below 0 would raise it. */
+export const clampPct = (pct: Rat): Rat => (pct.lt(Rat.ZERO) ? Rat.ZERO : pct.gt(HUNDRED) ? HUNDRED : pct);
+
+/**
+ * Exact (unrounded) results; callers round for display. The discount is clamped with `clampPct`; a screen that shows the
+ * percentage must show the clamped value too.
+ */
 export function discount(price: Rat, pct: Rat, taxPct: Rat = Rat.ZERO): { discounted: Rat; saved: Rat; final: Rat } {
-  const discounted = price.mul(Rat.ONE.sub(pct.div(HUNDRED)));
+  const discounted = price.mul(Rat.ONE.sub(clampPct(pct).div(HUNDRED)));
   return { discounted, saved: price.sub(discounted), final: discounted.mul(Rat.ONE.add(taxPct.div(HUNDRED))) };
 }
 

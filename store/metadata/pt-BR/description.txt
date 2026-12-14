@@ -3,10 +3,10 @@ O calcCalc mantém frações como frações. Digite 1 ÷ 3 e veja 1/3 ao lado do
 O QUE TEM
 • Calculadora: frações exatas e decimais lado a lado.
 • Cozinha: ajuste uma receita, converta xícaras, colheres, gramas e mililitros (xícaras dos EUA, do Reino Unido, da Austrália e métricas).
-• Reforma: some, subtraia e divida ao meio frações de polegada, arredonde para 1/16, converta polegadas e milímetros.
-• Dinheiro: gorjeta, divisão da conta, descontos, variação percentual.
+• Reforma: some e subtraia frações de polegada, arredonde para 1/16, converta polegadas e milímetros.
+• Dinheiro: gorjeta, divisão da conta, descontos.
 • Escola: frações com a resolução mostrada passo a passo.
-• Laboratório: derivadas e integrais de polinômios, fatores primos, dígitos de pi e de raízes quadradas, matrizes exatas.
+• Laboratório (calcCalc Pro): derivadas e integrais de polinômios, fatores primos, dígitos de pi e de raízes quadradas, matrizes exatas.
 
 Sem conta e sem anúncios. Tudo roda no seu aparelho, até offline.
 

@@ -3,10 +3,10 @@ calcCalc zachowuje ułamki jako ułamki. Wpisz 1 ÷ 3, a zobaczysz 1/3 obok wart
 CO JEST W ŚRODKU
 • Kalkulator: dokładne ułamki i liczby dziesiętne obok siebie.
 • Kuchnia: skaluj przepis, przeliczaj szklanki, łyżki, gramy i mililitry (szklanki amerykańskie, brytyjskie, australijskie i metryczne).
-• DIY: dodawaj, odejmuj i dziel na pół ułamki cala, zaokrąglaj do 1/16, przeliczaj cale na milimetry.
-• Pieniądze: napiwek, podział rachunku, rabaty, zmiana procentowa.
+• DIY: dodawaj i odejmuj ułamki cala, zaokrąglaj do 1/16, przeliczaj cale na milimetry.
+• Pieniądze: napiwek, podział rachunku, rabaty.
 • Szkoła: ułamki z pokazanym rozwiązaniem krok po kroku.
-• Laboratorium: pochodne i całki wielomianów, rozkład na czynniki pierwsze, cyfry liczby pi i pierwiastków, dokładne macierze.
+• Laboratorium (calcCalc Pro): pochodne i całki wielomianów, rozkład na czynniki pierwsze, cyfry liczby pi i pierwiastków, dokładne macierze.
 
 Bez konta i bez reklam. Wszystko działa na Twoim urządzeniu, także offline.
 

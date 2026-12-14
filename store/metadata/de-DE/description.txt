@@ -3,10 +3,10 @@ calcCalc lässt Brüche Brüche bleiben. Tippe 1 ÷ 3 und du siehst 1/3 neben de
 ENTHALTEN
 • Rechner: exakte Brüche und Dezimalzahlen nebeneinander.
 • Kochen: Rezepte hoch- oder runterrechnen, Tassen, Löffel, Gramm und Milliliter umrechnen (US-, UK-, australische und metrische Tassen).
-• Heimwerken: Zollbrüche addieren, subtrahieren und halbieren, auf 1/16 runden, Zoll und Millimeter umrechnen.
-• Geld: Trinkgeld, Rechnung teilen, Rabatte, prozentuale Änderung.
+• Heimwerken: Zollbrüche addieren und subtrahieren, auf 1/16 runden, Zoll und Millimeter umrechnen.
+• Geld: Trinkgeld, Rechnung teilen, Rabatte.
 • Schule: Bruchrechnen mit Rechenweg, Schritt für Schritt.
-• Labor: Ableitungen und Integrale von Polynomen, Primfaktoren, Stellen von Pi und Quadratwurzeln, exakte Matrizen.
+• Labor (calcCalc Pro): Ableitungen und Integrale von Polynomen, Primfaktoren, Stellen von Pi und Quadratwurzeln, exakte Matrizen.
 
 Kein Konto und keine Werbung. Alles läuft auf deinem Gerät, auch offline.
 

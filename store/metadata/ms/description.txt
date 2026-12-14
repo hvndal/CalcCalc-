@@ -3,10 +3,10 @@ calcCalc mengekalkan pecahan sebagai pecahan. Taip 1 ÷ 3 dan anda nampak 1/3 di
 APA DI DALAMNYA
 • Kalkulator: pecahan tepat dan perpuluhan bersebelahan.
 • Masakan: skalakan resipi, tukar cawan, sudu, gram dan mililiter (cawan AS, UK, Australia dan metrik).
-• DIY: tambah, tolak dan bahagi dua pecahan inci, bundarkan ke 1/16, tukar inci dan milimeter.
-• Wang: tip, bahagi bil, diskaun, perubahan peratus.
+• DIY: tambah dan tolak pecahan inci, bundarkan ke 1/16, tukar inci dan milimeter.
+• Wang: tip, bahagi bil, diskaun.
 • Sekolah: pecahan dengan langkah penyelesaian satu demi satu.
-• Makmal: terbitan dan kamiran polinomial, faktor perdana, digit pi dan punca kuasa dua, matriks tepat.
+• Makmal (calcCalc Pro): terbitan dan kamiran polinomial, faktor perdana, digit pi dan punca kuasa dua, matriks tepat.
 
 Tiada akaun dan tiada iklan. Semuanya berjalan pada peranti anda, walaupun di luar talian.
 

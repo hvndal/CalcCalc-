@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { ColorwayId, ThemeId } from '../design/tokens';
 import type { Level, Purpose, Space, Who } from '../features/profile';
-import { kvStorage } from './storage';
+import { guardedStorage } from './storage';
 
 export type ThemeChoice = ThemeId | 'system';
 
@@ -53,7 +53,7 @@ export const useSettings = create<SettingsState>()(
     }),
     {
       name: 'calccalc.settings.v1',
-      storage: createJSONStorage(() => kvStorage),
+      storage: createJSONStorage(() => guardedStorage),
       partialize: (s) => ({
         language: s.language,
         region: s.region,
@@ -68,7 +68,9 @@ export const useSettings = create<SettingsState>()(
         sound: s.sound,
         haptics: s.haptics,
       }),
-      onRehydrateStorage: () => () => {
+      // A failed read still ends hydration (the app opens with defaults) but blocks writes (see guardedStorage).
+      onRehydrateStorage: () => (_state, error) => {
+        if (error) console.warn('settings read failed', error);
         useSettings.setState({ hydrated: true });
       },
     },

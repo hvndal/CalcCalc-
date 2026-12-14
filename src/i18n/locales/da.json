@@ -349,6 +349,8 @@
     "f2": "lab: calculus, primtal, matricer, cifre",
     "offline": "kunne ikke hente priser",
     "failed": "købet gik ikke igennem",
+    "restoreFailed": "kunne ikke få forbindelse til butikken, prøv igen",
+    "renewal": "Abonnementer fornyes automatisk, medmindre de annulleres mindst 24 timer før perioden udløber. Administrer dem i dine Apple-kontoindstillinger.",
     "nothingToRestore": "intet at gendanne",
     "save": "spar {{pct}} % i forhold til månedligt",
     "f3": "logik: tjek alle argumenter, sandhedstabeller",
