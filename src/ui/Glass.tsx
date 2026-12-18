@@ -177,3 +177,47 @@ export function TouchGlass({ touched, radius = 0, style }: { touched: boolean; r
     />
   );
 }
+
+interface CtaProps {
+  children: React.ReactNode;
+  onPress: () => void;
+  accessibilityLabel: string;
+  disabled?: boolean;
+  busy?: boolean;
+  /** What to draw where glass cannot be drawn: the finished flat version (a retintable key). */
+  fallback: React.ReactNode;
+}
+
+/**
+ * A wide call to action on the floating layer (the paywall's buy button): regular glass, tinted with the accent at low
+ * strength, where glass can be drawn; `fallback` (the flat key with its hard shadow) everywhere else. Text stays ink.
+ * It takes one of the four glass slots; when none is free it is the fallback too.
+ */
+export function GlassCta({ children, onPress, accessibilityLabel, disabled, busy, fallback }: CtaProps) {
+  const { accent, themeId } = useTheme();
+  const on = useGlassOn();
+  const slot = useGlassSlot(on);
+  const cap = native();
+  if (!slot || !cap) return <>{fallback}</>;
+  return (
+    <Press
+      kind="open"
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ disabled: !!disabled, busy: !!busy }}
+      style={{ flex: 1, minHeight: 64, opacity: disabled ? 0.5 : 1 }}
+    >
+      <cap.GlassView
+        glassEffectStyle="regular"
+        tintColor={glassTint(accent, 0.3)}
+        colorScheme={themeId === 'carbon' ? 'dark' : 'light'}
+        isInteractive
+        style={{ minHeight: 64, borderRadius: geometry.radius.pill, paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}
+      >
+        {children}
+      </cap.GlassView>
+    </Press>
+  );
+}

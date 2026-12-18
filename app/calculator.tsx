@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, Platform, ScrollView, useWindowDimensions, View } from 'react-native';
-import Animated, { cancelAnimation, Easing, ReduceMotion, useAnimatedStyle, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
+import { AccessibilityInfo, Platform, ScrollView, useWindowDimensions, View, type TextStyle } from 'react-native';
+import { router } from 'expo-router';
+import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { calculate } from '../src/engine/parse';
@@ -10,27 +11,40 @@ import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
 import { shotStr } from '../src/shot/params';
 import { geometry, motion } from '../src/design/tokens';
-import { ModuleHeader } from '../src/modules/switcher/ModuleHeader';
-import { Art, Card, DecimalView, Key, OnFill, Press, ResultLand, ShareLink, Text, useMotionMode, useTheme, withTool } from '../src/ui';
+import { HowItWorks } from '../src/modules/switcher/HowItWorks';
+import { ModuleSwitcher } from '../src/modules/switcher/ModuleSwitcher';
+import { takePendingExample } from '../src/modules/pending';
+import { getModule } from '../src/modules/registry';
+import { isRtl } from '../src/i18n/fontPolicy';
+import { DecimalView, Key, OnFill, Press, ResultLand, Text, useMotionMode, useTheme, withTool } from '../src/ui';
+import { GlassChip } from '../src/ui/Glass';
+import { TRAVEL, flightOffset } from '../src/ui/answerTravel';
 import { decimalSpoken } from '../src/ui/decimalText';
 import type { ShareCard } from '../src/features/share';
 import { ExactView } from '../src/ui/Fraction';
 import { feel } from '../src/feel/feel';
-import { fitExactSize } from '../src/ui/fitExact';
+import { fitChars, fitExactSize } from '../src/ui/fitExact';
 import { useMode } from '../src/features/mode';
 import { StepsLink, useSteps, WorkingLines } from '../src/modules/steps/Steps';
 import { ballparkText, whyCardFor, type WhyCard } from '../src/modules/assist';
 import { WhySheet } from '../src/modules/assist/WhySheet';
 import { deleteLast, equalsFeel, equalsPlan, errorKey, SHAKE_STEPS } from '../src/modules/calculator/entry';
+import { decimalHero, negateExpr, percentLine } from '../src/modules/calculator/answerLine';
+import { useCalcHistory } from '../src/modules/calculator/historyStore';
+import { HistoryPill, HistorySheet } from '../src/modules/calculator/HistorySheet';
+import { ResultActions } from '../src/modules/calculator/ResultActions';
+import { ResultCard } from '../src/modules/calculator/ResultCard';
+import { ViewToggle, type AnswerView } from '../src/modules/calculator/ViewToggle';
 import type { CalcErrorCode } from '../src/engine/value';
 import { ScreenBackground } from '../src/ui/Gradient';
 import { heroNumberColor, resultSheen } from '../src/ui/gradientPlan';
+import type { HistoryEntry } from '../src/modules/calculator/history';
 
 /** Calm view: the word printed under each of these keys (assist.key.*). Keys not listed get no word. */
-const KEY_WORD: Record<string, string> = { '+': 'plus', '−': 'minus', '×': 'times', '÷': 'divide', '/': 'over', '%': 'percent', '( )': 'brackets', '=': 'equals', AC: 'clear', DEL: 'delete' };
+const KEY_WORD: Record<string, string> = { '+': 'plus', '−': 'minus', '×': 'times', '÷': 'divide', '/': 'over', '%': 'percent', '( )': 'brackets', '=': 'equals', AC: 'clear', DEL: 'delete', '±': 'negate' };
 
 /** `tw`: set the label in the typewriter face (in the pixel face "AC" reads as "A0" and "( )" as "{ }"). */
-type KeyDef = { l: string; ins?: string; kind?: 'num' | 'op' | 'primary' | 'ghost'; fn?: 'ac' | 'del' | 'eq' | 'mixed'; tw?: boolean };
+type KeyDef = { l: string; ins?: string; kind?: 'num' | 'op' | 'primary' | 'ghost' | 'danger'; fn?: 'ac' | 'del' | 'eq' | 'neg'; tw?: boolean };
 
 const tell = { mass: motion.tell.mass, stiffness: motion.tell.stiffness, damping: motion.tell.damping };
 const settle = { mass: motion.settle.mass, stiffness: motion.settle.stiffness, damping: motion.settle.damping };
@@ -40,8 +54,8 @@ const settle = { mass: motion.settle.mass, stiffness: motion.settle.stiffness, d
  * (`delayMs`), then settles with the tell spring (tier 3). A change of `skipOn` (the next key typed) cuts it to rest at
  * once. Only with full motion; in every other mode the child is simply there, at rest.
  */
-function Arrive({ resultKey, skipOn, scale = 1, rise = 0, delayMs = 0, style, children }: {
-  resultKey: unknown; skipOn: unknown; scale?: number; rise?: number; delayMs?: number; style?: React.ComponentProps<typeof Animated.View>['style']; children: React.ReactNode;
+function Arrive({ resultKey, skipOn, scale = 1, rise = 0, delayMs = 0, spring = tell, style, children }: {
+  resultKey: unknown; skipOn: unknown; scale?: number; rise?: number; delayMs?: number; spring?: { mass: number; stiffness: number; damping: number }; style?: React.ComponentProps<typeof Animated.View>['style']; children: React.ReactNode;
 }) {
   const mode = useMotionMode();
   const v = useSharedValue(1); // 1 = at rest
@@ -55,7 +69,7 @@ function Arrive({ resultKey, skipOn, scale = 1, rise = 0, delayMs = 0, style, ch
     if (first.current) { first.current = false; return; }
     if (mode !== 'full') { cancelAnimation(v); v.set(1); return; }
     v.set(0);
-    v.set(withDelay(delayMs, withSpring(1, tell)));
+    v.set(withDelay(delayMs, withSpring(1, spring)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resultKey]);
   const a = useAnimatedStyle(() => {
@@ -86,24 +100,6 @@ function Shake({ n, skipOn, style, children }: { n: number; skipOn: unknown; sty
   }, [n]);
   const a = useAnimatedStyle(() => ({ transform: [{ translateX: x.get() }] }));
   return <Animated.View style={[style, a]}>{children}</Animated.View>;
-}
-
-/** Decoration that leaves with a fade instead of a cut. Calm and screenshot builds change at once. */
-function FadeOut({ shown, to, children }: { shown: boolean; to: number; children: React.ReactNode }) {
-  const mode = useMotionMode();
-  const o = useSharedValue(shown ? to : 0);
-  useEffect(() => {
-    const target = shown ? to : 0;
-    o.set(mode === 'full' || mode === 'reduced'
-      ? withTiming(target, { duration: 160, easing: Easing.out(Easing.quad), reduceMotion: ReduceMotion.Never })
-      : target);
-  }, [shown, to, mode, o]);
-  const a = useAnimatedStyle(() => ({ opacity: o.get() }));
-  return (
-    <Animated.View pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={[{ position: 'absolute', start: 10, bottom: 8 }, a]}>
-      {children}
-    </Animated.View>
-  );
 }
 
 const SEG = 50;
@@ -143,13 +139,30 @@ function FormSwitch({ mixed, onToggle, label }: { mixed: boolean; onToggle: () =
   );
 }
 
-function Calculator() {
+/** Hands over the example chosen on Home, once, when the screen first shows (what the shared header does for other screens). */
+function PendingExample({ onExample }: { onExample: (text: string) => void }) {
   const { t } = useTranslation();
+  useEffect(() => {
+    const index = takePendingExample('calculator');
+    if (index !== null) onExample(t(getModule('calculator').examples[index]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return null;
+}
+
+/** Layout numbers shared by the card and the flight of the answer (see flightOffset). */
+const CARD_PAD = 16 + 2; // padding and the 2 pt border
+const LABEL_H = 44; // the label row above the answer: the "Exact answer" label and the mixed-number switch
+
+function Calculator() {
+  const { t, i18n: i18nHook } = useTranslation();
   const { fill, colorwayId } = useTheme();
   const lang = useSettings((s) => s.language) ?? i18n.language;
   const syntax = useMemo(() => resolveNumberSyntax(lang), [lang]);
   const [expr, setExpr] = useState(shotStr('expr', '1/3 + 1/6'));
   const [mixed, setMixed] = useState(false);
+  // the big number: the exact form first, or the decimal ("tap to flip")
+  const [view, setView] = useState<AnswerView>('exact');
   const [committed, setCommitted] = useState(false);
   // the sum behind the answer on screen, kept after "=" so its working can still be shown
   const [lastSum, setLastSum] = useState('');
@@ -158,7 +171,14 @@ function Calculator() {
   const [err, setErr] = useState<{ code: CalcErrorCode } | null>(null);
   const [shakes, setShakes] = useState(0);
   const [why, setWhy] = useState<{ symbol: string; why: WhyCard } | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const history = useCalcHistory((s) => s.entries);
+  const addHistory = useCalcHistory((s) => s.add);
+  const removeHistory = useCalcHistory((s) => s.remove);
+  const clearHistory = useCalcHistory((s) => s.clear);
   const mode = useMode();
+  // a task chosen on Home arrives with its example: fill it in once, on first show
+  const loadExample = (text: string) => { setExpr(text); setCommitted(false); setErr(null); };
 
   const res = useMemo(() => calculate(expr, { syntax }), [expr, syntax]);
   const shown = res.ok ? formatValue(res.value, syntax, { mixed }) : null;
@@ -166,6 +186,16 @@ function Calculator() {
   // study writes the working into the display; calm adds a rough answer beside the exact one
   const working = mode.space === 'study' && steps && !committed ? steps : null;
   const rough = mode.calm && res.ok ? ballparkText(res.value, syntax) : null;
+  // after "=" the typed sum stays on the expression line and the answer sits in the card
+  const line = committed ? lastSum : expr;
+  const fractional = shown?.exact.type === 'fraction' || shown?.exact.type === 'mixed';
+  const wholeExact = shown?.exact.type === 'integer' || shown?.exact.type === 'approx';
+  // "= 87.5%" next to the decimal, only for a fraction whose percentage ends
+  const pct = useMemo(() => {
+    if (!shown || !fractional || !line.trim()) return null;
+    const r = calculate(`(${line})×100`, { syntax });
+    return r.ok ? percentLine(formatValue(r.value, syntax).decimal) : null;
+  }, [shown, fractional, line, syntax]);
 
   // the share card shows what the display shows: the sum as typed, the exact answer, its decimal
   const share: ShareCard | null = shown && expr.trim() ? {
@@ -178,23 +208,29 @@ function Calculator() {
   } : null;
 
   // a long answer gets smaller digits so none are cut off; past the smallest size it scrolls sideways
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const displayWidth = Math.min(width, 520) - 40 - 32 - 9; // screen padding, card padding, border and shadow
-  const exactSize = shown ? fitExactSize(shown.exact, 40, displayWidth) : 40;
+  const heroText = shown ? decimalHero(shown.decimal) : '';
+  const exactSize = shown ? (view === 'decimal' ? fitChars(heroText.length, 48, displayWidth, 16) : fitExactSize(shown.exact, 48, displayWidth)) : 48;
   const shareSize = shown ? fitExactSize(shown.exact, 34, Math.min(360, width - 40) - 65 - (committed ? 0 : 76)) : 34;
+  const resultH = Math.ceil(exactSize * 1.25);
 
-  const roomForArt = !working && expr.length <= 14 && (shown?.plain.length ?? 0) <= 9;
-  // after "=" the typed sum stays on the expression line and the answer sits below it
-  const line = committed ? lastSum : expr;
+  // where the answer starts its flight: on the expression line. Measured, so it follows the layout on every phone
+  const [lineBox, setLineBox] = useState({ y: 0, h: 40 });
+  const [cardY, setCardY] = useState(0);
+  const fromY = flightOffset({ lineY: lineBox.y, lineH: lineBox.h, cardY, cardPad: CARD_PAD, labelH: LABEL_H, childH: resultH });
+  const progress = useSharedValue<number>(TRAVEL.rest); // the answer's flight, also read by the card's growing shadow
 
   const dec = syntax.decimal;
+  // 4 x 5 keypad as drawn in Figma. Brackets and the fraction bar sit on the small keys beside the exact / decimal switch.
   const rows: KeyDef[][] = [
-    [{ l: 'AC', fn: 'ac', kind: 'ghost', tw: true }, { l: 'DEL', fn: 'del', kind: 'ghost', tw: true }, { l: '( )', ins: '(', kind: 'op', tw: true }, { l: '%', ins: '%', kind: 'op' }, { l: '÷', ins: '÷', kind: 'op' }],
+    [{ l: 'AC', fn: 'ac', kind: 'danger', tw: true }, { l: 'DEL', fn: 'del', kind: 'op', tw: true }, { l: '%', ins: '%', kind: 'op' }, { l: '÷', ins: '÷', kind: 'op' }],
     [{ l: '7' }, { l: '8' }, { l: '9' }, { l: '×', ins: '×', kind: 'op' }],
     [{ l: '4' }, { l: '5' }, { l: '6' }, { l: '−', ins: '−', kind: 'op' }],
     [{ l: '1' }, { l: '2' }, { l: '3' }, { l: '+', ins: '+', kind: 'op' }],
-    [{ l: '0' }, { l: dec, ins: dec }, { l: '/', ins: '/', kind: 'op' }, { l: '=', fn: 'eq', kind: 'primary' }],
+    [{ l: '±', fn: 'neg', kind: 'op', tw: true }, { l: '0' }, { l: dec, ins: dec }, { l: '=', fn: 'eq', kind: 'primary' }],
   ];
+  const sideKeys: KeyDef[] = [{ l: '( )', ins: '(', kind: 'op', tw: true }, { l: '/', ins: '/', kind: 'op' }];
 
   const press = (k: KeyDef) => {
     if (k.fn === 'eq') {
@@ -203,7 +239,9 @@ function Calculator() {
       feel(equalsFeel(plan));
       if (plan.kind === 'answer' && res.ok && shown) {
         setErr(null);
+        const sum = committed ? lastSum : expr;
         if (!committed) setLastSum(expr);
+        if (sum.trim() && sum.trim() !== shown.plain) addHistory(sum, shown.plain);
         setExpr(shown.plain); setCommitted(true); setLanded((n) => n + 1);
         // the answer, then its decimal in words when it is not a whole number. iOS has no live region that speaks it,
         // so it is announced here; Android speaks it through the polite live region below, and announcing it too would say it twice
@@ -218,6 +256,7 @@ function Calculator() {
     setErr(null);
     if (k.fn === 'ac') { setExpr(''); setCommitted(false); return; }
     if (k.fn === 'del') { setExpr((e) => deleteLast(e)); setCommitted(false); return; }
+    if (k.fn === 'neg') { setExpr((e) => negateExpr(e)); setCommitted(false); return; }
     let ins = k.ins ?? k.l;
     if (ins === '(') {
       const open = (expr.match(/\(/g) ?? []).length - (expr.match(/\)/g) ?? []).length;
@@ -228,85 +267,150 @@ function Calculator() {
     setCommitted(false);
   };
 
+  const useEntry = (e: HistoryEntry) => { setExpr(e.expr); setCommitted(false); setErr(null); setHistoryOpen(false); };
+  const arrow = isRtl(i18nHook.language) ? '→' : '←';
+  // a workspace opened by a deep link has nothing to go back to: land on the toolbox instead
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
+
+  const renderKey = (k: KeyDef, style?: React.ComponentProps<typeof Key>['style']) => {
+    // calm view only adds to a key (a word, a long press); it never moves, removes or changes one
+    const word = mode.calm && KEY_WORD[k.l] ? t(`assist.key.${KEY_WORD[k.l]}`) : undefined;
+    const card = mode.calm ? whyCardFor(k.l) : null;
+    return (
+      <Key
+        key={k.l}
+        label={k.l}
+        kind={k.kind}
+        digits={k.tw || /\d/.test(k.l)}
+        sub={word}
+        accessibilityLabel={word ?? (k.fn === 'del' ? t('calc.delete') : k.fn === 'neg' ? t('calc.negate') : undefined)}
+        feelOnDown={k.fn !== 'eq'}
+        style={style}
+        onLongPress={card ? () => setWhy({ symbol: k.l, why: card }) : undefined}
+        onPress={() => press(k)}
+      />
+    );
+  };
+
+  const exprFont: TextStyle = { fontFamily: 'CourierPrime_700Bold', fontSize: 26, lineHeight: 32 };
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <ScreenBackground />
       <View style={{ paddingHorizontal: 20, paddingTop: 8 }}>
-        <ModuleHeader moduleId="calculator" onExample={(ex) => { setExpr(ex.text); setCommitted(false); setErr(null); }} />
-        <WhySheet card={why} onClose={() => setWhy(null)} onTry={(example) => { setExpr(example); setCommitted(false); setErr(null); }} />
+        {/* the top row: back, the module pill and "?" (where you are, other workspaces, how it works), and History */}
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <GlassChip onPress={back} accessibilityLabel={t('home.title')} style={{ marginEnd: 8 }}>
+            <Text variant="small" tone="accent">{arrow}</Text>
+          </GlassChip>
+          <View style={{ flexDirection: 'row', alignItems: 'center', flexShrink: 1 }}>
+            <ModuleSwitcher moduleId="calculator" />
+            <HowItWorks moduleId="calculator" onExample={(ex) => loadExample(ex.text)} />
+          </View>
+          <View style={{ flex: 1 }} />
+          <HistoryPill onPress={() => setHistoryOpen(true)} />
+        </View>
+        <PendingExample onExample={loadExample} />
+        <WhySheet card={why} onClose={() => setWhy(null)} onTry={loadExample} />
+        <HistorySheet visible={historyOpen} onClose={() => setHistoryOpen(false)} entries={history} onUse={useEntry} onRemove={removeHistory} onClear={clearHistory} />
       </View>
-      <View style={{ padding: 20, flex: 1 }}>
-        <Card fill={fill} gradient={resultSheen(colorwayId)} style={{ padding: 16, minHeight: 190, justifyContent: 'space-between' }}>
-          {/* decoration only: it goes away as soon as the sum or the answer needs the room */}
-          <FadeOut shown={roomForArt} to={0.55}>
-            <Art kind="calculator" size={62} />
-          </FadeOut>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}>
-            <Text variant="digitsSmall" style={{ fontFamily: 'CourierPrime_400Regular' }} accessibilityLabel={line}>{line || '0'}</Text>
+      <View style={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 12, flex: 1 }}>
+        {/* the expression line sits ABOVE the card: what was typed stays here, and the answer flies from it into the card */}
+        <View
+          onLayout={(e) => setLineBox({ y: e.nativeEvent.layout.y, h: e.nativeEvent.layout.height })}
+          style={{ flexDirection: 'row', alignItems: 'center', minHeight: 40, marginBottom: 8 }}
+        >
+          {line.length <= 11 ? (
+            <Text variant="script" tone="accent" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ marginEnd: 12 }}>{t('calc.travelHint')}</Text>
+          ) : null}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
+            <Text variant="digits" style={exprFont} accessibilityLabel={line}>{committed ? `${line} =` : line || '0'}</Text>
           </ScrollView>
-          {working ? <WorkingLines steps={working} /> : null}
-          {/* polite once "=" has given an answer or named a failure: while typing, the preview would be read on every key */}
-          <View style={{ alignItems: 'flex-end' }} accessibilityLiveRegion={committed || err ? 'polite' : 'none'}>
-            <Shake n={shakes} skipOn={expr} style={{ alignSelf: 'stretch', alignItems: 'flex-end' }}>
-              {shown ? (
-                <>
-                  {/* the box keeps its height while results change; the answer lands in it. Typing the next key cuts the landing short */}
-                  <ResultLand resultKey={landed} skipOn={expr} minHeight={Math.ceil(exactSize * 1.25)} style={{ alignSelf: 'stretch' }}>
-                    <Arrive resultKey={landed} skipOn={expr} scale={motion.land.scale} style={{ alignSelf: 'stretch', transformOrigin: 'right bottom' }}>
+        </View>
+        <View onLayout={(e) => setCardY(e.nativeEvent.layout.y)}>
+          <ResultCard fill={fill} gradient={resultSheen(colorwayId)} progress={progress} style={{ padding: 16, minHeight: height < 700 ? 176 : 200 }}>
+            <View style={{ minHeight: LABEL_H, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+              <Text variant="small" tone="soft" style={{ flexShrink: 1 }}>{view === 'exact' ? t('calc.exactAnswer') : t('calc.decimalAnswer')}</Text>
+              {/* improper or mixed number: stays reachable, now beside the label instead of under the card */}
+              {fractional ? <FormSwitch mixed={mixed} onToggle={() => setMixed((m) => !m)} label={t('calc.mixedForm')} /> : null}
+            </View>
+            {working ? <WorkingLines steps={working} /> : null}
+            {/* polite once "=" has given an answer or named a failure: while typing, the preview would be read on every key */}
+            <View accessibilityLiveRegion={committed || err ? 'polite' : 'none'}>
+              <Shake n={shakes} skipOn={expr} style={{ alignSelf: 'stretch' }}>
+                {shown ? (
+                  <>
+                    {/* the box keeps its height while results change; the answer flies in from the expression line and lands in it.
+                        Typing the next key (or touching the box) cuts the flight to its end state */}
+                    <ResultLand resultKey={landed} skipOn={expr} minHeight={resultH} travel={{ fromY, progress }} style={{ alignSelf: 'stretch' }}>
                       {/* starts at the leading digits; a number too long even at the smallest size scrolls, it is never clipped */}
-                      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ alignSelf: 'stretch' }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}>
-                        <ExactView form={shown.exact} size={exactSize} color={heroNumberColor(colorwayId)} />
+                      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ alignSelf: 'stretch' }} contentContainerStyle={{ flexGrow: 1, alignItems: 'center' }}>
+                        {view === 'exact' ? (
+                          <ExactView form={shown.exact} size={exactSize} color={heroNumberColor(colorwayId)} />
+                        ) : (
+                          <Text
+                            variant="digits"
+                            accessibilityLabel={decimalSpoken(shown.decimal, (k, v) => t(k, v ?? {}))}
+                            style={{ fontFamily: 'CourierPrime_700Bold', fontSize: exactSize, lineHeight: exactSize * 1.15, color: heroNumberColor(colorwayId) }}
+                          >
+                            {heroText}
+                          </Text>
+                        )}
                       </ScrollView>
-                    </Arrive>
-                  </ResultLand>
-                  {shown.exact.type !== 'integer' && shown.exact.type !== 'approx' ? (
-                    // the exact form lands first; the decimal follows a beat later
-                    <Arrive resultKey={landed} skipOn={expr} rise={6} delayMs={90}>
-                      <DecimalView decimal={shown.decimal} />
-                    </Arrive>
-                  ) : null}
-                  {rough ? <Text variant="small" tone="soft">{t('assist.about', { n: rough })}</Text> : null}
-                </>
-              ) : err && !mode.calm ? (
-                // only "=" marks a line wrong, and it says why in words
-                <Text variant="small" tone="danger">{t(errorKey(err.code))}</Text>
-              ) : expr ? (
-                // typing, or the calm view: an unfinished line is described, never marked wrong and never in the error colour
-                <Text variant="small" tone="soft">{mode.calm ? t('assist.unfinished') : t('calc.typing')}</Text>
+                    </ResultLand>
+                  </>
+                ) : err && !mode.calm ? (
+                  // only "=" marks a line wrong, and it says why in words
+                  <Text variant="small" tone="danger">{t(errorKey(err.code))}</Text>
+                ) : expr ? (
+                  // typing, or the calm view: an unfinished line is described, never marked wrong and never in the error colour
+                  <Text variant="small" tone="soft">{mode.calm ? t('assist.unfinished') : t('calc.typing')}</Text>
+                ) : null}
+              </Shake>
+            </View>
+            <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 4, columnGap: 8 }}>
+              <View style={{ flexShrink: 1 }}>
+                {shown && !wholeExact ? (
+                  // the first form lands in the flight; the other follows a beat later and rolls in 8 pt on the settle spring
+                  <Arrive resultKey={landed} skipOn={expr} rise={8} delayMs={200} spring={settle}>
+                    {view === 'exact' ? (
+                      <View style={{ flexDirection: 'row', alignItems: 'flex-end', flexWrap: 'wrap', columnGap: 8 }}>
+                        <DecimalView decimal={shown.decimal} />
+                        {pct ? <Text variant="small">/ {pct}</Text> : null}
+                      </View>
+                    ) : (
+                      <View style={{ flexDirection: 'row', alignItems: 'center', columnGap: 4 }}>
+                        <Text variant="small">=</Text>
+                        <ExactView form={shown.exact} size={20} />
+                      </View>
+                    )}
+                  </Arrive>
+                ) : null}
+                {rough ? <Text variant="small" tone="soft">{t('assist.about', { n: rough })}</Text> : null}
+                <StepsLink steps={steps} answer={committed ? expr : shown?.plain ?? ''} mode={mode} />
+              </View>
+              {/* floating layer: glass on iOS 26, flat paper chips elsewhere */}
+              {shown && expr.trim() ? (
+                <ResultActions
+                  line={line.trim() || shown.plain}
+                  answer={shown.plain}
+                  card={share}
+                  hero={<ExactView form={shown.exact} size={shareSize} />}
+                  onSave={() => addHistory(line.trim() || shown.plain, shown.plain, true)}
+                />
               ) : null}
-            </Shake>
-          </View>
-        </Card>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
-          {/* an empty View keeps the fraction switch at the end when there is nothing to share yet */}
-          <View style={{ flexDirection: 'row', alignItems: 'center', columnGap: 16 }}>
-            {share ? <ShareLink card={share} hero={shown ? <ExactView form={shown.exact} size={shareSize} /> : undefined} /> : null}
-            <StepsLink steps={steps} answer={committed ? expr : shown?.plain ?? ''} mode={mode} />
-          </View>
-          <FormSwitch mixed={mixed} onToggle={() => setMixed((m) => !m)} label={t('calc.mixedForm')} />
+            </View>
+          </ResultCard>
+        </View>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 2 }}>
+          <ViewToggle value={view} onChange={setView} decimalMark={dec} />
+          <Text variant="script" tone="soft" numberOfLines={2} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flex: 1, marginHorizontal: 8, fontSize: 16, lineHeight: 18 }}>{t('calc.flipHint')}</Text>
+          {sideKeys.map((k) => renderKey(k, { flexGrow: 0, flexShrink: 0, flexBasis: 'auto', width: 56, height: 48, minHeight: geometry.hit, margin: 2 }))}
         </View>
         {mode.calm ? <Text variant="micro" tone="soft" style={{ textAlign: 'center' }}>{t('assist.why.hold')}</Text> : null}
-        <View style={{ flex: 1, marginTop: mode.calm ? 2 : 8 }}>
+        <View style={{ flex: 1, marginTop: mode.calm ? 2 : 6 }}>
           {rows.map((r, i) => (
             <View key={i} style={{ flex: 1, flexDirection: 'row' }}>
-              {r.map((k) => {
-                // calm view only adds to a key (a word, a long press); it never moves, removes or changes one
-                const word = mode.calm && KEY_WORD[k.l] ? t(`assist.key.${KEY_WORD[k.l]}`) : undefined;
-                const card = mode.calm ? whyCardFor(k.l) : null;
-                return (
-                  <Key
-                    key={k.l}
-                    label={k.l}
-                    kind={k.kind}
-                    digits={k.tw || /\d/.test(k.l)}
-                    sub={word}
-                    accessibilityLabel={word ?? (k.fn === 'del' ? t('calc.delete') : undefined)}
-                    feelOnDown={k.fn !== 'eq'}
-                    onLongPress={card ? () => setWhy({ symbol: k.l, why: card }) : undefined}
-                    onPress={() => press(k)}
-                  />
-                );
-              })}
+              {r.map((k) => renderKey(k))}
             </View>
           ))}
         </View>

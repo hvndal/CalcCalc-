@@ -1,24 +1,27 @@
 import React, { useEffect, useState } from 'react';
-import { Image, ScrollView, View } from 'react-native';
+import { Image, ScrollView, View, useWindowDimensions } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-import { Press } from '../src/ui/Press';
 import { router, useLocalSearchParams } from 'expo-router';
-import { ScreenBackground } from '../src/ui/Gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
+import { Press } from '../src/ui/Press';
+import { ScreenBackground } from '../src/ui/Gradient';
+import { GlassChip } from '../src/ui/Glass';
 import { useSettings } from '../src/state/settings';
-import { geometry, motion, palette } from '../src/design/tokens';
+import { usePro } from '../src/state/pro';
+import { colorways, geometry, motion, palette, type ColorwayId } from '../src/design/tokens';
 import { languageLabel } from '../src/i18n/languageNames';
-import { availableModules, getModule } from '../src/modules/registry';
-import { defaultSpace, homeTools, LEVELS, PURPOSES, WHO, type Level, type Purpose, type Who } from '../src/features/profile';
+import { defaultSpace, LEVELS, PURPOSES, WHO, type Level, type Purpose, type Who } from '../src/features/profile';
+import { BLOB, Halftone, ResultArt } from '../src/features/onboardingArt';
+import { LAST_STEP, SLIDE_COUNT, backStep, counterOf, dotSize, exitLabel, nextStep, slideOf, startStep, withDefaults } from '../src/features/onboardingPlan';
 import { shotNum } from '../src/shot/params';
-import { Art, ArtChip, Card, Key, Text, useMotionMode, useTheme } from '../src/ui';
+import { Card, Key, Pill, Text, useMotionMode, useTheme } from '../src/ui';
 import { CalmSwitch } from '../src/ui/CalmSwitch';
-import { canAdvance, dotWidth } from '../src/ui/glassPlan';
 
 /** How long the logo stays on the very first launch. Tapping skips it. */
 export const LOGO_HOLD_MS = 3000;
 
+/** The small print under an answer, so "about 5 to 10" and "I teach at home" are not lost when the answers became chips. */
 const SUB: Partial<Record<Who | Level | Purpose, string>> = {
   students: 'onboarding.who.studentsSub',
   primary: 'onboarding.level.primarySub',
@@ -28,40 +31,11 @@ const SUB: Partial<Record<Who | Level | Purpose, string>> = {
   college: 'onboarding.purpose.collegeSub',
 };
 
-/** One big answer row: a round mark for "pick one", a square one for "pick any". */
-function Option({ label, sub, on, multi, art, onPress }: { label: string; sub?: string; on: boolean; multi?: boolean; art?: string; onPress: () => void }) {
-  const { accent } = useTheme();
-  return (
-    <Press
-      kind="select"
-      onPress={onPress}
-      accessibilityRole={multi ? 'checkbox' : 'radio'}
-      accessibilityState={multi ? { checked: on } : { selected: on }}
-      accessibilityLabel={sub ? `${label}, ${sub}` : label}
-      style={{ marginBottom: 10 }}
-    >
-      <Card fill={on ? palette.blueFill : undefined} style={{ minHeight: 56, paddingHorizontal: 12, paddingVertical: 8, flexDirection: 'row', alignItems: 'center' }}>
-        <View
-          style={{
-            width: 20, height: 20, marginEnd: 12,
-            borderWidth: geometry.border, borderColor: palette.ink,
-            borderRadius: multi ? 0 : 10,
-            backgroundColor: on ? accent : palette.paperLift,
-          }}
-        />
-        <View style={{ flex: 1 }}>
-          <Text variant="bodyBold">{label}</Text>
-          {sub ? <Text variant="micro" tone="soft">{sub}</Text> : null}
-        </View>
-        {art ? <ArtChip kind={art} size={42} /> : null}
-      </Card>
-    </Press>
-  );
-}
+const COLORWAY_ORDER = Object.keys(colorways) as ColorwayId[];
 
 /**
- * One progress dot. The lit one is wider and taller as well as filled with the accent, so the state never rides on
- * colour alone, and it grows into place with one settle spring (tier 2). With motion off it simply changes.
+ * One progress dot (Figma): 10 x 10 circle with an ink outline; the lit one is 30 x 10 and filled with the accent, so the
+ * state never rides on colour alone. It grows into place with one settle spring (tier 2); with motion off it just changes.
  */
 function Dot({ active }: { active: boolean }) {
   const { t: th, accent } = useTheme();
@@ -74,25 +48,99 @@ function Dot({ active }: { active: boolean }) {
   const a = useAnimatedStyle(() => {
     const k = Math.min(1, Math.max(0, v.get()));
     return {
-      width: dotWidth(false) + (dotWidth(true) - dotWidth(false)) * k,
-      height: 6 + 4 * k,
+      width: dotSize(false).w + (dotSize(true).w - dotSize(false).w) * k,
+      height: dotSize(false).h,
       backgroundColor: interpolateColor(k, [0, 1], [th.surface, accent]),
     };
   });
-  return <Animated.View style={[{ marginEnd: 7, borderWidth: geometry.borderThin, borderColor: th.border }, a]} />;
+  return <Animated.View style={[{ marginHorizontal: 4, borderRadius: 5, borderWidth: geometry.borderThin, borderColor: th.border }, a]} />;
+}
+
+/** One colourway tile of the "pick your ink" slide. Free ones are chosen here; a Pro one opens the paywall already showing it. */
+function Ink({ id, width, selected, locked, onPick }: { id: ColorwayId; width: number; selected: boolean; locked: boolean; onPick: (id: ColorwayId) => void }) {
+  const { t } = useTranslation();
+  const cw = colorways[id];
+  const name = t(`settings.cw_${id}`);
+  const tag = selected ? t('onboarding.selected') : locked ? t('onboarding.proTag') : null;
+  return (
+    <Press
+      kind="select"
+      sink
+      onPress={() => onPick(id)}
+      accessibilityRole="radio"
+      accessibilityState={{ selected }}
+      accessibilityLabel={locked ? `${name}, ${t('onboarding.proTag')}` : name}
+      style={{ width, margin: 4 }}
+    >
+      <Card fill={cw.fill} shadow={3} style={{ padding: 8, height: 92, justifyContent: 'space-between', borderWidth: selected ? 4 : geometry.border }}>
+        <View style={{ alignSelf: 'flex-start', minHeight: 18 }}>
+          {tag ? (
+            <View style={{ paddingHorizontal: 6, borderRadius: 9, borderWidth: geometry.borderThin, borderColor: palette.ink, backgroundColor: selected ? cw.accentInk : palette.paperLift }}>
+              <Text variant="micro" style={{ color: selected ? palette.paper : palette.ink }}>{tag}</Text>
+            </View>
+          ) : null}
+        </View>
+        <Text variant="small" style={{ color: palette.ink }} numberOfLines={1}>{name}</Text>
+      </Card>
+    </Press>
+  );
+}
+
+/** The compact "make it yours" step: the same answers as before (who, level, purposes) as chips, with what they do to Home. */
+function MakeItYours() {
+  const { t } = useTranslation();
+  const who = useSettings((s) => s.who);
+  const level = useSettings((s) => s.level);
+  const purposes = useSettings((s) => s.purposes);
+  const set = useSettings((s) => s.set);
+  const togglePurpose = (p: Purpose) => set({ purposes: purposes.includes(p) ? purposes.filter((x) => x !== p) : [...purposes, p] });
+  const opensOn = defaultSpace({ ...withDefaults({ who, level }), purposes });
+  const wrap = { flexDirection: 'row' as const, flexWrap: 'wrap' as const, marginHorizontal: -2 };
+  const label = (key: string, sub?: string) => (sub ? `${t(key)}, ${t(sub)}` : t(key));
+  return (
+    <>
+      <Text variant="h1" accessibilityRole="header">{t('onboarding.make.title')}</Text>
+      <Text variant="small" tone="soft" style={{ marginTop: 4, marginBottom: 12 }}>{t('onboarding.make.body')}</Text>
+
+      <Text variant="bodyBold">{t('onboarding.who.title')}</Text>
+      <View style={wrap} accessibilityRole="radiogroup">
+        {WHO.map((w) => <Pill key={w} label={t(`onboarding.who.${w}`)} selected={who === w} onPress={() => set({ who: w })} accessibilityLabel={label(`onboarding.who.${w}`, SUB[w])} />)}
+      </View>
+
+      <Text variant="bodyBold" style={{ marginTop: 8 }}>{t(who && who !== 'me' ? 'onboarding.level.titleOther' : 'onboarding.level.title')}</Text>
+      <View style={wrap} accessibilityRole="radiogroup">
+        {LEVELS.map((l) => <Pill key={l} label={t(`onboarding.level.${l}`)} selected={level === l} onPress={() => set({ level: l })} accessibilityLabel={label(`onboarding.level.${l}`, l !== 'college' ? SUB[l] : undefined)} />)}
+      </View>
+      {level && level !== 'college' && SUB[level] ? <Text variant="micro" tone="soft">{t(SUB[level]!)}</Text> : null}
+
+      <Text variant="bodyBold" style={{ marginTop: 8 }}>{t('onboarding.purpose.title')} <Text variant="micro" tone="soft">({t('onboarding.purpose.any')})</Text></Text>
+      <View style={wrap}>
+        {PURPOSES.map((p) => <Pill key={p} label={t(`onboarding.purpose.${p}`)} selected={purposes.includes(p)} onPress={() => togglePurpose(p)} accessibilityLabel={label(`onboarding.purpose.${p}`, SUB[p])} />)}
+      </View>
+
+      <Card fill={palette.cream} style={{ padding: 12, marginTop: 12 }}>
+        <Text variant="micro" style={{ color: palette.inkSoft }}>{t('onboarding.setup.home')}</Text>
+        <Text variant="bodyBold" style={{ color: palette.ink }}>{t(`home.space.${opensOn}`)}</Text>
+        <Text variant="micro" style={{ color: palette.inkSoft, marginTop: 2 }}>{t('onboarding.setup.rest')}</Text>
+      </Card>
+      <Text variant="script" tone="accent" style={{ textAlign: 'center', marginTop: 12 }}>{t('onboarding.setup.later')}</Text>
+    </>
+  );
 }
 
 export default function Onboarding() {
   const { t, i18n } = useTranslation();
-  // 0 logo, 1 who, 2 level, 3 purpose + switch, 4 setup
-  // opened again from Settings ("change my answers"): no logo, straight to the first question
+  const { width } = useWindowDimensions();
+  // 0 logo, 1 to 3 the slides, 4 "make it yours"
+  // opened again from Settings ("change my answers"): no logo, straight to the questions
   const { edit } = useLocalSearchParams<{ edit?: string }>();
-  const [step, setStep] = useState(() => shotNum('step', edit ? 1 : 0));
+  const [step, setStep] = useState(() => shotNum('step', startStep(!!edit)));
   const who = useSettings((s) => s.who);
   const level = useSettings((s) => s.level);
-  const purposes = useSettings((s) => s.purposes);
   const assist = useSettings((s) => s.assist);
+  const colorway = useSettings((s) => s.colorway);
   const set = useSettings((s) => s.set);
+  const isPro = usePro((s) => s.isPro);
 
   useEffect(() => {
     if (step !== 0) return;
@@ -100,9 +148,9 @@ export default function Onboarding() {
     return () => clearTimeout(id);
   }, [step]);
 
+  /** Leave: whatever was not answered gets a plain default, so nothing is ever left unset. New answers choose the space again. */
   const finish = () => {
-    // new answers choose the space again; a space picked on Home before no longer applies
-    set({ onboarded: true, space: null });
+    set({ onboarded: true, space: null, ...withDefaults({ who, level }) });
     router.replace('/');
   };
 
@@ -122,125 +170,98 @@ export default function Onboarding() {
     );
   }
 
-  // the who and level steps need an answer before Next; Skip is still there for anyone who wants the defaults
-  const ready = canAdvance(step, { who, level });
-  const togglePurpose = (p: Purpose) => set({ purposes: purposes.includes(p) ? purposes.filter((x) => x !== p) : [...purposes, p] });
+  const slide = slideOf(step);
+  const counter = counterOf(step);
   const language = languageLabel(i18n.language);
+  const last = step === LAST_STEP;
+
   const top = (
     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: geometry.hit }}>
-      {step < 4 ? (
-        <Press accessibilityRole="button" accessibilityLabel={`${language}, ${t('onboarding.change')}`} onPress={() => router.push('/settings')} style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
-          <Text variant="small" tone="soft">{language} · <Text variant="small" tone="accent">{t('onboarding.change')}</Text></Text>
-        </Press>
-      ) : <View />}
-      <Press accessibilityRole="button" onPress={step < 4 ? finish : () => setStep(1)} style={{ minHeight: geometry.hit, minWidth: geometry.hit, justifyContent: 'center', alignItems: 'flex-end' }}>
-        <Text variant="small" tone="accent">{t(step < 4 ? 'onboarding.skip' : 'onboarding.setup.edit')}</Text>
-      </Press>
+      <Text variant="small" tone="soft" accessibilityLabel={counter ? t('onboarding.counter', { n: counter.n, total: counter.total }) : undefined}>
+        {counter ? t('onboarding.counter', { n: counter.n, total: counter.total }) : ''}
+      </Text>
+      <GlassChip onPress={finish} accessibilityLabel={t(`onboarding.${exitLabel(step)}`)}>
+        <Text variant="small" style={{ color: palette.ink }}>{t(`onboarding.${exitLabel(step)}`)}</Text>
+      </GlassChip>
     </View>
   );
-  const dots = step < 4 ? (
-    <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 10, marginBottom: 12 }} accessible accessibilityRole="progressbar" accessibilityValue={{ min: 1, max: 3, now: step, text: `${step} / 3` }}>
-      {[1, 2, 3].map((d) => <Dot key={d} active={d === step} />)}
-    </View>
-  ) : null;
 
-  let body: React.ReactNode;
-  if (step === 1) {
-    body = (
-      <>
-        <Text variant="h1" accessibilityRole="header" style={{ marginBottom: 14 }}>{t('onboarding.who.title')}</Text>
-        {WHO.map((w) => (
-          <Option key={w} label={t(`onboarding.who.${w}`)} sub={SUB[w] ? t(SUB[w]!) : undefined} on={who === w} onPress={() => set({ who: w })} />
-        ))}
-      </>
-    );
-  } else if (step === 2) {
-    body = (
-      <>
-        <Text variant="h1" accessibilityRole="header" style={{ marginBottom: 14 }}>{t(who && who !== 'me' ? 'onboarding.level.titleOther' : 'onboarding.level.title')}</Text>
-        {LEVELS.map((l) => (
-          <Option key={l} label={t(`onboarding.level.${l}`)} sub={l !== 'college' && SUB[l] ? t(SUB[l]!) : undefined} on={level === l} onPress={() => set({ level: l })} />
-        ))}
-      </>
-    );
-  } else if (step === 3) {
-    body = (
-      <>
-        <Text variant="h1" accessibilityRole="header">{t('onboarding.purpose.title')}</Text>
-        <Text variant="micro" tone="soft" style={{ marginBottom: 10 }}>{t('onboarding.purpose.any')}</Text>
-        {PURPOSES.map((p) => (
-          <Option key={p} multi art={p} label={t(`onboarding.purpose.${p}`)} sub={SUB[p] ? t(SUB[p]!) : undefined} on={purposes.includes(p)} onPress={() => togglePurpose(p)} />
-        ))}
-        <Card fill={palette.mint} style={{ padding: 12, marginTop: 4 }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <View style={{ flex: 1, marginEnd: 12 }}>
-              <Text variant="bodyBold" style={{ color: palette.ink, marginBottom: 4 }}>{t('onboarding.assist.title')}</Text>
-              <Text variant="small" style={{ color: palette.ink }}>{t('onboarding.assist.body')}</Text>
-            </View>
-            {/* the same switch as on Home, with the same word: "calm" */}
-            <CalmSwitch on={assist} onChange={(v) => set({ assist: v })} hint={t('onboarding.assist.body')} />
-          </View>
-        </Card>
-      </>
-    );
-  } else {
-    const profile = { who, level, purposes };
-    const opensOn = defaultSpace(profile);
-    const shown = homeTools(opensOn, profile, availableModules().map((m) => m.id)).slice(0, 4).map(getModule);
-    const row = (a: string, b: string) => (
-      <View key={a} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 2 }}>
-        <Text variant="bodyBold" style={{ color: palette.ink, flexShrink: 1 }}>{a}</Text>
-        <Text variant="small" style={{ color: palette.inkSoft, flexShrink: 1, textAlign: 'right', marginStart: 8 }}>{b}</Text>
+  const pickInk = (id: ColorwayId) => {
+    if (!colorways[id].pro || isPro) set({ colorway: id });
+    else router.push(`/paywall?cw=${id}` as never);
+  };
+  const tile = Math.floor((width - 40 - 24) / 3);
+
+  let art: React.ReactNode = null;
+  let title = '';
+  let body = '';
+  if (slide === 'maths') {
+    art = <ResultArt />;
+    title = t('onboarding.slide1.title');
+    body = t('onboarding.slide1.body');
+  } else if (slide === 'ink') {
+    art = (
+      <View style={{ width: '100%', alignItems: 'center', justifyContent: 'center', minHeight: 240 }}>
+        <View style={{ position: 'absolute' }}><Halftone size={BLOB} /></View>
+        <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
+          {COLORWAY_ORDER.map((id) => <Ink key={id} id={id} width={tile} selected={colorway === id} locked={colorways[id].pro && !isPro} onPick={pickInk} />)}
+        </View>
       </View>
     );
-    body = (
-      <>
-        <Text variant="h1" accessibilityRole="header" style={{ marginBottom: 14 }}>{t('onboarding.setup.title')}</Text>
-        <Card fill={palette.cream} style={{ padding: 12, marginBottom: 12 }}>
-          <Text variant="micro" style={{ color: palette.inkSoft, marginBottom: 4 }}>{t('onboarding.setup.home')} · {t(`home.space.${opensOn}`)}</Text>
-          {shown.map((m) => (
-            <View key={m.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 3 }}>
-              <Art kind={m.id} size={30} />
-              <Text variant="bodyBold" style={{ color: palette.ink, marginStart: 8 }}>{t(m.titleKey)}</Text>
-              <Text variant="small" style={{ color: palette.inkSoft, flex: 1, textAlign: 'right', marginStart: 8 }}>{t(m.blurbKey)}</Text>
+    title = t('onboarding.slide2.title');
+    body = t('onboarding.slide2.body');
+  } else if (slide === 'calm') {
+    art = (
+      <View style={{ width: '100%', alignItems: 'center', justifyContent: 'center', minHeight: 240 }}>
+        <View style={{ position: 'absolute' }}><Halftone size={BLOB} /></View>
+        <Text variant="script" style={{ color: palette.blueInk, marginBottom: 6 }}>{t('onboarding.assist.switch')}</Text>
+        {/* the real switch: it is what saves the choice, the same one as on Home */}
+        <CalmSwitch on={assist} onChange={(v) => set({ assist: v })} hint={t('onboarding.assist.body')} />
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginTop: 16 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          {(['bounce', 'words', 'steps'] as const).map((k) => (
+            <View key={k} style={{ margin: 4, paddingHorizontal: 12, paddingVertical: 6, borderRadius: geometry.radius.pill, borderWidth: geometry.border, borderColor: palette.ink, backgroundColor: palette.paperLift }}>
+              <Text variant="small" style={{ color: palette.ink }}>{t(`onboarding.calmChip.${k}`)}</Text>
             </View>
           ))}
-          <Text variant="micro" style={{ color: palette.inkSoft, marginTop: 6 }}>{t('onboarding.setup.rest')}</Text>
-        </Card>
-        <Card fill={palette.mint} style={{ padding: 12, marginBottom: 12 }}>
-          <Text variant="micro" style={{ color: palette.inkSoft, marginBottom: 4 }}>{t('onboarding.setup.look')}</Text>
-          {row(t('onboarding.setup.calm'), t(assist ? 'onboarding.setup.on' : 'onboarding.setup.off'))}
-          {assist ? <Text variant="micro" style={{ color: palette.inkSoft, marginTop: 4 }}>{t('onboarding.setup.calmBody')}</Text> : null}
-        </Card>
-        <Press accessibilityRole="button" accessibilityLabel={`${t('onboarding.setup.language')}: ${language}, ${t('onboarding.change')}`} onPress={() => router.push('/settings')}>
-          <Card style={{ padding: 12 }}>
-            <Text variant="micro" tone="soft" style={{ marginBottom: 4 }}>{t('onboarding.setup.language')}</Text>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Text variant="bodyBold">{language}</Text>
-              <Text variant="small" tone="accent">{t('onboarding.change')}</Text>
-            </View>
-          </Card>
-        </Press>
-        <Text variant="script" tone="accent" style={{ textAlign: 'center', marginTop: 14 }}>{t('onboarding.setup.later')}</Text>
-      </>
+        </View>
+      </View>
     );
+    title = t('onboarding.slide3.title');
+    body = t('onboarding.slide3.body');
   }
+
+  const dots = slide ? (
+    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', minHeight: 20, marginBottom: 12 }} accessible accessibilityRole="progressbar" accessibilityValue={{ min: 1, max: SLIDE_COUNT, now: step, text: t('onboarding.counter', { n: step, total: SLIDE_COUNT }) }}>
+      {Array.from({ length: SLIDE_COUNT }, (_, i) => <Dot key={i} active={i + 1 === step} />)}
+    </View>
+  ) : null;
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <ScreenBackground />
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 12, flexGrow: 1 }}>
         {top}
-        {dots}
-        {body}
+        {slide ? (
+          <>
+            <View style={{ alignItems: 'center', marginTop: 8 }}>{art}</View>
+            {slide === 'maths' ? <Text variant="script" tone="accent" style={{ marginTop: 4 }}>{t('onboarding.slide1.hint')}</Text> : null}
+            <Text variant="hero" tone="accent" accessibilityRole="header" style={{ marginTop: 12 }}>{title}</Text>
+            <Text variant="body" style={{ marginTop: 12 }}>{body}</Text>
+            {/* the language is still one tap away on every slide, before anything has been read */}
+            <Press accessibilityRole="button" accessibilityLabel={`${language}, ${t('onboarding.change')}`} onPress={() => router.push('/settings')} style={{ minHeight: geometry.hit, justifyContent: 'center', marginTop: 8 }}>
+              <Text variant="small" tone="soft">{language} · <Text variant="small" tone="accent">{t('onboarding.change')}</Text></Text>
+            </Press>
+          </>
+        ) : (
+          <MakeItYours />
+        )}
       </ScrollView>
       <View style={{ paddingHorizontal: 20, paddingBottom: 20 }}>
-        {step === 1 ? <Text variant="micro" tone="soft" style={{ textAlign: 'center', marginBottom: 10 }}>{t('onboarding.private')}</Text> : null}
-        {!ready ? <Text variant="micro" tone="soft" style={{ textAlign: 'center', marginBottom: 10 }}>{t('onboarding.chooseFirst')}</Text> : null}
-        <View style={{ minHeight: 60, flexDirection: 'row' }}>
+        {dots}
+        <View style={{ minHeight: 64, flexDirection: 'row' }}>
           {/* ghost 0.75 : primary 1 gives the Back label a box of about 106pt (fi 'takaisin' 96pt) and the primary label about 144pt (widest Latin label 137pt, Pixelify Bold) */}
-          {step > 1 ? <Key kind="ghost" label={t('onboarding.back')} onPress={() => setStep(step - 1)} style={{ flex: 0.75 }} /> : null}
-          <Key kind="primary" disabled={!ready} accessibilityLabel={!ready ? `${t('onboarding.next')}. ${t('onboarding.chooseFirst')}` : undefined} label={t(step === 4 ? 'onboarding.start' : 'onboarding.next')} onPress={() => (step === 4 ? finish() : setStep(step + 1))} />
+          {step > 1 ? <Key kind="ghost" label={t('onboarding.back')} onPress={() => setStep(backStep(step))} style={{ flex: 0.5 }} /> : null}
+          <Key kind="primary" labelStyle={{ textAlign: 'center' }} label={t(last ? 'onboarding.startCalc' : 'onboarding.next')} onPress={() => (last ? finish() : setStep(nextStep(step)))} />
         </View>
       </View>
     </SafeAreaView>

@@ -48,18 +48,32 @@
     "calm": "やさしい表示",
     "space": {
       "everyday": "日常",
-      "study": "勉強"
+      "study": "勉強",
+      "kitchen": "kitchen",
+      "build": "build"
     },
     "spaceHint": {
       "everyday": "料理、お金、DIY、かんたんな計算",
-      "study": "授業の内容。途中式つき"
+      "study": "授業の内容。途中式つき",
+      "kitchen": "scaling recipes and cups to grams",
+      "build": "feet, inches and sixteenths"
     },
     "about": {
       "everyday": "すぐ使えるツール。答えだけ。",
       "study": "授業の内容。途中式と、使ったルールも見られます。",
       "calm": "一度に4つだけ。ほかもちゃんとあります。",
       "all": "ぜんぶ、ここに。"
-    }
+    },
+    "wordmark": "calcCalc",
+    "yourTools": "your tools",
+    "count": "{{shown}} of {{total}}",
+    "calmTitle": "Calm mode",
+    "calmOn": "On: bigger numbers, no bounce.",
+    "calmOff": "Off: the usual look and motion.",
+    "plus": "calcCalc Plus",
+    "plusCta": "see plans",
+    "plusCtaTrial": "start free trial",
+    "plusTrialGeneric": "free trial"
   },
   "onboarding": {
     "s1": {
@@ -112,7 +126,8 @@
     },
     "assist": {
       "title": "数字が苦手です",
-      "body": "やさしい画面。一度に見るものを少なく、やさしい言葉で、時間制限なし。上のどれとも一緒に使えます。"
+      "body": "やさしい画面。一度に見るものを少なく、やさしい言葉で、時間制限なし。上のどれとも一緒に使えます。",
+      "switch": "calm"
     },
     "setup": {
       "title": "あなたの設定",
@@ -127,7 +142,34 @@
       "later": "あとで設定から変えられます",
       "edit": "編集"
     },
-    "chooseFirst": "choose one to go on"
+    "chooseFirst": "choose one to go on",
+    "counter": "{{n}} of {{total}}",
+    "later": "later",
+    "startCalc": "start calculating",
+    "selected": "selected",
+    "proTag": "pro",
+    "slide1": {
+      "title": "Maths that shows its work",
+      "body": "Type it, press =, and see the working. Fractions stay exact until you ask for a decimal.",
+      "hint": "press ="
+    },
+    "slide2": {
+      "title": "Pick your ink",
+      "body": "Six colourways. Zine is free; five more come with calcCalc Pro. Everything re-prints in your ink."
+    },
+    "slide3": {
+      "title": "Calm when you want it",
+      "body": "Calm mode keeps things quiet: no bounce, plain words under the keys, one step at a time. Your phone's Reduce Motion setting is respected either way."
+    },
+    "calmChip": {
+      "bounce": "no bounce",
+      "words": "plain words",
+      "steps": "one step at a time"
+    },
+    "make": {
+      "title": "make it yours",
+      "body": "three quick answers choose what Home leads with. skip any: you can change them later in Settings."
+    }
   },
   "settings": {
     "title": "設定",
@@ -209,7 +251,26 @@
     "answer": "答え",
     "typing": "keep typing",
     "delete": "delete",
-    "mixedForm": "show as mixed number"
+    "mixedForm": "show as mixed number",
+    "travelHint": "answer travels ↓",
+    "exactAnswer": "Exact answer",
+    "decimalAnswer": "Decimal answer",
+    "flipHint": "tap to flip · exact first",
+    "viewExact": "show exact answer",
+    "viewDecimal": "show decimal answer",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "save": "Save",
+    "saved": "Saved",
+    "negate": "plus or minus",
+    "historyTitle": "History",
+    "historyOpen": "open history",
+    "historyEmpty": "Nothing here yet. Each answer you get with = is kept here, and Save pins one.",
+    "historyUse": "use {{line}}",
+    "historyClear": "clear history",
+    "historyRemove": "remove {{line}}",
+    "historySaved": "saved"
   },
   "cooking": {
     "title": "料理",
@@ -406,7 +467,22 @@
     "previewBody": "this is only a preview. you choose your colors in settings after you unlock them.",
     "thanks": "you're in. thank you!",
     "tapToContinue": "tap anywhere to continue",
-    "done": "continue"
+    "done": "continue",
+    "sub": "five more colourways, the lab and logic.",
+    "best": "best",
+    "unlocked": "all five colourways are unlocked.",
+    "startUsing": "start using Pro",
+    "manage": "manage or cancel in your Apple Account settings. restore on any device.",
+    "trial": "start your trial, then {{price}} {{period}}",
+    "trialFor": "start {{trial}}, then {{price}} {{period}}",
+    "receipt": {
+      "plan": "plan",
+      "paid": "paid",
+      "renews": "renews",
+      "restored": "restored",
+      "renewsYes": "until you cancel",
+      "renewsNo": "never, pay once"
+    }
   },
   "modules": {
     "group": {
@@ -618,7 +694,8 @@
       "brackets": "括弧",
       "equals": "イコール",
       "clear": "消す",
-      "delete": "delete"
+      "delete": "delete",
+      "negate": "plus or minus"
     },
     "why": {
       "title": "これは何のため?",

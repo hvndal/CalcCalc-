@@ -12,7 +12,8 @@ import { KEY_HIGHLIGHT_HEIGHT, equals, keyHighlight, opKey } from './gradientPla
 interface Props {
   label: string;
   onPress: () => void;
-  kind?: 'num' | 'op' | 'primary' | 'ghost';
+  /** `danger`: the coral clear key (AC). Ink on coral in Paper, light ink on the deep red in Night. */
+  kind?: 'num' | 'op' | 'primary' | 'ghost' | 'danger';
   accessibilityLabel?: string;
   style?: StyleProp<ViewStyle>;
   digits?: boolean;
@@ -39,7 +40,7 @@ interface Props {
 export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, digits, sub, onLongPress, labelStyle, disabled, feelOnDown = true, feelKind }: Props) {
   const { t, fill, accent, themeId, colorwayId } = useTheme();
   const sh = geometry.shadow.key;
-  const bg = kind === 'primary' ? accent : kind === 'op' ? fill : kind === 'ghost' ? t.bg : t.surface;
+  const bg = kind === 'primary' ? accent : kind === 'op' ? fill : kind === 'danger' ? t.danger : kind === 'ghost' ? t.bg : t.surface;
   const fg = kind === 'primary' ? 'onAccent' : 'ink';
   // the blue key asks for the answer, so it lands harder than the rest
   // soft light: operator keys are the fill lifted a little, the = key a single-hue blue, digits flat paper; all but the ghost keys get the 4 pt highlight band
