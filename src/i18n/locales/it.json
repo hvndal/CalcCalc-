@@ -31,6 +31,22 @@
     "discrete": {
       "name": "logica",
       "blurb": "controlla un ragionamento, tabelle di verità"
+    },
+    "loans": {
+      "name": "prestiti",
+      "blurb": "prestito, mutuo, affitto o acquisto"
+    },
+    "dates": {
+      "name": "date",
+      "blurb": "giorni tra due date, età, orari"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "metrico o imperiale"
+    },
+    "grades": {
+      "name": "voti",
+      "blurb": "media voti, pesata, complessiva"
     }
   },
   "home": {
@@ -339,7 +355,6 @@
     "final": "prezzo finale",
     "error": "inserisci un importo per iniziare",
     "uneven_one": "{{count}} persona paga {{amount}}",
-    "uneven_many": "{{count}} persone pagano {{amount}}",
     "uneven_other": "{{count}} persone pagano {{amount}}",
     "bad": "non riesco a leggere l'importo",
     "mode": "modalità",
@@ -351,15 +366,93 @@
       "tip": "una mancia del {{pct}}% aggiunge {{tip}}.",
       "total": "fanno {{total}} da pagare.",
       "each_one": "una persona paga tutto: {{each}}.",
-      "each_many": "diviso tra {{count}}, fanno {{each}} a testa.",
       "each_other": "diviso tra {{count}}, fanno {{each}} a testa.",
       "price": "il prezzo è {{price}}.",
       "off": "il {{pct}}% di sconto toglie {{saved}}.",
       "after": "quindi costa {{after}}.",
-      "tax": "il {{pct}}% di tasse in più dà {{final}}."
+      "tax": "il {{pct}}% di tasse in più dà {{final}}.",
+      "each_many": "diviso tra {{count}}, fanno {{each}} a testa."
     },
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "percentuale",
+    "tax": "imposta",
+    "pct": {
+      "kind": {
+        "of": "x% di y",
+        "what": "che percentuale",
+        "change": "variazione",
+        "adjust": "aggiungi o togli"
+      },
+      "hint": "scrivi due numeri per vedere il risultato.",
+      "percent": "percentuale",
+      "ofNumber": "di questo numero",
+      "part": "la parte",
+      "whole": "il totale",
+      "from": "da",
+      "to": "a",
+      "number": "numero",
+      "plus": "aggiungi",
+      "minus": "togli",
+      "of": "percentuale di un numero",
+      "what": "che percentuale",
+      "change": "variazione percentuale",
+      "adjust": "aggiungi o togli una percentuale",
+      "result": "risultato",
+      "toCent": "al centesimo",
+      "asFraction": "come frazione",
+      "difference": "differenza",
+      "added": "aggiunto",
+      "takenOff": "tolto",
+      "dir": {
+        "up": "aumento",
+        "down": "calo",
+        "same": "nessuna variazione"
+      },
+      "errZero": "il totale non può essere zero, perché niente può essere una quota di zero.",
+      "errZeroFrom": "il numero di partenza non può essere zero, perché una variazione da zero non ha percentuale.",
+      "say": {
+        "means": "{{pct}}% vuol dire {{pct}} ogni 100.",
+        "of": "il {{pct}}% di {{base}} è {{result}}.",
+        "share": "{{part}} su {{whole}} è una quota del totale.",
+        "what": "{{part}} è il {{percent}} di {{whole}}.",
+        "start": "è passato da {{from}} a {{to}}.",
+        "up": "sono {{change}} in più rispetto a {{from}}, un aumento del {{percent}}.",
+        "down": "sono {{change}} in meno rispetto a {{from}}, un calo del {{percent}}.",
+        "plus": "il {{pct}}% di {{base}} è {{amount}}, quindi aggiungendolo si ottiene {{result}}.",
+        "minus": "il {{pct}}% di {{base}} è {{amount}}, quindi togliendolo resta {{result}}.",
+        "same": "è uguale a {{from}}, quindi la variazione è {{percent}}."
+      },
+      "note": "calcolo esatto. un valore con ≈ è arrotondato solo per essere mostrato.",
+      "noteChange": "la variazione percentuale si misura sul numero di partenza, quindi salire del 25% e poi scendere non è come scendere del 25%.",
+      "name": {
+        "of": "percentuale di",
+        "ratio": "come quota",
+        "percent": "come percentuale",
+        "difference": "la variazione",
+        "amount": "l'importo",
+        "result": "il risultato"
+      }
+    },
+    "save": {
+      "pill": "risparmio",
+      "title": "quanto risparmi",
+      "first": "primo sconto %",
+      "second": "poi un altro % (facoltativo)",
+      "together": "insieme fa",
+      "errRange": "uno sconto deve stare tra 0% e 100%, e l'imposta non può essere negativa.",
+      "note": "gli sconti si applicano uno dopo l'altro, ognuno sul prezzo rimasto dopo il precedente. i soldi si calcolano in modo esatto e si arrotondano al centesimo solo alla fine.",
+      "notAdded": "{{added}} sommati non fanno {{effective}}: sconti uno dopo l'altro valgono meno che sommati, con una differenza di {{difference}}.",
+      "say": {
+        "two": "{{first}}% di sconto, poi {{second}}% sul nuovo prezzo, fanno risparmiare {{saved}} in tutto. è uno sconto del {{effective}}, non i due sommati."
+      },
+      "name": {
+        "first": "primo sconto",
+        "next": "sconto successivo",
+        "together": "risparmio in percentuale"
+      }
+    },
+    "uneven_many": "{{count}} persone pagano {{amount}}"
   },
   "school": {
     "title": "scuola",
@@ -421,7 +514,6 @@
     "count": "decimali",
     "badRadicand": "inserisci un numero, 0 o più",
     "digitsCount_one": "{{count}} cifra",
-    "digitsCount_many": "{{count}} cifre",
     "digitsCount_other": "{{count}} cifre",
     "size": "dimensione",
     "cell": "riga {{r}}, colonna {{c}}",
@@ -437,7 +529,8 @@
     "sieveKey": "prime (grid shows 1 to {{max}})",
     "replay": "replay",
     "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example"
+    "freeExample": "free example",
+    "digitsCount_many": "{{count}} cifre"
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -548,6 +641,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "logica, ragionamento, dimostrazione, tabella di verità, deduzione"
+    },
+    "loans": {
+      "how": "Calcola la rata di un prestito o di un mutuo. Pro aggiunge la tabella completa dei pagamenti, i pagamenti extra e affitto o acquisto.",
+      "ex1": "prestito di 20000, interesse 7%, 5 anni",
+      "ex2": "casa da 400000, anticipo 20%, 6,5%, 30 anni",
+      "ex3": "affitto 2200 al mese o acquisto di una casa da 400000",
+      "keywords": "prestito, mutuo, interesse, rata, tasso, taeg, affitto, acquisto, casa, auto"
+    },
+    "dates": {
+      "how": "Conta i giorni tra due date, aggiungi o togli giorni, trova un'età o calcola un turno che supera la mezzanotte.",
+      "ex1": "giorni dal 3 marzo al 31 dicembre 2026",
+      "ex2": "età per un compleanno il 15 maggio 1990",
+      "ex3": "dalle 22:00 alle 6:00",
+      "keywords": "data, giorni, età, compleanno, giorno della settimana, ora, ore, calendario"
+    },
+    "health": {
+      "how": "Calcola il BMI di un adulto in chili e centimetri, oppure in libbre, piedi e pollici.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 ft 9 in",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "bmi, imc, indice di massa corporea, peso, altezza, kg, lb"
+    },
+    "grades": {
+      "how": "Calcola una media da voti a lettera e crediti, con corsi pesati e media complessiva.",
+      "ex1": "A 3 crediti, B+ 4 crediti, C 3 crediti, A- 2 crediti",
+      "ex2": "lo stesso periodo con un corso honors e uno AP, pesato",
+      "ex3": "media 3,50 su 60 crediti, più questo periodo",
+      "keywords": "gpa, media voti, voti, crediti, semestre, honors, ap, scuola, università"
     }
   },
   "tasks": {
@@ -630,6 +751,99 @@
     "partial-derivative": {
       "title": "derivata parziale",
       "keywords": "più variabili, gradiente"
+    },
+    "tip-amount": {
+      "title": "calcola una mancia",
+      "keywords": "calcolo mancia, ristorante, percentuale, servizio"
+    },
+    "percent-of": {
+      "title": "trova una percentuale di un numero",
+      "keywords": "percentuale di, percentuale, 20% di, frazione di",
+      "example": "18% di 240"
+    },
+    "what-percent": {
+      "title": "scopri che percentuale è un numero di un altro",
+      "keywords": "che percentuale, rapporto, quota, punteggio",
+      "example": "45 è che percentuale di 60"
+    },
+    "percent-change": {
+      "title": "trova la variazione percentuale tra due numeri",
+      "keywords": "aumento, calo, crescita, diminuzione, differenza",
+      "example": "da 80 a 100"
+    },
+    "add-percent": {
+      "title": "aggiungi o togli una percentuale",
+      "keywords": "iva, imposta, ricarico, scorporo iva, togli percentuale, più percentuale",
+      "example": "49,99 più 8%"
+    },
+    "how-much-saved": {
+      "title": "scopri quanto fa risparmiare uno sconto",
+      "keywords": "risparmio, percentuale di sconto, saldi, prezzo scontato, prezzo dopo lo sconto"
+    },
+    "two-discounts": {
+      "title": "applica un secondo sconto al prezzo scontato",
+      "keywords": "ulteriore sconto, coupon, sconti sommati, doppio sconto",
+      "example": "100 con 20% di sconto, poi 10% di sconto"
+    },
+    "loan-payment": {
+      "title": "calcola la rata di un prestito",
+      "keywords": "rata mensile, prestito auto, prestito personale, finanziamento, interesse, taeg"
+    },
+    "mortgage-payment": {
+      "title": "calcola la rata di un mutuo",
+      "keywords": "casa, mutuo casa, anticipo, imposta, assicurazione, spese condominiali"
+    },
+    "loan-amortization": {
+      "title": "vedi ogni pagamento di un prestito",
+      "keywords": "piano di ammortamento, tabella dei pagamenti, interessi totali, data di estinzione, debito residuo"
+    },
+    "extra-payment": {
+      "title": "scopri quanto fanno risparmiare i pagamenti extra",
+      "keywords": "estinzione anticipata, interessi risparmiati, ogni due settimane, somma una tantum"
+    },
+    "rent-vs-buy": {
+      "title": "confronta affitto e acquisto",
+      "keywords": "affitto o acquisto, pareggio, comprare o affittare, casa, ipotesi"
+    },
+    "days-between": {
+      "title": "conta i giorni tra due date",
+      "keywords": "quanti giorni, fino a, da, conto alla rovescia, settimane"
+    },
+    "date-add": {
+      "title": "aggiungi o togli giorni, settimane o mesi",
+      "keywords": "data più, data meno, scadenza, termine, tra quanti giorni"
+    },
+    "weekday-of": {
+      "title": "trova il giorno della settimana di una data",
+      "keywords": "giorno della settimana, che giorno, lunedì, venerdì"
+    },
+    "age-on-date": {
+      "title": "calcola un'età",
+      "keywords": "quanti anni, compleanno, anni mesi giorni, nato"
+    },
+    "hours-between": {
+      "title": "calcola le ore tra due orari",
+      "keywords": "orario, turno, notte, mezzanotte, foglio ore, pausa"
+    },
+    "bmi-metric": {
+      "title": "calcola il BMI in chili e centimetri",
+      "keywords": "indice di massa corporea, imc, peso, altezza, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "calcola il BMI in libbre, piedi e pollici",
+      "keywords": "indice di massa corporea, imc, peso, altezza, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "calcola una media voti",
+      "keywords": "media dei voti, voti, crediti, semestre, voto a lettera, gpa"
+    },
+    "weighted-gpa": {
+      "title": "calcola una media pesata",
+      "keywords": "honors, ap, ib, scala 5.0, pesata, gpa"
+    },
+    "cumulative-gpa": {
+      "title": "calcola una media complessiva",
+      "keywords": "media totale, media precedente, libretto, crediti finora, gpa"
     }
   },
   "share": {
@@ -649,7 +863,6 @@
     "next": "passaggio successivo",
     "count": "passaggio {{n}} di {{total}}",
     "more_one": "{{count}} passaggio in più",
-    "more_many": "{{count}} passaggi in più",
     "more_other": "{{count}} passaggi in più",
     "rule": {
       "brackets": {
@@ -684,7 +897,8 @@
         "name": "da sinistra a destra",
         "why": "due passaggi dello stesso tipo aspettano: prima quello a sinistra."
       }
-    }
+    },
+    "more_many": "{{count}} passaggi in più"
   },
   "assist": {
     "about": "circa {{n}}",
@@ -937,5 +1151,439 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "Gli interessi di ogni pagamento sono arrotondati al centesimo. L'ultimo pagamento salda quello che resta.",
+      "estimateIncomeTax": "Una stima dai numeri che hai inserito. Non include spese, variazioni del tasso e imposte sul reddito, e non è una consulenza finanziaria.",
+      "mortgageAssumed": "Imposta, assicurazione, spese condominiali e assicurazione sul mutuo sono gli importi che hai inserito, divisi su 12 mesi. Questo calcolo presume che l'assicurazione sul mutuo finisca quando il prestito scende all'80% del prezzo; è chi presta a decidere quando finisce davvero."
+    },
+    "title": "prestiti",
+    "start": "inserisci un prestito per iniziare",
+    "mode": {
+      "loan": "prestito",
+      "mortgage": "mutuo",
+      "rentbuy": "affitto o acquisto"
+    },
+    "amount": "importo del prestito",
+    "rate": "tasso di interesse % annuo",
+    "term": "durata",
+    "unit": {
+      "years": "anni",
+      "months": "mesi"
+    },
+    "payment": "rata mensile",
+    "payments": "pagamenti",
+    "payoff": "estinto",
+    "totalInterest": "interessi totali",
+    "totalPaid": "totale pagato",
+    "work": {
+      "rate": "tasso al mese"
+    },
+    "say": {
+      "payment_one": "la rata è {{payment}} al mese, per {{count}} mese.",
+      "payment_other": "la rata è {{payment}} al mese, per {{count}} mesi.",
+      "rate": "il tasso mensile è {{rate}}%, il tasso annuo diviso per 12.",
+      "interest": "paghi {{interest}} di interessi, {{total}} in tutto.",
+      "payoff": "l'ultima rata è a {{date}}.",
+      "extraSaved": "le modifiche fanno risparmiare {{saved}} di interessi e finiscono {{span}} prima.",
+      "extraNothing": "queste modifiche per ora non fanno risparmiare niente.",
+      "extraCounts": "i pagamenti passano da {{before}} a {{after}}.",
+      "payment_many": "la rata è {{payment}} al mese, per {{count}} di mesi."
+    },
+    "error": {
+      "principal": "l'importo del prestito deve essere maggiore di 0 e non superare mille miliardi.",
+      "rate": "il tasso di interesse deve stare tra 0 e 100 per cento.",
+      "term": "la durata deve essere un numero intero di mesi, da 1 a 600 (50 anni).",
+      "extra": "un pagamento extra deve essere 0 o più e non superare il prestito, e un pagamento una tantum deve cadere su una rata che il prestito ha.",
+      "date": "non è una data reale.",
+      "price": "il prezzo della casa deve essere maggiore di 0.",
+      "down": "l'anticipo deve essere 0 o più, e inferiore al prezzo.",
+      "costs": "un costo o una percentuale è fuori intervallo. nessuno può essere negativo.",
+      "growth": "i tassi di crescita e di rendimento devono stare tra -20 e 30 per cento.",
+      "rent": "l'affitto deve essere maggiore di 0.",
+      "horizon": "gli anni da confrontare devono essere un numero intero da 1 a 40."
+    },
+    "time": {
+      "years_one": "{{count}} anno",
+      "years_other": "{{count}} anni",
+      "months_one": "{{count}} mese",
+      "months_other": "{{count}} mesi",
+      "none": "nessun tempo",
+      "years_many": "{{count}} di anni",
+      "months_many": "{{count}} di mesi"
+    },
+    "table": {
+      "title": "la tabella dei pagamenti",
+      "lasts_one": "{{span}} · {{count}} pagamento",
+      "lasts_other": "{{span}} · {{count}} pagamenti",
+      "byYear": "per anno",
+      "each": "ogni pagamento",
+      "year": "anno",
+      "payment": "pagamento",
+      "balance": "ancora da pagare",
+      "more_one": "mostra {{count}} in più",
+      "more_other": "mostra altri {{count}}",
+      "rowSay": "pagamento {{n}}, {{date}}: interessi {{interest}}, prestito {{principal}}, ancora da pagare {{balance}}",
+      "yearSay": "anno {{year}}: interessi {{interest}}, prestito {{principal}}, ancora da pagare {{balance}}",
+      "last": "l'ultimo pagamento è {{amount}}. salda quello che resta.",
+      "lasts_many": "{{span}} · {{count}} di pagamenti",
+      "more_many": "mostra altri {{count}}"
+    },
+    "bar": {
+      "label": "di tutto quello che paghi, {{principal}} estingue il prestito e {{interest}} sono interessi.",
+      "principal": "prestito",
+      "interest": "interessi"
+    },
+    "extra": {
+      "title": "quanto fanno risparmiare i pagamenti extra",
+      "each": "extra a ogni pagamento",
+      "lump": "pagamento extra una tantum",
+      "at": "al pagamento",
+      "biweekly": "paga metà ogni 2 settimane",
+      "saved": "interessi risparmiati",
+      "sooner": "estinto in anticipo di",
+      "before": "interessi così come sono",
+      "after": "interessi con la modifica",
+      "biweeklyNote": "Pagare ogni 2 settimane vuol dire metà della rata mensile, 26 volte all'anno. Sono 13 rate mensili all'anno invece di 12."
+    },
+    "locked": {
+      "cta": "sblocca",
+      "table": "la tabella dei pagamenti fa parte di Pro",
+      "tableBody": "vedi ogni pagamento e quanto di ciò che paghi sono interessi.",
+      "extra": "i pagamenti extra fanno parte di Pro",
+      "extraBody": "vedi quanto tempo e quanti interessi fanno risparmiare i pagamenti extra.",
+      "rentbuy": "affitto o acquisto fa parte di Pro",
+      "rentbuyBody": "confronta affitto e acquisto anno per anno, con ogni ipotesi in vista e modificabile.",
+      "rentbuyChange": "cambia i numeri",
+      "rentbuyChangeBody": "questo esempio è gratuito. sblocca Pro per cambiare il prezzo, l'affitto e ogni ipotesi."
+    },
+    "m": {
+      "price": "prezzo della casa",
+      "downPct": "anticipo %",
+      "downAmount": "anticipo",
+      "asPercent": "% del prezzo",
+      "asAmount": "un importo",
+      "years": "durata in anni",
+      "costsHint": "i costi di proprietà sono facoltativi. lascia vuoto per nessuno.",
+      "taxYear": "imposta sulla casa all'anno",
+      "insuranceYear": "assicurazione della casa all'anno",
+      "hoaMonth": "spese condominiali al mese",
+      "pmiPct": "assicurazione sul mutuo % annua",
+      "monthly": "rata mensile",
+      "pi": "prestito e interessi",
+      "tax": "imposta sulla casa",
+      "insurance": "assicurazione della casa",
+      "hoa": "spese condominiali",
+      "pmi": "assicurazione sul mutuo",
+      "loan": "importo preso in prestito",
+      "down": "anticipo",
+      "say": {
+        "total": "la rata mensile completa è {{total}}, di cui {{pi}} sono il prestito e i suoi interessi.",
+        "loan": "prendi in prestito {{loan}}: il prezzo {{price}} meno un anticipo di {{down}}.",
+        "length": "il prestito dura {{span}}."
+      },
+      "pmiEndsAssumed": "Questo calcolo presume che l'assicurazione sul mutuo finisca dopo il pagamento {{n}} ({{span}} dall'inizio), quando il prestito scende all'80% del prezzo. È chi presta a decidere quando finisce davvero. Dopo, la rata mensile è {{after}}."
+    },
+    "rb": {
+      "example": "questo è l'esempio gratuito. i suoi numeri sono fissi.",
+      "assumptions": "ipotesi",
+      "assumptionsHint": "ogni numero qui si può cambiare, e il risultato lo segue.",
+      "assumptionsLocked": "questi sono i numeri dietro l'esempio.",
+      "reset": "torna ai numeri di partenza",
+      "ahead": "l'acquisto è in vantaggio dall'anno {{year}}.",
+      "behind_one": "entro {{count}} anno, l'affitto resta in vantaggio.",
+      "behind_other": "entro {{count}} anni, l'affitto resta in vantaggio.",
+      "afterBuy_one": "acquisto, dopo {{count}} anno",
+      "afterBuy_other": "acquisto, dopo {{count}} anni",
+      "afterRent_one": "affitto, dopo {{count}} anno",
+      "afterRent_other": "affitto, dopo {{count}} anni",
+      "difference": "acquisto meno affitto",
+      "buyingAhead": "l'acquisto lascia di più alla fine.",
+      "rentingAhead": "l'affitto lascia di più alla fine.",
+      "chart": "quanto costa ognuno all'anno",
+      "lineBuy": "acquisto (linea continua)",
+      "lineRent": "affitto (linea tratteggiata)",
+      "span": "dall'anno 1 all'anno {{last}}",
+      "rentPaid": "affitto pagato",
+      "ownPaid": "acquisto pagato",
+      "advantage": "vantaggio acquisto",
+      "rowSay": "anno {{year}}: affitto pagato {{rent}}, acquisto pagato {{own}}, acquisto meno affitto {{advantage}}",
+      "shareAhead": "acquisto in vantaggio da",
+      "shareYear": "anno {{year}}",
+      "shareNone_one": "non entro {{count}} anno",
+      "shareNone_other": "non entro {{count}} anni",
+      "work": {
+        "upfront": "all'inizio",
+        "loan": "prestito",
+        "payment": "rata",
+        "year1": "anno 1: affitto | acquisto"
+      },
+      "say": {
+        "upfront": "ti servono {{upfront}} all'inizio. la rata del mutuo è poi {{payment}} al mese.",
+        "year1": "nel primo anno l'affitto costa {{rent}} e l'acquisto costa {{own}}.",
+        "end_one": "dopo {{count}} anno, l'acquisto lascia {{buy}} e l'affitto lascia {{rent}}.",
+        "end_other": "dopo {{count}} anni, l'acquisto lascia {{buy}} e l'affitto lascia {{rent}}.",
+        "end_many": "dopo {{count}} di anni, l'acquisto lascia {{buy}} e l'affitto lascia {{rent}}."
+      },
+      "aheadThenBehind": "l'acquisto è stato in vantaggio per alcuni anni, ma l'affitto lascia di più entro l'anno {{years}}.",
+      "behind_many": "entro {{count}} di anni, l'affitto resta in vantaggio.",
+      "afterBuy_many": "acquisto, dopo {{count}} di anni",
+      "afterRent_many": "affitto, dopo {{count}} di anni",
+      "shareNone_many": "non entro {{count}} di anni"
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "Un confronto approssimativo costruito sulle ipotesi elencate qui. Cambiane una e il risultato cambia. Non è una consulenza finanziaria.",
+      "method": "Ogni mese entrambi spendono quanto costa la loro casa, e chi paga meno mette da parte la differenza. L'acquisto è in vantaggio quando quello che resterebbe vendendo la casa, più gli eventuali risparmi, è almeno pari ai risparmi di chi affitta.",
+      "notIncluded": "Non inclusi: effetti delle imposte sul reddito, costi di trasloco, assicurazione sul mutuo, un tasso che cambia o una vendita in qualsiasi altro momento."
+    },
+    "field": {
+      "homePrice": "prezzo della casa",
+      "monthlyRent": "affitto al mese, primo anno",
+      "downPaymentPct": "anticipo (% del prezzo)",
+      "mortgageRatePct": "tasso del mutuo (% annuo)",
+      "termYears": "durata del mutuo (anni)",
+      "closingCostsPct": "costi di acquisto (% del prezzo)",
+      "sellingCostsPct": "costi di vendita (% del prezzo di vendita)",
+      "propertyTaxPct": "imposta sulla casa (% del valore annuo)",
+      "insurancePct": "assicurazione della casa (% del valore annuo)",
+      "maintenancePct": "manutenzione (% del valore annuo)",
+      "homeGrowthPct": "crescita del valore della casa (% annua)",
+      "rentGrowthPct": "aumento dell'affitto (% annuo)",
+      "rentersInsuranceYearly": "assicurazione di chi affitta (all'anno)",
+      "investReturnPct": "rendimento dei risparmi (% annuo)",
+      "years": "anni da confrontare"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "Solo per adulti. Bambini e adolescenti si misurano in modo diverso.",
+      "roughScreen": "Il BMI è un numero di controllo approssimativo. Non vede muscoli, ossa, età o corporatura, e non dice niente di certo su una persona."
+    },
+    "category": {
+      "underweight": "Intervallo di sottopeso (sotto 18,5)",
+      "healthy": "Intervallo di peso nella norma (da 18,5 a 24,9)",
+      "overweight": "Intervallo di sovrappeso (da 25 a 29,9)",
+      "obese": "Intervallo di obesità (30 o più)"
+    },
+    "title": "bmi",
+    "bmi": "bmi",
+    "metric": "metrico",
+    "imperial": "imperiale",
+    "weight": "peso",
+    "height": "altezza",
+    "weightKg": "peso (kg)",
+    "weightLb": "peso (lb)",
+    "heightCm": "altezza (cm)",
+    "feet": "piedi",
+    "inches": "pollici",
+    "hint": "per adulti. scrivi il tuo peso e la tua altezza.",
+    "bad": "non riesco a leggere questo numero",
+    "error": {
+      "weight": "il peso deve stare tra {{min}} e {{max}}.",
+      "height": "l'altezza deve stare tra {{min}} e {{max}}."
+    },
+    "working": {
+      "height": "altezza in metri",
+      "squared": "altezza al quadrato"
+    },
+    "say": {
+      "divide": "{{weight}} diviso {{squared}} fa {{bmi}}.",
+      "shown": "mostrato con un decimale: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "Hai 18 anni o più?",
+      "yes": "18 anni o più",
+      "no": "meno di 18 anni",
+      "needed": "Rispondi prima alla domanda sopra. Le categorie del BMI valgono per gli adulti."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Usa la tabella da lettera a punti mostrata qui. Cambia una riga per adattarla alla tua scuola.",
+      "weighted": "Pesata: i corsi honors aggiungono 0,5 e i corsi AP o IB aggiungono 1,0 a ogni voto sufficiente. Cambia i bonus per adattarli alla tua scuola.",
+      "school": "Le scuole contano i voti in modi diversi. Controlla la tua prima di fidarti di questo numero."
+    },
+    "title": "media voti",
+    "hint": "aggiungi voto e crediti di ogni corso.",
+    "gpa": "media",
+    "gpaTerm": "media del periodo",
+    "gpaCumulative": "media complessiva",
+    "creditsTotal": "crediti di questo periodo",
+    "creditsAll": "crediti in tutto",
+    "points": "punti di qualità",
+    "priorPoints": "punti di qualità precedenti",
+    "courseGrade": "corso {{n}}: {{grade}}",
+    "gradeN": "voto {{n}}",
+    "credits": "crediti",
+    "removeN": "rimuovi il corso {{n}}",
+    "add": "aggiungi un corso",
+    "weighted": "pesata",
+    "prior": "media precedente",
+    "priorGpa": "media precedente",
+    "priorCredits": "crediti precedenti",
+    "scale": "scala dei voti",
+    "scaleHint": "cambia un valore se la tua scuola dà un punteggio diverso a una lettera.",
+    "bonusHonors": "bonus honors",
+    "bonusAp": "bonus ap",
+    "resetScale": "ripristina la scala",
+    "level": {
+      "regular": "normale",
+      "honors": "honors",
+      "ap": "ap"
+    },
+    "say": {
+      "term_one": "{{count}} corso fa {{credits}} crediti.",
+      "term_other": "{{count}} corsi fanno {{credits}} crediti.",
+      "points": "punti del voto per crediti, sommati, fanno {{points}} punti di qualità.",
+      "divide": "{{points}} diviso {{credits}} fa {{gpa}}.",
+      "cumulative": "contando {{credits}} crediti precedenti a {{prior}}, la media complessiva è {{gpa}}.",
+      "term_many": "{{count}} di corsi fanno {{credits}} crediti."
+    },
+    "error": {
+      "missingGrade": "il corso {{n}} ha bisogno di un voto.",
+      "unknownGrade": "corso {{n}}: \"{{grade}}\" non è nella scala dei voti.",
+      "missingCredits": "il corso {{n}} ha bisogno dei suoi crediti.",
+      "credits": "corso {{n}}: i crediti devono essere un numero maggiore di zero.",
+      "points": "corso {{n}}: i punti del voto devono stare tra 0 e {{max}}.",
+      "scale": "il valore della scala per {{letter}} deve stare tra 0 e {{max}}.",
+      "bonusHonors": "il bonus honors deve stare tra 0 e {{max}}.",
+      "bonusAp": "il bonus ap deve stare tra 0 e {{max}}.",
+      "prior": "la media precedente deve stare tra 0 e {{max}}.",
+      "count": "sono più corsi di quelli che si possono inserire ({{max}}).",
+      "noCredits": "aggiungi almeno un corso con i crediti."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "Una data di fine mese passa all'ultimo giorno di un mese più corto: 31 gen più 1 mese è 28 feb (29 in un anno bisestile).",
+      "leapBirthday": "Un compleanno il 29 febbraio si conta il 28 febbraio negli anni non bisestili.",
+      "midnight": "Un intervallo che finisce prima di iniziare supera la mezzanotte e arriva al giorno dopo.",
+      "span": "Anni e mesi si contano in mesi interi a partire dalla data più vecchia. I giorni sono quelli che avanzano."
+    },
+    "title": "date",
+    "mode": {
+      "between": "giorni tra due date",
+      "add": "aggiungi o togli",
+      "age": "età",
+      "time": "tempo tra due orari"
+    },
+    "today": "oggi",
+    "month": "mese",
+    "day": "giorno",
+    "year": "anno",
+    "from": "da",
+    "to": "a",
+    "start": "data di partenza",
+    "birth": "data di nascita",
+    "on": "alla data",
+    "plus": "aggiungi",
+    "minus": "togli",
+    "years": "anni",
+    "months": "mesi",
+    "weeks": "settimane",
+    "days": "giorni",
+    "hour": "ora",
+    "minute": "minuto",
+    "am": "am",
+    "pm": "pm",
+    "h24": "24 ore",
+    "fullDay": "stessa ora = giorno intero",
+    "breakField": "pausa (minuti)",
+    "startTime": "ora di inizio",
+    "endTime": "ora di fine",
+    "hint": {
+      "between": "inserisci entrambe le date per contare i giorni.",
+      "add": "inserisci una data di partenza e quanto aggiungere o togliere.",
+      "age": "inserisci la data di nascita e la data su cui misurare.",
+      "time": "inserisci un'ora di inizio e una di fine."
+    },
+    "err": {
+      "range": "quella data è fuori dall'intervallo che si può gestire.",
+      "order": "la data di nascita deve essere uguale o precedente all'altra data.",
+      "break": "la pausa non può essere più lunga del tempo tra i due orari."
+    },
+    "badDate": "non è ancora una data reale.",
+    "badDateCalm": "non è ancora una data reale. controlla mese, giorno e anno.",
+    "badTime": "non è ancora un orario reale.",
+    "badTimeCalm": "non è ancora un orario reale. controlla ora e minuti.",
+    "apart": "giorni di distanza",
+    "calendar": "in termini di calendario",
+    "wholeMonths": "mesi interi",
+    "daysLeft": "giorni che avanzano",
+    "theDate": "la data",
+    "weekdayOf": "giorno della settimana",
+    "age": "età",
+    "inMonths": "in mesi",
+    "inWeeks": "in settimane",
+    "inDays": "in giorni",
+    "bornOn": "giorno della nascita",
+    "nextBirthday": "prossimo compleanno",
+    "toGo": "mancano",
+    "span": "tempo tra i due orari",
+    "break": "pausa",
+    "worked": "tempo lavorato",
+    "asHours": "in ore decimali",
+    "hours": "{{hours}} h",
+    "hm": "{{h}} h {{m}} min",
+    "reversed": "le date erano al contrario, quindi sono state scambiate. il conto è lo stesso in entrambi i casi.",
+    "nYears_one": "{{n}} anno",
+    "nYears_other": "{{n}} anni",
+    "nMonths_one": "{{n}} mese",
+    "nMonths_other": "{{n}} mesi",
+    "nWeeks_one": "{{n}} settimana",
+    "nWeeks_other": "{{n}} settimane",
+    "nDays_one": "{{n}} giorno",
+    "nDays_other": "{{n}} giorni",
+    "weekday": {
+      "0": "domenica",
+      "1": "lunedì",
+      "2": "martedì",
+      "3": "mercoledì",
+      "4": "giovedì",
+      "5": "venerdì",
+      "6": "sabato"
+    },
+    "say": {
+      "between": "da {{from}} a {{to}} sono {{days}}.",
+      "weeks": "sono {{weeks}}.",
+      "span": "in termini di calendario: {{span}}.",
+      "plus": "{{start}} più {{amount}} fa {{result}}, che cade di {{day}}.",
+      "minus": "{{start}} meno {{amount}} fa {{result}}, che cade di {{day}}.",
+      "age": "con nascita il {{birth}}, il {{on}} l'età è {{age}}.",
+      "ageTotal": "sono {{months}} in tutto, o {{days}}.",
+      "birthday": "oggi è un compleanno.",
+      "nextBirthday": "il prossimo compleanno è tra {{days}}, il {{date}}.",
+      "born": "il giorno della nascita era {{day}}.",
+      "time": "da {{from}} a {{to}} sono {{total}}.",
+      "break": "togliendo una pausa di {{minutes}} minuti restano {{worked}}.",
+      "decimal": "in ore decimali sono {{hours}}."
+    },
+    "minutes": "{{minutes}} min",
+    "nYears_many": "{{n}} di anni",
+    "nMonths_many": "{{n}} di mesi",
+    "nWeeks_many": "{{n}} di settimane",
+    "nDays_many": "{{n}} di giorni"
+  },
+  "review": {
+    "section": "Voto e commenti",
+    "rate": "Valuta calcCalc sull'App Store",
+    "rateHint": "Apre l'App Store, dove puoi scrivere una recensione.",
+    "feedback": "Invia un commento",
+    "feedbackHint": "Apre un'email per noi. Resta tra noi e non viene pubblicata da nessuna parte.",
+    "feedbackSubject": "commento su calcCalc"
   }
 }

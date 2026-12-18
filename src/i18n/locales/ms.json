@@ -31,6 +31,22 @@
     "discrete": {
       "name": "logik",
       "blurb": "semak hujah, jadual kebenaran"
+    },
+    "loans": {
+      "name": "pinjaman",
+      "blurb": "pinjaman, gadai janji, sewa atau beli"
+    },
+    "dates": {
+      "name": "tarikh",
+      "blurb": "hari antara, umur, masa"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "metrik atau imperial"
+    },
+    "grades": {
+      "name": "gred",
+      "blurb": "GPA, berwajaran, kumulatif"
     }
   },
   "home": {
@@ -357,7 +373,84 @@
       "tax": "cukai {{pct}}% di atasnya menjadi {{final}}."
     },
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "peratus",
+    "tax": "cukai",
+    "pct": {
+      "kind": {
+        "of": "x% daripada y",
+        "what": "berapa peratus",
+        "change": "perubahan",
+        "adjust": "tambah atau tolak"
+      },
+      "hint": "taip dua nombor untuk melihat jawapannya.",
+      "percent": "peratus",
+      "ofNumber": "daripada nombor ini",
+      "part": "bahagian",
+      "whole": "keseluruhan",
+      "from": "dari",
+      "to": "ke",
+      "number": "nombor",
+      "plus": "tambah",
+      "minus": "tolak",
+      "of": "peratus daripada satu nombor",
+      "what": "berapa peratus",
+      "change": "perubahan peratus",
+      "adjust": "tambah atau tolak peratus",
+      "result": "hasil",
+      "toCent": "ke sen terdekat",
+      "asFraction": "sebagai pecahan",
+      "difference": "perbezaan",
+      "added": "ditambah",
+      "takenOff": "ditolak",
+      "dir": {
+        "up": "kenaikan",
+        "down": "penurunan",
+        "same": "tiada perubahan"
+      },
+      "errZero": "keseluruhan tidak boleh sifar, kerana tiada apa pun yang boleh menjadi bahagian daripada sifar.",
+      "errZeroFrom": "nombor permulaan tidak boleh sifar, kerana perubahan daripada sifar tiada peratus.",
+      "say": {
+        "means": "{{pct}}% bermaksud {{pct}} daripada setiap 100.",
+        "of": "{{pct}}% daripada {{base}} ialah {{result}}.",
+        "share": "{{part}} daripada {{whole}} ialah satu bahagian daripada keseluruhan.",
+        "what": "{{part}} ialah {{percent}} daripada {{whole}}.",
+        "start": "ia berubah dari {{from}} kepada {{to}}.",
+        "up": "itu {{change}} lebih daripada {{from}}, kenaikan sebanyak {{percent}}.",
+        "down": "itu {{change}} kurang daripada {{from}}, penurunan sebanyak {{percent}}.",
+        "plus": "{{pct}}% daripada {{base}} ialah {{amount}}, jadi menambahnya memberi {{result}}.",
+        "minus": "{{pct}}% daripada {{base}} ialah {{amount}}, jadi menolaknya meninggalkan {{result}}.",
+        "same": "itu sama dengan {{from}}, jadi perubahannya ialah {{percent}}."
+      },
+      "note": "aritmetik tepat. nilai bertanda ≈ dibundarkan untuk paparan sahaja.",
+      "noteChange": "perubahan peratus diukur berdasarkan nombor permulaan, jadi naik 25% kemudian turun semula tidak sama dengan turun 25%.",
+      "name": {
+        "of": "peratus daripada",
+        "ratio": "sebagai bahagian",
+        "percent": "sebagai peratus",
+        "difference": "perubahan",
+        "amount": "jumlahnya",
+        "result": "hasilnya"
+      }
+    },
+    "save": {
+      "pill": "penjimatan",
+      "title": "berapa banyak anda jimat",
+      "first": "diskaun pertama %",
+      "second": "kemudian % lagi (pilihan)",
+      "together": "bersama-sama itu ialah",
+      "errRange": "diskaun mesti antara 0% dengan 100%, dan cukai tidak boleh negatif.",
+      "note": "diskaun diambil satu demi satu, setiap satunya daripada harga yang tinggal selepas diskaun sebelumnya. wang dikira dengan tepat dan dibundarkan ke sen hanya pada akhirnya.",
+      "notAdded": "{{added}} apabila dicampur bukan {{effective}}: diskaun bertindan menjimatkan kurang daripada campuran, dengan perbezaan {{difference}}.",
+      "say": {
+        "two": "diskaun {{first}}%, kemudian diskaun {{second}}% daripada harga baharu, menjimatkan {{saved}} semuanya. itu {{effective}} diskaun, bukan kedua-duanya dicampur."
+      },
+      "name": {
+        "first": "diskaun pertama",
+        "next": "diskaun seterusnya",
+        "together": "dijimatkan sebagai peratus"
+      }
+    }
   },
   "school": {
     "title": "sekolah",
@@ -545,6 +638,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "logik, hujah, bukti, jadual kebenaran, penaakulan"
+    },
+    "loans": {
+      "how": "Kira bayaran pinjaman atau gadai janji. Pro menambah jadual bayaran penuh, bayaran tambahan dan sewa berbanding beli.",
+      "ex1": "pinjaman 20000, faedah 7%, 5 tahun",
+      "ex2": "rumah 400000, 20% bayaran pendahuluan, 6.5%, 30 tahun",
+      "ex3": "sewa 2200 sebulan atau beli rumah 400000",
+      "keywords": "pinjaman, gadai janji, faedah, bayaran, apr, sewa, beli, rumah, kereta"
+    },
+    "dates": {
+      "how": "Kira hari antara dua tarikh, tambah atau tolak hari, cari umur, atau kira masa syif yang melepasi tengah malam.",
+      "ex1": "hari dari 3 Mac hingga 31 Disember 2026",
+      "ex2": "umur untuk hari lahir pada 15 Mei 1990",
+      "ex3": "10:00 pm hingga 6:00 am",
+      "keywords": "tarikh, hari, umur, hari lahir, hari dalam minggu, masa, jam, kalendar"
+    },
+    "health": {
+      "how": "Kira BMI orang dewasa dalam kilogram dan sentimeter, atau paun, kaki dan inci.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 ft 9 in",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "bmi, indeks jisim badan, berat, tinggi, kg, lb"
+    },
+    "grades": {
+      "how": "Kira GPA daripada gred huruf dan kredit, dengan kursus berwajaran dan GPA kumulatif.",
+      "ex1": "A 3 kredit, B+ 4 kredit, C 3 kredit, A- 2 kredit",
+      "ex2": "semester yang sama dengan satu kursus honors dan satu kursus AP, berwajaran",
+      "ex3": "GPA 3.50 untuk 60 kredit, ditambah semester ini",
+      "keywords": "gpa, gred, kredit, semester, honors, ap, sekolah, kolej"
     }
   },
   "tasks": {
@@ -627,6 +748,99 @@
     "partial-derivative": {
       "title": "terbitan separa",
       "keywords": "beberapa pemboleh ubah, kecerunan"
+    },
+    "tip-amount": {
+      "title": "kira tip",
+      "keywords": "kalkulator tip, tip, restoran, peratus"
+    },
+    "percent-of": {
+      "title": "cari peratusan daripada satu nombor",
+      "keywords": "peratus daripada, peratusan, 20% daripada, pecahan daripada",
+      "example": "18% daripada 240"
+    },
+    "what-percent": {
+      "title": "lihat satu nombor ialah berapa peratus daripada nombor lain",
+      "keywords": "berapa peratus, nisbah, bahagian, markah",
+      "example": "45 ialah berapa peratus daripada 60"
+    },
+    "percent-change": {
+      "title": "cari perubahan peratus antara dua nombor",
+      "keywords": "kenaikan, penurunan, pertumbuhan, susut, perbezaan",
+      "example": "80 ke 100"
+    },
+    "add-percent": {
+      "title": "tambah atau tolak satu peratusan",
+      "keywords": "cukai, markup, vat, tolak peratus, tambah peratus",
+      "example": "49.99 tambah 8%"
+    },
+    "how-much-saved": {
+      "title": "lihat berapa banyak diskaun menjimatkan",
+      "keywords": "penjimatan, peratus diskaun, jualan, harga jualan, harga selepas diskaun"
+    },
+    "two-discounts": {
+      "title": "ambil diskaun kedua daripada harga jualan",
+      "keywords": "diskaun tambahan, kupon, diskaun bertindan, diskaun berganda",
+      "example": "100 dengan diskaun 20%, kemudian diskaun 10%"
+    },
+    "loan-payment": {
+      "title": "kira bayaran pinjaman",
+      "keywords": "bayaran bulanan, pinjaman kereta, pinjaman peribadi, pinjaman pelajar, faedah, apr"
+    },
+    "mortgage-payment": {
+      "title": "kira bayaran gadai janji",
+      "keywords": "rumah, pinjaman perumahan, bayaran pendahuluan, cukai, insurans, pmi, hoa"
+    },
+    "loan-amortization": {
+      "title": "lihat setiap bayaran pinjaman",
+      "keywords": "jadual bayaran, jadual, jumlah faedah, tarikh selesai, baki"
+    },
+    "extra-payment": {
+      "title": "lihat berapa banyak bayaran tambahan menjimatkan",
+      "keywords": "bayar lebih awal, faedah dijimatkan, dua mingguan, bayaran sekali gus"
+    },
+    "rent-vs-buy": {
+      "title": "bandingkan menyewa dengan membeli",
+      "keywords": "sewa atau beli, titik pulang modal, milik atau sewa, rumah, andaian"
+    },
+    "days-between": {
+      "title": "kira bilangan hari antara dua tarikh",
+      "keywords": "berapa hari, sehingga, sejak, kira detik, minggu"
+    },
+    "date-add": {
+      "title": "tambah atau tolak hari, minggu atau bulan",
+      "keywords": "tarikh tambah, tarikh tolak, tarikh akhir, tarikh tamat, hari dari sekarang"
+    },
+    "weekday-of": {
+      "title": "cari hari dalam minggu bagi satu tarikh",
+      "keywords": "hari dalam minggu, hari apa, isnin, jumaat"
+    },
+    "age-on-date": {
+      "title": "kira umur",
+      "keywords": "berapa umur, hari lahir, tahun bulan hari, lahir"
+    },
+    "hours-between": {
+      "title": "kira jam antara dua masa",
+      "keywords": "masa, syif, semalaman, tengah malam, kad waktu, rehat"
+    },
+    "bmi-metric": {
+      "title": "kira BMI dalam kilogram dan sentimeter",
+      "keywords": "indeks jisim badan, berat, tinggi, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "kira BMI dalam paun, kaki dan inci",
+      "keywords": "indeks jisim badan, berat, tinggi, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "kira GPA",
+      "keywords": "purata nilai gred, gred, kredit, semester, gred huruf"
+    },
+    "weighted-gpa": {
+      "title": "kira GPA berwajaran",
+      "keywords": "honors, ap, ib, skala 5.0, berwajaran"
+    },
+    "cumulative-gpa": {
+      "title": "kira GPA kumulatif",
+      "keywords": "gpa keseluruhan, gpa terdahulu, transkrip, kredit setakat ini"
     }
   },
   "share": {
@@ -933,5 +1147,424 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "Faedah setiap bayaran dibundarkan ke sen. Bayaran terakhir melangsaikan apa-apa yang tinggal.",
+      "estimateIncomeTax": "Anggaran berdasarkan nombor yang anda masukkan. Ia tidak termasuk yuran, perubahan kadar dan cukai pendapatan, dan ia bukan nasihat kewangan.",
+      "mortgageAssumed": "Cukai, insurans, HOA dan PMI ialah jumlah yang anda masukkan, dibahagikan kepada 12 bulan. Kalkulator ini menganggap PMI berhenti apabila pinjaman turun kepada 80% daripada harga; pemberi pinjaman anda yang menentukan bila ia benar-benar berhenti."
+    },
+    "title": "pinjaman",
+    "start": "masukkan pinjaman untuk bermula",
+    "mode": {
+      "loan": "pinjaman",
+      "mortgage": "gadai janji",
+      "rentbuy": "sewa atau beli"
+    },
+    "amount": "jumlah pinjaman",
+    "rate": "kadar faedah % setahun",
+    "term": "tempoh",
+    "unit": {
+      "years": "tahun",
+      "months": "bulan"
+    },
+    "payment": "bayaran bulanan",
+    "payments": "bayaran",
+    "payoff": "selesai dibayar",
+    "totalInterest": "jumlah faedah",
+    "totalPaid": "jumlah dibayar",
+    "work": {
+      "rate": "kadar sebulan"
+    },
+    "say": {
+      "payment_one": "the payment is {{payment}} a month, for {{count}} month.",
+      "payment_other": "bayarannya {{payment}} sebulan, selama {{count}} bulan.",
+      "rate": "kadar setiap bulan ialah {{rate}}%, iaitu kadar tahunan dibahagi 12.",
+      "interest": "anda membayar {{interest}} sebagai faedah, {{total}} semuanya.",
+      "payoff": "bayaran terakhir pada {{date}}.",
+      "extraSaved": "perubahan itu menjimatkan {{saved}} faedah dan selesai {{span}} lebih awal.",
+      "extraNothing": "perubahan ini belum menjimatkan apa-apa.",
+      "extraCounts": "bilangan bayaran berubah dari {{before}} kepada {{after}}."
+    },
+    "error": {
+      "principal": "jumlah pinjaman mesti lebih daripada 0, dan tidak melebihi satu trilion.",
+      "rate": "kadar faedah mesti antara 0 dengan 100 peratus.",
+      "term": "tempoh mesti nombor bulan yang bulat, dari 1 hingga 600 (50 tahun).",
+      "extra": "bayaran tambahan mesti 0 atau lebih dan tidak melebihi pinjaman, dan bayaran sekali sahaja mesti jatuh pada bayaran yang ada dalam pinjaman itu.",
+      "date": "itu bukan tarikh yang sebenar.",
+      "price": "harga rumah mesti lebih daripada 0.",
+      "down": "bayaran pendahuluan mesti 0 atau lebih, dan kurang daripada harga.",
+      "costs": "satu kos atau peratusan berada di luar julat. tiada satu pun boleh negatif.",
+      "growth": "kadar pertumbuhan dan pulangan mesti antara -20 dengan 30 peratus.",
+      "rent": "sewa mesti lebih daripada 0.",
+      "horizon": "bilangan tahun untuk dibandingkan mesti nombor bulat dari 1 hingga 40."
+    },
+    "time": {
+      "years_one": "{{count}} year",
+      "years_other": "{{count}} tahun",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} bulan",
+      "none": "tiada masa"
+    },
+    "table": {
+      "title": "jadual bayaran",
+      "lasts_one": "{{span}} · {{count}} payment",
+      "lasts_other": "{{span}} · {{count}} bayaran",
+      "byYear": "mengikut tahun",
+      "each": "setiap bayaran",
+      "year": "tahun",
+      "payment": "bayaran",
+      "balance": "baki bayaran",
+      "more_one": "show {{count}} more",
+      "more_other": "tunjuk {{count}} lagi",
+      "rowSay": "bayaran {{n}}, {{date}}: faedah {{interest}}, pinjaman {{principal}}, baki bayaran {{balance}}",
+      "yearSay": "tahun {{year}}: faedah {{interest}}, pinjaman {{principal}}, baki bayaran {{balance}}",
+      "last": "bayaran terakhir ialah {{amount}}. ia melangsaikan apa-apa yang tinggal."
+    },
+    "bar": {
+      "label": "daripada semua yang anda bayar, {{principal}} melunaskan pinjaman dan {{interest}} ialah faedah.",
+      "principal": "pinjaman",
+      "interest": "faedah"
+    },
+    "extra": {
+      "title": "berapa banyak bayaran tambahan menjimatkan",
+      "each": "tambahan pada setiap bayaran",
+      "lump": "bayaran tambahan sekali sahaja",
+      "at": "pada bayaran",
+      "biweekly": "bayar separuh setiap 2 minggu",
+      "saved": "faedah dijimatkan",
+      "sooner": "selesai lebih awal sebanyak",
+      "before": "faedah seperti sekarang",
+      "after": "faedah dengan perubahan",
+      "biweeklyNote": "Membayar setiap 2 minggu bermaksud separuh bayaran bulanan, 26 kali setahun. Itu 13 bayaran bulanan setahun, bukannya 12."
+    },
+    "locked": {
+      "cta": "buka",
+      "table": "jadual bayaran ialah sebahagian daripada Pro",
+      "tableBody": "lihat setiap bayaran, dan berapa banyak daripada bayaran anda ialah faedah.",
+      "extra": "bayaran tambahan ialah sebahagian daripada Pro",
+      "extraBody": "lihat berapa banyak masa dan faedah yang dijimatkan oleh bayaran tambahan.",
+      "rentbuy": "sewa atau beli ialah sebahagian daripada Pro",
+      "rentbuyBody": "bandingkan menyewa dengan membeli tahun demi tahun, dengan setiap andaian dipaparkan dan boleh diubah.",
+      "rentbuyChange": "ubah nombor",
+      "rentbuyChangeBody": "contoh ini percuma. buka Pro untuk mengubah harga, sewa dan setiap andaian."
+    },
+    "m": {
+      "price": "harga rumah",
+      "downPct": "bayaran pendahuluan %",
+      "downAmount": "bayaran pendahuluan",
+      "asPercent": "% daripada harga",
+      "asAmount": "satu jumlah",
+      "years": "tempoh dalam tahun",
+      "costsHint": "kos memiliki rumah adalah pilihan. biarkan kosong jika tiada.",
+      "taxYear": "cukai harta setahun",
+      "insuranceYear": "insurans rumah setahun",
+      "hoaMonth": "HOA sebulan",
+      "pmiPct": "insurans gadai janji % setahun",
+      "monthly": "bayaran bulanan",
+      "pi": "pinjaman dan faedahnya",
+      "tax": "cukai harta",
+      "insurance": "insurans rumah",
+      "hoa": "HOA",
+      "pmi": "insurans gadai janji",
+      "loan": "jumlah dipinjam",
+      "down": "bayaran pendahuluan",
+      "say": {
+        "total": "bayaran bulanan penuh ialah {{total}}, dan {{pi}} daripadanya ialah pinjaman beserta faedahnya.",
+        "loan": "anda meminjam {{loan}}: harga {{price}} tolak bayaran pendahuluan {{down}}.",
+        "length": "pinjaman berjalan selama {{span}}."
+      },
+      "pmiEndsAssumed": "Kalkulator ini menganggap insurans gadai janji berhenti selepas bayaran {{n}} ({{span}} dari mula), apabila pinjaman turun kepada 80% daripada harga. Pemberi pinjaman anda yang menentukan bila ia benar-benar berhenti. Selepas itu bayaran bulanannya ialah {{after}}."
+    },
+    "rb": {
+      "example": "ini contoh percuma. nombornya tetap.",
+      "assumptions": "andaian",
+      "assumptionsHint": "setiap nombor di sini boleh diubah, dan jawapan mengikutnya.",
+      "assumptionsLocked": "ini nombor di sebalik contoh itu.",
+      "reset": "kembali kepada nombor biasa",
+      "ahead": "membeli mendahului mulai tahun {{year}}.",
+      "behind_one": "within {{count}} year, renting stays ahead.",
+      "behind_other": "dalam tempoh {{count}} tahun, menyewa kekal mendahului.",
+      "afterBuy_one": "buying, after {{count}} year",
+      "afterBuy_other": "membeli, selepas {{count}} tahun",
+      "afterRent_one": "renting, after {{count}} year",
+      "afterRent_other": "menyewa, selepas {{count}} tahun",
+      "difference": "membeli tolak menyewa",
+      "buyingAhead": "membeli meninggalkan lebih banyak pada akhirnya.",
+      "rentingAhead": "menyewa meninggalkan lebih banyak pada akhirnya.",
+      "chart": "kos setiap satu setahun",
+      "lineBuy": "memiliki (garis penuh)",
+      "lineRent": "menyewa (garis putus-putus)",
+      "span": "tahun 1 hingga tahun {{last}}",
+      "rentPaid": "sewa dibayar",
+      "ownPaid": "memiliki dibayar",
+      "advantage": "beli mendahului",
+      "rowSay": "tahun {{year}}: sewa dibayar {{rent}}, memiliki dibayar {{own}}, membeli tolak menyewa {{advantage}}",
+      "shareAhead": "membeli mendahului mulai",
+      "shareYear": "tahun {{year}}",
+      "shareNone_one": "not within {{count}} year",
+      "shareNone_other": "tidak dalam tempoh {{count}} tahun",
+      "work": {
+        "upfront": "pendahuluan",
+        "loan": "pinjaman",
+        "payment": "bayaran",
+        "year1": "tahun 1: sewa | memiliki"
+      },
+      "say": {
+        "upfront": "anda memerlukan {{upfront}} pada awal. bayaran gadai janji ialah {{payment}} sebulan selepas itu.",
+        "year1": "pada tahun 1, menyewa berkos {{rent}} dan memiliki berkos {{own}}.",
+        "end_one": "after {{count}} year, buying leaves {{buy}} and renting leaves {{rent}}.",
+        "end_other": "selepas {{count}} tahun, membeli meninggalkan {{buy}} dan menyewa meninggalkan {{rent}}."
+      },
+      "aheadThenBehind": "membeli pernah mendahului selama beberapa tahun, tetapi menyewa meninggalkan lebih banyak menjelang tahun {{years}}."
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "Perbandingan kasar berdasarkan andaian yang disenaraikan di sini. Ubah mana-mana daripadanya dan jawapan berubah. Ia bukan nasihat kewangan.",
+      "method": "Setiap bulan kedua-dua pihak membelanjakan kos perumahan masing-masing, dan sesiapa yang membayar kurang menyimpan bezanya. Membeli mendahului apabila hasil jualan rumah, campur sebarang simpanan, sekurang-kurangnya sama dengan simpanan penyewa.",
+      "notIncluded": "Tidak termasuk: kesan cukai pendapatan, kos berpindah, insurans gadai janji, kadar yang berubah, atau menjual pada masa lain."
+    },
+    "field": {
+      "homePrice": "harga rumah",
+      "monthlyRent": "sewa sebulan, tahun pertama",
+      "downPaymentPct": "bayaran pendahuluan (% daripada harga)",
+      "mortgageRatePct": "kadar gadai janji (% setahun)",
+      "termYears": "tempoh gadai janji (tahun)",
+      "closingCostsPct": "kos penutupan (% daripada harga)",
+      "sellingCostsPct": "kos menjual (% daripada harga jualan)",
+      "propertyTaxPct": "cukai harta (% daripada nilai setahun)",
+      "insurancePct": "insurans rumah (% daripada nilai setahun)",
+      "maintenancePct": "penyelenggaraan (% daripada nilai setahun)",
+      "homeGrowthPct": "pertumbuhan nilai rumah (% setahun)",
+      "rentGrowthPct": "kenaikan sewa (% setahun)",
+      "rentersInsuranceYearly": "insurans penyewa (setahun)",
+      "investReturnPct": "pulangan simpanan (% setahun)",
+      "years": "tahun untuk dibandingkan"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "Untuk orang dewasa sahaja. Kanak-kanak dan remaja diukur dengan cara yang berbeza.",
+      "roughScreen": "BMI ialah nombor saringan kasar. Ia tidak mengambil kira otot, tulang, umur atau bentuk badan, dan ia tidak menyatakan apa-apa yang pasti tentang seseorang."
+    },
+    "category": {
+      "underweight": "Julat berat badan kurang (di bawah 18.5)",
+      "healthy": "Julat berat badan sihat (18.5 hingga 24.9)",
+      "overweight": "Julat berat badan berlebihan (25 hingga 29.9)",
+      "obese": "Julat obesiti (30 atau lebih)"
+    },
+    "title": "bmi",
+    "bmi": "bmi",
+    "metric": "metrik",
+    "imperial": "imperial",
+    "weight": "berat",
+    "height": "tinggi",
+    "weightKg": "berat (kg)",
+    "weightLb": "berat (lb)",
+    "heightCm": "tinggi (cm)",
+    "feet": "kaki",
+    "inches": "inci",
+    "hint": "untuk orang dewasa. taip berat dan tinggi anda.",
+    "bad": "tidak dapat membaca nombor itu",
+    "error": {
+      "weight": "berat mesti antara {{min}} dengan {{max}}.",
+      "height": "tinggi mesti antara {{min}} dengan {{max}}."
+    },
+    "working": {
+      "height": "tinggi dalam meter",
+      "squared": "tinggi kuasa dua"
+    },
+    "say": {
+      "divide": "{{weight}} dibahagi {{squared}} ialah {{bmi}}.",
+      "shown": "dipaparkan kepada satu tempat perpuluhan: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "Adakah anda berumur 18 tahun ke atas?",
+      "yes": "18 tahun ke atas",
+      "no": "bawah 18 tahun",
+      "needed": "Jawab soalan di atas dahulu. Kategori BMI adalah untuk orang dewasa."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Menggunakan jadual huruf-ke-mata yang ditunjukkan di sini. Ubah mana-mana baris supaya sepadan dengan sekolah anda.",
+      "weighted": "Berwajaran: kursus honors menambah 0.5 dan kursus AP atau IB menambah 1.0 kepada setiap gred lulus. Ubah bonus supaya sepadan dengan sekolah anda.",
+      "school": "Sekolah mengira gred dengan cara yang berbeza. Semak cara sekolah anda sebelum bergantung pada nombor ini."
+    },
+    "title": "gpa",
+    "hint": "tambah gred dan kredit setiap kursus.",
+    "gpa": "gpa",
+    "gpaTerm": "gpa semester",
+    "gpaCumulative": "gpa kumulatif",
+    "creditsTotal": "kredit semester ini",
+    "creditsAll": "jumlah kredit",
+    "points": "mata kualiti",
+    "priorPoints": "mata kualiti terdahulu",
+    "courseGrade": "kursus {{n}}: {{grade}}",
+    "gradeN": "gred {{n}}",
+    "credits": "kredit",
+    "removeN": "buang kursus {{n}}",
+    "add": "tambah kursus",
+    "weighted": "berwajaran",
+    "prior": "gpa terdahulu",
+    "priorGpa": "gpa terdahulu",
+    "priorCredits": "kredit terdahulu",
+    "scale": "skala gred",
+    "scaleHint": "ubah nilai jika sekolah anda menilai satu huruf dengan cara yang berbeza.",
+    "bonusHonors": "bonus honors",
+    "bonusAp": "bonus ap",
+    "resetScale": "tetapkan semula skala",
+    "level": {
+      "regular": "biasa",
+      "honors": "honors",
+      "ap": "ap"
+    },
+    "say": {
+      "term_one": "{{count}} course adds up to {{credits}} credits.",
+      "term_other": "{{count}} kursus berjumlah {{credits}} kredit.",
+      "points": "mata gred darab kredit, dicampur, menjadi {{points}} mata kualiti.",
+      "divide": "{{points}} dibahagi {{credits}} ialah {{gpa}}.",
+      "cumulative": "dengan mengira {{credits}} kredit terdahulu pada {{prior}}, gpa kumulatif ialah {{gpa}}."
+    },
+    "error": {
+      "missingGrade": "kursus {{n}} memerlukan gred.",
+      "unknownGrade": "kursus {{n}}: \"{{grade}}\" tiada dalam skala gred.",
+      "missingCredits": "kursus {{n}} memerlukan kreditnya.",
+      "credits": "kursus {{n}}: kredit mesti nombor yang lebih daripada sifar.",
+      "points": "kursus {{n}}: mata gred mesti antara 0 dengan {{max}}.",
+      "scale": "nilai skala untuk {{letter}} mesti antara 0 dengan {{max}}.",
+      "bonusHonors": "bonus honors mesti antara 0 dengan {{max}}.",
+      "bonusAp": "bonus ap mesti antara 0 dengan {{max}}.",
+      "prior": "gpa terdahulu mesti antara 0 dengan {{max}}.",
+      "count": "itu lebih banyak kursus daripada yang boleh dimuatkan ({{max}}).",
+      "noCredits": "tambah sekurang-kurangnya satu kursus yang ada kredit."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "Tarikh akhir bulan beralih ke hari terakhir bulan yang lebih pendek: 31 Jan tambah 1 bulan ialah 28 Feb (29 pada tahun lompat).",
+      "leapBirthday": "Hari lahir pada 29 Februari dikira pada 28 Februari dalam tahun yang bukan tahun lompat.",
+      "midnight": "Julat masa yang berakhir lebih awal daripada permulaannya melepasi tengah malam ke hari berikutnya.",
+      "span": "Tahun dan bulan dikira dalam bulan penuh dari tarikh yang lebih awal. Hari ialah baki yang tinggal."
+    },
+    "title": "tarikh",
+    "mode": {
+      "between": "hari antara",
+      "add": "tambah atau tolak",
+      "age": "umur",
+      "time": "masa antara"
+    },
+    "today": "hari ini",
+    "month": "bulan",
+    "day": "hari",
+    "year": "tahun",
+    "from": "dari",
+    "to": "hingga",
+    "start": "tarikh mula",
+    "birth": "lahir pada",
+    "on": "pada tarikh ini",
+    "plus": "tambah",
+    "minus": "tolak",
+    "years": "tahun",
+    "months": "bulan",
+    "weeks": "minggu",
+    "days": "hari",
+    "hour": "jam",
+    "minute": "minit",
+    "am": "am",
+    "pm": "pm",
+    "h24": "24 jam",
+    "fullDay": "masa sama = sehari penuh",
+    "breakField": "rehat (minit)",
+    "startTime": "masa mula",
+    "endTime": "masa tamat",
+    "hint": {
+      "between": "isi kedua-dua tarikh untuk mengira hari.",
+      "add": "isi tarikh mula dan berapa banyak untuk ditambah atau ditolak.",
+      "age": "isi tarikh lahir dan tarikh untuk diukur.",
+      "time": "isi masa mula dan masa tamat."
+    },
+    "err": {
+      "range": "tarikh itu di luar julat yang boleh digunakan.",
+      "order": "tarikh lahir mesti pada atau sebelum tarikh yang satu lagi.",
+      "break": "rehat tidak boleh lebih panjang daripada masa antara kedua-duanya."
+    },
+    "badDate": "itu belum tarikh yang sebenar.",
+    "badDateCalm": "itu belum tarikh yang sebenar. semak bulan, hari dan tahun.",
+    "badTime": "itu belum masa yang sebenar.",
+    "badTimeCalm": "itu belum masa yang sebenar. semak jam dan minit.",
+    "apart": "hari berselang",
+    "calendar": "dalam bentuk kalendar",
+    "wholeMonths": "bulan penuh",
+    "daysLeft": "hari berbaki",
+    "theDate": "tarikhnya",
+    "weekdayOf": "hari dalam minggu",
+    "age": "umur",
+    "inMonths": "dalam bulan",
+    "inWeeks": "dalam minggu",
+    "inDays": "dalam hari",
+    "bornOn": "lahir pada hari",
+    "nextBirthday": "hari lahir seterusnya",
+    "toGo": "lagi",
+    "span": "masa antara",
+    "break": "rehat",
+    "worked": "masa bekerja",
+    "asHours": "sebagai jam perpuluhan",
+    "hours": "{{hours}} j",
+    "hm": "{{h}} j {{m}} min",
+    "reversed": "tarikh itu terbalik susunannya, jadi ia ditukar tempat. bilangan harinya sama sahaja.",
+    "nYears_one": "{{n}} year",
+    "nYears_other": "{{n}} tahun",
+    "nMonths_one": "{{n}} month",
+    "nMonths_other": "{{n}} bulan",
+    "nWeeks_one": "{{n}} week",
+    "nWeeks_other": "{{n}} minggu",
+    "nDays_one": "{{n}} day",
+    "nDays_other": "{{n}} hari",
+    "weekday": {
+      "0": "Ahad",
+      "1": "Isnin",
+      "2": "Selasa",
+      "3": "Rabu",
+      "4": "Khamis",
+      "5": "Jumaat",
+      "6": "Sabtu"
+    },
+    "say": {
+      "between": "dari {{from}} hingga {{to}} ialah {{days}}.",
+      "weeks": "itu {{weeks}}.",
+      "span": "dalam bentuk kalendar: {{span}}.",
+      "plus": "{{start}} tambah {{amount}} ialah {{result}}, hari {{day}}.",
+      "minus": "{{start}} tolak {{amount}} ialah {{result}}, hari {{day}}.",
+      "age": "lahir pada {{birth}}, pada {{on}} umurnya {{age}}.",
+      "ageTotal": "itu {{months}} semuanya, atau {{days}}.",
+      "birthday": "hari ini hari lahir.",
+      "nextBirthday": "hari lahir seterusnya ialah dalam {{days}}, pada {{date}}.",
+      "born": "lahir pada hari {{day}}.",
+      "time": "dari {{from}} hingga {{to}} ialah {{total}}.",
+      "break": "menolak rehat {{minutes}} minit meninggalkan {{worked}}.",
+      "decimal": "sebagai jam perpuluhan itu ialah {{hours}}."
+    },
+    "minutes": "{{minutes}} min"
+  },
+  "review": {
+    "section": "Nilai dan maklum balas",
+    "rate": "Nilaikan calcCalc di App Store",
+    "rateHint": "Membuka App Store, tempat anda boleh menulis ulasan.",
+    "feedback": "Hantar maklum balas",
+    "feedbackHint": "Membuka e-mel kepada kami. Ia kekal antara kita dan tidak disiarkan di mana-mana.",
+    "feedbackSubject": "maklum balas calcCalc"
   }
 }

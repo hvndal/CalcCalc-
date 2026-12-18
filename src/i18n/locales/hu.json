@@ -31,6 +31,22 @@
     "discrete": {
       "name": "logika",
       "blurb": "érvelés ellenőrzése, igazságtáblázatok"
+    },
+    "loans": {
+      "name": "hitelek",
+      "blurb": "hitel, jelzáloghitel, bérlés vagy vásárlás"
+    },
+    "dates": {
+      "name": "dátumok",
+      "blurb": "napok között, életkor, idő"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "metrikus vagy angolszász"
+    },
+    "grades": {
+      "name": "jegyek",
+      "blurb": "GPA, súlyozott, összesített"
     }
   },
   "home": {
@@ -357,7 +373,84 @@
       "tax": "a {{pct}}% adóval együtt ennyi lesz: {{final}}."
     },
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "százalék",
+    "tax": "adó",
+    "pct": {
+      "kind": {
+        "of": "y x%-a",
+        "what": "hány százalék",
+        "change": "változás",
+        "adjust": "hozzáadás vagy levonás"
+      },
+      "hint": "írj be két számot, és megjelenik a válasz.",
+      "percent": "százalék",
+      "ofNumber": "ebből a számból",
+      "part": "a rész",
+      "whole": "az egész",
+      "from": "ettől",
+      "to": "eddig",
+      "number": "szám",
+      "plus": "hozzáad",
+      "minus": "levon",
+      "of": "egy szám százaléka",
+      "what": "hány százalék",
+      "change": "százalékos változás",
+      "adjust": "százalék hozzáadása vagy levonása",
+      "result": "eredmény",
+      "toCent": "centre kerekítve",
+      "asFraction": "törtként",
+      "difference": "különbség",
+      "added": "hozzáadva",
+      "takenOff": "levonva",
+      "dir": {
+        "up": "növekedés",
+        "down": "csökkenés",
+        "same": "nincs változás"
+      },
+      "errZero": "az egész nem lehet nulla, mert semmi sem lehet a nulla része.",
+      "errZeroFrom": "a kiindulási szám nem lehet nulla, mert a nulláról induló változásnak nincs százaléka.",
+      "say": {
+        "means": "{{pct}}% azt jelenti: minden 100-ból {{pct}}.",
+        "of": "{{base}} {{pct}}%-a {{result}}.",
+        "share": "{{whole}} közül {{part}} az egész egy része.",
+        "what": "az egész ({{whole}}) és a rész ({{part}}) aránya: {{percent}}.",
+        "start": "{{from}} értékről {{to}} értékre változott.",
+        "up": "ez {{change}} több, mint {{from}}, {{percent}} növekedés.",
+        "down": "ez {{change}} kevesebb, mint {{from}}, {{percent}} csökkenés.",
+        "plus": "{{base}} {{pct}}%-a {{amount}}, ezt hozzáadva az eredmény {{result}}.",
+        "minus": "{{base}} {{pct}}%-a {{amount}}, ezt levonva {{result}} marad.",
+        "same": "ez ugyanannyi, mint {{from}}, ezért a változás {{percent}}."
+      },
+      "note": "pontos számolás. a ≈ jellel jelölt érték csak a megjelenítéshez van kerekítve.",
+      "noteChange": "a százalékos változást a kiinduló számhoz mérjük, ezért a 25%-os emelkedés, majd visszaesés nem ugyanaz, mint a 25%-os csökkenés.",
+      "name": {
+        "of": "százalékos rész",
+        "ratio": "arányként",
+        "percent": "százalékként",
+        "difference": "a változás",
+        "amount": "az összeg",
+        "result": "az eredmény"
+      }
+    },
+    "save": {
+      "pill": "megtakarítás",
+      "title": "mennyit takarítasz meg",
+      "first": "első kedvezmény %",
+      "second": "majd még egy % (nem kötelező)",
+      "together": "együtt ez",
+      "errRange": "a kedvezmény 0% és 100% között lehet, az adó pedig nem lehet negatív.",
+      "note": "a kedvezmények egymás után számítanak, mindegyik az előző után megmaradt árból. a pénzösszegeket pontosan számoljuk, és csak a végén kerekítjük centre.",
+      "notAdded": "az összeadott {{added}} nem {{effective}}: az egymásra épülő kedvezmény kevesebb, mint az összeadott, a különbség {{difference}}.",
+      "say": {
+        "two": "{{first}}% kedvezmény, majd {{second}}% az új árból, összesen {{saved}} megtakarítás. ez {{effective}} kedvezmény, nem a kettő összege."
+      },
+      "name": {
+        "first": "első kedvezmény",
+        "next": "következő kedvezmény",
+        "together": "megtakarítás százalékban"
+      }
+    }
   },
   "school": {
     "title": "iskola",
@@ -545,6 +638,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "logika, érvelés, bizonyítás, igazságtáblázat, gondolkodás"
+    },
+    "loans": {
+      "how": "Számold ki egy hitel vagy jelzáloghitel törlesztőrészletét. A Pro hozzáadja a teljes törlesztési táblázatot, a rendkívüli törlesztéseket és a bérlés vagy vásárlás összehasonlítást.",
+      "ex1": "20000 hitel, 7% kamat, 5 év",
+      "ex2": "400000-es lakás, 20% önerő, 6,5%, 30 év",
+      "ex3": "havi 2200 bérleti díj, vagy egy 400000-es lakás megvétele",
+      "keywords": "hitel, jelzáloghitel, kamat, törlesztőrészlet, thm, bérlés, vásárlás, lakás, autó"
+    },
+    "dates": {
+      "how": "Számold meg a napokat két dátum között, adj hozzá vagy vonj le napokat, találd meg egy életkort, vagy mérj le egy éjfélen átnyúló műszakot.",
+      "ex1": "napok március 3. és 2026. december 31. között",
+      "ex2": "életkor az 1990. május 15-i születésnaphoz",
+      "ex3": "22:00-tól 6:00-ig",
+      "keywords": "dátum, napok, életkor, születésnap, hét napja, idő, órák, naptár"
+    },
+    "health": {
+      "how": "Számold ki egy felnőtt BMI-jét kilogrammban és centiméterben, vagy fontban, lábban és hüvelykben.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 láb 9 hüvelyk",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "bmi, testtömegindex, testsúly, magasság, kg, lb"
+    },
+    "grades": {
+      "how": "Számold ki a GPA-t betűjegyekből és kreditekből, súlyozott kurzusokkal és összesített GPA-val.",
+      "ex1": "A 3 kredit, B+ 4 kredit, C 3 kredit, A- 2 kredit",
+      "ex2": "ugyanaz a félév egy honors és egy AP kurzussal, súlyozva",
+      "ex3": "3,50 GPA 60 kreditre, plusz ez a félév",
+      "keywords": "gpa, jegyek, kreditek, félév, honors, ap, iskola, egyetem"
     }
   },
   "tasks": {
@@ -627,6 +748,99 @@
     "partial-derivative": {
       "title": "parciális derivált",
       "keywords": "több változó, gradiens"
+    },
+    "tip-amount": {
+      "title": "számold ki a borravalót",
+      "keywords": "borravalószámoló, jattolás, étterem, százalék"
+    },
+    "percent-of": {
+      "title": "keresd meg egy szám százalékát",
+      "keywords": "százaléka, százalék, 20%-a, törtrésze",
+      "example": "240 18%-a"
+    },
+    "what-percent": {
+      "title": "nézd meg, hány százaléka az egyik szám a másiknak",
+      "keywords": "hány százalék, arány, rész, pontszám",
+      "example": "a 45 hány százaléka a 60-nak"
+    },
+    "percent-change": {
+      "title": "találd meg a százalékos változást két szám között",
+      "keywords": "növekedés, csökkenés, emelkedés, esés, különbség",
+      "example": "80-ról 100-ra"
+    },
+    "add-percent": {
+      "title": "adj hozzá vagy vonj le százalékot",
+      "keywords": "adó, felár, áfa, százalék levonása, plusz százalék",
+      "example": "49,99 plusz 8%"
+    },
+    "how-much-saved": {
+      "title": "nézd meg, mennyit takarít meg egy kedvezmény",
+      "keywords": "megtakarítás, százalék kedvezmény, akció, akciós ár, ár kedvezmény után"
+    },
+    "two-discounts": {
+      "title": "vonj le egy második kedvezményt az akciós árból",
+      "keywords": "extra kedvezmény, kupon, egymásra épülő kedvezmény, dupla kedvezmény",
+      "example": "100, 20% kedvezmény, majd 10% kedvezmény"
+    },
+    "loan-payment": {
+      "title": "számold ki egy hitel törlesztőrészletét",
+      "keywords": "havi törlesztőrészlet, autóhitel, személyi kölcsön, diákhitel, kamat, thm"
+    },
+    "mortgage-payment": {
+      "title": "számold ki egy jelzáloghitel törlesztőrészletét",
+      "keywords": "ház, lakáshitel, önerő, adó, biztosítás, pmi, hoa"
+    },
+    "loan-amortization": {
+      "title": "nézd meg egy hitel minden törlesztését",
+      "keywords": "törlesztési táblázat, ütemezés, összes kamat, lejárat, egyenleg"
+    },
+    "extra-payment": {
+      "title": "nézd meg, mennyit takarít meg a rendkívüli törlesztés",
+      "keywords": "előtörlesztés, megtakarított kamat, kéthetente, egyösszegű"
+    },
+    "rent-vs-buy": {
+      "title": "hasonlítsd össze a bérlést a vásárlással",
+      "keywords": "bérlés vagy vásárlás, megtérülési pont, saját vagy bérelt, lakás, feltevések"
+    },
+    "days-between": {
+      "title": "számold meg a napokat két dátum között",
+      "keywords": "hány nap, amíg, óta, visszaszámlálás, hetek"
+    },
+    "date-add": {
+      "title": "adj hozzá vagy vonj le napokat, heteket vagy hónapokat",
+      "keywords": "dátum plusz, dátum mínusz, határidő, lejárat, napok múlva"
+    },
+    "weekday-of": {
+      "title": "találd meg egy dátum hét napját",
+      "keywords": "hét napja, milyen nap, hétfő, péntek"
+    },
+    "age-on-date": {
+      "title": "számold ki az életkort",
+      "keywords": "hány éves, születésnap, év hónap nap, született"
+    },
+    "hours-between": {
+      "title": "számold ki a két időpont közötti órákat",
+      "keywords": "idő, műszak, éjszakai, éjfél, munkaidő-nyilvántartás, szünet"
+    },
+    "bmi-metric": {
+      "title": "számold ki a BMI-t kilogrammban és centiméterben",
+      "keywords": "testtömegindex, testsúly, magasság, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "számold ki a BMI-t fontban, lábban és hüvelykben",
+      "keywords": "testtömegindex, testsúly, magasság, lb, láb, hüvelyk"
+    },
+    "gpa-calculator": {
+      "title": "számold ki a GPA-t",
+      "keywords": "tanulmányi átlag, jegyek, kreditek, félév, betűjegy"
+    },
+    "weighted-gpa": {
+      "title": "számold ki a súlyozott GPA-t",
+      "keywords": "honors, ap, ib, 5,0-s skála, súlyozott"
+    },
+    "cumulative-gpa": {
+      "title": "számold ki az összesített GPA-t",
+      "keywords": "teljes gpa, korábbi gpa, leckekönyv, eddigi kreditek"
     }
   },
   "share": {
@@ -933,5 +1147,424 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "Minden részlet kamatát centre kerekítjük. Az utolsó részlet kiegyenlíti a megmaradt összeget.",
+      "estimateIncomeTax": "Becslés a megadott számokból. Nem tartalmazza a díjakat, a kamatváltozást és a jövedelemadót, és nem pénzügyi tanács.",
+      "mortgageAssumed": "Az adó, a biztosítás, a HOA és a PMI az általad megadott összeg, 12 hónapra elosztva. A számoló feltételezi, hogy a PMI megszűnik, amint a hitel az ár 80%-ára csökken; hogy valójában mikor, azt a hitelező dönti el."
+    },
+    "title": "hitelek",
+    "start": "a kezdéshez add meg a hitelt",
+    "mode": {
+      "loan": "hitel",
+      "mortgage": "jelzáloghitel",
+      "rentbuy": "bérlés vagy vásárlás"
+    },
+    "amount": "hitelösszeg",
+    "rate": "éves kamat %",
+    "term": "futamidő",
+    "unit": {
+      "years": "év",
+      "months": "hónap"
+    },
+    "payment": "havi törlesztőrészlet",
+    "payments": "törlesztések",
+    "payoff": "lejárat",
+    "totalInterest": "összes kamat",
+    "totalPaid": "összesen kifizetve",
+    "work": {
+      "rate": "havi kamat"
+    },
+    "say": {
+      "payment_one": "a törlesztőrészlet havi {{payment}}, {{count}} hónapon át.",
+      "payment_other": "a törlesztőrészlet havi {{payment}}, {{count}} hónapon át.",
+      "rate": "a havi kamat {{rate}}%, az éves kamat osztva 12-vel.",
+      "interest": "a kamat {{interest}}, a teljes kifizetés {{total}}.",
+      "payoff": "az utolsó részlet {{date}} lesz.",
+      "extraSaved": "a változtatások {{saved}} kamatot megtakarítanak, és ennyivel hamarabb lesz vége: {{span}}.",
+      "extraNothing": "ezek a változtatások még nem takarítanak meg semmit.",
+      "extraCounts": "a törlesztések száma: {{before}} helyett {{after}}."
+    },
+    "error": {
+      "principal": "a hitelösszegnek 0-nál nagyobbnak kell lennie, és legfeljebb egy billió lehet.",
+      "rate": "a kamatnak 0 és 100 százalék között kell lennie.",
+      "term": "a futamidőnek egész számú hónapnak kell lennie, 1-től 600-ig (50 év).",
+      "extra": "a rendkívüli törlesztés 0 vagy több lehet, de nem lehet több a hitelnél, az egyszeri befizetésnek pedig a hitel egyik törlesztésére kell esnie.",
+      "date": "ez nem valódi dátum.",
+      "price": "az ingatlan árának 0-nál nagyobbnak kell lennie.",
+      "down": "az önerőnek 0 vagy több kell legyen, és kevesebb az árnál.",
+      "costs": "valamelyik költség vagy százalék kívül esik a tartományon. egyik sem lehet negatív.",
+      "growth": "a növekedési és hozamrátáknak -20 és 30 százalék között kell lenniük.",
+      "rent": "a bérleti díjnak 0-nál nagyobbnak kell lennie.",
+      "horizon": "az összehasonlítandó évek számának egész számnak kell lennie 1-től 40-ig."
+    },
+    "time": {
+      "years_one": "{{count}} év",
+      "years_other": "{{count}} év",
+      "months_one": "{{count}} hónap",
+      "months_other": "{{count}} hónap",
+      "none": "nulla idő"
+    },
+    "table": {
+      "title": "a törlesztési táblázat",
+      "lasts_one": "{{span}} · {{count}} törlesztés",
+      "lasts_other": "{{span}} · {{count}} törlesztés",
+      "byYear": "évek szerint",
+      "each": "minden törlesztés",
+      "year": "év",
+      "payment": "törlesztés",
+      "balance": "hátralévő összeg",
+      "more_one": "még {{count}} megjelenítése",
+      "more_other": "még {{count}} megjelenítése",
+      "rowSay": "{{n}}. törlesztés, {{date}}: kamat {{interest}}, tőke {{principal}}, hátralévő összeg {{balance}}",
+      "yearSay": "{{year}}. év: kamat {{interest}}, tőke {{principal}}, hátralévő összeg {{balance}}",
+      "last": "az utolsó részlet {{amount}}. ez kiegyenlíti a maradékot."
+    },
+    "bar": {
+      "label": "mindabból, amit fizetsz, {{principal}} törleszti a hitelt, {{interest}} pedig kamat.",
+      "principal": "hitel",
+      "interest": "kamat"
+    },
+    "extra": {
+      "title": "mennyit takarít meg a rendkívüli törlesztés",
+      "each": "rendkívüli összeg minden törlesztéskor",
+      "lump": "egyszeri rendkívüli törlesztés",
+      "at": "ennél a törlesztésnél",
+      "biweekly": "a részlet fele kéthetente",
+      "saved": "megtakarított kamat",
+      "sooner": "ennyivel hamarabb kifizetve",
+      "before": "kamat jelenlegi állapotban",
+      "after": "kamat a változtatással",
+      "biweeklyNote": "A kéthetente fizetés a havi részlet felét jelenti, évente 26-szor. Ez évi 13 havi törlesztés 12 helyett."
+    },
+    "locked": {
+      "cta": "feloldás",
+      "table": "a törlesztési táblázat a Pro része",
+      "tableBody": "lásd az összes törlesztést, és hogy a befizetésed mekkora része kamat.",
+      "extra": "a rendkívüli törlesztések a Pro részei",
+      "extraBody": "nézd meg, mennyi időt és kamatot takarít meg a rendkívüli törlesztés.",
+      "rentbuy": "a bérlés vagy vásárlás a Pro része",
+      "rentbuyBody": "hasonlítsd össze a bérlést a vásárlással évről évre, minden feltevést láthatóan és módosíthatóan.",
+      "rentbuyChange": "módosítsd a számokat",
+      "rentbuyChangeBody": "ez a példa ingyenes. a Pro feloldásával módosíthatod az árat, a bérleti díjat és minden feltevést."
+    },
+    "m": {
+      "price": "ingatlan ára",
+      "downPct": "önerő %",
+      "downAmount": "önerő",
+      "asPercent": "az ár %-a",
+      "asAmount": "összeg",
+      "years": "futamidő években",
+      "costsHint": "a tulajdonlás költségei nem kötelezők. hagyd üresen, ha nincs.",
+      "taxYear": "ingatlanadó évente",
+      "insuranceYear": "lakásbiztosítás évente",
+      "hoaMonth": "HOA havonta",
+      "pmiPct": "jelzáloghitel-biztosítás % évente",
+      "monthly": "havi törlesztőrészlet",
+      "pi": "hitel és kamat",
+      "tax": "ingatlanadó",
+      "insurance": "lakásbiztosítás",
+      "hoa": "HOA",
+      "pmi": "jelzáloghitel-biztosítás",
+      "loan": "felvett összeg",
+      "down": "önerő",
+      "say": {
+        "total": "a teljes havi összeg {{total}}, ebből {{pi}} a hitel és a kamata.",
+        "loan": "{{loan}} hitelt veszel fel: az ár ({{price}}) mínusz {{down}} önerő.",
+        "length": "a hitel futamideje {{span}}."
+      },
+      "pmiEndsAssumed": "A számoló feltételezi, hogy a jelzáloghitel-biztosítás megszűnik ennyi törlesztés után: {{n}} ({{span}} elteltével), amikor a hitel az ár 80%-ára csökken. Hogy valójában mikor, azt a hitelező dönti el. Ezután a havi törlesztőrészlet {{after}}."
+    },
+    "rb": {
+      "example": "ez az ingyenes példa. a számai rögzítettek.",
+      "assumptions": "feltevések",
+      "assumptionsHint": "itt minden szám módosítható, és a válasz követi.",
+      "assumptionsLocked": "ezek a példa mögötti számok.",
+      "reset": "vissza a szokásos számokhoz",
+      "ahead": "a vásárlás előnyben van ettől az évtől: {{year}}.",
+      "behind_one": "{{count}} éven belül a bérlés marad előnyben.",
+      "behind_other": "{{count}} éven belül a bérlés marad előnyben.",
+      "afterBuy_one": "vásárlás, {{count}} év után",
+      "afterBuy_other": "vásárlás, {{count}} év után",
+      "afterRent_one": "bérlés, {{count}} év után",
+      "afterRent_other": "bérlés, {{count}} év után",
+      "difference": "vásárlás mínusz bérlés",
+      "buyingAhead": "a vásárlás több pénzt hagy a végén.",
+      "rentingAhead": "a bérlés több pénzt hagy a végén.",
+      "chart": "mennyibe kerül mindkettő évente",
+      "lineBuy": "tulajdonlás (folytonos vonal)",
+      "lineRent": "bérlés (szaggatott vonal)",
+      "span": "1. évtől {{last}}. évig",
+      "rentPaid": "kifizetett bérleti díj",
+      "ownPaid": "tulajdonlásra fizetve",
+      "advantage": "vásárlás előnye",
+      "rowSay": "{{year}}. év: kifizetett bérleti díj {{rent}}, tulajdonlásra fizetve {{own}}, vásárlás mínusz bérlés {{advantage}}",
+      "shareAhead": "a vásárlás előnyben ettől",
+      "shareYear": "{{year}}. év",
+      "shareNone_one": "{{count}} éven belül nem",
+      "shareNone_other": "{{count}} éven belül nem",
+      "work": {
+        "upfront": "előre",
+        "loan": "hitel",
+        "payment": "törlesztés",
+        "year1": "1. év: bérlés | tulajdonlás"
+      },
+      "say": {
+        "upfront": "{{upfront}} kell előre. a jelzáloghitel törlesztőrészlete ezután havi {{payment}}.",
+        "year1": "az 1. évben a bérlés {{rent}}, a tulajdonlás {{own}} költséggel jár.",
+        "end_one": "{{count}} év után a vásárlás {{buy}}, a bérlés {{rent}} marad.",
+        "end_other": "{{count}} év után a vásárlás {{buy}}, a bérlés {{rent}} marad."
+      },
+      "aheadThenBehind": "a vásárlás néhány évig előnyben volt, de ekkorra a bérlés hagy többet: {{years}}. év."
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "Durva összehasonlítás az itt felsorolt feltevésekből. Bármelyiket módosítod, a válasz is változik. Nem pénzügyi tanács.",
+      "method": "Minden hónapban mindkét oldal annyit költ, amennyibe a lakhatása kerül, és aki kevesebbet fizet, a különbözetet megtakarítja. A vásárlás akkor áll jobban, ha az, amit az ingatlan eladása hagyna, plusz a megtakarítás, legalább akkora, mint a bérlő megtakarítása.",
+      "notIncluded": "Nincs benne: jövedelemadó-hatások, költözési költségek, jelzáloghitel-biztosítás, változó kamat, vagy eladás bármely más időpontban."
+    },
+    "field": {
+      "homePrice": "ingatlan ára",
+      "monthlyRent": "havi bérleti díj, első év",
+      "downPaymentPct": "önerő (az ár %-a)",
+      "mortgageRatePct": "jelzáloghitel kamata (% évente)",
+      "termYears": "jelzáloghitel futamideje (év)",
+      "closingCostsPct": "vételi költségek (az ár %-a)",
+      "sellingCostsPct": "eladási költségek (az eladási ár %-a)",
+      "propertyTaxPct": "ingatlanadó (az érték %-a évente)",
+      "insurancePct": "lakásbiztosítás (az érték %-a évente)",
+      "maintenancePct": "fenntartás (az érték %-a évente)",
+      "homeGrowthPct": "az ingatlan értékének növekedése (% évente)",
+      "rentGrowthPct": "bérleti díj emelkedése (% évente)",
+      "rentersInsuranceYearly": "bérlői biztosítás (évente)",
+      "investReturnPct": "megtakarítás hozama (% évente)",
+      "years": "összehasonlítandó évek"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "Csak felnőtteknek. Gyerekeknél és tizenéveseknél másképp mérik.",
+      "roughScreen": "A BMI durva szűrőszám. Nem veszi figyelembe az izmot, a csontot, az életkort vagy az alkatot, és egy emberről semmi biztosat nem mond."
+    },
+    "category": {
+      "underweight": "Alulsúly tartománya (18,5 alatt)",
+      "healthy": "Egészséges testsúly tartománya (18,5 és 24,9 között)",
+      "overweight": "Túlsúly tartománya (25 és 29,9 között)",
+      "obese": "Elhízás tartománya (30 vagy több)"
+    },
+    "title": "bmi",
+    "bmi": "bmi",
+    "metric": "metrikus",
+    "imperial": "angolszász",
+    "weight": "testsúly",
+    "height": "magasság",
+    "weightKg": "testsúly (kg)",
+    "weightLb": "testsúly (lb)",
+    "heightCm": "magasság (cm)",
+    "feet": "láb",
+    "inches": "hüvelyk",
+    "hint": "felnőtteknek. írd be a testsúlyod és a magasságod.",
+    "bad": "ezt a számot nem tudom olvasni",
+    "error": {
+      "weight": "a testsúlynak {{min}} és {{max}} között kell lennie.",
+      "height": "a magasságnak {{min}} és {{max}} között kell lennie."
+    },
+    "working": {
+      "height": "magasság méterben",
+      "squared": "a magasság négyzete"
+    },
+    "say": {
+      "divide": "{{weight}} ÷ {{squared}} = {{bmi}}.",
+      "shown": "egy tizedesjegyre kerekítve: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "hüv.",
+      "ft": "láb"
+    },
+    "adult": {
+      "question": "Elmúltál 18 éves?",
+      "yes": "18 éves vagy idősebb",
+      "no": "18 év alatti",
+      "needed": "Előbb válaszolj a fenti kérdésre. A BMI-kategóriák felnőtteknek szólnak."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Az itt látható betű–pont táblázatot használja. Bármelyik sort átírhatod, hogy megfeleljen az iskoládnak.",
+      "weighted": "Súlyozott: a honors kurzusok minden sikeres jegyhez 0,5-et, az AP vagy IB kurzusok 1,0-t adnak hozzá. A pótlékokat az iskolád szerint módosíthatod.",
+      "school": "Az iskolák másképp számolják a jegyeket. Ellenőrizd az iskoládét, mielőtt erre a számra támaszkodsz."
+    },
+    "title": "gpa",
+    "hint": "add meg minden kurzus jegyét és kreditjét.",
+    "gpa": "gpa",
+    "gpaTerm": "félévi gpa",
+    "gpaCumulative": "összesített gpa",
+    "creditsTotal": "kreditek ebben a félévben",
+    "creditsAll": "kreditek összesen",
+    "points": "minőségi pontok",
+    "priorPoints": "korábbi minőségi pontok",
+    "courseGrade": "{{n}}. kurzus: {{grade}}",
+    "gradeN": "{{n}}. jegy",
+    "credits": "kredit",
+    "removeN": "{{n}}. kurzus eltávolítása",
+    "add": "kurzus hozzáadása",
+    "weighted": "súlyozott",
+    "prior": "korábbi gpa",
+    "priorGpa": "korábbi gpa",
+    "priorCredits": "korábbi kreditek",
+    "scale": "jegyskála",
+    "scaleHint": "módosíts egy értéket, ha az iskolád másként pontoz egy betűt.",
+    "bonusHonors": "honors pótlék",
+    "bonusAp": "ap pótlék",
+    "resetScale": "skála visszaállítása",
+    "level": {
+      "regular": "normál",
+      "honors": "honors",
+      "ap": "ap"
+    },
+    "say": {
+      "term_one": "{{count}} kurzus összesen {{credits}} kredit.",
+      "term_other": "{{count}} kurzus összesen {{credits}} kredit.",
+      "points": "a jegypontok szorozva a kreditekkel, összeadva {{points}} minőségi pont.",
+      "divide": "{{points}} ÷ {{credits}} = {{gpa}}.",
+      "cumulative": "a korábbi {{credits}} kreditet {{prior}} átlaggal számolva az összesített gpa {{gpa}}."
+    },
+    "error": {
+      "missingGrade": "{{n}}. kurzus: hiányzik a jegy.",
+      "unknownGrade": "{{n}}. kurzus: a „{{grade}}” jegy nincs a skálán.",
+      "missingCredits": "{{n}}. kurzus: hiányzik a kredit.",
+      "credits": "{{n}}. kurzus: a kreditnek nullánál nagyobb számnak kell lennie.",
+      "points": "{{n}}. kurzus: a jegypontoknak 0 és {{max}} között kell lenniük.",
+      "scale": "a skálaérték ({{letter}}) 0 és {{max}} között legyen.",
+      "bonusHonors": "a honors pótléknak 0 és {{max}} között kell lennie.",
+      "bonusAp": "az ap pótléknak 0 és {{max}} között kell lennie.",
+      "prior": "a korábbi gpa-nak 0 és {{max}} között kell lennie.",
+      "count": "ez több kurzus, mint amennyit ez kezelni tud ({{max}}).",
+      "noCredits": "adj hozzá legalább egy kurzust kreditekkel."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "A hónap végi dátum a rövidebb hónap utolsó napjára ugrik: január 31. plusz 1 hónap február 28. (szökőévben 29.).",
+      "leapBirthday": "A február 29-i születésnapot a nem szökőévekben február 28-án számoljuk.",
+      "midnight": "Ha egy időtartam korábban ér véget, mint ahol kezdődik, az éjfélen át a következő napba nyúlik.",
+      "span": "Az éveket és a hónapokat a korábbi dátumtól számított egész hónapokban számoljuk. A napok a maradék."
+    },
+    "title": "dátumok",
+    "mode": {
+      "between": "napok között",
+      "add": "hozzáadás vagy levonás",
+      "age": "életkor",
+      "time": "idő között"
+    },
+    "today": "ma",
+    "month": "hónap",
+    "day": "nap",
+    "year": "év",
+    "from": "ettől",
+    "to": "eddig",
+    "start": "kezdő dátum",
+    "birth": "született",
+    "on": "ezen a napon",
+    "plus": "hozzáad",
+    "minus": "levon",
+    "years": "év",
+    "months": "hónap",
+    "weeks": "hét",
+    "days": "nap",
+    "hour": "óra",
+    "minute": "perc",
+    "am": "de.",
+    "pm": "du.",
+    "h24": "24 órás",
+    "fullDay": "azonos idő = egész nap",
+    "breakField": "szünet (perc)",
+    "startTime": "kezdési idő",
+    "endTime": "befejezési idő",
+    "hint": {
+      "between": "töltsd ki mindkét dátumot a napok megszámolásához.",
+      "add": "add meg a kezdő dátumot, és hogy mennyit adjunk hozzá vagy vonjunk le.",
+      "age": "add meg a születési dátumot és azt a dátumot, amelyen mérni kell.",
+      "time": "add meg a kezdő és a befejező időpontot."
+    },
+    "err": {
+      "range": "ez a dátum kívül esik a számolható tartományon.",
+      "order": "a születési dátum nem lehet későbbi, mint a másik dátum.",
+      "break": "a szünet nem lehet hosszabb, mint a két időpont közötti idő."
+    },
+    "badDate": "ez még nem valódi dátum.",
+    "badDateCalm": "ez még nem valódi dátum. ellenőrizd a hónapot, a napot és az évet.",
+    "badTime": "ez még nem valódi időpont.",
+    "badTimeCalm": "ez még nem valódi időpont. ellenőrizd az órát és a percet.",
+    "apart": "nap különbség",
+    "calendar": "naptári bontásban",
+    "wholeMonths": "egész hónap",
+    "daysLeft": "megmaradó nap",
+    "theDate": "a dátum",
+    "weekdayOf": "a hét napja",
+    "age": "életkor",
+    "inMonths": "hónapban",
+    "inWeeks": "hetekben",
+    "inDays": "napokban",
+    "bornOn": "a születés napja",
+    "nextBirthday": "következő születésnap",
+    "toGo": "hátra van",
+    "span": "köztük eltelt idő",
+    "break": "szünet",
+    "worked": "ledolgozott idő",
+    "asHours": "tizedes órában",
+    "hours": "{{hours}} ó",
+    "hm": "{{h}} ó {{m}} perc",
+    "reversed": "a dátumok fordított sorrendben álltak, ezért felcserélődtek. a számolás így is, úgy is ugyanaz.",
+    "nYears_one": "{{n}} év",
+    "nYears_other": "{{n}} év",
+    "nMonths_one": "{{n}} hónap",
+    "nMonths_other": "{{n}} hónap",
+    "nWeeks_one": "{{n}} hét",
+    "nWeeks_other": "{{n}} hét",
+    "nDays_one": "{{n}} nap",
+    "nDays_other": "{{n}} nap",
+    "weekday": {
+      "0": "vasárnap",
+      "1": "hétfő",
+      "2": "kedd",
+      "3": "szerda",
+      "4": "csütörtök",
+      "5": "péntek",
+      "6": "szombat"
+    },
+    "say": {
+      "between": "{{from}} és {{to}} között {{days}} van.",
+      "weeks": "ez {{weeks}}.",
+      "span": "naptári bontásban: {{span}}.",
+      "plus": "{{start}} plusz {{amount}} az {{result}}, {{day}}.",
+      "minus": "{{start}} mínusz {{amount}} az {{result}}, {{day}}.",
+      "age": "{{birth}} a születési dátum, {{on}} napján a kor {{age}}.",
+      "ageTotal": "ez összesen {{months}}, vagyis {{days}}.",
+      "birthday": "ma születésnap van.",
+      "nextBirthday": "a következő születésnap {{days}} múlva lesz, {{date}} napján.",
+      "born": "a hét napja: {{day}}.",
+      "time": "{{from}} és {{to}} között {{total}} telik el.",
+      "break": "a {{minutes}} perces szünet levonása után {{worked}} marad.",
+      "decimal": "tizedes órában ez {{hours}}."
+    },
+    "minutes": "{{minutes}} perc"
+  },
+  "review": {
+    "section": "Értékelés és visszajelzés",
+    "rate": "Értékeld a calcCalc-ot az App Store-ban",
+    "rateHint": "Megnyitja az App Store-t, ahol véleményt írhatsz.",
+    "feedback": "Visszajelzés küldése",
+    "feedbackHint": "Megnyit egy e-mailt nekünk. Köztünk marad, és sehol nem jelenik meg.",
+    "feedbackSubject": "calcCalc visszajelzés"
   }
 }

@@ -6,10 +6,14 @@ ENTHALTEN
 • Heimwerken: Zollbrüche addieren und subtrahieren, auf 1/16 runden, Zoll und Millimeter umrechnen.
 • Geld: Trinkgeld, Rechnung teilen, Rabatte.
 • Schule: Bruchrechnen mit Rechenweg, Schritt für Schritt.
+• Kredite: Raten für Kredite und Hypotheken sowie Mieten oder Kaufen.
+• Gesundheit: Body-Mass-Index (BMI) für Erwachsene, in metrischen oder imperialen Einheiten.
+• Datum: Tage zwischen zwei Daten, Tage addieren, Alter an einem Stichtag und Arbeitszeit.
+• Noten: GPA aus Kursnoten, mit Gewichtung für Honors- und AP-Kurse und einem bisherigen GPA.
 • Labor (calcCalc Pro): Ableitungen und Integrale von Polynomen, Primfaktoren, Stellen von Pi und Quadratwurzeln, exakte Matrizen.
 
 Kein Konto und keine Werbung. Alles läuft auf deinem Gerät, auch offline.
 
-calcCalc Pro schaltet Logik, das Labor, zusätzliche Farbwelten und App-Symbole frei; die übrigen Werkzeuge funktionieren ohne. Du kannst es einmal kaufen und behalten oder monatlich oder jährlich abonnieren. Abonnements werden über deinen Apple-Account abgerechnet und verlängern sich automatisch, wenn du nicht mindestens 24 Stunden vor Ablauf des Zeitraums kündigst. Verwalten oder kündigen in den Einstellungen deines Apple-Accounts.
+calcCalc Pro schaltet Logik, das Labor, die vollständige Ratentabelle für Kredite, Sondertilgungen, Mieten oder Kaufen, zusätzliche Farbwelten und App-Symbole frei; die übrigen Werkzeuge funktionieren ohne. Du kannst es einmal kaufen und behalten oder monatlich oder jährlich abonnieren. Abonnements werden über deinen Apple-Account abgerechnet und verlängern sich automatisch, wenn du nicht mindestens 24 Stunden vor Ablauf des Zeitraums kündigst. Verwalten oder kündigen in den Einstellungen deines Apple-Accounts.
 
 Nutzungsbedingungen (Apple-Standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

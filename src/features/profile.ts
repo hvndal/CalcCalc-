@@ -53,12 +53,12 @@ export function spaceOf(p: Profile, chosen: Space | null): Space {
 }
 
 /** Everyday leads with these, in this order. Modules that are not built yet are skipped. */
-const EVERYDAY_TOOLS: readonly ModuleId[] = ['calculator', 'cooking', 'money', 'build', 'fractions', 'school'];
+const EVERYDAY_TOOLS: readonly ModuleId[] = ['calculator', 'cooking', 'money', 'build', 'loans', 'dates', 'health', 'fractions', 'school'];
 
 /** Study lists its courses in the order that suits the answers. */
-const SCHOOL_COURSES: readonly ModuleId[] = ['school', 'fractions', 'calculator', 'discrete', 'lab', 'calc101', 'calc102', 'calc103'];
+const SCHOOL_COURSES: readonly ModuleId[] = ['school', 'fractions', 'calculator', 'grades', 'discrete', 'lab', 'calc101', 'calc102', 'calc103'];
 const COURSES: Record<Track, readonly ModuleId[]> = {
-  college: ['discrete', 'calc101', 'calc102', 'calc103', 'lab', 'fractions', 'school', 'calculator'],
+  college: ['discrete', 'calc101', 'calc102', 'calc103', 'lab', 'grades', 'fractions', 'school', 'calculator'],
   school: SCHOOL_COURSES,
   homeschool: SCHOOL_COURSES,
   everyday: SCHOOL_COURSES,

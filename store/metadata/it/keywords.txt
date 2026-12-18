@@ -1,1 +1,1 @@
-sconto,calcolo,calcolatore,ricetta,tazze,grammi,pollici,convertitore,decimale,matematica,compiti
+prestito,rata,interesse,BMI,età,data,giorni,voti,media,sconto,mancia,ricetta,affitto

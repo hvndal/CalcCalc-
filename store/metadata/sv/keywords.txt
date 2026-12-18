@@ -1,1 +1,1 @@
-recept,kalkylator,enhetsomvandlare,dela,notan,decimal,koppar,gram,tum,matte,primtal,matriser,läxor
+dricks,rabatt,recept,bolån,hyra,ålder,datum,betyg,koppar,tum,omvandlare,ränta,amortering

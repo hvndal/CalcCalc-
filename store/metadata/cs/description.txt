@@ -3,13 +3,17 @@ calcCalc nechává zlomky zlomky. Zadejte 1 ÷ 3 a uvidíte 1/3 vedle desetinné
 CO OBSAHUJE
 • Kalkulačka: přesné zlomky a desetinná čísla vedle sebe.
 • Vaření: přepočítejte recept, převádějte hrnky, lžíce, gramy a mililitry (americké, britské, australské a metrické hrnky).
-• Kutilství: sčítejte a odčítejte zlomky palců, zaokrouhlujte na 1/16, převádějte palce na milimetry.
+• Kutilství: sčítejte a odčítejte zlomky palců, zaokrouhlujte na 1/16, převádějte palce a milimetry.
 • Peníze: spropitné, rozdělení účtu, slevy.
 • Škola: zlomky s postupem výpočtu krok za krokem.
+• Úvěry: splátky úvěru a hypotéky a srovnání nájmu a koupě.
+• Zdraví: index tělesné hmotnosti (BMI) pro dospělé, v metrických nebo imperiálních jednotkách.
+• Datum a čas: počet dní mezi dvěma daty, přičítání dní, věk k danému datu a odpracovaný čas.
+• Známky: GPA ze známek z předmětů, s vážením kurzů honors a AP a s dosavadním GPA.
 • Laboratoř (calcCalc Pro): derivace a integrály polynomů, prvočinitelé, číslice pí a odmocnin, přesné matice.
 
 Bez účtu a bez reklam. Vše běží ve vašem zařízení, i offline.
 
-calcCalc Pro přidává logiku, laboratoř, další barevná témata a ikony aplikace; ostatní nástroje fungují i bez něj. Můžete ho koupit jednou a mít napořád, nebo si předplatit měsíčně či ročně. Předplatné se účtuje na váš účet Apple a obnovuje se automaticky, pokud ho nezrušíte alespoň 24 hodin před koncem období. Spravujte nebo zrušte v nastavení účtu Apple.
+calcCalc Pro přidává logiku, laboratoř, úplnou tabulku splátek úvěru, mimořádné splátky úvěru, srovnání nájmu a koupě, další barevná témata a ikony aplikace; ostatní nástroje fungují i bez něj. Můžete ho koupit jednou a mít napořád, nebo si předplatit měsíčně či ročně. Předplatné se účtuje na váš účet Apple a obnovuje se automaticky, pokud ho nezrušíte alespoň 24 hodin před koncem období. Spravujte nebo zrušte v nastavení účtu Apple.
 
 Podmínky použití (standardní EULA společnosti Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

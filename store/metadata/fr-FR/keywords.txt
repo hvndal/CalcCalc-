@@ -1,1 +1,1 @@
-recette,cuisine,bricolage,tasses,grammes,pieds,pourboire,remise,convertisseur,unités,décimal,maths
+crédit,remise,pourboire,fraction,recette,âge,date,partage,frais,convertisseur,pouce,gramme,tasse

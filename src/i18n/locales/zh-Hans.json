@@ -31,6 +31,22 @@
     "discrete": {
       "name": "逻辑",
       "blurb": "检查推理，真值表"
+    },
+    "loans": {
+      "name": "贷款",
+      "blurb": "贷款、房贷、租房还是买房"
+    },
+    "dates": {
+      "name": "日期",
+      "blurb": "相隔天数、年龄、时间"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "公制或英制"
+    },
+    "grades": {
+      "name": "成绩",
+      "blurb": "GPA、加权、累计"
     }
   },
   "home": {
@@ -357,7 +373,84 @@
       "tax": "再加 {{pct}}% 的税，是 {{final}}。"
     },
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "百分比",
+    "tax": "税",
+    "pct": {
+      "kind": {
+        "of": "y 的 x%",
+        "what": "占百分之几",
+        "change": "变化",
+        "adjust": "加上或减去"
+      },
+      "hint": "输入两个数字，就能看到结果。",
+      "percent": "百分比",
+      "ofNumber": "的这个数",
+      "part": "部分",
+      "whole": "整体",
+      "from": "从",
+      "to": "到",
+      "number": "数字",
+      "plus": "加上",
+      "minus": "减去",
+      "of": "一个数的百分比",
+      "what": "占百分之几",
+      "change": "百分比变化",
+      "adjust": "加上或减去一个百分比",
+      "result": "结果",
+      "toCent": "精确到分",
+      "asFraction": "用分数表示",
+      "difference": "差",
+      "added": "加上的",
+      "takenOff": "减去的",
+      "dir": {
+        "up": "增加",
+        "down": "减少",
+        "same": "没有变化"
+      },
+      "errZero": "整体不能为零，因为没有什么能是零的一部分。",
+      "errZeroFrom": "起始数不能为零，因为从零开始的变化没有百分比。",
+      "say": {
+        "means": "{{pct}}% 的意思是每 100 里有 {{pct}}。",
+        "of": "{{base}} 的 {{pct}}% 是 {{result}}。",
+        "share": "{{whole}} 里的 {{part}} 是整体的一部分。",
+        "what": "{{part}} 占 {{whole}} 的 {{percent}}。",
+        "start": "从 {{from}} 变成了 {{to}}。",
+        "up": "比 {{from}} 多 {{change}}，增加了 {{percent}}。",
+        "down": "比 {{from}} 少 {{change}}，减少了 {{percent}}。",
+        "plus": "{{base}} 的 {{pct}}% 是 {{amount}}，加上它得到 {{result}}。",
+        "minus": "{{base}} 的 {{pct}}% 是 {{amount}}，减去它剩下 {{result}}。",
+        "same": "和 {{from}} 一样，所以变化是 {{percent}}。"
+      },
+      "note": "精确计算。标有 ≈ 的值只是为了显示而四舍五入。",
+      "noteChange": "百分比变化是相对于起始数来算的，所以先涨 25% 再降回去，和直接降 25% 并不一样。",
+      "name": {
+        "of": "取百分比",
+        "ratio": "占比",
+        "percent": "百分比",
+        "difference": "变化量",
+        "amount": "数额",
+        "result": "结果"
+      }
+    },
+    "save": {
+      "pill": "省钱",
+      "title": "你能省多少",
+      "first": "第一次折扣 %",
+      "second": "再减一次 %（可选）",
+      "together": "合计",
+      "errRange": "折扣要在 0% 到 100% 之间，税不能是负数。",
+      "note": "折扣是一个接一个算的，每一次都在前一次剩下的价格上减。金额按精确值计算，只在最后四舍五入到分。",
+      "notAdded": "{{added}} 直接相加不等于 {{effective}}：叠加省得比相加少，相差 {{difference}}。",
+      "say": {
+        "two": "先减 {{first}}%，再在新价格上减 {{second}}%，一共省 {{saved}}。相当于减了 {{effective}}，而不是两个直接相加。"
+      },
+      "name": {
+        "first": "第一次折扣",
+        "next": "下一次折扣",
+        "together": "省下的百分比"
+      }
+    }
   },
   "school": {
     "title": "学习",
@@ -545,6 +638,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "逻辑, 推理, 证明, 真值表, 推导"
+    },
+    "loans": {
+      "how": "算出贷款或房贷的还款额。Pro 还能查看完整还款表、额外还款，以及租房与买房的对比。",
+      "ex1": "20000 的贷款，利率 7%，5 年",
+      "ex2": "400000 的房子，首付 20%，6.5%，30 年",
+      "ex3": "月租 2200，或买一套 400000 的房子",
+      "keywords": "贷款, 房贷, 利息, 还款, 年利率, 租房, 买房, 房子, 车"
+    },
+    "dates": {
+      "how": "数出两个日期之间的天数，加减天数，算出年龄，或给跨过午夜的班次计时。",
+      "ex1": "从 3 月 3 日到 2026 年 12 月 31 日的天数",
+      "ex2": "生日是 1990 年 5 月 15 日的年龄",
+      "ex3": "晚上 10:00 到早上 6:00",
+      "keywords": "日期, 天数, 年龄, 生日, 星期几, 时间, 小时, 日历"
+    },
+    "health": {
+      "how": "算出成年人的 BMI，可以用千克和厘米，也可以用磅、英尺和英寸。",
+      "ex1": "70 千克，175 厘米",
+      "ex2": "160 磅，5 英尺 9 英寸",
+      "ex3": "82 千克，190 厘米",
+      "keywords": "bmi, 体质指数, 体重, 身高, 千克, 磅"
+    },
+    "grades": {
+      "how": "根据字母成绩和学分算出 GPA，支持加权课程和累计 GPA。",
+      "ex1": "A 3 学分，B+ 4 学分，C 3 学分，A- 2 学分",
+      "ex2": "同一学期，含一门荣誉课程和一门 AP 课程，加权",
+      "ex3": "60 学分的 GPA 是 3.50，再加上本学期",
+      "keywords": "gpa, 成绩, 学分, 学期, 荣誉课程, ap, 学校, 大学"
     }
   },
   "tasks": {
@@ -627,6 +748,99 @@
     "partial-derivative": {
       "title": "偏导数",
       "keywords": "多个变量, 梯度"
+    },
+    "tip-amount": {
+      "title": "算出小费",
+      "keywords": "小费计算, 小费, 餐厅, 百分比"
+    },
+    "percent-of": {
+      "title": "求一个数的百分之几",
+      "keywords": "百分之几, 百分比, 240 的 20%, 分数",
+      "example": "240 的 18%"
+    },
+    "what-percent": {
+      "title": "看一个数占另一个数的百分之几",
+      "keywords": "占百分之几, 比例, 占比, 分数",
+      "example": "45 占 60 的百分之几"
+    },
+    "percent-change": {
+      "title": "求两个数之间的百分比变化",
+      "keywords": "增加, 减少, 增长, 下降, 差",
+      "example": "80 到 100"
+    },
+    "add-percent": {
+      "title": "加上或减去一个百分比",
+      "keywords": "税, 加价, 增值税, 减去百分比, 加上百分比",
+      "example": "49.99 加 8%"
+    },
+    "how-much-saved": {
+      "title": "看折扣能省多少",
+      "keywords": "省钱, 减价, 促销, 折后价, 折扣后的价格"
+    },
+    "two-discounts": {
+      "title": "在折后价上再减一次折扣",
+      "keywords": "再减, 优惠券, 叠加折扣, 双重折扣",
+      "example": "100 先减 20%，再减 10%"
+    },
+    "loan-payment": {
+      "title": "算出贷款还款额",
+      "keywords": "月供, 车贷, 个人贷款, 学生贷款, 利息, 年利率"
+    },
+    "mortgage-payment": {
+      "title": "算出房贷还款额",
+      "keywords": "房子, 住房贷款, 首付, 房产税, 保险, pmi, hoa"
+    },
+    "loan-amortization": {
+      "title": "查看贷款的每一期还款",
+      "keywords": "还款表, 还款计划, 利息合计, 还清日期, 余额"
+    },
+    "extra-payment": {
+      "title": "看额外还款能省多少",
+      "keywords": "提前还款, 省下的利息, 双周还款, 一次性还款"
+    },
+    "rent-vs-buy": {
+      "title": "比较租房和买房",
+      "keywords": "租房还是买房, 持平, 自住还是租, 房子, 假设"
+    },
+    "days-between": {
+      "title": "数一数两个日期之间的天数",
+      "keywords": "多少天, 距离, 已经, 倒计时, 周数"
+    },
+    "date-add": {
+      "title": "加上或减去几天、几周或几个月",
+      "keywords": "日期加, 日期减, 到期日, 截止日期, 几天后"
+    },
+    "weekday-of": {
+      "title": "查某个日期是星期几",
+      "keywords": "星期几, 周几, 星期一, 星期五"
+    },
+    "age-on-date": {
+      "title": "算出年龄",
+      "keywords": "多大, 生日, 年月日, 出生"
+    },
+    "hours-between": {
+      "title": "算出两个时间之间的小时数",
+      "keywords": "时间, 班次, 通宵, 午夜, 工时表, 休息"
+    },
+    "bmi-metric": {
+      "title": "用千克和厘米算 BMI",
+      "keywords": "体质指数, 体重, 身高, 千克, 厘米"
+    },
+    "bmi-imperial": {
+      "title": "用磅、英尺和英寸算 BMI",
+      "keywords": "体质指数, 体重, 身高, 磅, 英尺, 英寸"
+    },
+    "gpa-calculator": {
+      "title": "算出 GPA",
+      "keywords": "平均绩点, 成绩, 学分, 学期, 字母成绩"
+    },
+    "weighted-gpa": {
+      "title": "算出加权 GPA",
+      "keywords": "荣誉课程, ap, ib, 5.0 分制, 加权"
+    },
+    "cumulative-gpa": {
+      "title": "算出累计 GPA",
+      "keywords": "总 GPA, 之前的 GPA, 成绩单, 目前的学分"
     }
   },
   "share": {
@@ -933,5 +1147,424 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "每一期的利息都四舍五入到分。最后一期会还清剩下的全部。",
+      "estimateIncomeTax": "这是根据你输入的数字得出的估算。不含费用、利率变动和所得税，也不是理财建议。",
+      "mortgageAssumed": "房产税、保险、HOA 和 PMI 都是你输入的金额，平摊到 12 个月。本计算器假设贷款降到房价的 80% 后 PMI 就停止；实际何时停止由贷款机构决定。"
+    },
+    "title": "贷款",
+    "start": "输入贷款信息即可开始",
+    "mode": {
+      "loan": "贷款",
+      "mortgage": "房贷",
+      "rentbuy": "租房或买房"
+    },
+    "amount": "贷款金额",
+    "rate": "年利率 %",
+    "term": "期限",
+    "unit": {
+      "years": "年",
+      "months": "个月"
+    },
+    "payment": "每月还款",
+    "payments": "还款期数",
+    "payoff": "还清时间",
+    "totalInterest": "利息合计",
+    "totalPaid": "还款合计",
+    "work": {
+      "rate": "月利率"
+    },
+    "say": {
+      "payment_one": "the payment is {{payment}} a month, for {{count}} month.",
+      "payment_other": "每月还款 {{payment}}，共 {{count}} 个月。",
+      "rate": "每月利率是 {{rate}}%，也就是年利率除以 12。",
+      "interest": "你一共付利息 {{interest}}，合计 {{total}}。",
+      "payoff": "最后一期在 {{date}}。",
+      "extraSaved": "这些改动能省下 {{saved}} 利息，并提前 {{span}} 还清。",
+      "extraNothing": "这些改动暂时省不下什么。",
+      "extraCounts": "还款期数从 {{before}} 变成 {{after}}。"
+    },
+    "error": {
+      "principal": "贷款金额必须大于 0，且不超过一万亿。",
+      "rate": "利率必须在 0 到 100% 之间。",
+      "term": "期限必须是 1 到 600 之间的整月数（50 年）。",
+      "extra": "额外还款必须大于等于 0，且不能超过贷款金额；一次性还款必须落在贷款已有的某一期上。",
+      "date": "这不是一个真实的日期。",
+      "price": "房价必须大于 0。",
+      "down": "首付必须大于等于 0，且小于房价。",
+      "costs": "某项费用或百分比超出了范围。它们都不能是负数。",
+      "growth": "增长率和收益率必须在 -20% 到 30% 之间。",
+      "rent": "租金必须大于 0。",
+      "horizon": "对比的年数必须是 1 到 40 之间的整数。"
+    },
+    "time": {
+      "years_one": "{{count}} year",
+      "years_other": "{{count}} 年",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} 个月",
+      "none": "无"
+    },
+    "table": {
+      "title": "还款表",
+      "lasts_one": "{{span}} · {{count}} payment",
+      "lasts_other": "{{span}} · {{count}} 期",
+      "byYear": "按年",
+      "each": "每一期",
+      "year": "年",
+      "payment": "还款",
+      "balance": "剩余未还",
+      "more_one": "show {{count}} more",
+      "more_other": "再显示 {{count}} 条",
+      "rowSay": "第 {{n}} 期，{{date}}：利息 {{interest}}，本金 {{principal}}，剩余未还 {{balance}}",
+      "yearSay": "第 {{year}} 年：利息 {{interest}}，本金 {{principal}}，剩余未还 {{balance}}",
+      "last": "最后一期是 {{amount}}。它会还清剩下的全部。"
+    },
+    "bar": {
+      "label": "你付的全部款项中，{{principal}} 用来还贷款，{{interest}} 是利息。",
+      "principal": "本金",
+      "interest": "利息"
+    },
+    "extra": {
+      "title": "额外还款能省多少",
+      "each": "每期额外多还",
+      "lump": "一次性额外还款",
+      "at": "在第几期",
+      "biweekly": "每 2 周还一半",
+      "saved": "省下的利息",
+      "sooner": "提前还清",
+      "before": "现有的利息",
+      "after": "改动后的利息",
+      "biweeklyNote": "每 2 周还一次，每次是月供的一半，一年 26 次。也就是一年还 13 个月的月供，而不是 12 个。"
+    },
+    "locked": {
+      "cta": "解锁",
+      "table": "还款表属于 Pro 功能",
+      "tableBody": "查看每一期还款，以及你付的钱里有多少是利息。",
+      "extra": "额外还款属于 Pro 功能",
+      "extraBody": "看看额外还款能省下多少时间和利息。",
+      "rentbuy": "租房或买房属于 Pro 功能",
+      "rentbuyBody": "逐年比较租房和买房，每个假设都摆在眼前，也都能修改。",
+      "rentbuyChange": "修改数字",
+      "rentbuyChangeBody": "这个例子是免费的。开通 Pro 就能修改房价、租金和每个假设。"
+    },
+    "m": {
+      "price": "房价",
+      "downPct": "首付 %",
+      "downAmount": "首付",
+      "asPercent": "占房价的 %",
+      "asAmount": "金额",
+      "years": "期限（年）",
+      "costsHint": "持有房子的费用是可选的。留空就是没有。",
+      "taxYear": "房产税，每年",
+      "insuranceYear": "房屋保险，每年",
+      "hoaMonth": "HOA，每月",
+      "pmiPct": "抵押贷款保险，每年 %",
+      "monthly": "每月还款",
+      "pi": "贷款和利息",
+      "tax": "房产税",
+      "insurance": "房屋保险",
+      "hoa": "HOA",
+      "pmi": "抵押贷款保险",
+      "loan": "借款金额",
+      "down": "首付",
+      "say": {
+        "total": "每月的总还款是 {{total}}，其中 {{pi}} 是贷款和它的利息。",
+        "loan": "你借 {{loan}}：房价 {{price}} 减去首付 {{down}}。",
+        "length": "贷款期限是 {{span}}。"
+      },
+      "pmiEndsAssumed": "本计算器假设抵押贷款保险在第 {{n}} 期后停止（{{span}}之后），此时贷款降到房价的 80%。实际何时停止由贷款机构决定。之后每月还款是 {{after}}。"
+    },
+    "rb": {
+      "example": "这是免费示例，数字是固定的。",
+      "assumptions": "假设",
+      "assumptionsHint": "这里的每个数字都可以修改，结果会随之变化。",
+      "assumptionsLocked": "这些是示例背后的数字。",
+      "reset": "恢复常用数字",
+      "ahead": "从第 {{year}} 年起，买房领先。",
+      "behind_one": "within {{count}} year, renting stays ahead.",
+      "behind_other": "在 {{count}} 年内，租房一直领先。",
+      "afterBuy_one": "buying, after {{count}} year",
+      "afterBuy_other": "买房，{{count}} 年后",
+      "afterRent_one": "renting, after {{count}} year",
+      "afterRent_other": "租房，{{count}} 年后",
+      "difference": "买房减租房",
+      "buyingAhead": "到最后，买房剩下更多。",
+      "rentingAhead": "到最后，租房剩下更多。",
+      "chart": "两种方式每年各花多少",
+      "lineBuy": "买房（实线）",
+      "lineRent": "租房（虚线）",
+      "span": "第 1 年到第 {{last}} 年",
+      "rentPaid": "已付租金",
+      "ownPaid": "买房已付",
+      "advantage": "买房领先",
+      "rowSay": "第 {{year}} 年：已付租金 {{rent}}，买房已付 {{own}}，买房减租房 {{advantage}}",
+      "shareAhead": "买房领先始于",
+      "shareYear": "第 {{year}} 年",
+      "shareNone_one": "not within {{count}} year",
+      "shareNone_other": "{{count}} 年内没有",
+      "work": {
+        "upfront": "初期支出",
+        "loan": "贷款",
+        "payment": "还款",
+        "year1": "第 1 年：租房 | 买房"
+      },
+      "say": {
+        "upfront": "你需要先拿出 {{upfront}}。之后房贷每月还款是 {{payment}}。",
+        "year1": "第 1 年，租房花 {{rent}}，买房花 {{own}}。",
+        "end_one": "after {{count}} year, buying leaves {{buy}} and renting leaves {{rent}}.",
+        "end_other": "{{count}} 年后，买房剩下 {{buy}}，租房剩下 {{rent}}。"
+      },
+      "aheadThenBehind": "买房曾领先几年，但到第 {{years}} 年，租房剩下更多。"
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "这是根据这里列出的假设得出的粗略对比。改动其中任何一项，结果都会变。这不是理财建议。",
+      "method": "每个月，两边都付各自的住房花费，付得少的一方把差额存下来。当卖掉房子能拿回的钱加上存款，不少于租房者的存款时，买房领先。",
+      "notIncluded": "未包含：所得税的影响、搬家费用、抵押贷款保险、会变化的利率，或在其他时间卖房。"
+    },
+    "field": {
+      "homePrice": "房价",
+      "monthlyRent": "每月租金，第一年",
+      "downPaymentPct": "首付（占房价 %）",
+      "mortgageRatePct": "房贷利率（每年 %）",
+      "termYears": "房贷期限（年）",
+      "closingCostsPct": "过户费用（占房价 %）",
+      "sellingCostsPct": "卖房费用（占售价 %）",
+      "propertyTaxPct": "房产税（每年占房屋价值 %）",
+      "insurancePct": "房屋保险（每年占房屋价值 %）",
+      "maintenancePct": "维护费用（每年占房屋价值 %）",
+      "homeGrowthPct": "房屋价值增长（每年 %）",
+      "rentGrowthPct": "租金上涨（每年 %）",
+      "rentersInsuranceYearly": "租客保险（每年）",
+      "investReturnPct": "存款收益（每年 %）",
+      "years": "对比的年数"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "仅适用于成年人。儿童和青少年的测量方式不同。",
+      "roughScreen": "BMI 只是一个粗略的筛查数字。它看不到肌肉、骨骼、年龄或体型，对某个人也不能给出确定的结论。"
+    },
+    "category": {
+      "underweight": "偏瘦范围（低于 18.5）",
+      "healthy": "健康体重范围（18.5 到 24.9）",
+      "overweight": "超重范围（25 到 29.9）",
+      "obese": "肥胖范围（30 或以上）"
+    },
+    "title": "BMI",
+    "bmi": "BMI",
+    "metric": "公制",
+    "imperial": "英制",
+    "weight": "体重",
+    "height": "身高",
+    "weightKg": "体重（千克）",
+    "weightLb": "体重（磅）",
+    "heightCm": "身高（厘米）",
+    "feet": "英尺",
+    "inches": "英寸",
+    "hint": "仅限成年人。输入你的体重和身高。",
+    "bad": "无法识别这个数字",
+    "error": {
+      "weight": "体重需要在 {{min}} 到 {{max}} 之间。",
+      "height": "身高需要在 {{min}} 到 {{max}} 之间。"
+    },
+    "working": {
+      "height": "身高（米）",
+      "squared": "身高的平方"
+    },
+    "say": {
+      "divide": "{{weight}} 除以 {{squared}} 是 {{bmi}}。",
+      "shown": "保留一位小数：{{bmi}}。"
+    },
+    "unit": {
+      "lb": "磅",
+      "in": "英寸",
+      "ft": "英尺"
+    },
+    "adult": {
+      "question": "你满 18 岁了吗？",
+      "yes": "满 18 岁",
+      "no": "未满 18 岁",
+      "needed": "请先回答上面的问题。BMI 分类仅适用于成年人。"
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "使用这里显示的字母与分数对照表。可以修改任意一行，以符合你的学校。",
+      "weighted": "加权：荣誉课程给每个及格成绩加 0.5，AP 或 IB 课程加 1.0。可以修改加分，以符合你的学校。",
+      "school": "各学校计算成绩的方式不同。使用这个数字前，请先核对你的学校。"
+    },
+    "title": "GPA",
+    "hint": "添加每门课的成绩和学分。",
+    "gpa": "GPA",
+    "gpaTerm": "本学期 GPA",
+    "gpaCumulative": "累计 GPA",
+    "creditsTotal": "本学期学分",
+    "creditsAll": "学分合计",
+    "points": "学分绩点",
+    "priorPoints": "之前的学分绩点",
+    "courseGrade": "第 {{n}} 门课：{{grade}}",
+    "gradeN": "第 {{n}} 门成绩",
+    "credits": "学分",
+    "removeN": "删除第 {{n}} 门课",
+    "add": "添加一门课",
+    "weighted": "加权",
+    "prior": "之前的 GPA",
+    "priorGpa": "之前的 GPA",
+    "priorCredits": "之前的学分",
+    "scale": "成绩对照表",
+    "scaleHint": "如果你的学校对某个字母的评分不同，就改一下数值。",
+    "bonusHonors": "荣誉课程加分",
+    "bonusAp": "AP 加分",
+    "resetScale": "重置对照表",
+    "level": {
+      "regular": "普通",
+      "honors": "荣誉",
+      "ap": "AP"
+    },
+    "say": {
+      "term_one": "{{count}} course adds up to {{credits}} credits.",
+      "term_other": "{{count}} 门课，合计 {{credits}} 学分。",
+      "points": "每门课的绩点乘以学分，再加起来，得到 {{points}} 学分绩点。",
+      "divide": "{{points}} 除以 {{credits}} 是 {{gpa}}。",
+      "cumulative": "把之前的 {{credits}} 学分按 {{prior}} 算进来，累计 GPA 是 {{gpa}}。"
+    },
+    "error": {
+      "missingGrade": "第 {{n}} 门课需要填成绩。",
+      "unknownGrade": "第 {{n}} 门课：“{{grade}}”不在成绩对照表里。",
+      "missingCredits": "第 {{n}} 门课需要填学分。",
+      "credits": "第 {{n}} 门课：学分必须是大于零的数字。",
+      "points": "第 {{n}} 门课：绩点需要在 0 到 {{max}} 之间。",
+      "scale": "{{letter}} 的对照值需要在 0 到 {{max}} 之间。",
+      "bonusHonors": "荣誉课程加分需要在 0 到 {{max}} 之间。",
+      "bonusAp": "AP 加分需要在 0 到 {{max}} 之间。",
+      "prior": "之前的 GPA 需要在 0 到 {{max}} 之间。",
+      "count": "课程数超过了上限（{{max}}）。",
+      "noCredits": "请至少添加一门有学分的课。"
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "月末的日期遇到较短的月份，会落在该月的最后一天：1 月 31 日加 1 个月是 2 月 28 日（闰年是 29 日）。",
+      "leapBirthday": "2 月 29 日出生的人，在非闰年按 2 月 28 日算生日。",
+      "midnight": "结束时间早于开始时间时，按跨过午夜、到第二天结束来算。",
+      "span": "年和月从较早的日期起按整月计算，剩下的是天数。"
+    },
+    "title": "日期",
+    "mode": {
+      "between": "相隔天数",
+      "add": "加上或减去",
+      "age": "年龄",
+      "time": "时间差"
+    },
+    "today": "今天",
+    "month": "月",
+    "day": "日",
+    "year": "年",
+    "from": "从",
+    "to": "到",
+    "start": "起始日期",
+    "birth": "出生日期",
+    "on": "计算到这一天",
+    "plus": "加上",
+    "minus": "减去",
+    "years": "年",
+    "months": "个月",
+    "weeks": "周",
+    "days": "天",
+    "hour": "时",
+    "minute": "分",
+    "am": "上午",
+    "pm": "下午",
+    "h24": "24 小时制",
+    "fullDay": "时间相同 = 整整一天",
+    "breakField": "休息（分钟）",
+    "startTime": "开始时间",
+    "endTime": "结束时间",
+    "hint": {
+      "between": "填好两个日期，就能数出天数。",
+      "add": "填好起始日期，以及要加上或减去多少。",
+      "age": "填好出生日期和要计算到的日期。",
+      "time": "填好开始和结束时间。"
+    },
+    "err": {
+      "range": "这个日期超出了可以计算的范围。",
+      "order": "出生日期必须不晚于另一个日期。",
+      "break": "休息时间不能比两个时间之间的间隔更长。"
+    },
+    "badDate": "这还不是一个真实的日期。",
+    "badDateCalm": "这还不是一个真实的日期。请检查年、月、日。",
+    "badTime": "这还不是一个真实的时间。",
+    "badTimeCalm": "这还不是一个真实的时间。请检查时和分。",
+    "apart": "相隔天数",
+    "calendar": "按日历算",
+    "wholeMonths": "整月数",
+    "daysLeft": "多出的天数",
+    "theDate": "日期",
+    "weekdayOf": "星期几",
+    "age": "年龄",
+    "inMonths": "折合月数",
+    "inWeeks": "折合周数",
+    "inDays": "折合天数",
+    "bornOn": "出生在",
+    "nextBirthday": "下一个生日",
+    "toGo": "还有",
+    "span": "时间差",
+    "break": "休息",
+    "worked": "工作时长",
+    "asHours": "折合小时（小数）",
+    "hours": "{{hours}} 小时",
+    "hm": "{{h}} 小时 {{m}} 分钟",
+    "reversed": "两个日期的先后反了，所以已经对调。两种顺序算出的天数是一样的。",
+    "nYears_one": "{{n}} year",
+    "nYears_other": "{{n}} 年",
+    "nMonths_one": "{{n}} month",
+    "nMonths_other": "{{n}} 个月",
+    "nWeeks_one": "{{n}} week",
+    "nWeeks_other": "{{n}} 周",
+    "nDays_one": "{{n}} day",
+    "nDays_other": "{{n}} 天",
+    "weekday": {
+      "0": "星期日",
+      "1": "星期一",
+      "2": "星期二",
+      "3": "星期三",
+      "4": "星期四",
+      "5": "星期五",
+      "6": "星期六"
+    },
+    "say": {
+      "between": "从 {{from}} 到 {{to}} 是 {{days}}。",
+      "weeks": "也就是 {{weeks}}。",
+      "span": "按日历算：{{span}}。",
+      "plus": "{{start}} 加 {{amount}} 是 {{result}}，{{day}}。",
+      "minus": "{{start}} 减 {{amount}} 是 {{result}}，{{day}}。",
+      "age": "出生于 {{birth}}，到 {{on}} 是 {{age}}。",
+      "ageTotal": "合计 {{months}}，也就是 {{days}}。",
+      "birthday": "今天是生日。",
+      "nextBirthday": "下一个生日是 {{date}}，还有 {{days}}。",
+      "born": "出生在{{day}}。",
+      "time": "从 {{from}} 到 {{to}} 是 {{total}}。",
+      "break": "减去 {{minutes}} 分钟的休息，剩下 {{worked}}。",
+      "decimal": "折合小数小时是 {{hours}}。"
+    },
+    "minutes": "{{minutes}} 分钟"
+  },
+  "review": {
+    "section": "评分与反馈",
+    "rate": "在 App Store 给 calcCalc 评分",
+    "rateHint": "打开 App Store，你可以在那里写评价。",
+    "feedback": "发送反馈",
+    "feedbackHint": "打开一封写给我们的邮件。内容只在你我之间，不会公开发布。",
+    "feedbackSubject": "calcCalc 反馈"
   }
 }

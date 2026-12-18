@@ -31,6 +31,22 @@
     "discrete": {
       "name": "mantık",
       "blurb": "bir argümanı kontrol et, doğruluk tabloları"
+    },
+    "loans": {
+      "name": "krediler",
+      "blurb": "kredi, konut kredisi, kirala ya da satın al"
+    },
+    "dates": {
+      "name": "tarihler",
+      "blurb": "arasındaki günler, yaş, saat"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "metrik ya da emperyal"
+    },
+    "grades": {
+      "name": "notlar",
+      "blurb": "GNO, ağırlıklı, kümülatif"
     }
   },
   "home": {
@@ -357,7 +373,84 @@
       "tax": "üstüne %{{pct}} vergi eklenince {{final}} olur."
     },
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "yüzde",
+    "tax": "vergi",
+    "pct": {
+      "kind": {
+        "of": "y'nin %x'i",
+        "what": "yüzde kaç",
+        "change": "değişim",
+        "adjust": "ekle ya da çıkar"
+      },
+      "hint": "iki sayı yaz, cevabı gör.",
+      "percent": "yüzde",
+      "ofNumber": "bu sayının",
+      "part": "parça",
+      "whole": "bütün",
+      "from": "başlangıç",
+      "to": "bitiş",
+      "number": "sayı",
+      "plus": "ekle",
+      "minus": "çıkar",
+      "of": "bir sayının yüzdesi",
+      "what": "yüzde kaç",
+      "change": "yüzde değişim",
+      "adjust": "yüzde ekle ya da çıkar",
+      "result": "sonuç",
+      "toCent": "en yakın kuruşa",
+      "asFraction": "kesir olarak",
+      "difference": "fark",
+      "added": "eklenen",
+      "takenOff": "çıkarılan",
+      "dir": {
+        "up": "artış",
+        "down": "azalış",
+        "same": "değişim yok"
+      },
+      "errZero": "bütün sıfır olamaz, çünkü hiçbir şey sıfırın bir payı olamaz.",
+      "errZeroFrom": "başlangıç sayısı sıfır olamaz, çünkü sıfırdan başlayan bir değişimin yüzdesi olmaz.",
+      "say": {
+        "means": "%{{pct}}, her 100'de {{pct}} demektir.",
+        "of": "{{base}} sayısının %{{pct}} oranı {{result}} eder.",
+        "share": "{{whole}} içinde {{part}}, bütünün bir payıdır.",
+        "what": "{{part}}, {{whole}} sayısının {{percent}} kadarıdır.",
+        "start": "{{from}} değerinden {{to}} değerine geldi.",
+        "up": "bu, {{from}} değerinden {{change}} fazla; yani {{percent}} artış.",
+        "down": "bu, {{from}} değerinden {{change}} az; yani {{percent}} azalış.",
+        "plus": "{{base}} sayısının %{{pct}} oranı {{amount}} eder, eklenince {{result}} olur.",
+        "minus": "{{base}} sayısının %{{pct}} oranı {{amount}} eder, çıkarılınca {{result}} kalır.",
+        "same": "bu, {{from}} ile aynı; yani değişim {{percent}}."
+      },
+      "note": "kesin hesap. ≈ ile işaretli değer yalnızca gösterim için yuvarlanmıştır.",
+      "noteChange": "yüzde değişim başlangıç sayısına göre ölçülür; bu yüzden %25 artıp sonra geri inmek, %25 düşmekle aynı şey değildir.",
+      "name": {
+        "of": "yüzdesi",
+        "ratio": "pay olarak",
+        "percent": "yüzde olarak",
+        "difference": "değişim",
+        "amount": "tutar",
+        "result": "sonuç"
+      }
+    },
+    "save": {
+      "pill": "tasarruf",
+      "title": "ne kadar tasarruf edersin",
+      "first": "ilk indirim %",
+      "second": "sonra bir indirim daha % (isteğe bağlı)",
+      "together": "birlikte bu",
+      "errRange": "indirim %0 ile %100 arasında olmalı, vergi de eksi olamaz.",
+      "note": "indirimler art arda uygulanır; her biri bir öncekinden kalan fiyattan düşer. para tam hesaplanır, yalnızca en sonda kuruşa yuvarlanır.",
+      "notAdded": "{{added}} toplamı {{effective}} etmez: art arda uygulamak toplamaktan daha az indirim sağlar, fark {{difference}}.",
+      "say": {
+        "two": "%{{first}} indirim, ardından yeni fiyattan %{{second}} indirim, toplamda {{saved}} kazandırır. bu {{effective}} indirim eder, ikisinin toplamı değil."
+      },
+      "name": {
+        "first": "ilk indirim",
+        "next": "sonraki indirim",
+        "together": "yüzde olarak tasarruf"
+      }
+    }
   },
   "school": {
     "title": "okul",
@@ -545,6 +638,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "mantık, argüman, kanıt, doğruluk tablosu, akıl yürütme"
+    },
+    "loans": {
+      "how": "Bir kredi ya da konut kredisi ödemesini hesapla. Pro, tam ödeme tablosunu, ek ödemeleri ve kirala ya da satın al karşılaştırmasını ekler.",
+      "ex1": "20000 kredi, %7 faiz, 5 yıl",
+      "ex2": "400000 ev, %20 peşinat, %6.5, 30 yıl",
+      "ex3": "aylık 2200 kira ya da 400000 evi satın al",
+      "keywords": "kredi, konut kredisi, faiz, ödeme, apr, kira, satın al, ev, araba"
+    },
+    "dates": {
+      "how": "İki tarih arasındaki günleri say, gün ekle ya da çıkar, yaş bul ya da gece yarısını aşan bir mesaiyi hesapla.",
+      "ex1": "3 Mart'tan 31 Aralık 2026'ya kadar günler",
+      "ex2": "15 Mayıs 1990 doğumlu biri için yaş",
+      "ex3": "akşam 10:00 ile sabah 6:00",
+      "keywords": "tarih, gün, yaş, doğum günü, haftanın günü, saat, süre, takvim"
+    },
+    "health": {
+      "how": "Bir yetişkinin BMI değerini kilogram ve santimetre ya da pound, fit ve inç ile hesapla.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 ft 9 in",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "bmi, vki, vücut kitle indeksi, kilo, boy, kg, lb"
+    },
+    "grades": {
+      "how": "Harf notlarından ve kredilerden GNO hesapla; ağırlıklı dersler ve kümülatif GNO dahil.",
+      "ex1": "A 3 kredi, B+ 4 kredi, C 3 kredi, A- 2 kredi",
+      "ex2": "aynı dönem, bir onur ve bir AP dersiyle, ağırlıklı",
+      "ex3": "60 kredide 3.50 GNO, artı bu dönem",
+      "keywords": "gno, gpa, notlar, krediler, dönem, onur, ap, okul, üniversite"
     }
   },
   "tasks": {
@@ -627,6 +748,99 @@
     "partial-derivative": {
       "title": "kısmi türev",
       "keywords": "birçok değişken, gradyan"
+    },
+    "tip-amount": {
+      "title": "bahşiş hesapla",
+      "keywords": "bahşiş hesaplayıcı, bahşiş, restoran, yüzde"
+    },
+    "percent-of": {
+      "title": "bir sayının yüzdesini bul",
+      "keywords": "yüzdesi, yüzde, %20'si, kesri",
+      "example": "240'ın %18'i"
+    },
+    "what-percent": {
+      "title": "bir sayının diğerinin yüzde kaçı olduğunu gör",
+      "keywords": "yüzde kaç, oran, pay, puan",
+      "example": "45, 60'ın yüzde kaçı"
+    },
+    "percent-change": {
+      "title": "iki sayı arasındaki yüzde değişimi bul",
+      "keywords": "artış, azalış, büyüme, düşüş, fark",
+      "example": "80'den 100'e"
+    },
+    "add-percent": {
+      "title": "yüzde ekle ya da çıkar",
+      "keywords": "vergi, kâr payı, kdv, yüzde çıkar, yüzde ekle",
+      "example": "49.99 artı %8"
+    },
+    "how-much-saved": {
+      "title": "bir indirimin ne kadar kazandırdığını gör",
+      "keywords": "tasarruf, yüzde indirim, kampanya, indirimli fiyat, indirim sonrası fiyat"
+    },
+    "two-discounts": {
+      "title": "indirimli fiyattan ikinci bir indirim düş",
+      "keywords": "ekstra indirim, kupon, art arda indirim, çifte indirim",
+      "example": "100, %20 indirim, sonra %10 indirim"
+    },
+    "loan-payment": {
+      "title": "kredi ödemesini hesapla",
+      "keywords": "aylık ödeme, taşıt kredisi, ihtiyaç kredisi, öğrenci kredisi, faiz, apr"
+    },
+    "mortgage-payment": {
+      "title": "konut kredisi ödemesini hesapla",
+      "keywords": "ev, konut kredisi, peşinat, vergi, sigorta, pmi, hoa"
+    },
+    "loan-amortization": {
+      "title": "bir kredinin her ödemesini gör",
+      "keywords": "ödeme tablosu, ödeme planı, toplam faiz, kapanış tarihi, bakiye"
+    },
+    "extra-payment": {
+      "title": "ek ödemelerin ne kazandırdığını gör",
+      "keywords": "erken kapatma, tasarruf edilen faiz, iki haftalık, toplu ödeme"
+    },
+    "rent-vs-buy": {
+      "title": "kiralamayla satın almayı karşılaştır",
+      "keywords": "kirala ya da satın al, başa baş, ev sahibi mi kiracı mı, ev, varsayımlar"
+    },
+    "days-between": {
+      "title": "iki tarih arasındaki günleri say",
+      "keywords": "kaç gün, kadar, beri, geri sayım, haftalar"
+    },
+    "date-add": {
+      "title": "gün, hafta ya da ay ekle ya da çıkar",
+      "keywords": "tarih artı, tarih eksi, son tarih, teslim tarihi, bugünden itibaren gün"
+    },
+    "weekday-of": {
+      "title": "bir tarihin haftanın hangi günü olduğunu bul",
+      "keywords": "haftanın günü, hangi gün, pazartesi, cuma"
+    },
+    "age-on-date": {
+      "title": "yaş hesapla",
+      "keywords": "kaç yaşında, doğum günü, yıl ay gün, doğum"
+    },
+    "hours-between": {
+      "title": "iki saat arasındaki süreyi hesapla",
+      "keywords": "saat, mesai, gece, gece yarısı, puantaj, mola"
+    },
+    "bmi-metric": {
+      "title": "kilogram ve santimetreyle BMI hesapla",
+      "keywords": "vücut kitle indeksi, vki, kilo, boy, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "pound, fit ve inçle BMI hesapla",
+      "keywords": "vücut kitle indeksi, vki, kilo, boy, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "GNO hesapla",
+      "keywords": "not ortalaması, notlar, krediler, dönem, harf notu"
+    },
+    "weighted-gpa": {
+      "title": "ağırlıklı GNO hesapla",
+      "keywords": "onur, ap, ib, 5.0 ölçeği, ağırlıklı"
+    },
+    "cumulative-gpa": {
+      "title": "kümülatif GNO hesapla",
+      "keywords": "genel gno, önceki gno, transkript, şimdiye kadarki krediler"
     }
   },
   "share": {
@@ -933,5 +1147,424 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "Her ödemenin faizi kuruşa yuvarlanır. Son ödeme kalan her şeyi kapatır.",
+      "estimateIncomeTax": "Girdiğin sayılardan çıkarılan bir tahmindir. Masrafları, oran değişikliklerini ve gelir vergisini içermez; mali tavsiye değildir.",
+      "mortgageAssumed": "Emlak vergisi, ev sigortası, HOA ve konut kredisi sigortası, girdiğin tutarlardır ve 12 aya bölünür. Bu hesap makinesi, kredi evin fiyatının %80'ine düştüğünde konut kredisi sigortasının sona erdiğini varsayar; gerçekte ne zaman biteceğine kredi veren karar verir."
+    },
+    "title": "krediler",
+    "start": "başlamak için bir kredi gir",
+    "mode": {
+      "loan": "kredi",
+      "mortgage": "konut kredisi",
+      "rentbuy": "kirala ya da satın al"
+    },
+    "amount": "kredi tutarı",
+    "rate": "faiz oranı, yıllık %",
+    "term": "vade",
+    "unit": {
+      "years": "yıl",
+      "months": "ay"
+    },
+    "payment": "aylık ödeme",
+    "payments": "ödemeler",
+    "payoff": "kapanış",
+    "totalInterest": "toplam faiz",
+    "totalPaid": "toplam ödenen",
+    "work": {
+      "rate": "aylık oran"
+    },
+    "say": {
+      "payment_one": "ödeme ayda {{payment}}, {{count}} ay boyunca.",
+      "payment_other": "ödeme ayda {{payment}}, {{count}} ay boyunca.",
+      "rate": "aylık oran %{{rate}}, yani yıllık oranın 12'ye bölünmüş hali.",
+      "interest": "{{interest}} faiz ödersin, hepsi {{total}} eder.",
+      "payoff": "son ödeme: {{date}}.",
+      "extraSaved": "bu değişiklikler {{saved}} faizden tasarruf sağlar ve {{span}} daha erken biter.",
+      "extraNothing": "bu değişiklikler henüz bir şey kazandırmıyor.",
+      "extraCounts": "ödeme sayısı {{before}} değerinden {{after}} değerine iniyor."
+    },
+    "error": {
+      "principal": "kredi tutarı 0'dan büyük olmalı ve bir trilyonu geçmemeli.",
+      "rate": "faiz oranı yüzde 0 ile 100 arasında olmalı.",
+      "term": "vade, 1 ile 600 (50 yıl) arasında tam sayı bir ay sayısı olmalı.",
+      "extra": "ek ödeme 0 ya da daha fazla olmalı ve krediden fazla olmamalı; tek seferlik ödeme de kredide bulunan bir ödemeye denk gelmeli.",
+      "date": "bu gerçek bir tarih değil.",
+      "price": "ev fiyatı 0'dan büyük olmalı.",
+      "down": "peşinat 0 ya da daha fazla olmalı ve fiyattan az olmalı.",
+      "costs": "bir masraf ya da yüzde aralığın dışında. hiçbiri eksi olamaz.",
+      "growth": "değer artışı ve getiri oranları yüzde -20 ile 30 arasında olmalı.",
+      "rent": "kira 0'dan büyük olmalı.",
+      "horizon": "karşılaştırılacak yıl sayısı 1 ile 40 arasında tam sayı olmalı."
+    },
+    "time": {
+      "years_one": "{{count}} yıl",
+      "years_other": "{{count}} yıl",
+      "months_one": "{{count}} ay",
+      "months_other": "{{count}} ay",
+      "none": "süre yok"
+    },
+    "table": {
+      "title": "ödeme tablosu",
+      "lasts_one": "{{span}} · {{count}} ödeme",
+      "lasts_other": "{{span}} · {{count}} ödeme",
+      "byYear": "yıla göre",
+      "each": "her ödeme",
+      "year": "yıl",
+      "payment": "ödeme",
+      "balance": "kalan borç",
+      "more_one": "{{count}} tane daha göster",
+      "more_other": "{{count}} tane daha göster",
+      "rowSay": "ödeme {{n}}, {{date}}: faiz {{interest}}, anapara {{principal}}, kalan borç {{balance}}",
+      "yearSay": "{{year}}. yıl: faiz {{interest}}, anapara {{principal}}, kalan borç {{balance}}",
+      "last": "son ödeme {{amount}}. kalan her şeyi kapatır."
+    },
+    "bar": {
+      "label": "ödediğin her şeyin {{principal}} kısmı krediyi kapatır, {{interest}} kısmı faizdir.",
+      "principal": "kredi",
+      "interest": "faiz"
+    },
+    "extra": {
+      "title": "ek ödemeler ne kazandırır",
+      "each": "her ödemeyle ek",
+      "lump": "tek seferlik ek ödeme",
+      "at": "şu ödemede",
+      "biweekly": "2 haftada bir yarısını öde",
+      "saved": "tasarruf edilen faiz",
+      "sooner": "şu kadar erken biter",
+      "before": "olduğu gibi faiz",
+      "after": "değişiklikle faiz",
+      "biweeklyNote": "2 haftada bir ödemek, aylık ödemenin yarısını yılda 26 kez ödemek demektir. Bu, yılda 12 yerine 13 aylık ödeme eder."
+    },
+    "locked": {
+      "cta": "kilidi aç",
+      "table": "ödeme tablosu Pro'nun bir parçası",
+      "tableBody": "her ödemeyi ve ödediğinin ne kadarının faiz olduğunu gör.",
+      "extra": "ek ödemeler Pro'nun bir parçası",
+      "extraBody": "ek ödemelerin ne kadar zaman ve faiz kazandırdığını gör.",
+      "rentbuy": "kirala ya da satın al, Pro'nun bir parçası",
+      "rentbuyBody": "kiralamayla satın almayı yıl yıl karşılaştır; her varsayım görünür ve değiştirilebilir.",
+      "rentbuyChange": "sayıları değiştir",
+      "rentbuyChangeBody": "bu örnek ücretsiz. fiyatı, kirayı ve her varsayımı değiştirmek için Pro'nun kilidini aç."
+    },
+    "m": {
+      "price": "ev fiyatı",
+      "downPct": "peşinat %",
+      "downAmount": "peşinat",
+      "asPercent": "fiyatın yüzdesi",
+      "asAmount": "bir tutar",
+      "years": "vade, yıl olarak",
+      "costsHint": "ev sahibi olmanın masrafları isteğe bağlı. hiçbiri yoksa boş bırak.",
+      "taxYear": "yıllık emlak vergisi",
+      "insuranceYear": "yıllık ev sigortası",
+      "hoaMonth": "aylık HOA",
+      "pmiPct": "konut kredisi sigortası, yıllık %",
+      "monthly": "aylık ödeme",
+      "pi": "kredi ve faizi",
+      "tax": "emlak vergisi",
+      "insurance": "ev sigortası",
+      "hoa": "HOA",
+      "pmi": "konut kredisi sigortası",
+      "loan": "borçlanılan tutar",
+      "down": "peşinat",
+      "say": {
+        "total": "toplam aylık ödeme {{total}}; bunun {{pi}} kısmı kredi ve faizi.",
+        "loan": "{{loan}} borçlanırsın: fiyat {{price}}, eksi {{down}} peşinat.",
+        "length": "kredi {{span}} sürer."
+      },
+      "pmiEndsAssumed": "Bu hesap makinesi, konut kredisi sigortasının {{n}}. ödemeden sonra ({{span}} sonra), kredi fiyatın %80'ine düştüğünde sona erdiğini varsayar. Gerçekte ne zaman biteceğine kredi veren karar verir. Ondan sonra aylık ödeme {{after}} olur."
+    },
+    "rb": {
+      "example": "bu ücretsiz örnek. sayıları sabit.",
+      "assumptions": "varsayımlar",
+      "assumptionsHint": "buradaki her sayı değiştirilebilir, cevap da onunla birlikte değişir.",
+      "assumptionsLocked": "bunlar örneğin arkasındaki sayılar.",
+      "reset": "olağan sayılara dön",
+      "ahead": "satın alma {{year}}. yıldan itibaren önde.",
+      "behind_one": "{{count}} yıl içinde kiralama önde kalıyor.",
+      "behind_other": "{{count}} yıl içinde kiralama önde kalıyor.",
+      "afterBuy_one": "satın alma, {{count}} yıl sonra",
+      "afterBuy_other": "satın alma, {{count}} yıl sonra",
+      "afterRent_one": "kiralama, {{count}} yıl sonra",
+      "afterRent_other": "kiralama, {{count}} yıl sonra",
+      "difference": "satın alma eksi kiralama",
+      "buyingAhead": "satın alma sonunda daha çok bırakır.",
+      "rentingAhead": "kiralama sonunda daha çok bırakır.",
+      "chart": "her birinin yıllık maliyeti",
+      "lineBuy": "ev sahibi olmak (düz çizgi)",
+      "lineRent": "kiralamak (kesikli çizgi)",
+      "span": "1. yıldan {{last}}. yıla",
+      "rentPaid": "ödenen kira",
+      "ownPaid": "ev sahibi olarak ödenen",
+      "advantage": "satın alma önde",
+      "rowSay": "{{year}}. yıl: ödenen kira {{rent}}, ev sahibi olarak ödenen {{own}}, satın alma eksi kiralama {{advantage}}",
+      "shareAhead": "satın alma şu yıldan itibaren önde",
+      "shareYear": "{{year}}. yıl",
+      "shareNone_one": "{{count}} yıl içinde değil",
+      "shareNone_other": "{{count}} yıl içinde değil",
+      "work": {
+        "upfront": "peşin",
+        "loan": "kredi",
+        "payment": "ödeme",
+        "year1": "1. yıl: kira | ev sahibi olmak"
+      },
+      "say": {
+        "upfront": "peşin {{upfront}} gerekir. konut kredisi ödemesi sonra ayda {{payment}}.",
+        "year1": "1. yılda kiralama {{rent}}, ev sahibi olmak {{own}} tutar.",
+        "end_one": "{{count}} yıl sonra satın alma {{buy}}, kiralama {{rent}} bırakır.",
+        "end_other": "{{count}} yıl sonra satın alma {{buy}}, kiralama {{rent}} bırakır."
+      },
+      "aheadThenBehind": "satın alma bir süre önde kaldı, ama {{years}}. yılda kiralama daha çok bırakıyor."
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "Burada listelenen varsayımlardan kurulmuş kaba bir karşılaştırmadır. Herhangi birini değiştirirsen cevap da değişir. Mali tavsiye değildir.",
+      "method": "Her ay iki taraf da konut masrafı kadar harcar; daha az ödeyen farkı biriktirir. Evi satmak elde ne bırakacaksa, artı varsa birikim, kiracının birikimine eşit ya da ondan fazlaysa satın alma öndedir.",
+      "notIncluded": "Dahil değil: gelir vergisi etkileri, taşınma masrafları, konut kredisi sigortası, değişen bir oran ya da başka bir zamanda satış."
+    },
+    "field": {
+      "homePrice": "ev fiyatı",
+      "monthlyRent": "aylık kira, ilk yıl",
+      "downPaymentPct": "peşinat (fiyatın yüzdesi)",
+      "mortgageRatePct": "konut kredisi oranı (yıllık %)",
+      "termYears": "konut kredisi vadesi (yıl)",
+      "closingCostsPct": "kapanış masrafları (fiyatın yüzdesi)",
+      "sellingCostsPct": "satış masrafları (satış fiyatının yüzdesi)",
+      "propertyTaxPct": "emlak vergisi (yıllık, değerin yüzdesi)",
+      "insurancePct": "ev sigortası (yıllık, değerin yüzdesi)",
+      "maintenancePct": "bakım (yıllık, değerin yüzdesi)",
+      "homeGrowthPct": "ev değeri artışı (yıllık %)",
+      "rentGrowthPct": "kira artışı (yıllık %)",
+      "rentersInsuranceYearly": "kiracı sigortası (yıllık)",
+      "investReturnPct": "birikimin getirisi (yıllık %)",
+      "years": "karşılaştırılacak yıl"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "Yalnızca yetişkinler içindir. Çocuklar ve gençler farklı ölçülür.",
+      "roughScreen": "BMI kaba bir tarama sayısıdır. Kası, kemiği, yaşı ya da yapıyı görmez ve tek bir kişi hakkında kesin bir şey söylemez."
+    },
+    "category": {
+      "underweight": "Zayıf aralığı (18,5'in altı)",
+      "healthy": "Sağlıklı kilo aralığı (18,5 ile 24,9)",
+      "overweight": "Fazla kilolu aralığı (25 ile 29,9)",
+      "obese": "Obezite aralığı (30 ya da üstü)"
+    },
+    "title": "bmi",
+    "bmi": "bmi",
+    "metric": "metrik",
+    "imperial": "emperyal",
+    "weight": "kilo",
+    "height": "boy",
+    "weightKg": "kilo (kg)",
+    "weightLb": "kilo (lb)",
+    "heightCm": "boy (cm)",
+    "feet": "fit",
+    "inches": "inç",
+    "hint": "yetişkinler için. kilonu ve boyunu yaz.",
+    "bad": "sayı okunamadı",
+    "error": {
+      "weight": "kilo {{min}} ile {{max}} arasında olmalı.",
+      "height": "boy {{min}} ile {{max}} arasında olmalı."
+    },
+    "working": {
+      "height": "boy, metre olarak",
+      "squared": "boyun karesi"
+    },
+    "say": {
+      "divide": "{{weight}} bölü {{squared}} eşittir {{bmi}}.",
+      "shown": "bir ondalık basamakla gösterilen: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "18 yaşında ya da daha büyük müsün?",
+      "yes": "18 ya da üstü",
+      "no": "18 altı",
+      "needed": "Önce yukarıdaki soruyu cevapla. BMI kategorileri yetişkinler içindir."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Burada gösterilen harften puana tabloyu kullanır. Okuluna uydurmak için herhangi bir satırı değiştir.",
+      "weighted": "Ağırlıklı: onur dersleri geçilen her nota 0,5, AP ya da IB dersleri 1,0 ekler. Bonusları okuluna uydurmak için değiştir.",
+      "school": "Okullar notları farklı sayar. Bu sayıya güvenmeden önce kendi okulunun kuralına bak."
+    },
+    "title": "gno",
+    "hint": "her dersin notunu ve kredisini ekle.",
+    "gpa": "gno",
+    "gpaTerm": "dönem gno",
+    "gpaCumulative": "kümülatif gno",
+    "creditsTotal": "bu dönemin kredileri",
+    "creditsAll": "toplam kredi",
+    "points": "kalite puanı",
+    "priorPoints": "önceki kalite puanı",
+    "courseGrade": "ders {{n}}: {{grade}}",
+    "gradeN": "not {{n}}",
+    "credits": "kredi",
+    "removeN": "{{n}}. dersi kaldır",
+    "add": "ders ekle",
+    "weighted": "ağırlıklı",
+    "prior": "önceki gno",
+    "priorGpa": "önceki gno",
+    "priorCredits": "önceki krediler",
+    "scale": "not ölçeği",
+    "scaleHint": "okulun bir harfi farklı puanlıyorsa bir değeri değiştir.",
+    "bonusHonors": "onur bonusu",
+    "bonusAp": "ap bonusu",
+    "resetScale": "ölçeği sıfırla",
+    "level": {
+      "regular": "normal",
+      "honors": "onur",
+      "ap": "ap"
+    },
+    "say": {
+      "term_one": "{{count}} ders toplam {{credits}} kredi eder.",
+      "term_other": "{{count}} ders toplam {{credits}} kredi eder.",
+      "points": "not puanı çarpı kredi, toplanınca {{points}} kalite puanı eder.",
+      "divide": "{{points}} bölü {{credits}} eşittir {{gpa}}.",
+      "cumulative": "{{prior}} ortalamayla {{credits}} önceki kredi de sayılınca, kümülatif gno {{gpa}} olur."
+    },
+    "error": {
+      "missingGrade": "{{n}}. dersin notu gerekli.",
+      "unknownGrade": "{{n}}. ders: \"{{grade}}\" not ölçeğinde yok.",
+      "missingCredits": "{{n}}. dersin kredisi gerekli.",
+      "credits": "{{n}}. ders: kredi sıfırdan büyük bir sayı olmalı.",
+      "points": "{{n}}. ders: not puanı 0 ile {{max}} arasında olmalı.",
+      "scale": "{{letter}} için ölçek değeri 0 ile {{max}} arasında olmalı.",
+      "bonusHonors": "onur bonusu 0 ile {{max}} arasında olmalı.",
+      "bonusAp": "ap bonusu 0 ile {{max}} arasında olmalı.",
+      "prior": "önceki gno 0 ile {{max}} arasında olmalı.",
+      "count": "bu, burada tutulabilecek ders sayısından fazla ({{max}}).",
+      "noCredits": "kredisi olan en az bir ders ekle."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "Ay sonu tarihi, daha kısa bir ayda son güne kayar: 31 Ocak artı 1 ay, 28 Şubat eder (artık yılda 29).",
+      "leapBirthday": "29 Şubat doğum günü, artık yıl olmayan yıllarda 28 Şubat'ta sayılır.",
+      "midnight": "Başlangıçtan önce biten bir saat aralığı, gece yarısını geçip ertesi güne uzanır.",
+      "span": "Yıllar ve aylar, önceki tarihten başlayarak tam ay olarak sayılır. Günler artakalandır."
+    },
+    "title": "tarihler",
+    "mode": {
+      "between": "arasındaki günler",
+      "add": "ekle ya da çıkar",
+      "age": "yaş",
+      "time": "arasındaki süre"
+    },
+    "today": "bugün",
+    "month": "ay",
+    "day": "gün",
+    "year": "yıl",
+    "from": "başlangıç",
+    "to": "bitiş",
+    "start": "başlangıç tarihi",
+    "birth": "doğum tarihi",
+    "on": "bu tarihte",
+    "plus": "ekle",
+    "minus": "çıkar",
+    "years": "yıl",
+    "months": "ay",
+    "weeks": "hafta",
+    "days": "gün",
+    "hour": "saat",
+    "minute": "dakika",
+    "am": "öö",
+    "pm": "ös",
+    "h24": "24 saat",
+    "fullDay": "aynı saat = tam gün",
+    "breakField": "mola (dakika)",
+    "startTime": "başlangıç saati",
+    "endTime": "bitiş saati",
+    "hint": {
+      "between": "günleri saymak için iki tarihi de doldur.",
+      "add": "bir başlangıç tarihi ve ne kadar ekleneceğini ya da çıkarılacağını doldur.",
+      "age": "doğum tarihini ve yaşın ölçüleceği tarihi doldur.",
+      "time": "bir başlangıç ve bitiş saati doldur."
+    },
+    "err": {
+      "range": "bu tarih, işlenebilecek aralığın dışında.",
+      "order": "doğum tarihi diğer tarihten önce ya da aynı gün olmalı.",
+      "break": "mola, aradaki süreden uzun olamaz."
+    },
+    "badDate": "bu henüz gerçek bir tarih değil.",
+    "badDateCalm": "bu henüz gerçek bir tarih değil. ayı, günü ve yılı kontrol et.",
+    "badTime": "bu henüz gerçek bir saat değil.",
+    "badTimeCalm": "bu henüz gerçek bir saat değil. saati ve dakikayı kontrol et.",
+    "apart": "gün fark",
+    "calendar": "takvim olarak",
+    "wholeMonths": "tam aylar",
+    "daysLeft": "artan günler",
+    "theDate": "tarih",
+    "weekdayOf": "haftanın günü",
+    "age": "yaş",
+    "inMonths": "ay olarak",
+    "inWeeks": "hafta olarak",
+    "inDays": "gün olarak",
+    "bornOn": "doğduğu gün",
+    "nextBirthday": "sonraki doğum günü",
+    "toGo": "kalan",
+    "span": "arasındaki süre",
+    "break": "mola",
+    "worked": "çalışılan süre",
+    "asHours": "ondalık saat olarak",
+    "hours": "{{hours}} sa",
+    "hm": "{{h}} sa {{m}} dk",
+    "reversed": "tarihler ters sıradaydı, bu yüzden yerleri değiştirildi. sayım iki yönde de aynı.",
+    "nYears_one": "{{n}} yıl",
+    "nYears_other": "{{n}} yıl",
+    "nMonths_one": "{{n}} ay",
+    "nMonths_other": "{{n}} ay",
+    "nWeeks_one": "{{n}} hafta",
+    "nWeeks_other": "{{n}} hafta",
+    "nDays_one": "{{n}} gün",
+    "nDays_other": "{{n}} gün",
+    "weekday": {
+      "0": "Pazar",
+      "1": "Pazartesi",
+      "2": "Salı",
+      "3": "Çarşamba",
+      "4": "Perşembe",
+      "5": "Cuma",
+      "6": "Cumartesi"
+    },
+    "say": {
+      "between": "{{from}} ile {{to}} arası {{days}}.",
+      "weeks": "bu, {{weeks}} eder.",
+      "span": "takvim olarak: {{span}}.",
+      "plus": "{{start}} artı {{amount}}, {{result}} eder; {{day}} gününe denk gelir.",
+      "minus": "{{start}} eksi {{amount}}, {{result}} eder; {{day}} gününe denk gelir.",
+      "age": "{{birth}} tarihinde doğdu; {{on}} tarihinde yaşı: {{age}}.",
+      "ageTotal": "toplamda {{months}}, ya da {{days}}.",
+      "birthday": "bugün bir doğum günü.",
+      "nextBirthday": "sonraki doğum günü {{days}} sonra, {{date}} tarihinde.",
+      "born": "{{day}} günü doğdu.",
+      "time": "{{from}} ile {{to}} arası {{total}}.",
+      "break": "{{minutes}} dakikalık mola düşülünce {{worked}} kalır.",
+      "decimal": "ondalık saat olarak bu {{hours}} eder."
+    },
+    "minutes": "{{minutes}} dk"
+  },
+  "review": {
+    "section": "Puan ver ve geri bildirim gönder",
+    "rate": "calcCalc'ı App Store'da puanla",
+    "rateHint": "App Store'u açar, orada yorum yazabilirsin.",
+    "feedback": "Geri bildirim gönder",
+    "feedbackHint": "Bize bir e-posta açar. Aramızda kalır, hiçbir yerde yayınlanmaz.",
+    "feedbackSubject": "calcCalc geri bildirimi"
   }
 }

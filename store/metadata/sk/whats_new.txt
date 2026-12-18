@@ -1,1 +1,1 @@
-Prvá verzia: kalkulačka s presnými zlomkami, varenie, palce, peniaze, postupy pre školu a laboratórium.
+Prvé vydanie: kalkulačka s presnými zlomkami, varenie, zlomky palcov pre kutilov, peniaze, postupy pre školu, laboratórium, úvery, BMI, dátumy a známky.

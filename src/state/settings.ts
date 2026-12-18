@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { ColorwayId, ThemeId } from '../design/tokens';
 import type { Level, Purpose, Space, Who } from '../features/profile';
-import { guardedStorage } from './storage';
+import { makeGuardedStorage } from './storage';
 
 export type ThemeChoice = ThemeId | 'system';
 /** A faint tint behind the page for readers who find white glare hard (reading support). */
@@ -118,21 +118,63 @@ export function partializeSettings(s: SettingsState) {
   };
 }
 
+/** The persisted keys at their defaults: what a first launch would save. */
+function persistedDefaults(): Record<string, unknown> {
+  return { ...partializeSettings({ ...DEFAULT_SETTINGS } as unknown as SettingsState) };
+}
+
+// While the saved settings could not be read, the app runs on defaults. These are the keys the person changed in that
+// time: when the saved value can be read again it is the base, and only these keys are laid over it.
+let readFailed = false;
+const changedUnread = new Set<string>();
+
+/** Saved settings + the keys changed while they were unreadable (never defaults over what was saved). */
+export function reconcileSettings(saved: string, incoming: string, changed: ReadonlySet<string>): string {
+  const savedObj = JSON.parse(saved) as { state?: unknown; version?: number } | null;
+  const inObj = JSON.parse(incoming) as { state?: Record<string, unknown>; version?: number };
+  const state: Record<string, unknown> = { ...persistedDefaults(), ...migratePersisted(savedObj?.state) };
+  delete state.sound;
+  delete state.haptics;
+  for (const k of changed) if (inObj.state && k in inObj.state) state[k] = inObj.state[k];
+  return JSON.stringify({ state, version: inObj.version ?? savedObj?.version ?? 0 });
+}
+
+const settingsStorage = makeGuardedStorage({
+  reconcile: (saved, incoming) => reconcileSettings(saved, incoming, changedUnread),
+  // the saved settings are readable again: show them, except what the person changed meanwhile
+  onSettled: (written) => {
+    const state = (JSON.parse(written) as { state?: Record<string, unknown> }).state ?? {};
+    const patch: Record<string, unknown> = {};
+    for (const k of Object.keys(state)) if (!changedUnread.has(k)) patch[k] = state[k];
+    changedUnread.clear();
+    readFailed = false;
+    useSettings.setState(normalizePatch(migratePersisted(patch)));
+  },
+});
+
 export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
       ...DEFAULT_SETTINGS,
       hydrated: false,
-      set: (patch) => set(normalizePatch(patch)),
+      set: (patch) => {
+        const norm = normalizePatch(patch);
+        if (readFailed) for (const k of Object.keys(norm)) changedUnread.add(k);
+        set(norm);
+      },
     }),
     {
       name: 'calccalc.settings.v1',
-      storage: createJSONStorage(() => guardedStorage),
+      storage: createJSONStorage(() => settingsStorage),
       partialize: partializeSettings,
       merge: (saved, current) => ({ ...current, ...migratePersisted(saved) }),
-      // A failed read still ends hydration (the app opens with defaults) but blocks writes (see guardedStorage).
+      // A failed read still ends hydration (the app opens with defaults) but the saved settings are kept: see
+      // makeGuardedStorage, which reads them again before any write and merges instead of overwriting.
       onRehydrateStorage: () => (_state, error) => {
-        if (error) console.warn('settings read failed', error);
+        if (error) {
+          console.warn('settings read failed', error);
+          readFailed = true;
+        }
         useSettings.setState({ hydrated: true });
       },
     },

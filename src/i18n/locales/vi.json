@@ -31,6 +31,22 @@
     "discrete": {
       "name": "logic",
       "blurb": "kiểm tra lập luận, bảng chân trị"
+    },
+    "loans": {
+      "name": "khoản vay",
+      "blurb": "khoản vay, thế chấp, thuê hay mua"
+    },
+    "dates": {
+      "name": "ngày tháng",
+      "blurb": "số ngày giữa hai mốc, tuổi, giờ"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "hệ mét hoặc hệ Anh"
+    },
+    "grades": {
+      "name": "điểm số",
+      "blurb": "GPA, có trọng số, tích lũy"
     }
   },
   "home": {
@@ -357,7 +373,84 @@
       "tax": "thuế {{pct}}% cộng thêm thành {{final}}."
     },
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "phần trăm",
+    "tax": "thuế",
+    "pct": {
+      "kind": {
+        "of": "x% của y",
+        "what": "bao nhiêu phần trăm",
+        "change": "thay đổi",
+        "adjust": "cộng hoặc trừ"
+      },
+      "hint": "nhập hai số để xem kết quả.",
+      "percent": "phần trăm",
+      "ofNumber": "của số này",
+      "part": "phần",
+      "whole": "toàn bộ",
+      "from": "từ",
+      "to": "đến",
+      "number": "số",
+      "plus": "cộng",
+      "minus": "trừ",
+      "of": "phần trăm của một số",
+      "what": "bao nhiêu phần trăm",
+      "change": "phần trăm thay đổi",
+      "adjust": "cộng hoặc trừ một phần trăm",
+      "result": "kết quả",
+      "toCent": "đến xu gần nhất",
+      "asFraction": "dưới dạng phân số",
+      "difference": "chênh lệch",
+      "added": "đã cộng",
+      "takenOff": "đã trừ",
+      "dir": {
+        "up": "tăng",
+        "down": "giảm",
+        "same": "không đổi"
+      },
+      "errZero": "toàn bộ không thể bằng 0, vì không có gì là một phần của 0.",
+      "errZeroFrom": "số ban đầu không thể bằng 0, vì thay đổi từ 0 thì không có phần trăm.",
+      "say": {
+        "means": "{{pct}}% nghĩa là {{pct}} trên mỗi 100.",
+        "of": "{{pct}}% của {{base}} là {{result}}.",
+        "share": "{{part}} trên {{whole}} là một phần của toàn bộ.",
+        "what": "{{part}} bằng {{percent}} của {{whole}}.",
+        "start": "nó đi từ {{from}} đến {{to}}.",
+        "up": "con số này hơn {{from}} một khoảng {{change}}, tức là tăng {{percent}}.",
+        "down": "con số này kém {{from}} một khoảng {{change}}, tức là giảm {{percent}}.",
+        "plus": "{{pct}}% của {{base}} là {{amount}}, nên cộng thêm vào sẽ được {{result}}.",
+        "minus": "{{pct}}% của {{base}} là {{amount}}, nên trừ đi sẽ còn {{result}}.",
+        "same": "con số này bằng {{from}}, nên mức thay đổi là {{percent}}."
+      },
+      "note": "phép tính chính xác. giá trị đánh dấu ≈ chỉ được làm tròn khi hiển thị.",
+      "noteChange": "phần trăm thay đổi được tính so với số ban đầu, nên tăng 25% rồi giảm ngược lại không giống với giảm 25%.",
+      "name": {
+        "of": "phần trăm của",
+        "ratio": "dưới dạng tỉ lệ",
+        "percent": "dưới dạng phần trăm",
+        "difference": "mức thay đổi",
+        "amount": "lượng",
+        "result": "kết quả"
+      }
+    },
+    "save": {
+      "pill": "tiết kiệm",
+      "title": "bạn tiết kiệm được bao nhiêu",
+      "first": "% giảm đầu tiên",
+      "second": "rồi thêm % nữa (không bắt buộc)",
+      "together": "gộp lại là",
+      "errRange": "mức giảm phải nằm trong khoảng 0% đến 100%, và thuế không được âm.",
+      "note": "các mức giảm được tính lần lượt, mỗi mức trừ vào giá còn lại sau mức trước. tiền được tính chính xác và chỉ làm tròn đến xu ở cuối.",
+      "notAdded": "{{added}} cộng lại không bằng {{effective}}: giảm chồng lên nhau bớt ít hơn cộng dồn, chênh lệch {{difference}}.",
+      "say": {
+        "two": "giảm {{first}}%, rồi giảm {{second}}% trên giá mới, tổng cộng tiết kiệm {{saved}}. đó là giảm {{effective}}, không phải hai mức cộng lại."
+      },
+      "name": {
+        "first": "giảm giá lần đầu",
+        "next": "giảm giá tiếp theo",
+        "together": "tiết kiệm theo phần trăm"
+      }
+    }
   },
   "school": {
     "title": "học tập",
@@ -545,6 +638,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "logic, lập luận, chứng minh, bảng chân trị, suy luận"
+    },
+    "loans": {
+      "how": "Tính khoản trả của một khoản vay hoặc vay thế chấp. Pro bổ sung bảng thanh toán đầy đủ, các khoản trả thêm và so sánh thuê hay mua.",
+      "ex1": "khoản vay 20000, lãi suất 7%, 5 năm",
+      "ex2": "nhà 400000, trả trước 20%, 6,5%, 30 năm",
+      "ex3": "thuê 2200 một tháng hoặc mua nhà 400000",
+      "keywords": "khoản vay, thế chấp, lãi suất, khoản trả, apr, thuê, mua, nhà, xe"
+    },
+    "dates": {
+      "how": "Đếm số ngày giữa hai ngày, cộng hoặc trừ ngày, tính tuổi, hoặc tính giờ của một ca làm qua nửa đêm.",
+      "ex1": "số ngày từ 3 tháng 3 đến 31 tháng 12 năm 2026",
+      "ex2": "tuổi cho sinh nhật 15 tháng 5 năm 1990",
+      "ex3": "10:00 tối đến 6:00 sáng",
+      "keywords": "ngày, số ngày, tuổi, sinh nhật, thứ, giờ, lịch"
+    },
+    "health": {
+      "how": "Tính BMI cho người lớn theo kilôgam và xentimét, hoặc pound, feet và inch.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 ft 9 in",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "bmi, chỉ số khối cơ thể, cân nặng, chiều cao, kg, lb"
+    },
+    "grades": {
+      "how": "Tính GPA từ điểm chữ và số tín chỉ, kèm các môn có trọng số và GPA tích lũy.",
+      "ex1": "A 3 tín chỉ, B+ 4 tín chỉ, C 3 tín chỉ, A- 2 tín chỉ",
+      "ex2": "cùng học kỳ đó với một môn honors và một môn AP, có trọng số",
+      "ex3": "GPA 3,50 trên 60 tín chỉ, cộng học kỳ này",
+      "keywords": "gpa, điểm, tín chỉ, học kỳ, honors, ap, trường, đại học"
     }
   },
   "tasks": {
@@ -627,6 +748,99 @@
     "partial-derivative": {
       "title": "đạo hàm riêng",
       "keywords": "nhiều biến, gradient"
+    },
+    "tip-amount": {
+      "title": "tính tiền boa",
+      "keywords": "tính tiền boa, tiền thưởng, nhà hàng, phần trăm"
+    },
+    "percent-of": {
+      "title": "tìm phần trăm của một số",
+      "keywords": "phần trăm của, tỉ lệ phần trăm, 20% của, phân số của",
+      "example": "18% của 240"
+    },
+    "what-percent": {
+      "title": "xem một số bằng bao nhiêu phần trăm của số kia",
+      "keywords": "bao nhiêu phần trăm, tỉ số, tỉ lệ, điểm số",
+      "example": "45 là bao nhiêu phần trăm của 60"
+    },
+    "percent-change": {
+      "title": "tìm phần trăm thay đổi giữa hai số",
+      "keywords": "tăng, giảm, tăng trưởng, sụt giảm, chênh lệch",
+      "example": "80 đến 100"
+    },
+    "add-percent": {
+      "title": "cộng hoặc trừ một phần trăm",
+      "keywords": "thuế, tăng giá, vat, trừ phần trăm, cộng phần trăm",
+      "example": "49,99 cộng 8%"
+    },
+    "how-much-saved": {
+      "title": "xem một mức giảm giá tiết kiệm được bao nhiêu",
+      "keywords": "tiết kiệm, giảm phần trăm, khuyến mãi, giá khuyến mãi, giá sau giảm"
+    },
+    "two-discounts": {
+      "title": "trừ thêm một mức giảm nữa vào giá khuyến mãi",
+      "keywords": "giảm thêm, phiếu giảm giá, giảm chồng, giảm hai lần",
+      "example": "100 giảm 20%, rồi giảm thêm 10%"
+    },
+    "loan-payment": {
+      "title": "tính khoản trả của một khoản vay",
+      "keywords": "trả hằng tháng, vay mua xe, vay cá nhân, vay sinh viên, lãi suất, apr"
+    },
+    "mortgage-payment": {
+      "title": "tính khoản trả vay thế chấp",
+      "keywords": "nhà, vay mua nhà, trả trước, thuế, bảo hiểm, pmi, hoa"
+    },
+    "loan-amortization": {
+      "title": "xem từng lần trả của một khoản vay",
+      "keywords": "bảng thanh toán, lịch trả, tổng lãi, ngày trả xong, dư nợ"
+    },
+    "extra-payment": {
+      "title": "xem các khoản trả thêm tiết kiệm được bao nhiêu",
+      "keywords": "trả hết sớm, tiết kiệm lãi, hai tuần một lần, trả một lần"
+    },
+    "rent-vs-buy": {
+      "title": "so sánh thuê nhà với mua nhà",
+      "keywords": "thuê hay mua, hòa vốn, mua hay thuê, nhà, giả định"
+    },
+    "days-between": {
+      "title": "đếm số ngày giữa hai ngày",
+      "keywords": "bao nhiêu ngày, cho đến, kể từ, đếm ngược, tuần"
+    },
+    "date-add": {
+      "title": "cộng hoặc trừ ngày, tuần hoặc tháng",
+      "keywords": "ngày cộng, ngày trừ, hạn chót, thời hạn, sau bao nhiêu ngày"
+    },
+    "weekday-of": {
+      "title": "tìm thứ trong tuần của một ngày",
+      "keywords": "thứ, hôm đó là thứ mấy, thứ hai, thứ sáu"
+    },
+    "age-on-date": {
+      "title": "tính tuổi",
+      "keywords": "bao nhiêu tuổi, sinh nhật, năm tháng ngày, sinh"
+    },
+    "hours-between": {
+      "title": "tính số giờ giữa hai mốc giờ",
+      "keywords": "giờ, ca làm, qua đêm, nửa đêm, bảng chấm công, nghỉ giải lao"
+    },
+    "bmi-metric": {
+      "title": "tính BMI theo kilôgam và xentimét",
+      "keywords": "chỉ số khối cơ thể, cân nặng, chiều cao, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "tính BMI theo pound, feet và inch",
+      "keywords": "chỉ số khối cơ thể, cân nặng, chiều cao, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "tính GPA",
+      "keywords": "điểm trung bình, điểm, tín chỉ, học kỳ, điểm chữ"
+    },
+    "weighted-gpa": {
+      "title": "tính GPA có trọng số",
+      "keywords": "honors, ap, ib, thang 5.0, trọng số"
+    },
+    "cumulative-gpa": {
+      "title": "tính GPA tích lũy",
+      "keywords": "gpa chung, gpa trước đó, bảng điểm, tín chỉ đã học"
     }
   },
   "share": {
@@ -933,5 +1147,424 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "Tiền lãi của mỗi lần trả được làm tròn đến xu. Lần trả cuối thanh toán nốt phần còn lại.",
+      "estimateIncomeTax": "Đây là ước tính từ các con số bạn đã nhập. Chưa tính phí, lãi suất thay đổi và thuế thu nhập, và đây không phải lời khuyên tài chính.",
+      "mortgageAssumed": "Thuế, bảo hiểm, HOA và PMI là các khoản bạn đã nhập, chia đều cho 12 tháng. Công cụ này giả định PMI dừng khi dư nợ còn 80% giá nhà; thời điểm dừng thực tế do bên cho vay quyết định."
+    },
+    "title": "khoản vay",
+    "start": "nhập một khoản vay để bắt đầu",
+    "mode": {
+      "loan": "khoản vay",
+      "mortgage": "vay thế chấp",
+      "rentbuy": "thuê hay mua"
+    },
+    "amount": "số tiền vay",
+    "rate": "lãi suất % một năm",
+    "term": "kỳ hạn",
+    "unit": {
+      "years": "năm",
+      "months": "tháng"
+    },
+    "payment": "khoản trả hằng tháng",
+    "payments": "số lần trả",
+    "payoff": "trả xong",
+    "totalInterest": "tổng tiền lãi",
+    "totalPaid": "tổng đã trả",
+    "work": {
+      "rate": "lãi suất mỗi tháng"
+    },
+    "say": {
+      "payment_one": "the payment is {{payment}} a month, for {{count}} month.",
+      "payment_other": "khoản trả là {{payment}} một tháng, trong {{count}} tháng.",
+      "rate": "lãi suất mỗi tháng là {{rate}}%, bằng lãi suất năm chia cho 12.",
+      "interest": "bạn trả {{interest}} tiền lãi, tổng cộng {{total}}.",
+      "payoff": "lần trả cuối vào {{date}}.",
+      "extraSaved": "những thay đổi này tiết kiệm {{saved}} tiền lãi và kết thúc sớm hơn {{span}}.",
+      "extraNothing": "những thay đổi này chưa tiết kiệm được gì.",
+      "extraCounts": "số lần trả đi từ {{before}} xuống {{after}}."
+    },
+    "error": {
+      "principal": "số tiền vay phải lớn hơn 0, và không quá một nghìn tỷ.",
+      "rate": "lãi suất phải nằm trong khoảng 0 đến 100 phần trăm.",
+      "term": "kỳ hạn phải là một số tháng nguyên, từ 1 đến 600 (50 năm).",
+      "extra": "khoản trả thêm phải từ 0 trở lên và không quá số tiền vay, và khoản trả một lần phải rơi vào một lần trả có trong khoản vay.",
+      "date": "đó không phải ngày có thật.",
+      "price": "giá nhà phải lớn hơn 0.",
+      "down": "tiền trả trước phải từ 0 trở lên, và nhỏ hơn giá nhà.",
+      "costs": "có một khoản chi phí hoặc phần trăm nằm ngoài phạm vi. không khoản nào được âm.",
+      "growth": "mức tăng trưởng và lợi suất phải nằm trong khoảng -20 đến 30 phần trăm.",
+      "rent": "tiền thuê phải lớn hơn 0.",
+      "horizon": "số năm so sánh phải là một số nguyên từ 1 đến 40."
+    },
+    "time": {
+      "years_one": "{{count}} year",
+      "years_other": "{{count}} năm",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} tháng",
+      "none": "không có thời gian"
+    },
+    "table": {
+      "title": "bảng thanh toán",
+      "lasts_one": "{{span}} · {{count}} payment",
+      "lasts_other": "{{span}} · {{count}} lần trả",
+      "byYear": "theo năm",
+      "each": "từng lần trả",
+      "year": "năm",
+      "payment": "khoản trả",
+      "balance": "còn phải trả",
+      "more_one": "show {{count}} more",
+      "more_other": "hiện thêm {{count}}",
+      "rowSay": "lần trả {{n}}, {{date}}: tiền lãi {{interest}}, tiền gốc {{principal}}, còn phải trả {{balance}}",
+      "yearSay": "năm {{year}}: tiền lãi {{interest}}, tiền gốc {{principal}}, còn phải trả {{balance}}",
+      "last": "lần trả cuối là {{amount}}. khoản này thanh toán nốt phần còn lại."
+    },
+    "bar": {
+      "label": "trong tất cả số tiền bạn trả, {{principal}} trả hết khoản vay và {{interest}} là tiền lãi.",
+      "principal": "tiền gốc",
+      "interest": "tiền lãi"
+    },
+    "extra": {
+      "title": "các khoản trả thêm tiết kiệm được gì",
+      "each": "trả thêm với mỗi lần trả",
+      "lump": "khoản trả thêm một lần",
+      "at": "tại lần trả",
+      "biweekly": "trả một nửa mỗi 2 tuần",
+      "saved": "tiền lãi tiết kiệm được",
+      "sooner": "trả xong sớm hơn",
+      "before": "tiền lãi như hiện tại",
+      "after": "tiền lãi sau khi thay đổi",
+      "biweeklyNote": "Trả mỗi 2 tuần nghĩa là trả một nửa khoản hằng tháng, 26 lần một năm. Như vậy là 13 khoản hằng tháng mỗi năm thay vì 12."
+    },
+    "locked": {
+      "cta": "mở khóa",
+      "table": "bảng thanh toán nằm trong gói Pro",
+      "tableBody": "xem từng lần trả, và bao nhiêu trong số tiền bạn trả là tiền lãi.",
+      "extra": "các khoản trả thêm nằm trong gói Pro",
+      "extraBody": "xem các khoản trả thêm tiết kiệm được bao nhiêu thời gian và tiền lãi.",
+      "rentbuy": "thuê hay mua nằm trong gói Pro",
+      "rentbuyBody": "so sánh thuê với mua theo từng năm, mọi giả định đều hiện rõ và có thể thay đổi.",
+      "rentbuyChange": "đổi các con số",
+      "rentbuyChangeBody": "ví dụ này miễn phí. mở khóa Pro để đổi giá nhà, tiền thuê và mọi giả định."
+    },
+    "m": {
+      "price": "giá nhà",
+      "downPct": "trả trước %",
+      "downAmount": "tiền trả trước",
+      "asPercent": "% của giá",
+      "asAmount": "một số tiền",
+      "years": "kỳ hạn theo năm",
+      "costsHint": "các chi phí khi sở hữu là tùy chọn. để trống nếu không có.",
+      "taxYear": "thuế bất động sản một năm",
+      "insuranceYear": "bảo hiểm nhà một năm",
+      "hoaMonth": "HOA một tháng",
+      "pmiPct": "bảo hiểm thế chấp % một năm",
+      "monthly": "khoản trả hằng tháng",
+      "pi": "gốc và lãi",
+      "tax": "thuế bất động sản",
+      "insurance": "bảo hiểm nhà",
+      "hoa": "HOA",
+      "pmi": "bảo hiểm thế chấp",
+      "loan": "số tiền đã vay",
+      "down": "tiền trả trước",
+      "say": {
+        "total": "tổng khoản trả hằng tháng là {{total}}, trong đó {{pi}} là gốc và lãi của khoản vay.",
+        "loan": "bạn vay {{loan}}: giá nhà {{price}} trừ tiền trả trước {{down}}.",
+        "length": "khoản vay kéo dài {{span}}."
+      },
+      "pmiEndsAssumed": "Công cụ này giả định bảo hiểm thế chấp dừng sau lần trả thứ {{n}} ({{span}} kể từ đầu), khi dư nợ còn 80% giá nhà. Thời điểm dừng thực tế do bên cho vay quyết định. Sau đó khoản trả hằng tháng là {{after}}."
+    },
+    "rb": {
+      "example": "đây là ví dụ miễn phí. các con số của nó được cố định.",
+      "assumptions": "giả định",
+      "assumptionsHint": "mọi con số ở đây đều có thể đổi, và kết quả thay đổi theo.",
+      "assumptionsLocked": "đây là các con số đứng sau ví dụ.",
+      "reset": "về các con số thông thường",
+      "ahead": "mua có lợi hơn từ năm {{year}}.",
+      "behind_one": "within {{count}} year, renting stays ahead.",
+      "behind_other": "trong {{count}} năm, thuê vẫn có lợi hơn.",
+      "afterBuy_one": "buying, after {{count}} year",
+      "afterBuy_other": "mua, sau {{count}} năm",
+      "afterRent_one": "renting, after {{count}} year",
+      "afterRent_other": "thuê, sau {{count}} năm",
+      "difference": "mua trừ thuê",
+      "buyingAhead": "mua để lại nhiều hơn ở cuối.",
+      "rentingAhead": "thuê để lại nhiều hơn ở cuối.",
+      "chart": "chi phí mỗi năm của từng cách",
+      "lineBuy": "sở hữu (nét liền)",
+      "lineRent": "thuê (nét đứt)",
+      "span": "năm 1 đến năm {{last}}",
+      "rentPaid": "tiền thuê đã trả",
+      "ownPaid": "chi phí sở hữu đã trả",
+      "advantage": "mua có lợi hơn",
+      "rowSay": "năm {{year}}: tiền thuê đã trả {{rent}}, chi phí sở hữu đã trả {{own}}, mua trừ thuê {{advantage}}",
+      "shareAhead": "mua có lợi hơn từ",
+      "shareYear": "năm {{year}}",
+      "shareNone_one": "not within {{count}} year",
+      "shareNone_other": "không trong {{count}} năm",
+      "work": {
+        "upfront": "ban đầu",
+        "loan": "khoản vay",
+        "payment": "khoản trả",
+        "year1": "năm 1: thuê | sở hữu"
+      },
+      "say": {
+        "upfront": "bạn cần {{upfront}} ngay từ đầu. khoản trả thế chấp sau đó là {{payment}} một tháng.",
+        "year1": "trong năm 1, thuê tốn {{rent}} và sở hữu tốn {{own}}.",
+        "end_one": "after {{count}} year, buying leaves {{buy}} and renting leaves {{rent}}.",
+        "end_other": "sau {{count}} năm, mua để lại {{buy}} và thuê để lại {{rent}}."
+      },
+      "aheadThenBehind": "mua đã có lợi hơn trong vài năm, nhưng đến năm {{years}} thì thuê để lại nhiều hơn."
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "Đây là phép so sánh sơ lược, dựa trên các giả định liệt kê ở đây. Đổi bất kỳ giả định nào thì kết quả đổi theo. Đây không phải lời khuyên tài chính.",
+      "method": "Mỗi tháng cả hai bên chi đúng bằng chi phí nhà ở của mình, và bên nào trả ít hơn thì để dành phần chênh lệch. Mua có lợi hơn khi số tiền còn lại nếu bán nhà, cộng với khoản tiết kiệm nếu có, bằng hoặc lớn hơn tiền tiết kiệm của người thuê.",
+      "notIncluded": "Chưa tính: ảnh hưởng của thuế thu nhập, chi phí chuyển nhà, bảo hiểm thế chấp, lãi suất thay đổi, hoặc việc bán nhà vào thời điểm khác."
+    },
+    "field": {
+      "homePrice": "giá nhà",
+      "monthlyRent": "tiền thuê mỗi tháng, năm đầu",
+      "downPaymentPct": "trả trước (% giá nhà)",
+      "mortgageRatePct": "lãi suất vay thế chấp (% một năm)",
+      "termYears": "kỳ hạn vay thế chấp (năm)",
+      "closingCostsPct": "phí hoàn tất giao dịch (% giá nhà)",
+      "sellingCostsPct": "chi phí bán (% giá bán)",
+      "propertyTaxPct": "thuế bất động sản (% giá trị một năm)",
+      "insurancePct": "bảo hiểm nhà (% giá trị một năm)",
+      "maintenancePct": "bảo trì (% giá trị một năm)",
+      "homeGrowthPct": "tăng giá trị nhà (% một năm)",
+      "rentGrowthPct": "tăng tiền thuê (% một năm)",
+      "rentersInsuranceYearly": "bảo hiểm cho người thuê (một năm)",
+      "investReturnPct": "lợi suất tiền tiết kiệm (% một năm)",
+      "years": "số năm so sánh"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "Chỉ dành cho người lớn. Trẻ em và thanh thiếu niên được đo theo cách khác.",
+      "roughScreen": "BMI chỉ là một con số sàng lọc sơ bộ. Nó không nhận biết cơ bắp, xương, tuổi hay vóc dáng, và không cho biết điều gì chắc chắn về một người."
+    },
+    "category": {
+      "underweight": "Mức thiếu cân (dưới 18,5)",
+      "healthy": "Mức cân nặng khỏe mạnh (18,5 đến 24,9)",
+      "overweight": "Mức thừa cân (25 đến 29,9)",
+      "obese": "Mức béo phì (30 trở lên)"
+    },
+    "title": "BMI",
+    "bmi": "BMI",
+    "metric": "hệ mét",
+    "imperial": "hệ Anh",
+    "weight": "cân nặng",
+    "height": "chiều cao",
+    "weightKg": "cân nặng (kg)",
+    "weightLb": "cân nặng (lb)",
+    "heightCm": "chiều cao (cm)",
+    "feet": "feet",
+    "inches": "inch",
+    "hint": "dành cho người lớn. nhập cân nặng và chiều cao của bạn.",
+    "bad": "không đọc được số này",
+    "error": {
+      "weight": "cân nặng cần nằm trong khoảng {{min}} đến {{max}}.",
+      "height": "chiều cao cần nằm trong khoảng {{min}} đến {{max}}."
+    },
+    "working": {
+      "height": "chiều cao tính bằng mét",
+      "squared": "bình phương chiều cao"
+    },
+    "say": {
+      "divide": "{{weight}} chia {{squared}} bằng {{bmi}}.",
+      "shown": "hiển thị với một chữ số thập phân: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "Bạn đã 18 tuổi trở lên chưa?",
+      "yes": "từ 18 tuổi trở lên",
+      "no": "dưới 18 tuổi",
+      "needed": "Hãy trả lời câu hỏi ở trên trước. Các mức BMI chỉ dành cho người lớn."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Dùng bảng quy đổi điểm chữ sang điểm số hiển thị ở đây. Đổi bất kỳ dòng nào cho khớp với trường của bạn.",
+      "weighted": "Có trọng số: các môn honors cộng 0,5 và các môn AP hoặc IB cộng 1,0 cho mọi điểm đạt. Đổi các mức cộng cho khớp với trường của bạn.",
+      "school": "Mỗi trường tính điểm một kiểu. Hãy kiểm tra trường của bạn trước khi dựa vào con số này."
+    },
+    "title": "GPA",
+    "hint": "thêm điểm và số tín chỉ của từng môn.",
+    "gpa": "GPA",
+    "gpaTerm": "GPA học kỳ",
+    "gpaCumulative": "GPA tích lũy",
+    "creditsTotal": "tín chỉ học kỳ này",
+    "creditsAll": "tổng số tín chỉ",
+    "points": "điểm chất lượng",
+    "priorPoints": "điểm chất lượng trước đó",
+    "courseGrade": "môn {{n}}: {{grade}}",
+    "gradeN": "điểm {{n}}",
+    "credits": "tín chỉ",
+    "removeN": "xóa môn {{n}}",
+    "add": "thêm một môn",
+    "weighted": "có trọng số",
+    "prior": "GPA trước đó",
+    "priorGpa": "GPA trước đó",
+    "priorCredits": "tín chỉ trước đó",
+    "scale": "thang điểm",
+    "scaleHint": "đổi một giá trị nếu trường bạn chấm một điểm chữ khác đi.",
+    "bonusHonors": "điểm cộng honors",
+    "bonusAp": "điểm cộng AP",
+    "resetScale": "đặt lại thang điểm",
+    "level": {
+      "regular": "thường",
+      "honors": "honors",
+      "ap": "AP"
+    },
+    "say": {
+      "term_one": "{{count}} course adds up to {{credits}} credits.",
+      "term_other": "{{count}} môn cộng lại được {{credits}} tín chỉ.",
+      "points": "điểm từng môn nhân với tín chỉ, cộng lại, được {{points}} điểm chất lượng.",
+      "divide": "{{points}} chia {{credits}} bằng {{gpa}}.",
+      "cumulative": "tính cả {{credits}} tín chỉ trước đó ở mức {{prior}}, GPA tích lũy là {{gpa}}."
+    },
+    "error": {
+      "missingGrade": "môn {{n}} cần có điểm.",
+      "unknownGrade": "môn {{n}}: \"{{grade}}\" không có trong thang điểm.",
+      "missingCredits": "môn {{n}} cần có số tín chỉ.",
+      "credits": "môn {{n}}: tín chỉ phải là một số lớn hơn không.",
+      "points": "môn {{n}}: điểm số phải nằm trong khoảng 0 đến {{max}}.",
+      "scale": "giá trị thang điểm cho {{letter}} phải nằm trong khoảng 0 đến {{max}}.",
+      "bonusHonors": "điểm cộng honors phải nằm trong khoảng 0 đến {{max}}.",
+      "bonusAp": "điểm cộng AP phải nằm trong khoảng 0 đến {{max}}.",
+      "prior": "GPA trước đó phải nằm trong khoảng 0 đến {{max}}.",
+      "count": "số môn nhiều hơn mức công cụ này chứa được ({{max}}).",
+      "noCredits": "hãy thêm ít nhất một môn có tín chỉ."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "Ngày cuối tháng sẽ chuyển về ngày cuối của tháng ngắn hơn: 31 tháng 1 cộng 1 tháng là 28 tháng 2 (29 trong năm nhuận).",
+      "leapBirthday": "Sinh nhật 29 tháng 2 được tính vào 28 tháng 2 trong những năm không nhuận.",
+      "midnight": "Khoảng thời gian kết thúc sớm hơn lúc bắt đầu sẽ chạy qua nửa đêm sang ngày hôm sau.",
+      "span": "Năm và tháng được đếm theo số tháng tròn kể từ ngày sớm hơn. Số ngày là phần còn lại."
+    },
+    "title": "ngày tháng",
+    "mode": {
+      "between": "số ngày giữa",
+      "add": "cộng hoặc trừ",
+      "age": "tuổi",
+      "time": "giờ giữa"
+    },
+    "today": "hôm nay",
+    "month": "tháng",
+    "day": "ngày",
+    "year": "năm",
+    "from": "từ",
+    "to": "đến",
+    "start": "ngày bắt đầu",
+    "birth": "sinh ngày",
+    "on": "vào ngày này",
+    "plus": "cộng",
+    "minus": "trừ",
+    "years": "năm",
+    "months": "tháng",
+    "weeks": "tuần",
+    "days": "ngày",
+    "hour": "giờ",
+    "minute": "phút",
+    "am": "SA",
+    "pm": "CH",
+    "h24": "24 giờ",
+    "fullDay": "cùng giờ = trọn một ngày",
+    "breakField": "nghỉ giải lao (phút)",
+    "startTime": "giờ bắt đầu",
+    "endTime": "giờ kết thúc",
+    "hint": {
+      "between": "nhập cả hai ngày để đếm số ngày.",
+      "add": "nhập ngày bắt đầu và số cần cộng hoặc trừ.",
+      "age": "nhập ngày sinh và ngày cần tính tuổi.",
+      "time": "nhập giờ bắt đầu và giờ kết thúc."
+    },
+    "err": {
+      "range": "ngày đó nằm ngoài phạm vi công cụ này xử lý được.",
+      "order": "ngày sinh phải trùng hoặc trước ngày còn lại.",
+      "break": "thời gian nghỉ không thể dài hơn khoảng thời gian giữa hai mốc."
+    },
+    "badDate": "đó chưa phải ngày có thật.",
+    "badDateCalm": "đó chưa phải ngày có thật. kiểm tra lại tháng, ngày và năm.",
+    "badTime": "đó chưa phải giờ có thật.",
+    "badTimeCalm": "đó chưa phải giờ có thật. kiểm tra lại giờ và phút.",
+    "apart": "ngày cách nhau",
+    "calendar": "theo lịch",
+    "wholeMonths": "số tháng tròn",
+    "daysLeft": "số ngày còn dư",
+    "theDate": "ngày đó",
+    "weekdayOf": "thứ trong tuần",
+    "age": "tuổi",
+    "inMonths": "tính theo tháng",
+    "inWeeks": "tính theo tuần",
+    "inDays": "tính theo ngày",
+    "bornOn": "sinh vào",
+    "nextBirthday": "sinh nhật tiếp theo",
+    "toGo": "còn lại",
+    "span": "thời gian giữa",
+    "break": "nghỉ giải lao",
+    "worked": "thời gian làm việc",
+    "asHours": "theo giờ thập phân",
+    "hours": "{{hours}} giờ",
+    "hm": "{{h}} giờ {{m}} phút",
+    "reversed": "hai ngày được nhập ngược nên đã được đổi chỗ. kết quả đếm vẫn như nhau.",
+    "nYears_one": "{{n}} year",
+    "nYears_other": "{{n}} năm",
+    "nMonths_one": "{{n}} month",
+    "nMonths_other": "{{n}} tháng",
+    "nWeeks_one": "{{n}} week",
+    "nWeeks_other": "{{n}} tuần",
+    "nDays_one": "{{n}} day",
+    "nDays_other": "{{n}} ngày",
+    "weekday": {
+      "0": "Chủ nhật",
+      "1": "Thứ hai",
+      "2": "Thứ ba",
+      "3": "Thứ tư",
+      "4": "Thứ năm",
+      "5": "Thứ sáu",
+      "6": "Thứ bảy"
+    },
+    "say": {
+      "between": "từ {{from}} đến {{to}} là {{days}}.",
+      "weeks": "tức là {{weeks}}.",
+      "span": "theo lịch: {{span}}.",
+      "plus": "{{start}} cộng {{amount}} là {{result}}, vào {{day}}.",
+      "minus": "{{start}} trừ {{amount}} là {{result}}, vào {{day}}.",
+      "age": "sinh {{birth}}, vào {{on}} thì {{age}} tuổi.",
+      "ageTotal": "tổng cộng là {{months}}, hay {{days}}.",
+      "birthday": "hôm nay là sinh nhật.",
+      "nextBirthday": "sinh nhật tiếp theo còn {{days}} nữa, vào {{date}}.",
+      "born": "sinh vào {{day}}.",
+      "time": "từ {{from}} đến {{to}} là {{total}}.",
+      "break": "trừ {{minutes}} phút nghỉ giải lao thì còn {{worked}}.",
+      "decimal": "theo giờ thập phân là {{hours}}."
+    },
+    "minutes": "{{minutes}} phút"
+  },
+  "review": {
+    "section": "Đánh giá và góp ý",
+    "rate": "Đánh giá calcCalc trên App Store",
+    "rateHint": "Mở App Store, nơi bạn có thể viết nhận xét.",
+    "feedback": "Gửi góp ý",
+    "feedbackHint": "Mở một email gửi cho chúng tôi. Nội dung chỉ giữa chúng ta và không được đăng ở đâu cả.",
+    "feedbackSubject": "góp ý calcCalc"
   }
 }

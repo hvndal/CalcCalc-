@@ -4,7 +4,7 @@ import { parseIngredientLine } from '../../engine/cooking';
 import { combineLengths } from '../../features/build';
 import { parseWhole } from '../../features/school';
 import { parseBinaryExample, parseFractionText } from '../examples';
-import { GROUPS, MODULES, availableByGroup, availableModules, getModule, type ModuleDef } from '../registry';
+import { GROUPS, MODULES, PRO_FEATURES, availableByGroup, availableModules, getModule, isProFeature, type ModuleDef } from '../registry';
 
 // The project has no @types/node, so the two Node bits this test needs are declared here.
 declare const __dirname: string;
@@ -42,15 +42,30 @@ describe('module registry', () => {
   });
 
   it('lists today\'s modules, in home order, and hides the planned ones', () => {
-    expect(availableModules().map((m) => m.id)).toEqual(['calculator', 'cooking', 'build', 'money', 'school', 'discrete', 'lab']);
+    expect(availableModules().map((m) => m.id)).toEqual(['calculator', 'cooking', 'build', 'money', 'loans', 'dates', 'health', 'school', 'grades', 'discrete', 'lab']);
     const byGroup = availableByGroup();
     expect(byGroup.map((g) => g.group)).toEqual(['everyday', 'study']);
-    expect(byGroup[0].modules.map((m) => m.id)).toEqual(['calculator', 'cooking', 'build', 'money', 'school']);
-    expect(byGroup[1].modules.map((m) => m.id)).toEqual(['discrete', 'lab']);
+    expect(byGroup[0].modules.map((m) => m.id)).toEqual(['calculator', 'cooking', 'build', 'money', 'loans', 'dates', 'health', 'school']);
+    expect(byGroup[1].modules.map((m) => m.id)).toEqual(['grades', 'discrete', 'lab']);
     for (const id of ['fractions', 'calc101', 'calc102', 'calc103'] as const) expect(getModule(id).available).toBe(false);
     expect(getModule('discrete').pro).toBe(true);
     expect(getModule('lab').pro).toBe(true);
     expect(getModule('calculator').pro).toBeUndefined();
+  });
+
+  it('loans, dates, health (BMI) and grades are free modules; only parts of loans are Pro', () => {
+    for (const id of ['loans', 'dates', 'health', 'grades'] as const) expect(getModule(id).pro).toBeUndefined();
+    expect(getModule('loans').proFeatures).toEqual(PRO_FEATURES);
+    for (const id of ['dates', 'health', 'grades', 'money'] as const) expect(getModule(id).proFeatures).toBeUndefined();
+    expect([getModule('loans').group, getModule('dates').group, getModule('health').group, getModule('grades').group]).toEqual(['everyday', 'everyday', 'everyday', 'study']);
+  });
+
+  it('names the Pro parts of loans in one place', () => {
+    expect([...PRO_FEATURES]).toEqual(['amortization', 'extra-payments', 'rent-vs-buy']);
+    expect(isProFeature('rent-vs-buy')).toBe(true);
+    expect(isProFeature('amortization')).toBe(true);
+    expect(isProFeature('loan-payment')).toBe(false);
+    expect(isProFeature('')).toBe(false);
   });
 
   it('has English text for every key of an available module and for both group headings', () => {

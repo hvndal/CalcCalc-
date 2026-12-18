@@ -11,8 +11,8 @@
  */
 
 export type ModuleId =
-  | 'calculator' | 'cooking' | 'build' | 'fractions' | 'money' | 'school' // everyday
-  | 'calc101' | 'calc102' | 'calc103' | 'discrete' | 'lab'; // study & classics
+  | 'calculator' | 'cooking' | 'build' | 'fractions' | 'money' | 'school' | 'loans' | 'dates' | 'health' // everyday
+  | 'grades' | 'calc101' | 'calc102' | 'calc103' | 'discrete' | 'lab'; // study & classics
 
 export type ModuleGroup = 'everyday' | 'study';
 
@@ -33,6 +33,11 @@ export interface ModuleDef {
   strip?: string[];
   /** Part of Pro: home and the switcher show the "pro" tag until it is unlocked. */
   pro?: boolean;
+  /**
+   * Parts of a free module that are Pro (the screen shows them locked). Ids are in PRO_FEATURES. Unlike `pro`, the module
+   * itself stays free and opens for everyone.
+   */
+  proFeatures?: readonly ProFeature[];
   /** false = planned, its route does not exist yet. Hidden everywhere. */
   available: boolean;
 }
@@ -43,11 +48,22 @@ export const GROUPS: readonly { id: ModuleGroup; titleKey: string }[] = [
   { id: 'study', titleKey: 'modules.group.study' },
 ];
 
+/**
+ * The Pro parts of free modules. A screen asks `isProFeature` and shows the lock for these; there is no other list.
+ * Loans: the full payment table, what-if extra payments and rent-versus-buy (the plain payment calculation is free).
+ */
+export const PRO_FEATURES = ['amortization', 'extra-payments', 'rent-vs-buy'] as const;
+export type ProFeature = (typeof PRO_FEATURES)[number];
+
+export function isProFeature(feature: string): feature is ProFeature {
+  return (PRO_FEATURES as readonly string[]).includes(feature);
+}
+
 const def = (
   id: ModuleId,
   group: ModuleGroup,
   available: boolean,
-  extra: Pick<ModuleDef, 'pro' | 'strip'> = {},
+  extra: Pick<ModuleDef, 'pro' | 'strip' | 'proFeatures'> = {},
 ): ModuleDef => ({
   id,
   group,
@@ -67,9 +83,13 @@ export const MODULES: readonly ModuleDef[] = [
   def('cooking', 'everyday', true),
   def('build', 'everyday', true),
   def('money', 'everyday', true),
+  def('loans', 'everyday', true, { strip: ['$', '%', 'APR'], proFeatures: PRO_FEATURES }),
+  def('dates', 'everyday', true, { strip: ['+', '−', 'days'] }),
+  def('health', 'everyday', true, { strip: ['kg', 'lb', 'BMI'] }),
   def('school', 'everyday', true, { strip: ['a/b', '+', '−', '×', '÷'] }),
   def('fractions', 'everyday', false, { strip: ['a/b', 'a:b', 'scale'] }),
   // study & classics
+  def('grades', 'study', true, { strip: ['A', 'B', 'GPA'] }),
   def('discrete', 'study', true, { pro: true, strip: ['¬', '∧', '∨', '→', '↔'] }),
   def('lab', 'study', true, { pro: true, strip: ['d/dx', '∫', 'n!', 'π'] }),
   def('calc101', 'study', false, { pro: true, strip: ['d/dx', 'lim', '∫'] }),

@@ -1,1 +1,1 @@
-İlk sürüm: tam kesirli hesap makinesi, yemek, inç, para, okul adımları ve laboratuvar.
+İlk sürüm: tam kesirli hesap makinesi, yemek, tamirat için inç kesirleri, para, okul adımları, laboratuvar, krediler, BMI, tarihler ve notlar.

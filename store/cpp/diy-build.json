@@ -23,8 +23,7 @@
     "note": "Mostly US/CA/UK/AU storefronts."
   },
   "organic_keywords_en-US": [
-    "feet",
-    "construction"
+    "feet"
   ],
   "organic_keywords_note": "Apple only lets a page use keywords from the latest approved version, per localization, each unique to one page. For other locales pick words from that locale's keywords.txt.",
   "promotional_text": {

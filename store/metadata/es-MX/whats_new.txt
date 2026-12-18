@@ -1,1 +1,1 @@
-Primera versión: calculadora con fracciones exactas, cocina, pulgadas, dinero, pasos para la escuela y laboratorio.
+Primera versión: calculadora con fracciones exactas, cocina, fracciones de pulgada para bricolaje, dinero, pasos para la escuela, el laboratorio, préstamos, IMC, fechas y calificaciones.

@@ -1,1 +1,1 @@
-Ensimmäinen versio: laskin tarkoilla murtoluvuilla, ruoanlaitto, tuumat, raha, koulun vaiheet ja laboratorio.
+Ensimmäinen julkaisu: laskin tarkoilla murtoluvuilla, ruoanlaitto, tuumamurtoja tee-se-itse-töihin, raha, koulun laskuvaiheet, laboratorio, lainat, BMI, päivämäärät ja arvosanat.

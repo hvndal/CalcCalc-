@@ -6,10 +6,14 @@ DET INDEHOLDER
 • Hobby: læg tommebrøker sammen og træk dem fra, afrund til 1/16, omregn tommer og millimeter.
 • Penge: drikkepenge, del regningen, rabatter.
 • Skole: brøker med udregningen vist trin for trin.
+• Lån: ydelser på lån og boliglån, og leje kontra køb.
+• Sundhed: body mass index (BMI) for voksne, i metriske eller imperiale enheder.
+• Datoer: dage mellem to datoer, læg dage til, alder på en bestemt dato og arbejdstid.
+• Karakterer: GPA ud fra fagkarakterer, med vægtning for honors og AP og et tidligere GPA.
 • Laboratorium (calcCalc Pro): afledte og integraler af polynomier, primfaktorer, decimaler af pi og kvadratrødder, eksakte matricer.
 
 Ingen konto og ingen reklamer. Alt kører på din enhed, også offline.
 
-calcCalc Pro tilføjer logik, laboratoriet, ekstra farvetemaer og app-ikoner; de øvrige værktøjer virker uden. Du kan købe det én gang og beholde det, eller abonnere månedligt eller årligt. Abonnementer faktureres via din Apple-konto og fornyes automatisk, medmindre du opsiger dem mindst 24 timer før periodens udløb. Administrer eller opsig i indstillingerne for din Apple-konto.
+calcCalc Pro tilføjer logik, laboratoriet, den fulde ydelsestabel for lån, ekstra indbetalinger på lån, leje kontra køb, ekstra farvetemaer og app-ikoner; de øvrige værktøjer virker uden. Du kan købe det én gang og beholde det, eller abonnere månedligt eller årligt. Abonnementer faktureres via din Apple-konto og fornyes automatisk, medmindre du opsiger dem mindst 24 timer før periodens udløb. Administrer eller opsig i indstillingerne for din Apple-konto.
 
 Brugsbetingelser (Apples standard-EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

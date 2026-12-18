@@ -1,1 +1,1 @@
-Eerste versie: rekenmachine met exacte breuken, koken, inches, geld, stappen voor school en het lab.
+Eerste release: rekenmachine met exacte breuken, koken, klusbreuken in inches, geld, schoolstappen, het lab, leningen, BMI, data en cijfers.

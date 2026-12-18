@@ -127,11 +127,47 @@ const basket = (): string => art(
   `<circle cx="80" cy="30" r="9" fill="${P.brandRose}" stroke="${K}" stroke-width="${W}"/>`,
 );
 
+/** House with a coin: loans and mortgages. */
+const house = (): string => art(
+  `<path d="M14 50L50 18L86 50V90H14Z" fill="${P.cream}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M8 54L50 14L92 54" stroke="${K}" stroke-width="${W}"/>` +
+  `<rect x="38" y="62" width="20" height="28" fill="${P.paper}" stroke="${K}" stroke-width="2"/>` +
+  `<circle cx="84" cy="68" r="17" fill="${P.brandRose}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M84 59V77M79 64.5c0-3 10-3 10 0s-10 4-10 8 10 3 10 0" stroke="${K}" stroke-width="2"/>`,
+);
+
+/** Wall calendar with a ringed day. */
+const calendar = (): string => art(
+  `<rect x="14" y="16" width="82" height="74" fill="${P.paper}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M14 36H96" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M34 8V24M76 8V24" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M28 48h6M44 48h6M60 48h6M76 48h6M28 62h6M44 62h6M76 62h6M28 76h6M44 76h6" stroke="${K}" stroke-width="2.5"/>` +
+  `<circle cx="63" cy="62" r="9" fill="${P.blueFill}" stroke="${K}" stroke-width="${W}"/>`,
+);
+
+/** Heart with a pulse line. */
+const heart = (): string => art(
+  `<path d="M55 90C20 66 10 46 18 30C26 16 46 18 55 32C64 18 84 16 92 30C100 46 90 66 55 90Z" fill="${P.brandRose}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M22 52H42L48 40L58 64L64 52H88" stroke="${K}" stroke-width="${W}"/>`,
+);
+
+/** Report card with a tick and a grade. */
+const report = (): string => art(
+  `<rect x="22" y="8" width="66" height="84" fill="${P.paper}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M34 26H76M34 40H76M34 54H58" stroke="${K}" stroke-width="2"/>` +
+  `<circle cx="70" cy="68" r="14" fill="${P.blueFill}" stroke="${K}" stroke-width="${W}"/>` +
+  `<path d="M63 69l5 5 9-11" stroke="${K}" stroke-width="2.5"/>`,
+);
+
 const ART = {
   calculator: keys,
   cooking: cup,
   build: ruler,
   money: receipt,
+  loans: house,
+  dates: calendar,
+  health: heart,
+  grades: report,
   school: pie,
   fractions: bar,
   lab: flask,

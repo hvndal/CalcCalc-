@@ -46,6 +46,10 @@ export const palette = {
   orchid: '#EFCDEF',
   sand: '#E8DCC3',
   lime: '#E4EDA6',
+  apricot: '#F0C987',
+  teal: '#9FD3D0',
+  iris: '#CDBFEF',
+  khaki: '#D9D09A',
 } as const;
 
 /**
@@ -73,6 +77,10 @@ export const toolFills: Record<string, string | null> = {
   calc101: palette.blush,
   calc102: palette.sand,
   calc103: palette.lime,
+  loans: palette.apricot,
+  dates: palette.teal,
+  health: palette.iris,
+  grades: palette.khaki,
 };
 
 /** Surface themes (light "paper", dark "carbon"). */

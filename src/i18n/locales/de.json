@@ -31,6 +31,22 @@
     "discrete": {
       "name": "Logik",
       "blurb": "Argumente prüfen, Wahrheitstabellen"
+    },
+    "loans": {
+      "name": "kredite",
+      "blurb": "kredit, hypothek, mieten oder kaufen"
+    },
+    "dates": {
+      "name": "daten",
+      "blurb": "tage dazwischen, alter, uhrzeit"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "metrisch oder imperial"
+    },
+    "grades": {
+      "name": "noten",
+      "blurb": "GPA, gewichtet, kumulativ"
     }
   },
   "home": {
@@ -357,7 +373,84 @@
       "tax": "{{pct}} % Steuer obendrauf macht {{final}}."
     },
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "prozent",
+    "tax": "steuer",
+    "pct": {
+      "kind": {
+        "of": "x % von y",
+        "what": "wie viel Prozent",
+        "change": "Veränderung",
+        "adjust": "dazu oder ab"
+      },
+      "hint": "tippe zwei Zahlen, um das Ergebnis zu sehen.",
+      "percent": "Prozent",
+      "ofNumber": "von dieser Zahl",
+      "part": "der Teil",
+      "whole": "das Ganze",
+      "from": "von",
+      "to": "auf",
+      "number": "Zahl",
+      "plus": "dazu",
+      "minus": "ab",
+      "of": "Prozent von einer Zahl",
+      "what": "wie viel Prozent",
+      "change": "prozentuale Veränderung",
+      "adjust": "Prozent dazu oder ab",
+      "result": "Ergebnis",
+      "toCent": "auf den Cent genau",
+      "asFraction": "als Bruch",
+      "difference": "Differenz",
+      "added": "dazu",
+      "takenOff": "abgezogen",
+      "dir": {
+        "up": "Zunahme",
+        "down": "Abnahme",
+        "same": "keine Änderung"
+      },
+      "errZero": "das Ganze darf nicht null sein, denn nichts kann ein Anteil von null sein.",
+      "errZeroFrom": "die Startzahl darf nicht null sein, denn eine Veränderung ab null hat kein Prozent.",
+      "say": {
+        "means": "{{pct}} % heißt {{pct}} von jeweils 100.",
+        "of": "{{pct}} % von {{base}} sind {{result}}.",
+        "share": "{{part}} von {{whole}} ist ein Anteil am Ganzen.",
+        "what": "{{part}} sind {{percent}} von {{whole}}.",
+        "start": "es ging von {{from}} auf {{to}}.",
+        "up": "das sind {{change}} mehr als {{from}}, eine Zunahme um {{percent}}.",
+        "down": "das sind {{change}} weniger als {{from}}, eine Abnahme um {{percent}}.",
+        "plus": "{{pct}} % von {{base}} sind {{amount}}, also ergibt es dazugerechnet {{result}}.",
+        "minus": "{{pct}} % von {{base}} sind {{amount}}, also bleiben nach dem Abziehen {{result}}.",
+        "same": "das ist dasselbe wie {{from}}, also beträgt die Änderung {{percent}}."
+      },
+      "note": "exakt gerechnet. ein mit ≈ markierter Wert ist nur für die Anzeige gerundet.",
+      "noteChange": "die prozentuale Veränderung wird an der Startzahl gemessen. 25 % hoch und wieder runter ist also nicht dasselbe wie 25 % runter.",
+      "name": {
+        "of": "Prozent von",
+        "ratio": "als Anteil",
+        "percent": "in Prozent",
+        "difference": "die Veränderung",
+        "amount": "der Betrag",
+        "result": "das Ergebnis"
+      }
+    },
+    "save": {
+      "pill": "sparen",
+      "title": "wie viel du sparst",
+      "first": "erster Rabatt %",
+      "second": "dann noch % (optional)",
+      "together": "zusammen sind das",
+      "errRange": "ein Rabatt muss zwischen 0 % und 100 % liegen, und die Steuer darf nicht negativ sein.",
+      "note": "Rabatte werden nacheinander abgezogen, jeder vom Preis, den der vorige übrig lässt. Geld wird exakt gerechnet und erst am Ende auf den Cent gerundet.",
+      "notAdded": "{{added}} zusammengezählt ist nicht {{effective}}: nacheinander abgezogen ergibt weniger als zusammengezählt, ein Unterschied von {{difference}}.",
+      "say": {
+        "two": "{{first}} % Rabatt, dann {{second}} % Rabatt auf den neuen Preis, spart insgesamt {{saved}}. das sind {{effective}} Rabatt, nicht die beiden zusammengezählt."
+      },
+      "name": {
+        "first": "erster Rabatt",
+        "next": "nächster Rabatt",
+        "together": "gespart in Prozent"
+      }
+    }
   },
   "school": {
     "title": "schule",
@@ -545,6 +638,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "Logik, Argument, Beweis, Wahrheitstabelle, Schlussfolgerung"
+    },
+    "loans": {
+      "how": "Rechne die Rate für einen Kredit oder eine Hypothek aus. Pro bringt den vollständigen Tilgungsplan, Sondertilgungen und Mieten oder Kaufen dazu.",
+      "ex1": "20000 Kredit, 7 % Zinsen, 5 Jahre",
+      "ex2": "Haus für 400000, 20 % Anzahlung, 6,5 %, 30 Jahre",
+      "ex3": "2200 Miete im Monat oder ein Haus für 400000 kaufen",
+      "keywords": "Kredit, Darlehen, Hypothek, Zinsen, Rate, Effektivzins, Miete, kaufen, Haus, Auto"
+    },
+    "dates": {
+      "how": "Zähle die Tage zwischen zwei Daten, rechne Tage dazu oder ab, finde ein Alter heraus oder miss eine Schicht über Mitternacht.",
+      "ex1": "Tage vom 3. März bis 31. Dezember 2026",
+      "ex2": "Alter bei Geburtstag am 15. Mai 1990",
+      "ex3": "22:00 bis 6:00 Uhr",
+      "keywords": "Datum, Tage, Alter, Geburtstag, Wochentag, Uhrzeit, Stunden, Kalender"
+    },
+    "health": {
+      "how": "Rechne den BMI für Erwachsene aus, in Kilogramm und Zentimetern oder in Pfund, Fuß und Zoll.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 ft 9 in",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "BMI, Body-Mass-Index, Gewicht, Größe, kg, lb"
+    },
+    "grades": {
+      "how": "Rechne einen GPA aus Buchstabennoten und Credits aus, mit gewichteten Kursen und kumulativem GPA.",
+      "ex1": "A 3 Credits, B+ 4 Credits, C 3 Credits, A- 2 Credits",
+      "ex2": "dasselbe Semester mit einem Honors- und einem AP-Kurs, gewichtet",
+      "ex3": "GPA 3,50 aus 60 Credits, plus dieses Semester",
+      "keywords": "GPA, Noten, Credits, Semester, Honors, AP, Schule, College"
     }
   },
   "tasks": {
@@ -627,6 +748,99 @@
     "partial-derivative": {
       "title": "partielle Ableitung",
       "keywords": "mehrere Variablen, Gradient"
+    },
+    "tip-amount": {
+      "title": "Trinkgeld ausrechnen",
+      "keywords": "Trinkgeldrechner, Trinkgeld, Restaurant, Prozent"
+    },
+    "percent-of": {
+      "title": "einen Prozentsatz einer Zahl finden",
+      "keywords": "Prozent von, Prozentsatz, 20 % von, Anteil von",
+      "example": "18 % von 240"
+    },
+    "what-percent": {
+      "title": "sehen, wie viel Prozent eine Zahl von einer anderen ist",
+      "keywords": "wie viel Prozent, Verhältnis, Anteil, Punktzahl",
+      "example": "45 sind wie viel Prozent von 60"
+    },
+    "percent-change": {
+      "title": "die prozentuale Veränderung zwischen zwei Zahlen finden",
+      "keywords": "Zunahme, Abnahme, Wachstum, Rückgang, Differenz",
+      "example": "80 auf 100"
+    },
+    "add-percent": {
+      "title": "einen Prozentsatz dazurechnen oder abziehen",
+      "keywords": "Steuer, Aufschlag, MwSt, Prozent abziehen, Prozent dazu",
+      "example": "49,99 plus 8 %"
+    },
+    "how-much-saved": {
+      "title": "sehen, wie viel ein Rabatt spart",
+      "keywords": "Ersparnis, Prozent Rabatt, Angebot, Angebotspreis, Preis nach Rabatt"
+    },
+    "two-discounts": {
+      "title": "einen zweiten Rabatt vom reduzierten Preis abziehen",
+      "keywords": "extra Rabatt, Gutschein, gestapelter Rabatt, doppelter Rabatt",
+      "example": "100 mit 20 % Rabatt, dann 10 % Rabatt"
+    },
+    "loan-payment": {
+      "title": "eine Kreditrate ausrechnen",
+      "keywords": "Monatsrate, Autokredit, Privatkredit, Studienkredit, Zinsen, Effektivzins"
+    },
+    "mortgage-payment": {
+      "title": "eine Hypothekenrate ausrechnen",
+      "keywords": "Haus, Immobilienkredit, Anzahlung, Steuer, Versicherung, PMI, Hausgeld"
+    },
+    "loan-amortization": {
+      "title": "jede Rate eines Kredits sehen",
+      "keywords": "Tilgungsplan, Zahlungsplan, Zinsen gesamt, Abzahlungsdatum, Restschuld"
+    },
+    "extra-payment": {
+      "title": "sehen, was Sondertilgungen sparen",
+      "keywords": "früher abbezahlen, gesparte Zinsen, zweiwöchentlich, Einmalzahlung"
+    },
+    "rent-vs-buy": {
+      "title": "Mieten mit Kaufen vergleichen",
+      "keywords": "mieten oder kaufen, Gewinnschwelle, Eigentum oder Miete, Haus, Annahmen"
+    },
+    "days-between": {
+      "title": "die Tage zwischen zwei Daten zählen",
+      "keywords": "wie viele Tage, bis, seit, Countdown, Wochen"
+    },
+    "date-add": {
+      "title": "Tage, Wochen oder Monate dazurechnen oder abziehen",
+      "keywords": "Datum plus, Datum minus, Fälligkeit, Frist, Tage ab heute"
+    },
+    "weekday-of": {
+      "title": "den Wochentag zu einem Datum finden",
+      "keywords": "Wochentag, welcher Tag, Montag, Freitag"
+    },
+    "age-on-date": {
+      "title": "ein Alter ausrechnen",
+      "keywords": "wie alt, Geburtstag, Jahre Monate Tage, geboren"
+    },
+    "hours-between": {
+      "title": "die Stunden zwischen zwei Uhrzeiten ausrechnen",
+      "keywords": "Uhrzeit, Schicht, über Nacht, Mitternacht, Stundenzettel, Pause"
+    },
+    "bmi-metric": {
+      "title": "den BMI in Kilogramm und Zentimetern ausrechnen",
+      "keywords": "Body-Mass-Index, Gewicht, Größe, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "den BMI in Pfund, Fuß und Zoll ausrechnen",
+      "keywords": "Body-Mass-Index, Gewicht, Größe, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "einen GPA ausrechnen",
+      "keywords": "Notendurchschnitt, Noten, Credits, Semester, Buchstabennote"
+    },
+    "weighted-gpa": {
+      "title": "einen gewichteten GPA ausrechnen",
+      "keywords": "Honors, AP, IB, 5.0-Skala, gewichtet"
+    },
+    "cumulative-gpa": {
+      "title": "einen kumulativen GPA ausrechnen",
+      "keywords": "Gesamt-GPA, bisheriger GPA, Notenspiegel, bisherige Credits"
     }
   },
   "share": {
@@ -933,5 +1147,424 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "Die Zinsen jeder Rate werden auf den Cent gerundet. Die letzte Rate begleicht, was übrig ist.",
+      "estimateIncomeTax": "Eine Schätzung aus den Zahlen, die du eingegeben hast. Gebühren, Zinsänderungen und Einkommensteuer sind nicht berücksichtigt, und es ist keine Finanzberatung.",
+      "mortgageAssumed": "Grundsteuer, Versicherung, HOA und PMI sind die Beträge, die du eingegeben hast, verteilt auf 12 Monate. Dieser Rechner nimmt an, dass die PMI endet, sobald der Kredit auf 80 % des Preises gesunken ist; wann sie tatsächlich endet, entscheidet dein Kreditgeber."
+    },
+    "title": "kredite",
+    "start": "gib einen Kredit ein, um zu starten",
+    "mode": {
+      "loan": "Kredit",
+      "mortgage": "Hypothek",
+      "rentbuy": "mieten oder kaufen"
+    },
+    "amount": "Kreditbetrag",
+    "rate": "Zinssatz % pro Jahr",
+    "term": "Laufzeit",
+    "unit": {
+      "years": "Jahre",
+      "months": "Monate"
+    },
+    "payment": "Monatsrate",
+    "payments": "Raten",
+    "payoff": "abbezahlt",
+    "totalInterest": "Zinsen gesamt",
+    "totalPaid": "gezahlt gesamt",
+    "work": {
+      "rate": "Zinssatz pro Monat"
+    },
+    "say": {
+      "payment_one": "die Rate beträgt {{payment}} im Monat, für {{count}} Monat.",
+      "payment_other": "die Rate beträgt {{payment}} im Monat, für {{count}} Monate.",
+      "rate": "der Zinssatz pro Monat ist {{rate}} %, der Jahreszins geteilt durch 12.",
+      "interest": "du zahlst {{interest}} an Zinsen, insgesamt {{total}}.",
+      "payoff": "die letzte Rate ist im {{date}}.",
+      "extraSaved": "die Änderungen sparen {{saved}} an Zinsen, und du bist {{span}} früher fertig.",
+      "extraNothing": "diese Änderungen sparen noch nichts.",
+      "extraCounts": "die Zahl der Raten geht von {{before}} auf {{after}}."
+    },
+    "error": {
+      "principal": "der Kreditbetrag muss über 0 liegen und darf eine Billion nicht übersteigen.",
+      "rate": "der Zinssatz muss zwischen 0 und 100 Prozent liegen.",
+      "term": "die Laufzeit muss eine ganze Zahl von Monaten sein, von 1 bis 600 (50 Jahre).",
+      "extra": "eine Sondertilgung muss 0 oder mehr sein und darf nicht höher als der Kredit sein, und eine einmalige Zahlung muss auf eine Rate fallen, die der Kredit hat.",
+      "date": "das ist kein echtes Datum.",
+      "price": "der Hauspreis muss über 0 liegen.",
+      "down": "die Anzahlung muss 0 oder mehr sein und kleiner als der Preis.",
+      "costs": "ein Kostenbetrag oder ein Prozentsatz liegt außerhalb des Bereichs. keiner davon darf negativ sein.",
+      "growth": "Wachstums- und Renditesätze müssen zwischen -20 und 30 Prozent liegen.",
+      "rent": "die Miete muss über 0 liegen.",
+      "horizon": "die Jahre zum Vergleich müssen eine ganze Zahl von 1 bis 40 sein."
+    },
+    "time": {
+      "years_one": "{{count}} Jahr",
+      "years_other": "{{count}} Jahre",
+      "months_one": "{{count}} Monat",
+      "months_other": "{{count}} Monate",
+      "none": "keine Zeit"
+    },
+    "table": {
+      "title": "der Tilgungsplan",
+      "lasts_one": "{{span}} · {{count}} Rate",
+      "lasts_other": "{{span}} · {{count}} Raten",
+      "byYear": "nach Jahr",
+      "each": "jede Rate",
+      "year": "Jahr",
+      "payment": "Rate",
+      "balance": "noch zu zahlen",
+      "more_one": "{{count}} weitere zeigen",
+      "more_other": "{{count}} weitere zeigen",
+      "rowSay": "Rate {{n}}, {{date}}: Zinsen {{interest}}, Tilgung {{principal}}, noch {{balance}} zu zahlen",
+      "yearSay": "Jahr {{year}}: Zinsen {{interest}}, Tilgung {{principal}}, noch {{balance}} zu zahlen",
+      "last": "die letzte Rate beträgt {{amount}}. sie begleicht, was übrig ist."
+    },
+    "bar": {
+      "label": "von allem, was du zahlst, tilgen {{principal}} den Kredit und {{interest}} sind Zinsen.",
+      "principal": "Tilgung",
+      "interest": "Zinsen"
+    },
+    "extra": {
+      "title": "was Sondertilgungen sparen",
+      "each": "extra mit jeder Rate",
+      "lump": "einmalige Sondertilgung",
+      "at": "bei Rate",
+      "biweekly": "alle 2 Wochen die Hälfte zahlen",
+      "saved": "gesparte Zinsen",
+      "sooner": "früher abbezahlt um",
+      "before": "Zinsen wie bisher",
+      "after": "Zinsen mit der Änderung",
+      "biweeklyNote": "Alle 2 Wochen zahlen heißt: die halbe Monatsrate, 26-mal im Jahr. Das sind 13 Monatsraten im Jahr statt 12."
+    },
+    "locked": {
+      "cta": "freischalten",
+      "table": "der Tilgungsplan gehört zu Pro",
+      "tableBody": "sieh jede Rate und wie viel von dem, was du zahlst, Zinsen sind.",
+      "extra": "Sondertilgungen gehören zu Pro",
+      "extraBody": "sieh, wie viel Zeit und Zinsen Sondertilgungen sparen.",
+      "rentbuy": "mieten oder kaufen gehört zu Pro",
+      "rentbuyBody": "vergleiche Mieten mit Kaufen Jahr für Jahr, mit jeder Annahme sichtbar und änderbar.",
+      "rentbuyChange": "die Zahlen ändern",
+      "rentbuyChangeBody": "dieses Beispiel ist gratis. schalte Pro frei, um den Preis, die Miete und jede Annahme zu ändern."
+    },
+    "m": {
+      "price": "Hauspreis",
+      "downPct": "Anzahlung %",
+      "downAmount": "Anzahlung",
+      "asPercent": "% vom Preis",
+      "asAmount": "ein Betrag",
+      "years": "Laufzeit in Jahren",
+      "costsHint": "die Kosten für Eigentum sind optional. lass ein Feld leer für keine.",
+      "taxYear": "Grundsteuer pro Jahr",
+      "insuranceYear": "Gebäudeversicherung pro Jahr",
+      "hoaMonth": "Hausgeld pro Monat",
+      "pmiPct": "Hypothekenversicherung % pro Jahr",
+      "monthly": "Monatsrate",
+      "pi": "Kredit und Zinsen",
+      "tax": "Grundsteuer",
+      "insurance": "Gebäudeversicherung",
+      "hoa": "Hausgeld",
+      "pmi": "Hypothekenversicherung",
+      "loan": "geliehener Betrag",
+      "down": "Anzahlung",
+      "say": {
+        "total": "die volle Monatsrate ist {{total}}, davon sind {{pi}} der Kredit und seine Zinsen.",
+        "loan": "du leihst {{loan}}: der Preis {{price}} minus eine Anzahlung von {{down}}.",
+        "length": "der Kredit läuft {{span}}."
+      },
+      "pmiEndsAssumed": "Dieser Rechner nimmt an, dass die Hypothekenversicherung nach Rate {{n}} (nach {{span}}) endet, wenn der Kredit auf 80 % des Preises gesunken ist. Wann sie tatsächlich endet, entscheidet dein Kreditgeber. Danach beträgt die monatliche Rate {{after}}."
+    },
+    "rb": {
+      "example": "das ist das kostenlose Beispiel. seine Zahlen sind fest.",
+      "assumptions": "Annahmen",
+      "assumptionsHint": "jede Zahl hier lässt sich ändern, und das Ergebnis folgt.",
+      "assumptionsLocked": "das sind die Zahlen hinter dem Beispiel.",
+      "reset": "zurück zu den üblichen Zahlen",
+      "ahead": "Kaufen liegt ab Jahr {{year}} vorn.",
+      "behind_one": "innerhalb von {{count}} Jahr bleibt Mieten vorn.",
+      "behind_other": "innerhalb von {{count}} Jahren bleibt Mieten vorn.",
+      "afterBuy_one": "Kaufen, nach {{count}} Jahr",
+      "afterBuy_other": "Kaufen, nach {{count}} Jahren",
+      "afterRent_one": "Mieten, nach {{count}} Jahr",
+      "afterRent_other": "Mieten, nach {{count}} Jahren",
+      "difference": "Kaufen minus Mieten",
+      "buyingAhead": "Kaufen lässt am Ende mehr übrig.",
+      "rentingAhead": "Mieten lässt am Ende mehr übrig.",
+      "chart": "was jedes pro Jahr kostet",
+      "lineBuy": "Eigentum (durchgezogene Linie)",
+      "lineRent": "Miete (gestrichelte Linie)",
+      "span": "Jahr 1 bis Jahr {{last}}",
+      "rentPaid": "gezahlte Miete",
+      "ownPaid": "gezahlt für Eigentum",
+      "advantage": "Vorsprung Kaufen",
+      "rowSay": "Jahr {{year}}: gezahlte Miete {{rent}}, gezahlt für Eigentum {{own}}, Kaufen minus Mieten {{advantage}}",
+      "shareAhead": "Kaufen vorn ab",
+      "shareYear": "Jahr {{year}}",
+      "shareNone_one": "nicht innerhalb von {{count}} Jahr",
+      "shareNone_other": "nicht innerhalb von {{count}} Jahren",
+      "work": {
+        "upfront": "vorab",
+        "loan": "Kredit",
+        "payment": "Rate",
+        "year1": "Jahr 1: Miete | Eigentum"
+      },
+      "say": {
+        "upfront": "du brauchst {{upfront}} vorab. die Hypothekenrate beträgt dann {{payment}} im Monat.",
+        "year1": "im Jahr 1 kostet Mieten {{rent}} und Eigentum {{own}}.",
+        "end_one": "nach {{count}} Jahr lässt Kaufen {{buy}} übrig und Mieten {{rent}}.",
+        "end_other": "nach {{count}} Jahren lässt Kaufen {{buy}} übrig und Mieten {{rent}}."
+      },
+      "aheadThenBehind": "der Kauf lag einige Jahre vorn, aber bis Jahr {{years}} bleibt beim Mieten mehr übrig."
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "Ein grober Vergleich aus den hier aufgeführten Annahmen. Ändere eine davon, und das Ergebnis ändert sich. Es ist keine Finanzberatung.",
+      "method": "Jeden Monat geben beide Seiten aus, was ihr Wohnen kostet, und wer weniger zahlt, spart die Differenz. Kaufen liegt vorn, wenn das, was ein Verkauf des Hauses übrig ließe, plus etwaige Ersparnisse, mindestens so viel ist wie die Ersparnisse des Mieters.",
+      "notIncluded": "Nicht enthalten: Auswirkungen auf die Einkommensteuer, Umzugskosten, Hypothekenversicherung, ein sich ändernder Zinssatz oder ein Verkauf zu einem anderen Zeitpunkt."
+    },
+    "field": {
+      "homePrice": "Hauspreis",
+      "monthlyRent": "Miete pro Monat, erstes Jahr",
+      "downPaymentPct": "Anzahlung (% vom Preis)",
+      "mortgageRatePct": "Hypothekenzins (% pro Jahr)",
+      "termYears": "Laufzeit der Hypothek (Jahre)",
+      "closingCostsPct": "Kaufnebenkosten (% vom Preis)",
+      "sellingCostsPct": "Verkaufskosten (% vom Verkaufspreis)",
+      "propertyTaxPct": "Grundsteuer (% vom Wert pro Jahr)",
+      "insurancePct": "Gebäudeversicherung (% vom Wert pro Jahr)",
+      "maintenancePct": "Instandhaltung (% vom Wert pro Jahr)",
+      "homeGrowthPct": "Wertsteigerung des Hauses (% pro Jahr)",
+      "rentGrowthPct": "Mieterhöhung (% pro Jahr)",
+      "rentersInsuranceYearly": "Hausratversicherung (pro Jahr)",
+      "investReturnPct": "Rendite auf Ersparnisse (% pro Jahr)",
+      "years": "Jahre zum Vergleich"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "Nur für Erwachsene. Kinder und Jugendliche werden anders bewertet.",
+      "roughScreen": "Der BMI ist eine grobe Orientierungszahl. Er sieht weder Muskeln noch Knochen, Alter oder Körperbau, und über einen einzelnen Menschen sagt er nichts Sicheres."
+    },
+    "category": {
+      "underweight": "Bereich Untergewicht (unter 18,5)",
+      "healthy": "Bereich Normalgewicht (18,5 bis 24,9)",
+      "overweight": "Bereich Übergewicht (25 bis 29,9)",
+      "obese": "Bereich Adipositas (30 oder mehr)"
+    },
+    "title": "BMI",
+    "bmi": "BMI",
+    "metric": "metrisch",
+    "imperial": "imperial",
+    "weight": "Gewicht",
+    "height": "Größe",
+    "weightKg": "Gewicht (kg)",
+    "weightLb": "Gewicht (lb)",
+    "heightCm": "Größe (cm)",
+    "feet": "Fuß",
+    "inches": "Zoll",
+    "hint": "für Erwachsene. tippe dein Gewicht und deine Größe.",
+    "bad": "diese Zahl verstehe ich nicht",
+    "error": {
+      "weight": "das Gewicht muss zwischen {{min}} und {{max}} liegen.",
+      "height": "die Größe muss zwischen {{min}} und {{max}} liegen."
+    },
+    "working": {
+      "height": "Größe in Metern",
+      "squared": "Größe zum Quadrat"
+    },
+    "say": {
+      "divide": "{{weight}} geteilt durch {{squared}} ist {{bmi}}.",
+      "shown": "auf eine Nachkommastelle: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "Bist du 18 oder älter?",
+      "yes": "18 oder älter",
+      "no": "unter 18",
+      "needed": "Beantworte zuerst die Frage oben. BMI-Kategorien gelten für Erwachsene."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Verwendet die hier gezeigte Tabelle von Buchstaben zu Punkten. Ändere jede Zeile so, dass sie zu deiner Schule passt.",
+      "weighted": "Gewichtet: Honors-Kurse geben 0,5 und AP- oder IB-Kurse 1,0 zu jeder bestandenen Note dazu. Ändere die Zuschläge so, dass sie zu deiner Schule passen.",
+      "school": "Schulen werten Noten unterschiedlich. Prüfe, wie es deine macht, bevor du dich auf diese Zahl verlässt."
+    },
+    "title": "GPA",
+    "hint": "trage für jeden Kurs Note und Credits ein.",
+    "gpa": "GPA",
+    "gpaTerm": "GPA im Semester",
+    "gpaCumulative": "kumulativer GPA",
+    "creditsTotal": "Credits in diesem Semester",
+    "creditsAll": "Credits insgesamt",
+    "points": "Qualitätspunkte",
+    "priorPoints": "bisherige Qualitätspunkte",
+    "courseGrade": "Kurs {{n}}: {{grade}}",
+    "gradeN": "Note {{n}}",
+    "credits": "Credits",
+    "removeN": "Kurs {{n}} entfernen",
+    "add": "Kurs hinzufügen",
+    "weighted": "gewichtet",
+    "prior": "bisheriger GPA",
+    "priorGpa": "bisheriger GPA",
+    "priorCredits": "bisherige Credits",
+    "scale": "Notenskala",
+    "scaleHint": "ändere einen Wert, wenn deine Schule einen Buchstaben anders bewertet.",
+    "bonusHonors": "Honors-Zuschlag",
+    "bonusAp": "AP-Zuschlag",
+    "resetScale": "Skala zurücksetzen",
+    "level": {
+      "regular": "regulär",
+      "honors": "Honors",
+      "ap": "AP"
+    },
+    "say": {
+      "term_one": "{{count}} Kurs ergibt zusammen {{credits}} Credits.",
+      "term_other": "{{count}} Kurse ergeben zusammen {{credits}} Credits.",
+      "points": "Notenpunkte mal Credits, zusammengezählt, ergeben {{points}} Qualitätspunkte.",
+      "divide": "{{points}} geteilt durch {{credits}} ist {{gpa}}.",
+      "cumulative": "mit {{credits}} bisherigen Credits bei {{prior}} ist der kumulative GPA {{gpa}}."
+    },
+    "error": {
+      "missingGrade": "Kurs {{n}} braucht eine Note.",
+      "unknownGrade": "Kurs {{n}}: „{{grade}}“ steht nicht auf der Notenskala.",
+      "missingCredits": "Kurs {{n}} braucht seine Credits.",
+      "credits": "Kurs {{n}}: die Credits müssen eine Zahl über null sein.",
+      "points": "Kurs {{n}}: die Notenpunkte müssen zwischen 0 und {{max}} liegen.",
+      "scale": "der Skalenwert für {{letter}} muss zwischen 0 und {{max}} liegen.",
+      "bonusHonors": "der Honors-Zuschlag muss zwischen 0 und {{max}} liegen.",
+      "bonusAp": "der AP-Zuschlag muss zwischen 0 und {{max}} liegen.",
+      "prior": "der bisherige GPA muss zwischen 0 und {{max}} liegen.",
+      "count": "das sind mehr Kurse, als hier hineinpassen ({{max}}).",
+      "noCredits": "füge mindestens einen Kurs mit Credits hinzu."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "Ein Datum am Monatsende rückt auf den letzten Tag eines kürzeren Monats: 31. Jan. plus 1 Monat ist der 28. Feb. (29. in einem Schaltjahr).",
+      "leapBirthday": "Ein Geburtstag am 29. Februar wird in Jahren ohne Schalttag am 28. Februar gezählt.",
+      "midnight": "Ein Zeitraum, der früher endet, als er beginnt, läuft über Mitternacht in den nächsten Tag.",
+      "span": "Jahre und Monate werden in ganzen Monaten ab dem früheren Datum gezählt. Die Tage sind der Rest."
+    },
+    "title": "daten",
+    "mode": {
+      "between": "Tage dazwischen",
+      "add": "dazu oder ab",
+      "age": "Alter",
+      "time": "Zeit dazwischen"
+    },
+    "today": "heute",
+    "month": "Monat",
+    "day": "Tag",
+    "year": "Jahr",
+    "from": "von",
+    "to": "bis",
+    "start": "Startdatum",
+    "birth": "geboren am",
+    "on": "an diesem Datum",
+    "plus": "dazu",
+    "minus": "ab",
+    "years": "Jahre",
+    "months": "Monate",
+    "weeks": "Wochen",
+    "days": "Tage",
+    "hour": "Stunde",
+    "minute": "Minute",
+    "am": "am",
+    "pm": "pm",
+    "h24": "24 Stunden",
+    "fullDay": "gleiche Uhrzeit = ganzer Tag",
+    "breakField": "Pause (Minuten)",
+    "startTime": "Beginn",
+    "endTime": "Ende",
+    "hint": {
+      "between": "fülle beide Daten aus, um die Tage zu zählen.",
+      "add": "fülle ein Startdatum aus und wie viel dazu oder ab soll.",
+      "age": "fülle das Geburtsdatum aus und das Datum, an dem gemessen wird.",
+      "time": "fülle Beginn und Ende aus."
+    },
+    "err": {
+      "range": "dieses Datum liegt außerhalb des Bereichs, mit dem das hier rechnen kann.",
+      "order": "das Geburtsdatum muss am oder vor dem anderen Datum liegen.",
+      "break": "die Pause darf nicht länger sein als die Zeit dazwischen."
+    },
+    "badDate": "das ist noch kein echtes Datum.",
+    "badDateCalm": "das ist noch kein echtes Datum. prüfe Tag, Monat und Jahr.",
+    "badTime": "das ist noch keine echte Uhrzeit.",
+    "badTimeCalm": "das ist noch keine echte Uhrzeit. prüfe Stunde und Minute.",
+    "apart": "Tage auseinander",
+    "calendar": "nach dem Kalender",
+    "wholeMonths": "ganze Monate",
+    "daysLeft": "übrige Tage",
+    "theDate": "das Datum",
+    "weekdayOf": "Wochentag",
+    "age": "Alter",
+    "inMonths": "in Monaten",
+    "inWeeks": "in Wochen",
+    "inDays": "in Tagen",
+    "bornOn": "geboren an einem",
+    "nextBirthday": "nächster Geburtstag",
+    "toGo": "noch",
+    "span": "Zeit dazwischen",
+    "break": "Pause",
+    "worked": "Arbeitszeit",
+    "asHours": "als Dezimalstunden",
+    "hours": "{{hours}} h",
+    "hm": "{{h}} h {{m}} min",
+    "reversed": "die Daten waren andersherum, deshalb wurden sie getauscht. die Zahl ist in beide Richtungen gleich.",
+    "nYears_one": "{{n}} Jahr",
+    "nYears_other": "{{n}} Jahre",
+    "nMonths_one": "{{n}} Monat",
+    "nMonths_other": "{{n}} Monate",
+    "nWeeks_one": "{{n}} Woche",
+    "nWeeks_other": "{{n}} Wochen",
+    "nDays_one": "{{n}} Tag",
+    "nDays_other": "{{n}} Tage",
+    "weekday": {
+      "0": "Sonntag",
+      "1": "Montag",
+      "2": "Dienstag",
+      "3": "Mittwoch",
+      "4": "Donnerstag",
+      "5": "Freitag",
+      "6": "Samstag"
+    },
+    "say": {
+      "between": "von {{from}} bis {{to}} sind es {{days}}.",
+      "weeks": "das sind {{weeks}}.",
+      "span": "nach dem Kalender: {{span}}.",
+      "plus": "{{start}} plus {{amount}} ist {{result}}, ein {{day}}.",
+      "minus": "{{start}} minus {{amount}} ist {{result}}, ein {{day}}.",
+      "age": "geboren am {{birth}}: am {{on}} ist das ein Alter von {{age}}.",
+      "ageTotal": "das sind insgesamt {{months}} oder {{days}}.",
+      "birthday": "heute ist ein Geburtstag.",
+      "nextBirthday": "bis zum nächsten Geburtstag sind es noch {{days}}, am {{date}}.",
+      "born": "geboren an einem {{day}}.",
+      "time": "von {{from}} bis {{to}} sind es {{total}}.",
+      "break": "nach Abzug von {{minutes}} Minuten Pause bleiben {{worked}}.",
+      "decimal": "als Dezimalstunden sind das {{hours}}."
+    },
+    "minutes": "{{minutes}} min"
+  },
+  "review": {
+    "section": "Bewerten und Feedback",
+    "rate": "calcCalc im App Store bewerten",
+    "rateHint": "Öffnet den App Store, wo du eine Bewertung schreiben kannst.",
+    "feedback": "Feedback senden",
+    "feedbackHint": "Öffnet eine E-Mail an uns. Sie bleibt zwischen uns und wird nirgends veröffentlicht.",
+    "feedbackSubject": "calcCalc-Feedback"
   }
 }

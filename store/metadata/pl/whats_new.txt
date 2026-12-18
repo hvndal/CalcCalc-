@@ -1,1 +1,1 @@
-Pierwsza wersja: kalkulator z dokładnymi ułamkami, kuchnia, cale, pieniądze, kroki do szkoły i laboratorium.
+Pierwsze wydanie: kalkulator z dokładnymi ułamkami, kuchnia, ułamki cala w DIY, pieniądze, kroki w szkole, laboratorium, kredyty, BMI, daty i oceny.

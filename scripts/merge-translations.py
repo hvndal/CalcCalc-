@@ -58,7 +58,7 @@ for code in sorted(f[:-5] for f in os.listdir(L) if f.endswith('.json') and f !=
             _, scene, part = k.split('.'); art.setdefault(code, {}).setdefault(scene, {})[part] = v; continue
         base = PLURAL.sub('', k)
         if k not in known and base not in known: continue
-        ref = en_flat.get(k) or next(v2 for k2, v2 in en_flat.items() if PLURAL.sub('', k2) == base)
+        ref = en_flat.get(k) or ' '.join(v2 for k2, v2 in en_flat.items() if PLURAL.sub('', k2) == base)  # a plural form may use any placeholder of its group
         assert set(holders(v)) <= set(holders(ref)) and (PLURAL.search(k) or holders(v) == holders(ref)), (code, k, v)
         if k in loc_flat and not overwrite: continue
         put(loc, k, v); added += 1

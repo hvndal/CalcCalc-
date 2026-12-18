@@ -1,1 +1,1 @@
-Bản đầu tiên: máy tính phân số chính xác, nấu ăn, inch, tiền bạc, các bước cho trường học và phòng thí nghiệm.
+Bản phát hành đầu tiên: máy tính với phân số chính xác, nấu ăn, phân số inch cho DIY, tiền bạc, lời giải từng bước, phòng thí nghiệm, khoản vay, BMI, ngày tháng và điểm số.

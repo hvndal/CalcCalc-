@@ -24,9 +24,18 @@ export interface TaskDef {
   terms: readonly string[];
   /** The task's example is the free one of a paid tool, so it works without Pro. */
   freeExample?: boolean;
+  /** The task is a Pro part of a free module (an amortization table, rent versus buy); see PRO_FEATURES in registry.ts. */
+  pro?: boolean;
 }
 
-const task = (id: string, module: ModuleId, exampleKey: string, terms: readonly string[] = [], freeExample = false): TaskDef => ({
+const task = (
+  id: string,
+  module: ModuleId,
+  exampleKey: string,
+  terms: readonly string[] = [],
+  freeExample = false,
+  pro = false,
+): TaskDef => ({
   id,
   module,
   titleKey: `tasks.${id}.title`,
@@ -34,6 +43,7 @@ const task = (id: string, module: ModuleId, exampleKey: string, terms: readonly 
   exampleKey,
   terms,
   ...(freeExample ? { freeExample } : {}),
+  ...(pro ? { pro } : {}),
 });
 
 export const TASKS: readonly TaskDef[] = [
@@ -49,6 +59,33 @@ export const TASKS: readonly TaskDef[] = [
   // money
   task('split-bill', 'money', 'modules.money.ex1'),
   task('sale-price', 'money', 'modules.money.ex3'),
+  task('tip-amount', 'money', 'modules.money.ex1', ['tip calculator', 'gratuity']),
+  // percentages and savings live in money; their examples are their own (not one of the three "?" examples)
+  task('percent-of', 'money', 'tasks.percent-of.example', ['percentage calculator', 'percent']),
+  task('what-percent', 'money', 'tasks.what-percent.example', ['percentage calculator', 'percent']),
+  task('percent-change', 'money', 'tasks.percent-change.example', ['percentage change', 'increase', 'decrease']),
+  task('add-percent', 'money', 'tasks.add-percent.example', ['markup', 'vat', 'gst', 'tax', 'subtract percent']),
+  task('how-much-saved', 'money', 'modules.money.ex3', ['savings calculator', 'discount calculator', 'percent off']),
+  task('two-discounts', 'money', 'tasks.two-discounts.example', ['stacked discount', 'extra off', 'coupon']),
+  // loans (the plain payment is free; the full table, extra payments and rent versus buy are Pro)
+  task('loan-payment', 'loans', 'modules.loans.ex1', ['loan calculator', 'car loan', 'personal loan', 'student loan', 'apr', 'interest', 'monthly payment']),
+  task('mortgage-payment', 'loans', 'modules.loans.ex2', ['mortgage calculator', 'house payment', 'down payment', 'pmi', 'escrow', 'property tax', 'home loan']),
+  task('loan-amortization', 'loans', 'modules.loans.ex1', ['amortization schedule', 'payment table', 'interest total', 'payoff date'], false, true),
+  task('extra-payment', 'loans', 'modules.loans.ex1', ['pay off early', 'extra payment', 'biweekly', 'bi-weekly', 'interest saved'], false, true),
+  task('rent-vs-buy', 'loans', 'modules.loans.ex3', ['rent or buy', 'buy or rent', 'break even', 'renting vs buying', 'should i buy a house'], true, true),
+  // dates
+  task('days-between', 'dates', 'modules.dates.ex1', ['date calculator', 'days until', 'how many days', 'countdown', 'weeks between']),
+  task('date-add', 'dates', 'modules.dates.ex1', ['add days', 'subtract days', 'days from now', 'weeks from', 'months from', 'due date', 'deadline']),
+  task('weekday-of', 'dates', 'modules.dates.ex1', ['day of the week', 'what day was', 'weekday']),
+  task('age-on-date', 'dates', 'modules.dates.ex2', ['age calculator', 'how old', 'birthday', 'years old']),
+  task('hours-between', 'dates', 'modules.dates.ex3', ['time calculator', 'time between', 'hours worked', 'timesheet', 'overnight', 'shift']),
+  // health (BMI only)
+  task('bmi-metric', 'health', 'modules.health.ex1', ['bmi calculator', 'body mass index', 'kg', 'cm']),
+  task('bmi-imperial', 'health', 'modules.health.ex2', ['bmi calculator', 'body mass index', 'pounds', 'feet', 'inches', 'lb']),
+  // grades
+  task('gpa-calculator', 'grades', 'modules.grades.ex1', ['gpa calculator', 'grade point average', 'semester gpa', 'credits', 'letter grade']),
+  task('weighted-gpa', 'grades', 'modules.grades.ex2', ['honors', 'ap', 'ib', 'weighted gpa', '5.0 scale']),
+  task('cumulative-gpa', 'grades', 'modules.grades.ex3', ['cumulative gpa', 'overall gpa', 'prior gpa', 'transcript']),
   // school
   task('fraction-steps', 'school', 'modules.school.ex1', ['common denominator', 'lcd']),
   // fractions & ratios
@@ -82,10 +119,13 @@ export function availableTasks(): TaskDef[] {
   return TASKS.filter((t) => open.has(t.module));
 }
 
-/** Whether choosing this task lands on something that works: a free tool, Pro, or a paid tool's free example. */
+/**
+ * Whether choosing this task lands on something that works: a free tool, Pro, or a paid tool's (or a paid task's) free example.
+ * A task marked `pro` inside a free module (rent versus buy) is locked like a paid tool.
+ */
 export function canOpenTask(t: TaskDef, isPro: boolean): boolean {
   if (isPro || t.freeExample) return true;
-  return !MODULES.find((m) => m.id === t.module)?.pro;
+  return !(MODULES.find((m) => m.id === t.module)?.pro || t.pro);
 }
 
 /** Available tasks that work for this person. The calm Home is built only from these: it never leads to a locked screen. */

@@ -31,6 +31,22 @@
     "discrete": {
       "name": "logika",
       "blurb": "ověř úsudek, pravdivostní tabulky"
+    },
+    "loans": {
+      "name": "půjčky",
+      "blurb": "půjčka, hypotéka, nájem, nebo koupě"
+    },
+    "dates": {
+      "name": "data",
+      "blurb": "dny mezi daty, věk, čas"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "metrické nebo imperiální"
+    },
+    "grades": {
+      "name": "známky",
+      "blurb": "GPA, vážené, kumulativní"
     }
   },
   "home": {
@@ -350,18 +366,95 @@
       "tip": "spropitné {{pct}} % přidá {{tip}}.",
       "total": "celkem se platí {{total}}.",
       "each_one": "jeden člověk platí všechno: {{each}}.",
-      "each_few": "rozdělené mezi {{count}} je to {{each}} na osobu.",
-      "each_many": "rozdělené mezi {{count}} je to {{each}} na osobu.",
       "each_other": "rozdělené mezi {{count}} je to {{each}} na osobu.",
       "price": "cena je {{price}}.",
       "off": "sleva {{pct}} % ubere {{saved}}.",
       "after": "takže to stojí {{after}}.",
-      "tax": "daň {{pct}} % navíc dá {{final}}."
+      "tax": "daň {{pct}} % navíc dá {{final}}.",
+      "each_few": "rozdělené mezi {{count}} je to {{each}} na osobu.",
+      "each_many": "rozdělené mezi {{count}} je to {{each}} na osobu."
+    },
+    "reason": "{{field}}: type a number, like {{example}}",
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "procenta",
+    "tax": "daň",
+    "pct": {
+      "kind": {
+        "of": "x % z y",
+        "what": "kolik procent",
+        "change": "změna",
+        "adjust": "přidat nebo ubrat"
+      },
+      "hint": "zadej dvě čísla a uvidíš odpověď.",
+      "percent": "procenta",
+      "ofNumber": "z tohoto čísla",
+      "part": "část",
+      "whole": "celek",
+      "from": "z",
+      "to": "na",
+      "number": "číslo",
+      "plus": "přidat",
+      "minus": "ubrat",
+      "of": "procento z čísla",
+      "what": "kolik procent",
+      "change": "procentní změna",
+      "adjust": "přidat nebo ubrat procenta",
+      "result": "výsledek",
+      "toCent": "zaokrouhleno na setiny",
+      "asFraction": "jako zlomek",
+      "difference": "rozdíl",
+      "added": "přidáno",
+      "takenOff": "ubráno",
+      "dir": {
+        "up": "nárůst",
+        "down": "pokles",
+        "same": "beze změny"
+      },
+      "errZero": "celek nemůže být nula, protože z nuly se podíl vzít nedá.",
+      "errZeroFrom": "počáteční číslo nemůže být nula, protože změna od nuly nemá procenta.",
+      "say": {
+        "means": "{{pct}} % znamená {{pct}} z každých 100.",
+        "of": "{{pct}} % z {{base}} je {{result}}.",
+        "share": "{{part}} z {{whole}} je podíl z celku.",
+        "what": "{{part}} je {{percent}} z {{whole}}.",
+        "start": "šlo to z {{from}} na {{to}}.",
+        "up": "to je o {{change}} víc než {{from}}, nárůst o {{percent}}.",
+        "down": "to je o {{change}} méně než {{from}}, pokles o {{percent}}.",
+        "plus": "{{pct}} % z {{base}} je {{amount}}, takže po přidání vyjde {{result}}.",
+        "minus": "{{pct}} % z {{base}} je {{amount}}, takže po ubrání zbude {{result}}.",
+        "same": "to je stejné jako {{from}}, takže změna je {{percent}}."
+      },
+      "note": "přesné počty. hodnota označená ≈ je zaokrouhlená jen pro zobrazení.",
+      "noteChange": "procentní změna se měří od počátečního čísla, takže nárůst o 25 % a pak zpátky dolů není totéž jako pokles o 25 %.",
+      "name": {
+        "of": "procenta z",
+        "ratio": "jako podíl",
+        "percent": "v procentech",
+        "difference": "změna",
+        "amount": "částka",
+        "result": "výsledek"
+      }
+    },
+    "save": {
+      "pill": "úspora",
+      "title": "kolik ušetříš",
+      "first": "první sleva %",
+      "second": "pak další % (nepovinné)",
+      "together": "dohromady to je",
+      "errRange": "sleva musí být mezi 0 % a 100 % a daň nemůže být záporná.",
+      "note": "slevy se berou jedna po druhé, každá z ceny, která zbyla po té předchozí. peníze se počítají přesně a na setiny se zaokrouhlují až na konci.",
+      "notAdded": "{{added}} sečteno není {{effective}}: slevy za sebou uberou méně než jejich součet, rozdíl je {{difference}}.",
+      "say": {
+        "two": "{{first}} % dolů, pak {{second}} % dolů z nové ceny, ušetří celkem {{saved}}. to je sleva {{effective}}, ne obě slevy sečtené."
+      },
+      "name": {
+        "first": "první sleva",
+        "next": "další sleva",
+        "together": "úspora v procentech"
+      }
     },
     "uneven_few": "{{count}} lidé platí {{amount}}",
-    "uneven_many": "{{count}} člověka platí {{amount}}",
-    "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "uneven_many": "{{count}} člověka platí {{amount}}"
   },
   "school": {
     "title": "škola",
@@ -432,15 +525,15 @@
     "badMatrix": "vyplň každé políčko číslem",
     "mode": "režim",
     "kind": "sekce",
-    "digitsCount_few": "{{count}} číslice",
-    "digitsCount_many": "{{count}} číslice",
     "graph": "graph of the polynomial and its {{what}}",
     "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
     "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
     "sieveKey": "prime (grid shows 1 to {{max}})",
     "replay": "replay",
     "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example"
+    "freeExample": "free example",
+    "digitsCount_few": "{{count}} číslice",
+    "digitsCount_many": "{{count}} číslice"
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -551,6 +644,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "logika, úsudek, důkaz, pravdivostní tabulka, myšlení"
+    },
+    "loans": {
+      "how": "Spočítej splátku půjčky nebo hypotéky. Pro přidá celou tabulku splátek, mimořádné splátky a nájem proti koupi.",
+      "ex1": "půjčka 20000, úrok 7 %, 5 let",
+      "ex2": "nemovitost za 400000, 20 % vlastních zdrojů, 6,5 %, 30 let",
+      "ex3": "nájem 2200 měsíčně, nebo koupě bytu za 400000",
+      "keywords": "půjčka, úvěr, hypotéka, úrok, splátka, rpsn, nájem, koupě, dům, byt, auto"
+    },
+    "dates": {
+      "how": "Spočítej dny mezi dvěma daty, přidej nebo uber dny, zjisti věk, nebo změř směnu přes půlnoc.",
+      "ex1": "dny od 3. března do 31. prosince 2026",
+      "ex2": "věk pro datum narození 15. května 1990",
+      "ex3": "22:00 až 6:00",
+      "keywords": "datum, dny, věk, narozeniny, den v týdnu, čas, hodiny, kalendář"
+    },
+    "health": {
+      "how": "Spočítej BMI dospělého v kilogramech a centimetrech, nebo v librách, stopách a palcích.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 ft 9 in",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "bmi, index tělesné hmotnosti, hmotnost, výška, kg, lb"
+    },
+    "grades": {
+      "how": "Spočítej GPA ze známek a kreditů, i s váženými předměty a kumulativním GPA.",
+      "ex1": "A 3 kredity, B+ 4 kredity, C 3 kredity, A- 2 kredity",
+      "ex2": "stejný semestr s předmětem honors a AP, vážené",
+      "ex3": "GPA 3,50 za 60 kreditů, plus tento semestr",
+      "keywords": "gpa, známky, průměr, kredity, semestr, honors, ap, škola, vysoká škola"
     }
   },
   "tasks": {
@@ -633,6 +754,99 @@
     "partial-derivative": {
       "title": "parciální derivace",
       "keywords": "více proměnných, gradient"
+    },
+    "tip-amount": {
+      "title": "spočítej spropitné",
+      "keywords": "kalkulačka spropitného, dýško, restaurace, procenta"
+    },
+    "percent-of": {
+      "title": "najdi procento z čísla",
+      "keywords": "procento z, procenta, 20 % z, část z",
+      "example": "18 % z 240"
+    },
+    "what-percent": {
+      "title": "zjisti, kolik procent je jedno číslo z druhého",
+      "keywords": "kolik procent, poměr, podíl, skóre",
+      "example": "45 je kolik procent z 60"
+    },
+    "percent-change": {
+      "title": "najdi procentní změnu mezi dvěma čísly",
+      "keywords": "nárůst, pokles, růst, propad, rozdíl",
+      "example": "80 na 100"
+    },
+    "add-percent": {
+      "title": "přidej nebo uber procenta",
+      "keywords": "daň, přirážka, dph, odečíst procenta, přičíst procenta",
+      "example": "49,99 plus 8 %"
+    },
+    "how-much-saved": {
+      "title": "zjisti, kolik ušetří sleva",
+      "keywords": "úspora, procenta dolů, výprodej, cena ve výprodeji, cena po slevě"
+    },
+    "two-discounts": {
+      "title": "dej druhou slevu z ceny po slevě",
+      "keywords": "sleva navíc, kupón, slevy za sebou, dvojitá sleva",
+      "example": "100 se slevou 20 %, pak 10 %"
+    },
+    "loan-payment": {
+      "title": "spočítej splátku půjčky",
+      "keywords": "měsíční splátka, půjčka na auto, spotřebitelský úvěr, studentská půjčka, úrok, rpsn"
+    },
+    "mortgage-payment": {
+      "title": "spočítej splátku hypotéky",
+      "keywords": "dům, byt, úvěr na bydlení, vlastní zdroje, daň, pojištění, pojištění hypotéky, svj"
+    },
+    "loan-amortization": {
+      "title": "uvidíš každou splátku půjčky",
+      "keywords": "tabulka splátek, splátkový kalendář, úroky celkem, datum splacení, zůstatek"
+    },
+    "extra-payment": {
+      "title": "zjisti, co ušetří mimořádné splátky",
+      "keywords": "splatit dřív, ušetřený úrok, každé dva týdny, jednorázová splátka"
+    },
+    "rent-vs-buy": {
+      "title": "porovnej nájem s koupí",
+      "keywords": "nájem nebo koupě, bod zvratu, vlastní nebo nájemní, bydlení, předpoklady"
+    },
+    "days-between": {
+      "title": "spočítej dny mezi dvěma daty",
+      "keywords": "kolik dní, do, od, odpočet, týdny"
+    },
+    "date-add": {
+      "title": "přidej nebo uber dny, týdny nebo měsíce",
+      "keywords": "datum plus, datum minus, termín, uzávěrka, za kolik dní"
+    },
+    "weekday-of": {
+      "title": "najdi den v týdnu pro datum",
+      "keywords": "den v týdnu, jaký den, pondělí, pátek"
+    },
+    "age-on-date": {
+      "title": "spočítej věk",
+      "keywords": "kolik je mu let, narozeniny, roky měsíce dny, narozen"
+    },
+    "hours-between": {
+      "title": "spočítej hodiny mezi dvěma časy",
+      "keywords": "čas, směna, přes noc, půlnoc, výkaz práce, přestávka"
+    },
+    "bmi-metric": {
+      "title": "spočítej BMI v kilogramech a centimetrech",
+      "keywords": "index tělesné hmotnosti, hmotnost, výška, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "spočítej BMI v librách, stopách a palcích",
+      "keywords": "index tělesné hmotnosti, hmotnost, výška, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "spočítej GPA",
+      "keywords": "průměr známek, známky, kredity, semestr, písmenná známka"
+    },
+    "weighted-gpa": {
+      "title": "spočítej vážené GPA",
+      "keywords": "honors, ap, ib, stupnice 5.0, vážené"
+    },
+    "cumulative-gpa": {
+      "title": "spočítej kumulativní GPA",
+      "keywords": "celkové gpa, dřívější gpa, výpis známek, dosavadní kredity"
     }
   },
   "share": {
@@ -652,8 +866,6 @@
     "next": "další krok",
     "count": "krok {{n}} z {{total}}",
     "more_one": "ještě {{count}} krok",
-    "more_few": "ještě {{count}} kroky",
-    "more_many": "ještě {{count}} kroku",
     "more_other": "ještě {{count}} kroků",
     "rule": {
       "brackets": {
@@ -688,7 +900,9 @@
         "name": "zleva doprava",
         "why": "čekají dva kroky stejného druhu: ten vlevo jde první."
       }
-    }
+    },
+    "more_few": "ještě {{count}} kroky",
+    "more_many": "ještě {{count}} kroku"
   },
   "assist": {
     "about": "asi {{n}}",
@@ -941,5 +1155,454 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "Úrok každé splátky se zaokrouhlí na setiny. Poslední splátka doplatí, co zbývá.",
+      "estimateIncomeTax": "Odhad ze zadaných čísel. Nepočítá s poplatky, změnami úrokové sazby ani s daní z příjmu a není to finanční poradenství.",
+      "mortgageAssumed": "Daň z nemovitosti, pojištění, HOA a PMI jsou zadané částky rozložené do 12 měsíců. Tato kalkulačka předpokládá, že PMI skončí, jakmile úvěr klesne na 80 % ceny; kdy skutečně skončí, rozhoduje tvůj poskytovatel úvěru."
+    },
+    "title": "půjčky",
+    "start": "pro start zadej půjčku",
+    "mode": {
+      "loan": "půjčka",
+      "mortgage": "hypotéka",
+      "rentbuy": "nájem, nebo koupě"
+    },
+    "amount": "výše půjčky",
+    "rate": "úroková sazba % ročně",
+    "term": "doba splácení",
+    "unit": {
+      "years": "roky",
+      "months": "měsíce"
+    },
+    "payment": "měsíční splátka",
+    "payments": "splátky",
+    "payoff": "splaceno",
+    "totalInterest": "úroky celkem",
+    "totalPaid": "zaplaceno celkem",
+    "work": {
+      "rate": "sazba za měsíc"
+    },
+    "say": {
+      "payment_one": "splátka je {{payment}} měsíčně, po dobu {{count}} měsíce.",
+      "payment_other": "splátka je {{payment}} měsíčně, po dobu {{count}} měsíců.",
+      "rate": "sazba za měsíc je {{rate}} %, roční sazba vydělená 12.",
+      "interest": "na úrocích zaplatíš {{interest}}, celkem {{total}}.",
+      "payoff": "termín poslední splátky: {{date}}.",
+      "extraSaved": "změny ušetří {{saved}} na úrocích a splatíš o {{span}} dřív.",
+      "extraNothing": "tyto změny zatím nic neušetří.",
+      "extraCounts": "počet splátek se změní z {{before}} na {{after}}.",
+      "payment_few": "splátka je {{payment}} měsíčně, po dobu {{count}} měsíců.",
+      "payment_many": "splátka je {{payment}} měsíčně, po dobu {{count}} měsíce."
+    },
+    "error": {
+      "principal": "výše půjčky musí být víc než 0 a ne víc než bilion.",
+      "rate": "úroková sazba musí být mezi 0 a 100 procenty.",
+      "term": "doba splácení musí být celý počet měsíců, od 1 do 600 (50 let).",
+      "extra": "mimořádná splátka musí být 0 nebo víc a ne víc než půjčka, a jednorázová splátka musí připadnout na splátku, kterou půjčka má.",
+      "date": "takové datum neexistuje.",
+      "price": "cena nemovitosti musí být víc než 0.",
+      "down": "vlastní zdroje musí být 0 nebo víc a méně než cena.",
+      "costs": "některý náklad nebo procento je mimo rozsah. žádný nemůže být záporný.",
+      "growth": "růst a výnos musí být mezi -20 a 30 procenty.",
+      "rent": "nájem musí být víc než 0.",
+      "horizon": "počet let k porovnání musí být celé číslo od 1 do 40."
+    },
+    "time": {
+      "years_one": "{{count}} rok",
+      "years_other": "{{count}} let",
+      "months_one": "{{count}} měsíc",
+      "months_other": "{{count}} měsíců",
+      "none": "žádný čas",
+      "years_few": "{{count}} roky",
+      "years_many": "{{count}} roku",
+      "months_few": "{{count}} měsíce",
+      "months_many": "{{count}} měsíce"
+    },
+    "table": {
+      "title": "tabulka splátek",
+      "lasts_one": "{{span}} · {{count}} splátka",
+      "lasts_other": "{{span}} · {{count}} splátek",
+      "byYear": "po letech",
+      "each": "každá splátka",
+      "year": "rok",
+      "payment": "splátka",
+      "balance": "zbývá splatit",
+      "more_one": "ukázat další {{count}}",
+      "more_other": "ukázat dalších {{count}}",
+      "rowSay": "splátka {{n}}, {{date}}: úrok {{interest}}, půjčka {{principal}}, zbývá splatit {{balance}}",
+      "yearSay": "rok {{year}}: úrok {{interest}}, půjčka {{principal}}, zbývá splatit {{balance}}",
+      "last": "poslední splátka je {{amount}}. doplatí, co zbývá.",
+      "lasts_few": "{{span}} · {{count}} splátky",
+      "lasts_many": "{{span}} · {{count}} splátky",
+      "more_few": "ukázat další {{count}}",
+      "more_many": "ukázat další {{count}}"
+    },
+    "bar": {
+      "label": "ze všeho, co zaplatíš, jde {{principal}} na splacení půjčky a {{interest}} jsou úroky.",
+      "principal": "půjčka",
+      "interest": "úrok"
+    },
+    "extra": {
+      "title": "co ušetří mimořádné splátky",
+      "each": "navíc s každou splátkou",
+      "lump": "jednorázová mimořádná splátka",
+      "at": "u splátky",
+      "biweekly": "plať polovinu každé 2 týdny",
+      "saved": "ušetřené úroky",
+      "sooner": "splaceno dřív o",
+      "before": "úroky beze změny",
+      "after": "úroky se změnou",
+      "biweeklyNote": "Platit každé 2 týdny znamená polovinu měsíční splátky, 26krát za rok. To je 13 měsíčních splátek za rok místo 12."
+    },
+    "locked": {
+      "cta": "odemknout",
+      "table": "tabulka splátek je součástí Pro",
+      "tableBody": "uvidíš každou splátku a kolik z toho, co platíš, jsou úroky.",
+      "extra": "mimořádné splátky jsou součástí Pro",
+      "extraBody": "uvidíš, kolik času a úroků ušetří mimořádné splátky.",
+      "rentbuy": "nájem, nebo koupě je součástí Pro",
+      "rentbuyBody": "porovnej nájem s koupí rok po roku, s každým předpokladem na očích a ke změně.",
+      "rentbuyChange": "změnit čísla",
+      "rentbuyChangeBody": "tento příklad je zdarma. odemkni Pro a změň cenu, nájem i každý předpoklad."
+    },
+    "m": {
+      "price": "cena nemovitosti",
+      "downPct": "vlastní zdroje %",
+      "downAmount": "vlastní zdroje",
+      "asPercent": "% z ceny",
+      "asAmount": "částka",
+      "years": "doba v letech",
+      "costsHint": "náklady na vlastnictví jsou nepovinné. nech pole prázdné, když žádné nejsou.",
+      "taxYear": "daň z nemovitosti ročně",
+      "insuranceYear": "pojištění nemovitosti ročně",
+      "hoaMonth": "SVJ měsíčně",
+      "pmiPct": "pojištění hypotéky % ročně",
+      "monthly": "měsíční splátka",
+      "pi": "půjčka a úrok",
+      "tax": "daň z nemovitosti",
+      "insurance": "pojištění nemovitosti",
+      "hoa": "SVJ",
+      "pmi": "pojištění hypotéky",
+      "loan": "vypůjčená částka",
+      "down": "vlastní zdroje",
+      "say": {
+        "total": "celá měsíční splátka je {{total}}, z toho {{pi}} je půjčka a její úrok.",
+        "loan": "půjčíš si {{loan}}: cena {{price}} minus vlastní zdroje {{down}}.",
+        "length": "úvěr běží {{span}}."
+      },
+      "pmiEndsAssumed": "Tato kalkulačka předpokládá, že pojištění hypotéky skončí po splátce {{n}} ({{span}} od začátku), kdy úvěr klesne na 80 % ceny. Kdy skutečně skončí, rozhoduje tvůj poskytovatel úvěru. Potom je měsíční splátka {{after}}."
+    },
+    "rb": {
+      "example": "tohle je příklad zdarma. jeho čísla jsou pevná.",
+      "assumptions": "předpoklady",
+      "assumptionsHint": "každé číslo tady jde změnit a odpověď se přizpůsobí.",
+      "assumptionsLocked": "tohle jsou čísla, ze kterých příklad vychází.",
+      "reset": "zpět na obvyklá čísla",
+      "ahead": "koupě vychází lépe od roku {{year}}.",
+      "behind_one": "během {{count}} roku zůstává nájem ve výhodě.",
+      "behind_other": "během {{count}} let zůstává nájem ve výhodě.",
+      "afterBuy_one": "koupě, po {{count}} roce",
+      "afterBuy_other": "koupě, po {{count}} letech",
+      "afterRent_one": "nájem, po {{count}} roce",
+      "afterRent_other": "nájem, po {{count}} letech",
+      "difference": "koupě minus nájem",
+      "buyingAhead": "koupě na konci nechá víc.",
+      "rentingAhead": "nájem na konci nechá víc.",
+      "chart": "kolik co stojí za rok",
+      "lineBuy": "vlastní bydlení (plná čára)",
+      "lineRent": "nájem (čárkovaná čára)",
+      "span": "rok 1 až rok {{last}}",
+      "rentPaid": "zaplaceno za nájem",
+      "ownPaid": "zaplaceno za vlastní",
+      "advantage": "náskok koupě",
+      "rowSay": "rok {{year}}: zaplaceno za nájem {{rent}}, zaplaceno za vlastní {{own}}, koupě minus nájem {{advantage}}",
+      "shareAhead": "koupě vychází lépe",
+      "shareYear": "od roku {{year}}",
+      "shareNone_one": "ne během {{count}} roku",
+      "shareNone_other": "ne během {{count}} let",
+      "work": {
+        "upfront": "předem",
+        "loan": "půjčka",
+        "payment": "splátka",
+        "year1": "rok 1: nájem | vlastní"
+      },
+      "say": {
+        "upfront": "předem potřebuješ {{upfront}}. splátka hypotéky je pak {{payment}} měsíčně.",
+        "year1": "v roce 1 stojí nájem {{rent}} a vlastní bydlení {{own}}.",
+        "end_one": "po {{count}} roce koupě nechá {{buy}} a nájem nechá {{rent}}.",
+        "end_other": "po {{count}} letech koupě nechá {{buy}} a nájem nechá {{rent}}.",
+        "end_few": "po {{count}} letech koupě nechá {{buy}} a nájem nechá {{rent}}.",
+        "end_many": "po {{count}} roku koupě nechá {{buy}} a nájem nechá {{rent}}."
+      },
+      "aheadThenBehind": "koupě vycházela několik let lépe, ale do {{years}}. roku nechá víc nájem.",
+      "behind_few": "během {{count}} let zůstává nájem ve výhodě.",
+      "behind_many": "během {{count}} roku zůstává nájem ve výhodě.",
+      "afterBuy_few": "koupě, po {{count}} letech",
+      "afterBuy_many": "koupě, po {{count}} roku",
+      "afterRent_few": "nájem, po {{count}} letech",
+      "afterRent_many": "nájem, po {{count}} roku",
+      "shareNone_few": "ne během {{count}} let",
+      "shareNone_many": "ne během {{count}} roku"
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "Hrubé porovnání postavené na předpokladech uvedených tady. Změň kterýkoli z nich a odpověď se změní. Není to finanční rada.",
+      "method": "Každý měsíc obě strany utratí, kolik stojí jejich bydlení, a kdo platí méně, rozdíl ušetří. Koupě vychází lépe, když to, co by zbylo po prodeji nemovitosti, plus případné úspory, je aspoň tolik, kolik má ušetřeno nájemník.",
+      "notIncluded": "Nezahrnuje: vliv daně z příjmu, náklady na stěhování, pojištění hypotéky, měnící se sazbu ani prodej v jiném čase."
+    },
+    "field": {
+      "homePrice": "cena nemovitosti",
+      "monthlyRent": "nájem za měsíc, první rok",
+      "downPaymentPct": "vlastní zdroje (% z ceny)",
+      "mortgageRatePct": "sazba hypotéky (% ročně)",
+      "termYears": "doba hypotéky (roky)",
+      "closingCostsPct": "náklady při koupi (% z ceny)",
+      "sellingCostsPct": "náklady při prodeji (% z prodejní ceny)",
+      "propertyTaxPct": "daň z nemovitosti (% z hodnoty ročně)",
+      "insurancePct": "pojištění nemovitosti (% z hodnoty ročně)",
+      "maintenancePct": "údržba (% z hodnoty ročně)",
+      "homeGrowthPct": "růst hodnoty nemovitosti (% ročně)",
+      "rentGrowthPct": "zvýšení nájmu (% ročně)",
+      "rentersInsuranceYearly": "pojištění nájemníka (ročně)",
+      "investReturnPct": "výnos z úspor (% ročně)",
+      "years": "počet let k porovnání"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "Jen pro dospělé. Děti a dospívající se měří jinak.",
+      "roughScreen": "BMI je hrubé orientační číslo. Nevidí svaly, kosti, věk ani postavu a o jednom člověku neříká nic jistého."
+    },
+    "category": {
+      "underweight": "Rozmezí podváhy (pod 18,5)",
+      "healthy": "Rozmezí zdravé hmotnosti (18,5 až 24,9)",
+      "overweight": "Rozmezí nadváhy (25 až 29,9)",
+      "obese": "Rozmezí obezity (30 a více)"
+    },
+    "title": "bmi",
+    "bmi": "bmi",
+    "metric": "metrické",
+    "imperial": "imperiální",
+    "weight": "hmotnost",
+    "height": "výška",
+    "weightKg": "hmotnost (kg)",
+    "weightLb": "hmotnost (lb)",
+    "heightCm": "výška (cm)",
+    "feet": "stopy",
+    "inches": "palce",
+    "hint": "pro dospělé. zadej svou hmotnost a výšku.",
+    "bad": "tomu číslu nerozumím",
+    "error": {
+      "weight": "hmotnost musí být mezi {{min}} a {{max}}.",
+      "height": "výška musí být mezi {{min}} a {{max}}."
+    },
+    "working": {
+      "height": "výška v metrech",
+      "squared": "výška na druhou"
+    },
+    "say": {
+      "divide": "{{weight}} děleno {{squared}} je {{bmi}}.",
+      "shown": "zobrazeno na jedno desetinné místo: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "Je ti 18 let nebo víc?",
+      "yes": "18 let nebo víc",
+      "no": "méně než 18 let",
+      "needed": "Nejdřív odpověz na otázku výše. Kategorie BMI platí pro dospělé."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Používá tabulku převodu známek na body, kterou vidíš tady. Změň kterýkoli řádek podle své školy.",
+      "weighted": "Vážené: předměty honors přidají 0,5 a předměty AP nebo IB přidají 1,0 ke každé úspěšné známce. Změň bonusy podle své školy.",
+      "school": "Školy počítají známky různě. Než se na toto číslo spolehneš, ověř si to u své."
+    },
+    "title": "gpa",
+    "hint": "přidej známku a kredity každého předmětu.",
+    "gpa": "gpa",
+    "gpaTerm": "gpa za semestr",
+    "gpaCumulative": "kumulativní gpa",
+    "creditsTotal": "kredity za semestr",
+    "creditsAll": "kredity celkem",
+    "points": "body za známky",
+    "priorPoints": "dřívější body za známky",
+    "courseGrade": "předmět {{n}}: {{grade}}",
+    "gradeN": "známka {{n}}",
+    "credits": "kredity",
+    "removeN": "odebrat předmět {{n}}",
+    "add": "přidat předmět",
+    "weighted": "vážené",
+    "prior": "dřívější gpa",
+    "priorGpa": "dřívější gpa",
+    "priorCredits": "dřívější kredity",
+    "scale": "stupnice známek",
+    "scaleHint": "změň hodnotu, pokud tvá škola hodnotí písmeno jinak.",
+    "bonusHonors": "bonus za honors",
+    "bonusAp": "bonus za ap",
+    "resetScale": "obnovit stupnici",
+    "level": {
+      "regular": "běžný",
+      "honors": "honors",
+      "ap": "ap"
+    },
+    "say": {
+      "term_one": "{{count}} předmět, kreditů celkem: {{credits}}.",
+      "term_other": "{{count}} předmětů, kreditů celkem: {{credits}}.",
+      "points": "body známek krát kredity, sečtené, dají body za známky: {{points}}.",
+      "divide": "{{points}} děleno {{credits}} je {{gpa}}.",
+      "cumulative": "se započtením dřívějších kreditů ({{credits}}) s gpa {{prior}} je kumulativní gpa {{gpa}}.",
+      "term_few": "{{count}} předměty, kreditů celkem: {{credits}}.",
+      "term_many": "{{count}} předmětu, kreditů celkem: {{credits}}."
+    },
+    "error": {
+      "missingGrade": "předmět {{n}} potřebuje známku.",
+      "unknownGrade": "předmět {{n}}: „{{grade}}“ není na stupnici známek.",
+      "missingCredits": "předmět {{n}} potřebuje kredity.",
+      "credits": "předmět {{n}}: kredity musí být číslo větší než nula.",
+      "points": "předmět {{n}}: body za známku musí být mezi 0 a {{max}}.",
+      "scale": "hodnota na stupnici pro {{letter}} musí být mezi 0 a {{max}}.",
+      "bonusHonors": "bonus za honors musí být mezi 0 a {{max}}.",
+      "bonusAp": "bonus za ap musí být mezi 0 a {{max}}.",
+      "prior": "dřívější gpa musí být mezi 0 a {{max}}.",
+      "count": "to je víc předmětů, než se sem vejde ({{max}}).",
+      "noCredits": "přidej aspoň jeden předmět s kredity."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "Datum na konci měsíce se posune na poslední den kratšího měsíce: 31. 1. plus 1 měsíc je 28. 2. (v přestupném roce 29.).",
+      "leapBirthday": "Narozeniny 29. února se v nepřestupných letech počítají 28. února.",
+      "midnight": "Časový úsek, který končí dřív, než začal, běží přes půlnoc do dalšího dne.",
+      "span": "Roky a měsíce se počítají v celých měsících od dřívějšího data. Dny jsou to, co zbude."
+    },
+    "title": "data",
+    "mode": {
+      "between": "dny mezi",
+      "add": "přidat nebo ubrat",
+      "age": "věk",
+      "time": "čas mezi"
+    },
+    "today": "dnes",
+    "month": "měsíc",
+    "day": "den",
+    "year": "rok",
+    "from": "od",
+    "to": "do",
+    "start": "počáteční datum",
+    "birth": "datum narození",
+    "on": "k tomuto datu",
+    "plus": "přidat",
+    "minus": "ubrat",
+    "years": "roky",
+    "months": "měsíce",
+    "weeks": "týdny",
+    "days": "dny",
+    "hour": "hodina",
+    "minute": "minuta",
+    "am": "dop.",
+    "pm": "odp.",
+    "h24": "24hodinový",
+    "fullDay": "stejný čas = celý den",
+    "breakField": "přestávka (minuty)",
+    "startTime": "začátek",
+    "endTime": "konec",
+    "hint": {
+      "between": "vyplň obě data a dny se spočítají.",
+      "add": "vyplň počáteční datum a kolik přidat nebo ubrat.",
+      "age": "vyplň datum narození a datum, ke kterému se měří.",
+      "time": "vyplň začátek a konec."
+    },
+    "err": {
+      "range": "toto datum je mimo rozsah, se kterým to umí pracovat.",
+      "order": "datum narození musí být stejné nebo dřívější než druhé datum.",
+      "break": "přestávka nemůže být delší než čas mezi."
+    },
+    "badDate": "to ještě není skutečné datum.",
+    "badDateCalm": "to ještě není skutečné datum. zkontroluj měsíc, den a rok.",
+    "badTime": "to ještě není skutečný čas.",
+    "badTimeCalm": "to ještě není skutečný čas. zkontroluj hodinu a minutu.",
+    "apart": "rozdíl ve dnech",
+    "calendar": "v kalendářních jednotkách",
+    "wholeMonths": "celé měsíce",
+    "daysLeft": "zbývající dny",
+    "theDate": "datum",
+    "weekdayOf": "den v týdnu",
+    "age": "věk",
+    "inMonths": "v měsících",
+    "inWeeks": "v týdnech",
+    "inDays": "ve dnech",
+    "bornOn": "den narození",
+    "nextBirthday": "příští narozeniny",
+    "toGo": "zbývá",
+    "span": "čas mezi",
+    "break": "přestávka",
+    "worked": "odpracováno",
+    "asHours": "v desetinných hodinách",
+    "hours": "{{hours}} h",
+    "hm": "{{h}} h {{m}} min",
+    "reversed": "data byla obráceně, tak se prohodila. počet je stejný tak i tak.",
+    "nYears_one": "{{n}} rok",
+    "nYears_other": "{{n}} let",
+    "nMonths_one": "{{n}} měsíc",
+    "nMonths_other": "{{n}} měsíců",
+    "nWeeks_one": "{{n}} týden",
+    "nWeeks_other": "{{n}} týdnů",
+    "nDays_one": "{{n}} den",
+    "nDays_other": "{{n}} dní",
+    "weekday": {
+      "0": "neděle",
+      "1": "pondělí",
+      "2": "úterý",
+      "3": "středa",
+      "4": "čtvrtek",
+      "5": "pátek",
+      "6": "sobota"
+    },
+    "say": {
+      "between": "od {{from}} do {{to}} je to {{days}}.",
+      "weeks": "to je {{weeks}}.",
+      "span": "v kalendářních jednotkách: {{span}}.",
+      "plus": "{{start}} plus {{amount}} je {{result}} ({{day}}).",
+      "minus": "{{start}} minus {{amount}} je {{result}} ({{day}}).",
+      "age": "datum narození {{birth}}, ke dni {{on}} je věk {{age}}.",
+      "ageTotal": "celkem je to {{months}}, neboli {{days}}.",
+      "birthday": "dnes jsou narozeniny.",
+      "nextBirthday": "příští narozeniny jsou za {{days}}, {{date}}.",
+      "born": "den narození: {{day}}.",
+      "time": "od {{from}} do {{to}} je to {{total}}.",
+      "break": "po odečtení přestávky ({{minutes}} min) zbývá {{worked}}.",
+      "decimal": "v desetinných hodinách je to {{hours}}."
+    },
+    "minutes": "{{minutes}} min",
+    "nYears_few": "{{n}} roky",
+    "nYears_many": "{{n}} roku",
+    "nMonths_few": "{{n}} měsíce",
+    "nMonths_many": "{{n}} měsíce",
+    "nWeeks_few": "{{n}} týdny",
+    "nWeeks_many": "{{n}} týdne",
+    "nDays_few": "{{n}} dny",
+    "nDays_many": "{{n}} dne"
+  },
+  "review": {
+    "section": "Hodnocení a zpětná vazba",
+    "rate": "Ohodnoť calcCalc v App Storu",
+    "rateHint": "Otevře App Store, kde můžeš napsat recenzi.",
+    "feedback": "Poslat zpětnou vazbu",
+    "feedbackHint": "Otevře e-mail pro nás. Zůstane jen mezi námi a nikde se nezveřejní.",
+    "feedbackSubject": "calcCalc – zpětná vazba"
   }
 }

@@ -1,1 +1,1 @@
-Prima versione: calcolatrice con frazioni esatte, cucina, pollici, denaro, passaggi per la scuola e laboratorio.
+Prima versione: calcolatrice con frazioni esatte, cucina, frazioni di pollice per il fai da te, denaro, passaggi per la scuola, laboratorio, prestiti, BMI, date e voti.

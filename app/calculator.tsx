@@ -25,6 +25,7 @@ import { ExactView } from '../src/ui/Fraction';
 import { feel } from '../src/feel/feel';
 import { fitChars, fitExactSize } from '../src/ui/fitExact';
 import { useMode } from '../src/features/mode';
+import { useReviewPrompt } from '../src/features/reviewPrompt';
 import { StepsLink, useSteps, WorkingLines } from '../src/modules/steps/Steps';
 import { ballparkText, whyCardFor, type WhyCard } from '../src/modules/assist';
 import { WhySheet } from '../src/modules/assist/WhySheet';
@@ -177,8 +178,9 @@ function Calculator() {
   const removeHistory = useCalcHistory((s) => s.remove);
   const clearHistory = useCalcHistory((s) => s.clear);
   const mode = useMode();
+  const review = useReviewPrompt();
   // a task chosen on Home arrives with its example: fill it in once, on first show
-  const loadExample = (text: string) => { setExpr(text); setCommitted(false); setErr(null); };
+  const loadExample = (text: string) => { review.cancel(); setExpr(text); setCommitted(false); setErr(null); };
 
   const res = useMemo(() => calculate(expr, { syntax }), [expr, syntax]);
   const shown = res.ok ? formatValue(res.value, syntax, { mixed }) : null;
@@ -243,17 +245,21 @@ function Calculator() {
         if (!committed) setLastSum(expr);
         if (sum.trim() && sum.trim() !== shown.plain) addHistory(sum, shown.plain);
         setExpr(shown.plain); setCommitted(true); setLanded((n) => n + 1);
+        // a success moment for the review rules: a fresh sum that gave an answer (pressing = again on a shown answer does not count)
+        if (!committed && sum.trim() !== shown.plain) review.success();
         // the answer, then its decimal in words when it is not a whole number. iOS has no live region that speaks it,
         // so it is announced here; Android speaks it through the polite live region below, and announcing it too would say it twice
         const whole = shown.exact.type === 'integer' || shown.exact.type === 'approx';
         if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(whole ? shown.plain : `${shown.plain}, ${decimalSpoken(shown.decimal, (k, v) => t(k, v ?? {}))}`);
       } else if (plan.kind === 'error') {
+        review.cancel();
         setErr({ code: plan.code }); setShakes((n) => n + 1);
         if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(mode.calm ? t('assist.unfinished') : t(errorKey(plan.code)));
       }
       return;
     }
     setErr(null);
+    review.cancel(); // any other key: the person is still typing
     if (k.fn === 'ac') { setExpr(''); setCommitted(false); return; }
     if (k.fn === 'del') { setExpr((e) => deleteLast(e)); setCommitted(false); return; }
     if (k.fn === 'neg') { setExpr((e) => negateExpr(e)); setCommitted(false); return; }
@@ -267,7 +273,7 @@ function Calculator() {
     setCommitted(false);
   };
 
-  const useEntry = (e: HistoryEntry) => { setExpr(e.expr); setCommitted(false); setErr(null); setHistoryOpen(false); };
+  const useEntry = (e: HistoryEntry) => { review.cancel(); setExpr(e.expr); setCommitted(false); setErr(null); setHistoryOpen(false); };
   const arrow = isRtl(i18nHook.language) ? '→' : '←';
   // a workspace opened by a deep link has nothing to go back to: land on the toolbox instead
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));

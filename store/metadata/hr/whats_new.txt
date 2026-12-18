@@ -1,1 +1,1 @@
-Prva verzija: kalkulator s točnim razlomcima, kuhanje, inči, novac, koraci za školu i laboratorij.
+Prvo izdanje: kalkulator s točnim razlomcima, kuhanje, razlomci inča za uradi sam, novac, koraci za školu, laboratorij, krediti, BMI, datumi i ocjene.

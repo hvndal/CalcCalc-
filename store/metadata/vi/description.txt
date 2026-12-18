@@ -6,10 +6,14 @@ BÊN TRONG CÓ GÌ
 • DIY: cộng và trừ phân số inch, làm tròn đến 1/16, đổi giữa inch và milimét.
 • Tiền bạc: tiền boa, chia hóa đơn, giảm giá.
 • Trường học: phân số kèm lời giải từng bước.
+• Khoản vay: tiền trả góp khoản vay và thế chấp nhà, cùng so sánh thuê và mua.
+• Sức khỏe: chỉ số khối cơ thể (BMI) cho người lớn, theo đơn vị mét hoặc hệ Anh-Mỹ.
+• Ngày tháng: số ngày giữa hai ngày, cộng ngày, tuổi vào một ngày và thời gian làm việc.
+• Điểm số: GPA từ điểm các môn, có hệ số honors và AP cùng GPA trước đó.
 • Phòng thí nghiệm (calcCalc Pro): đạo hàm và tích phân của đa thức, phân tích thừa số nguyên tố, các chữ số của pi và căn bậc hai, ma trận chính xác.
 
 Không cần tài khoản, không có quảng cáo. Mọi thứ chạy trên thiết bị của bạn, kể cả khi ngoại tuyến.
 
-calcCalc Pro bổ sung logic, phòng thí nghiệm, giao diện màu và biểu tượng ứng dụng; các công cụ khác dùng được mà không cần gói. Bạn có thể mua một lần và dùng mãi, hoặc đăng ký hằng tháng hoặc hằng năm. Gói đăng ký được tính phí vào tài khoản Apple của bạn và tự động gia hạn trừ khi bạn hủy ít nhất 24 giờ trước khi hết kỳ. Quản lý hoặc hủy trong cài đặt tài khoản Apple.
+calcCalc Pro bổ sung logic, phòng thí nghiệm, bảng trả nợ khoản vay đầy đủ, khoản trả thêm cho khoản vay, so sánh thuê và mua, giao diện màu và biểu tượng ứng dụng; các công cụ khác dùng được mà không cần gói. Bạn có thể mua một lần và dùng mãi, hoặc đăng ký hằng tháng hoặc hằng năm. Gói đăng ký được tính phí vào tài khoản Apple của bạn và tự động gia hạn trừ khi bạn hủy ít nhất 24 giờ trước khi hết kỳ. Quản lý hoặc hủy trong cài đặt tài khoản Apple.
 
 Điều khoản sử dụng (EULA tiêu chuẩn của Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

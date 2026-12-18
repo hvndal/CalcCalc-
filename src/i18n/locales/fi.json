@@ -31,6 +31,22 @@
     "discrete": {
       "name": "logiikka",
       "blurb": "tarkista päättely, totuustaulut"
+    },
+    "loans": {
+      "name": "lainat",
+      "blurb": "laina, asuntolaina, vuokraa vai osta"
+    },
+    "dates": {
+      "name": "päivämäärät",
+      "blurb": "päiviä välissä, ikä, aika"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "metrinen tai imperiaalinen"
+    },
+    "grades": {
+      "name": "arvosanat",
+      "blurb": "GPA, painotettu, kumulatiivinen"
     }
   },
   "home": {
@@ -357,7 +373,84 @@
       "tax": "{{pct}} % vero päälle tekee {{final}}."
     },
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "prosentti",
+    "tax": "vero",
+    "pct": {
+      "kind": {
+        "of": "x % luvusta y",
+        "what": "mikä prosentti",
+        "change": "muutos",
+        "adjust": "lisää tai vähennä"
+      },
+      "hint": "kirjoita kaksi lukua nähdäksesi vastauksen.",
+      "percent": "prosentti",
+      "ofNumber": "tästä luvusta",
+      "part": "osa",
+      "whole": "kokonaisuus",
+      "from": "mistä",
+      "to": "mihin",
+      "number": "luku",
+      "plus": "lisää",
+      "minus": "vähennä",
+      "of": "prosentti luvusta",
+      "what": "mikä prosentti",
+      "change": "prosenttimuutos",
+      "adjust": "lisää tai vähennä prosentti",
+      "result": "tulos",
+      "toCent": "lähimpään senttiin",
+      "asFraction": "murtolukuna",
+      "difference": "erotus",
+      "added": "lisätty",
+      "takenOff": "vähennetty",
+      "dir": {
+        "up": "nousu",
+        "down": "lasku",
+        "same": "ei muutosta"
+      },
+      "errZero": "kokonaisuus ei voi olla nolla, koska mikään ei voi olla osuus nollasta.",
+      "errZeroFrom": "lähtöluku ei voi olla nolla, koska muutoksella nollasta ei ole prosenttia.",
+      "say": {
+        "means": "{{pct}} % tarkoittaa {{pct}} jokaista sataa kohden.",
+        "of": "{{pct}} % luvusta {{base}} on {{result}}.",
+        "share": "{{part}} luvusta {{whole}} on osuus kokonaisuudesta.",
+        "what": "{{part}} on {{percent}} luvusta {{whole}}.",
+        "start": "se muuttui luvusta {{from}} lukuun {{to}}.",
+        "up": "se on {{change}} enemmän kuin {{from}}, eli {{percent}} nousu.",
+        "down": "se on {{change}} vähemmän kuin {{from}}, eli {{percent}} lasku.",
+        "plus": "{{pct}} % luvusta {{base}} on {{amount}}, joten lisäämällä se saadaan {{result}}.",
+        "minus": "{{pct}} % luvusta {{base}} on {{amount}}, joten sen vähentäminen jättää {{result}}.",
+        "same": "se on sama kuin {{from}}, joten muutos on {{percent}}."
+      },
+      "note": "tarkkaa laskentaa. ≈-merkillä merkitty arvo on pyöristetty vain näyttöä varten.",
+      "noteChange": "prosenttimuutos mitataan lähtölukuun nähden, joten 25 % nousu ja lasku takaisin ei ole sama asia kuin 25 % lasku.",
+      "name": {
+        "of": "prosentti luvusta",
+        "ratio": "osuutena",
+        "percent": "prosenttina",
+        "difference": "muutos",
+        "amount": "määrä",
+        "result": "tulos"
+      }
+    },
+    "save": {
+      "pill": "säästö",
+      "title": "kuinka paljon säästät",
+      "first": "ensimmäinen alennus %",
+      "second": "sitten toinen % (valinnainen)",
+      "together": "yhdessä se on",
+      "errRange": "alennuksen on oltava 0–100 %, eikä vero voi olla negatiivinen.",
+      "note": "alennukset otetaan peräkkäin, kukin edellisen jättämästä hinnasta. raha lasketaan tarkasti ja pyöristetään senttiin vasta lopuksi.",
+      "notAdded": "{{added}} yhteenlaskettuna ei ole {{effective}}: peräkkäiset alennukset vievät vähemmän kuin yhteenlasku, ero on {{difference}}.",
+      "say": {
+        "two": "{{first}} % alennus ja sitten {{second}} % alennus uudesta hinnasta säästää yhteensä {{saved}}. se on {{effective}} alennus, ei kahden summa."
+      },
+      "name": {
+        "first": "ensimmäinen alennus",
+        "next": "seuraava alennus",
+        "together": "säästetty prosenttina"
+      }
+    }
   },
   "school": {
     "title": "koulu",
@@ -545,6 +638,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "logiikka, päättely, todistus, totuustaulu, päätelmä"
+    },
+    "loans": {
+      "how": "Laske lainan tai asuntolainan maksu. Pro lisää koko maksutaulukon, lisämaksut ja vuokraa vai osta -vertailun.",
+      "ex1": "20000 laina, 7 % korko, 5 vuotta",
+      "ex2": "400000 koti, 20 % käsiraha, 6,5 %, 30 vuotta",
+      "ex3": "vuokra 2200 kuukaudessa tai 400000 kodin osto",
+      "keywords": "laina, asuntolaina, korko, maksu, kuukausierä, vuosikorko, vuokra, osta, talo, auto"
+    },
+    "dates": {
+      "how": "Laske päivät kahden päivämäärän välillä, lisää tai vähennä päiviä, selvitä ikä tai laske keskiyön yli menevä työvuoro.",
+      "ex1": "päiviä 3. maaliskuuta – 31. joulukuuta 2026",
+      "ex2": "ikä, syntynyt 15. toukokuuta 1990",
+      "ex3": "22.00–6.00",
+      "keywords": "päivämäärä, päivät, ikä, syntymäpäivä, viikonpäivä, aika, tunnit, kalenteri"
+    },
+    "health": {
+      "how": "Laske aikuisen BMI kilogrammoista ja senteistä tai paunoista, jaloista ja tuumista.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 ft 9 in",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "bmi, painoindeksi, paino, pituus, kg, lb"
+    },
+    "grades": {
+      "how": "Laske GPA kirjainarvosanoista ja opintopisteistä, painotetuilla kursseilla ja kumulatiivisena GPA:na.",
+      "ex1": "A 3 opintopistettä, B+ 4 opintopistettä, C 3 opintopistettä, A- 2 opintopistettä",
+      "ex2": "sama jakso honors- ja AP-kurssilla, painotettuna",
+      "ex3": "GPA 3,50 yli 60 opintopisteellä, plus tämä jakso",
+      "keywords": "gpa, arvosanat, opintopisteet, lukukausi, honors, ap, koulu, korkeakoulu"
     }
   },
   "tasks": {
@@ -627,6 +748,99 @@
     "partial-derivative": {
       "title": "osittaisderivaatta",
       "keywords": "useita muuttujia, gradientti"
+    },
+    "tip-amount": {
+      "title": "laske tippi",
+      "keywords": "tippilaskuri, juomaraha, ravintola, prosentti"
+    },
+    "percent-of": {
+      "title": "etsi prosenttiosuus luvusta",
+      "keywords": "prosentti luvusta, prosenttiosuus, 20 % luvusta, osa luvusta",
+      "example": "18 % luvusta 240"
+    },
+    "what-percent": {
+      "title": "katso, mikä prosentti yksi luku on toisesta",
+      "keywords": "mikä prosentti, suhde, osuus, pisteet",
+      "example": "45 on mikä prosentti luvusta 60"
+    },
+    "percent-change": {
+      "title": "etsi kahden luvun prosenttimuutos",
+      "keywords": "nousu, lasku, kasvu, pudotus, erotus",
+      "example": "80:stä 100:aan"
+    },
+    "add-percent": {
+      "title": "lisää tai vähennä prosentti",
+      "keywords": "vero, kate, alv, vähennä prosentti, lisää prosentti",
+      "example": "49,99 plus 8 %"
+    },
+    "how-much-saved": {
+      "title": "katso, kuinka paljon alennus säästää",
+      "keywords": "säästö, prosenttia pois, ale, alennushinta, hinta alennuksen jälkeen"
+    },
+    "two-discounts": {
+      "title": "ota toinen alennus alennushinnasta",
+      "keywords": "lisäale, kuponki, peräkkäiset alennukset, kaksinkertainen alennus",
+      "example": "100, 20 % alennus ja sitten 10 % alennus"
+    },
+    "loan-payment": {
+      "title": "laske lainan maksu",
+      "keywords": "kuukausierä, autolaina, kulutusluotto, opintolaina, korko, vuosikorko"
+    },
+    "mortgage-payment": {
+      "title": "laske asuntolainan maksu",
+      "keywords": "talo, asuntolaina, käsiraha, vero, vakuutus, pmi, hoa"
+    },
+    "loan-amortization": {
+      "title": "katso lainan jokainen maksu",
+      "keywords": "maksutaulukko, aikataulu, korko yhteensä, takaisinmaksupäivä, jäännösvelka"
+    },
+    "extra-payment": {
+      "title": "katso, mitä lisämaksut säästävät",
+      "keywords": "maksa ennenaikaisesti, säästetty korko, kahden viikon välein, kertasumma"
+    },
+    "rent-vs-buy": {
+      "title": "vertaa vuokraamista ja ostamista",
+      "keywords": "vuokraa vai osta, kannattavuusraja, omistaa vai vuokrata, koti, oletukset"
+    },
+    "days-between": {
+      "title": "laske päivät kahden päivämäärän välillä",
+      "keywords": "montako päivää, asti, lähtien, lähtölaskenta, viikkoa"
+    },
+    "date-add": {
+      "title": "lisää tai vähennä päiviä, viikkoja tai kuukausia",
+      "keywords": "päivämäärä plus, päivämäärä miinus, eräpäivä, määräaika, päivää tästä"
+    },
+    "weekday-of": {
+      "title": "selvitä päivämäärän viikonpäivä",
+      "keywords": "viikonpäivä, mikä päivä, maanantai, perjantai"
+    },
+    "age-on-date": {
+      "title": "laske ikä",
+      "keywords": "kuinka vanha, syntymäpäivä, vuosia kuukausia päiviä, syntynyt"
+    },
+    "hours-between": {
+      "title": "laske tunnit kahden kellonajan välillä",
+      "keywords": "aika, työvuoro, yö yli, keskiyö, tuntikortti, tauko"
+    },
+    "bmi-metric": {
+      "title": "laske BMI kilogrammoista ja senteistä",
+      "keywords": "painoindeksi, paino, pituus, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "laske BMI paunoista, jaloista ja tuumista",
+      "keywords": "painoindeksi, paino, pituus, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "laske GPA",
+      "keywords": "arvosanojen keskiarvo, arvosanat, opintopisteet, lukukausi, kirjainarvosana"
+    },
+    "weighted-gpa": {
+      "title": "laske painotettu GPA",
+      "keywords": "honors, ap, ib, 5,0 asteikko, painotettu"
+    },
+    "cumulative-gpa": {
+      "title": "laske kumulatiivinen GPA",
+      "keywords": "kokonais-gpa, aiempi gpa, todistus, opintopisteet toistaiseksi"
     }
   },
   "share": {
@@ -933,5 +1147,424 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "Jokaisen maksun korko pyöristetään lähimpään senttiin. Viimeinen maksu kuittaa jäljellä olevan.",
+      "estimateIncomeTax": "Arvio syöttämistäsi luvuista. Siinä ei ole mukana kuluja, koron muutoksia eikä tuloveroa, eikä se ole taloudellista neuvontaa.",
+      "mortgageAssumed": "Vero, vakuutus, HOA ja PMI ovat syöttämäsi summat jaettuna 12 kuukaudelle. Laskin olettaa, että PMI päättyy, kun laina on laskenut 80 prosenttiin hinnasta; lainanantajasi päättää, milloin se oikeasti päättyy."
+    },
+    "title": "lainat",
+    "start": "aloita syöttämällä laina",
+    "mode": {
+      "loan": "laina",
+      "mortgage": "asuntolaina",
+      "rentbuy": "vuokraa vai osta"
+    },
+    "amount": "lainasumma",
+    "rate": "korko % vuodessa",
+    "term": "laina-aika",
+    "unit": {
+      "years": "vuotta",
+      "months": "kuukautta"
+    },
+    "payment": "kuukausierä",
+    "payments": "maksut",
+    "payoff": "maksettu loppuun",
+    "totalInterest": "korko yhteensä",
+    "totalPaid": "maksettu yhteensä",
+    "work": {
+      "rate": "korko kuukaudessa"
+    },
+    "say": {
+      "payment_one": "maksu on {{payment}} kuukaudessa, {{count}} kuukauden ajan.",
+      "payment_other": "maksu on {{payment}} kuukaudessa, {{count}} kuukauden ajan.",
+      "rate": "korko kuukaudessa on {{rate}} %, vuosikorko jaettuna 12:lla.",
+      "interest": "maksat korkoa {{interest}}, kaikkiaan {{total}}.",
+      "payoff": "viimeinen maksu on {{date}}.",
+      "extraSaved": "muutokset säästävät korkoa {{saved}} ja laina maksetaan {{span}} aiemmin.",
+      "extraNothing": "nämä muutokset eivät vielä säästä mitään.",
+      "extraCounts": "maksujen määrä muuttuu luvusta {{before}} lukuun {{after}}."
+    },
+    "error": {
+      "principal": "lainasumman on oltava yli 0 eikä yli biljoona.",
+      "rate": "koron on oltava 0–100 prosenttia.",
+      "term": "laina-ajan on oltava kokonaisluku kuukausia, 1–600 (50 vuotta).",
+      "extra": "lisämaksun on oltava 0 tai enemmän eikä enempää kuin laina, ja kertaluonteisen maksun on osuttava maksuun, joka lainassa on.",
+      "date": "se ei ole oikea päivämäärä.",
+      "price": "kodin hinnan on oltava yli 0.",
+      "down": "käsirahan on oltava 0 tai enemmän ja pienempi kuin hinta.",
+      "costs": "jokin kulu tai prosentti on sallitun alueen ulkopuolella. mikään niistä ei voi olla negatiivinen.",
+      "growth": "kasvu- ja tuottoprosenttien on oltava -20 ja 30 prosentin välillä.",
+      "rent": "vuokran on oltava yli 0.",
+      "horizon": "vertailtavien vuosien on oltava kokonaisluku 1–40."
+    },
+    "time": {
+      "years_one": "{{count}} vuosi",
+      "years_other": "{{count}} vuotta",
+      "months_one": "{{count}} kuukausi",
+      "months_other": "{{count}} kuukautta",
+      "none": "ei aikaa"
+    },
+    "table": {
+      "title": "maksutaulukko",
+      "lasts_one": "{{span}} · {{count}} maksu",
+      "lasts_other": "{{span}} · {{count}} maksua",
+      "byYear": "vuosittain",
+      "each": "jokainen maksu",
+      "year": "vuosi",
+      "payment": "maksu",
+      "balance": "maksettavaa jäljellä",
+      "more_one": "näytä {{count}} lisää",
+      "more_other": "näytä {{count}} lisää",
+      "rowSay": "maksu {{n}}, {{date}}: korko {{interest}}, laina {{principal}}, maksettavaa jäljellä {{balance}}",
+      "yearSay": "vuosi {{year}}: korko {{interest}}, laina {{principal}}, maksettavaa jäljellä {{balance}}",
+      "last": "viimeinen maksu on {{amount}}. se kuittaa jäljellä olevan."
+    },
+    "bar": {
+      "label": "kaikesta maksamastasi {{principal}} lyhentää lainaa ja {{interest}} on korkoa.",
+      "principal": "laina",
+      "interest": "korko"
+    },
+    "extra": {
+      "title": "mitä lisämaksut säästävät",
+      "each": "lisämaksu jokaisen maksun yhteydessä",
+      "lump": "kertaluonteinen lisämaksu",
+      "at": "maksussa",
+      "biweekly": "maksa puolet 2 viikon välein",
+      "saved": "säästetty korko",
+      "sooner": "maksettu loppuun aiemmin",
+      "before": "korko sellaisenaan",
+      "after": "korko muutoksen kanssa",
+      "biweeklyNote": "Maksu 2 viikon välein tarkoittaa puolta kuukausierästä 26 kertaa vuodessa. Se on 13 kuukausierää vuodessa 12:n sijaan."
+    },
+    "locked": {
+      "cta": "avaa",
+      "table": "maksutaulukko kuuluu Pro-versioon",
+      "tableBody": "näe jokainen maksu ja kuinka suuri osa maksustasi on korkoa.",
+      "extra": "lisämaksut kuuluvat Pro-versioon",
+      "extraBody": "näe, kuinka paljon aikaa ja korkoa lisämaksut säästävät.",
+      "rentbuy": "vuokraa vai osta kuuluu Pro-versioon",
+      "rentbuyBody": "vertaa vuokraamista ja ostamista vuosi vuodelta, kaikki oletukset näkyvissä ja muutettavissa.",
+      "rentbuyChange": "muuta lukuja",
+      "rentbuyChangeBody": "tämä esimerkki on ilmainen. avaa Pro muuttaaksesi hintaa, vuokraa ja kaikkia oletuksia."
+    },
+    "m": {
+      "price": "kodin hinta",
+      "downPct": "käsiraha %",
+      "downAmount": "käsiraha",
+      "asPercent": "% hinnasta",
+      "asAmount": "summa",
+      "years": "laina-aika vuosina",
+      "costsHint": "omistamisen kulut ovat valinnaisia. jätä tyhjäksi, jos kulua ei ole.",
+      "taxYear": "kiinteistövero vuodessa",
+      "insuranceYear": "kotivakuutus vuodessa",
+      "hoaMonth": "HOA kuukaudessa",
+      "pmiPct": "lainavakuutus % vuodessa",
+      "monthly": "kuukausierä",
+      "pi": "laina ja korko",
+      "tax": "kiinteistövero",
+      "insurance": "kotivakuutus",
+      "hoa": "HOA",
+      "pmi": "lainavakuutus",
+      "loan": "lainattu summa",
+      "down": "käsiraha",
+      "say": {
+        "total": "koko kuukausierä on {{total}}, josta {{pi}} on laina ja sen korko.",
+        "loan": "lainaat {{loan}}: hinta {{price}} miinus käsiraha {{down}}.",
+        "length": "laina kestää {{span}}."
+      },
+      "pmiEndsAssumed": "Laskin olettaa, että lainavakuutus päättyy maksun {{n}} jälkeen ({{span}} lainan alusta), kun laina on laskenut 80 prosenttiin hinnasta. Lainanantajasi päättää, milloin se oikeasti päättyy. Sen jälkeen kuukausierä on {{after}}."
+    },
+    "rb": {
+      "example": "tämä on ilmainen esimerkki. sen luvut ovat kiinteät.",
+      "assumptions": "oletukset",
+      "assumptionsHint": "kaikkia tämän luvun lukuja voi muuttaa, ja vastaus seuraa perässä.",
+      "assumptionsLocked": "nämä ovat esimerkin taustalla olevat luvut.",
+      "reset": "takaisin tavallisiin lukuihin",
+      "ahead": "ostaminen on edellä vuodesta {{year}} alkaen.",
+      "behind_one": "{{count}} vuoden sisällä vuokraaminen pysyy edellä.",
+      "behind_other": "{{count}} vuoden sisällä vuokraaminen pysyy edellä.",
+      "afterBuy_one": "ostaminen, {{count}} vuoden jälkeen",
+      "afterBuy_other": "ostaminen, {{count}} vuoden jälkeen",
+      "afterRent_one": "vuokraaminen, {{count}} vuoden jälkeen",
+      "afterRent_other": "vuokraaminen, {{count}} vuoden jälkeen",
+      "difference": "ostaminen miinus vuokraaminen",
+      "buyingAhead": "ostaminen jättää enemmän lopussa.",
+      "rentingAhead": "vuokraaminen jättää enemmän lopussa.",
+      "chart": "mitä kumpikin maksaa vuodessa",
+      "lineBuy": "omistaminen (yhtenäinen viiva)",
+      "lineRent": "vuokraaminen (katkoviiva)",
+      "span": "vuosi 1 – vuosi {{last}}",
+      "rentPaid": "maksettu vuokra",
+      "ownPaid": "omistamiseen maksettu",
+      "advantage": "oston etu",
+      "rowSay": "vuosi {{year}}: maksettu vuokra {{rent}}, omistamiseen maksettu {{own}}, ostaminen miinus vuokraaminen {{advantage}}",
+      "shareAhead": "ostaminen edellä alkaen",
+      "shareYear": "vuosi {{year}}",
+      "shareNone_one": "ei {{count}} vuoden sisällä",
+      "shareNone_other": "ei {{count}} vuoden sisällä",
+      "work": {
+        "upfront": "alkuun tarvittava",
+        "loan": "laina",
+        "payment": "maksu",
+        "year1": "vuosi 1: vuokra | omistaminen"
+      },
+      "say": {
+        "upfront": "tarvitset {{upfront}} alkuun. asuntolainan kuukausierä on sen jälkeen {{payment}}.",
+        "year1": "vuonna 1 vuokraaminen maksaa {{rent}} ja omistaminen {{own}}.",
+        "end_one": "{{count}} vuoden jälkeen ostaminen jättää {{buy}} ja vuokraaminen {{rent}}.",
+        "end_other": "{{count}} vuoden jälkeen ostaminen jättää {{buy}} ja vuokraaminen {{rent}}."
+      },
+      "aheadThenBehind": "ostaminen oli edellä joitakin vuosia, mutta vuokraaminen jättää enemmän vuoteen {{years}} mennessä."
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "Karkea vertailu tässä lueteltujen oletusten pohjalta. Muuta mitä tahansa niistä, niin vastaus muuttuu. Se ei ole taloudellista neuvontaa.",
+      "method": "Joka kuukausi kumpikin puoli kuluttaa asumisensa hinnan, ja se, joka maksaa vähemmän, säästää erotuksen. Ostaminen on edellä, kun kodin myynnin jättämä summa plus mahdolliset säästöt on vähintään vuokralaisen säästöjen suuruinen.",
+      "notIncluded": "Ei mukana: tuloveron vaikutukset, muuttokulut, lainavakuutus, muuttuva korko tai myynti jonain muuna ajankohtana."
+    },
+    "field": {
+      "homePrice": "kodin hinta",
+      "monthlyRent": "vuokra kuukaudessa, ensimmäinen vuosi",
+      "downPaymentPct": "käsiraha (% hinnasta)",
+      "mortgageRatePct": "asuntolainan korko (% vuodessa)",
+      "termYears": "asuntolainan laina-aika (vuotta)",
+      "closingCostsPct": "kaupantekokulut (% hinnasta)",
+      "sellingCostsPct": "myyntikulut (% myyntihinnasta)",
+      "propertyTaxPct": "kiinteistövero (% arvosta vuodessa)",
+      "insurancePct": "kotivakuutus (% arvosta vuodessa)",
+      "maintenancePct": "kunnossapito (% arvosta vuodessa)",
+      "homeGrowthPct": "kodin arvon kasvu (% vuodessa)",
+      "rentGrowthPct": "vuokran korotus (% vuodessa)",
+      "rentersInsuranceYearly": "vuokralaisen vakuutus (vuodessa)",
+      "investReturnPct": "säästöjen tuotto (% vuodessa)",
+      "years": "vertailtavat vuodet"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "Vain aikuisille. Lasten ja nuorten mittaus on erilainen.",
+      "roughScreen": "BMI on karkea seulontaluku. Se ei näe lihasta, luustoa, ikää eikä vartalon rakennetta, eikä se kerro varmaa mitään yksittäisestä ihmisestä."
+    },
+    "category": {
+      "underweight": "Alipainon alue (alle 18,5)",
+      "healthy": "Terveen painon alue (18,5–24,9)",
+      "overweight": "Ylipainon alue (25–29,9)",
+      "obese": "Lihavuuden alue (30 tai enemmän)"
+    },
+    "title": "BMI",
+    "bmi": "BMI",
+    "metric": "metrinen",
+    "imperial": "imperiaalinen",
+    "weight": "paino",
+    "height": "pituus",
+    "weightKg": "paino (kg)",
+    "weightLb": "paino (lb)",
+    "heightCm": "pituus (cm)",
+    "feet": "jalkaa",
+    "inches": "tuumaa",
+    "hint": "aikuisille. kirjoita painosi ja pituutesi.",
+    "bad": "en ymmärrä tuota lukua",
+    "error": {
+      "weight": "painon on oltava {{min}}–{{max}}.",
+      "height": "pituuden on oltava {{min}}–{{max}}."
+    },
+    "working": {
+      "height": "pituus metreinä",
+      "squared": "pituus toiseen potenssiin"
+    },
+    "say": {
+      "divide": "{{weight}} jaettuna luvulla {{squared}} on {{bmi}}.",
+      "shown": "näytetään yhden desimaalin tarkkuudella: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "Oletko 18-vuotias tai vanhempi?",
+      "yes": "18 tai yli",
+      "no": "alle 18",
+      "needed": "Vastaa ensin yllä olevaan kysymykseen. BMI-luokat on tarkoitettu aikuisille."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Käyttää tässä näkyvää kirjain–pisteet-taulukkoa. Muuta mitä tahansa riviä vastaamaan koulusi käytäntöä.",
+      "weighted": "Painotettu: honors-kurssit lisäävät 0,5 ja AP- tai IB-kurssit 1,0 jokaiseen läpäisseeseen arvosanaan. Muuta bonuksia vastaamaan koulusi käytäntöä.",
+      "school": "Koulut laskevat arvosanat eri tavoin. Tarkista omasi, ennen kuin luotat tähän lukuun."
+    },
+    "title": "GPA",
+    "hint": "lisää jokaisen kurssin arvosana ja opintopisteet.",
+    "gpa": "GPA",
+    "gpaTerm": "jakson GPA",
+    "gpaCumulative": "kumulatiivinen GPA",
+    "creditsTotal": "opintopisteet tällä jaksolla",
+    "creditsAll": "opintopisteet yhteensä",
+    "points": "laatupisteet",
+    "priorPoints": "aiemmat laatupisteet",
+    "courseGrade": "kurssi {{n}}: {{grade}}",
+    "gradeN": "arvosana {{n}}",
+    "credits": "opintopisteet",
+    "removeN": "poista kurssi {{n}}",
+    "add": "lisää kurssi",
+    "weighted": "painotettu",
+    "prior": "aiempi GPA",
+    "priorGpa": "aiempi GPA",
+    "priorCredits": "aiemmat opintopisteet",
+    "scale": "arvosana-asteikko",
+    "scaleHint": "muuta arvoa, jos koulusi pisteyttää kirjaimen eri tavalla.",
+    "bonusHonors": "honors-bonus",
+    "bonusAp": "AP-bonus",
+    "resetScale": "palauta asteikko",
+    "level": {
+      "regular": "tavallinen",
+      "honors": "honors",
+      "ap": "AP"
+    },
+    "say": {
+      "term_one": "{{count}} kurssi on yhteensä {{credits}} opintopistettä.",
+      "term_other": "{{count}} kurssia on yhteensä {{credits}} opintopistettä.",
+      "points": "arvosanapisteet kertaa opintopisteet, yhteenlaskettuna, tekevät {{points}} laatupistettä.",
+      "divide": "{{points}} jaettuna luvulla {{credits}} on {{gpa}}.",
+      "cumulative": "kun {{credits}} aiempaa opintopistettä lasketaan arvolla {{prior}}, kumulatiivinen GPA on {{gpa}}."
+    },
+    "error": {
+      "missingGrade": "kurssilta {{n}} puuttuu arvosana.",
+      "unknownGrade": "kurssi {{n}}: \"{{grade}}\" ei ole arvosana-asteikolla.",
+      "missingCredits": "kurssilta {{n}} puuttuvat opintopisteet.",
+      "credits": "kurssi {{n}}: opintopisteiden on oltava nollaa suurempi luku.",
+      "points": "kurssi {{n}}: arvosanapisteiden on oltava 0–{{max}}.",
+      "scale": "kirjaimen {{letter}} asteikkoarvon on oltava 0–{{max}}.",
+      "bonusHonors": "honors-bonuksen on oltava 0–{{max}}.",
+      "bonusAp": "AP-bonuksen on oltava 0–{{max}}.",
+      "prior": "aiemman GPA:n on oltava 0–{{max}}.",
+      "count": "kursseja on enemmän kuin tähän mahtuu ({{max}}).",
+      "noCredits": "lisää vähintään yksi kurssi, jolla on opintopisteitä."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "Kuun lopun päivämäärä siirtyy lyhyemmän kuukauden viimeiseen päivään: 31.1. plus 1 kuukausi on 28.2. (29.2. karkausvuonna).",
+      "leapBirthday": "29. helmikuuta syntyneen syntymäpäivä lasketaan 28. helmikuulle vuosina, jotka eivät ole karkausvuosia.",
+      "midnight": "Aikaväli, joka päättyy aiemmin kuin alkaa, jatkuu keskiyön yli seuraavalle päivälle.",
+      "span": "Vuodet ja kuukaudet lasketaan kokonaisina kuukausina aiemmasta päivämäärästä. Päivät ovat jäljelle jäävä osa."
+    },
+    "title": "päivämäärät",
+    "mode": {
+      "between": "päiviä välissä",
+      "add": "lisää tai vähennä",
+      "age": "ikä",
+      "time": "aikaväli"
+    },
+    "today": "tänään",
+    "month": "kuukausi",
+    "day": "päivä",
+    "year": "vuosi",
+    "from": "alkaen",
+    "to": "asti",
+    "start": "alkupäivämäärä",
+    "birth": "syntynyt",
+    "on": "tänä päivänä",
+    "plus": "lisää",
+    "minus": "vähennä",
+    "years": "vuotta",
+    "months": "kuukautta",
+    "weeks": "viikkoa",
+    "days": "päivää",
+    "hour": "tunti",
+    "minute": "minuutti",
+    "am": "ap",
+    "pm": "ip",
+    "h24": "24 tuntia",
+    "fullDay": "sama aika = koko vuorokausi",
+    "breakField": "tauko (minuuttia)",
+    "startTime": "alkuaika",
+    "endTime": "loppuaika",
+    "hint": {
+      "between": "täytä molemmat päivämäärät laskeaksesi päivät.",
+      "add": "täytä alkupäivämäärä ja se, kuinka paljon lisätään tai vähennetään.",
+      "age": "täytä syntymäaika ja päivämäärä, jolle ikä mitataan.",
+      "time": "täytä alku- ja loppuaika."
+    },
+    "err": {
+      "range": "tuo päivämäärä on tämän laskimen tuettujen rajojen ulkopuolella.",
+      "order": "syntymäpäivän on oltava samana päivänä tai ennen toista päivämäärää.",
+      "break": "tauko ei voi olla pidempi kuin aikaväli."
+    },
+    "badDate": "tämä ei ole vielä oikea päivämäärä.",
+    "badDateCalm": "tämä ei ole vielä oikea päivämäärä. tarkista kuukausi, päivä ja vuosi.",
+    "badTime": "tämä ei ole vielä oikea kellonaika.",
+    "badTimeCalm": "tämä ei ole vielä oikea kellonaika. tarkista tunti ja minuutti.",
+    "apart": "päivää välissä",
+    "calendar": "kalenteriaikana",
+    "wholeMonths": "täyttä kuukautta",
+    "daysLeft": "päivää yli",
+    "theDate": "päivämäärä",
+    "weekdayOf": "viikonpäivä",
+    "age": "ikä",
+    "inMonths": "kuukausina",
+    "inWeeks": "viikkoina",
+    "inDays": "päivinä",
+    "bornOn": "syntymäpäivän viikonpäivä",
+    "nextBirthday": "seuraava syntymäpäivä",
+    "toGo": "jäljellä",
+    "span": "aikaväli",
+    "break": "tauko",
+    "worked": "työaika",
+    "asHours": "desimaalitunteina",
+    "hours": "{{hours}} h",
+    "hm": "{{h}} h {{m}} min",
+    "reversed": "päivämäärät olivat toisin päin, joten ne vaihdettiin. laskenta on sama kumpaankin suuntaan.",
+    "nYears_one": "{{n}} vuosi",
+    "nYears_other": "{{n}} vuotta",
+    "nMonths_one": "{{n}} kuukausi",
+    "nMonths_other": "{{n}} kuukautta",
+    "nWeeks_one": "{{n}} viikko",
+    "nWeeks_other": "{{n}} viikkoa",
+    "nDays_one": "{{n}} päivä",
+    "nDays_other": "{{n}} päivää",
+    "weekday": {
+      "0": "sunnuntai",
+      "1": "maanantai",
+      "2": "tiistai",
+      "3": "keskiviikko",
+      "4": "torstai",
+      "5": "perjantai",
+      "6": "lauantai"
+    },
+    "say": {
+      "between": "päivämäärien {{from}} ja {{to}} välillä on {{days}}.",
+      "weeks": "se on {{weeks}}.",
+      "span": "kalenteriaikana: {{span}}.",
+      "plus": "{{start}} plus {{amount}} on {{result}}, {{day}}.",
+      "minus": "{{start}} miinus {{amount}} on {{result}}, {{day}}.",
+      "age": "syntymäaika {{birth}}, ikä päivänä {{on}} on {{age}}.",
+      "ageTotal": "se on yhteensä {{months}} eli {{days}}.",
+      "birthday": "tänään on syntymäpäivä.",
+      "nextBirthday": "seuraavaan syntymäpäivään on {{days}}, päivänä {{date}}.",
+      "born": "syntymäpäivän viikonpäivä oli {{day}}.",
+      "time": "kellonaikojen {{from}} ja {{to}} välillä on {{total}}.",
+      "break": "{{minutes}} minuutin tauon vähentäminen jättää {{worked}}.",
+      "decimal": "desimaalitunteina se on {{hours}}."
+    },
+    "minutes": "{{minutes}} min"
+  },
+  "review": {
+    "section": "Arvioi ja anna palautetta",
+    "rate": "Arvioi calcCalc App Storessa",
+    "rateHint": "Avaa App Storen, jossa voit kirjoittaa arvostelun.",
+    "feedback": "Lähetä palautetta",
+    "feedbackHint": "Avaa sähköpostin meille. Se jää meidän väliseksemme, eikä sitä julkaista missään.",
+    "feedbackSubject": "calcCalc-palaute"
   }
 }

@@ -5,6 +5,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { isRtl } from '../i18n/fontPolicy';
+import { useReviewBlocker } from '../features/reviewBlock';
 import { geometry, motion } from '../design/tokens';
 import { Text } from './Text';
 import { useTheme } from './theme';
@@ -34,6 +35,8 @@ export function Sheet({ visible, onClose, title, children }: Props) {
   const { t: th } = useTheme();
   const insets = useSafeAreaInsets();
   const mode = useMotionMode();
+  // the review prompt is never asked while a sheet is open
+  useReviewBlocker(visible);
   const style = sheetStyle(mode);
   const { height: screenH } = useWindowDimensions();
   const H = Math.max(screenH, 1);

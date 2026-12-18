@@ -1,1 +1,1 @@
-Første versjon: kalkulator med eksakte brøker, matlaging, tommer, penger, trinn for skolen og laboratoriet.
+Første utgivelse: kalkulator med eksakte brøker, matlaging, tommebrøker for gjør-det-selv, penger, skoletrinn, laboratoriet, lån, BMI, datoer og karakterer.

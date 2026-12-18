@@ -1,1 +1,1 @@
-Prva različica: kalkulator s točnimi ulomki, kuhanje, palci, denar, koraki za šolo in laboratorij.
+Prva izdaja: kalkulator s točnimi ulomki, kuhanje, ulomki palca za naredi sam, denar, šolski postopki, laboratorij, posojila, ITM, datumi in ocene.

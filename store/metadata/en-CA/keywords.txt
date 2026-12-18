@@ -1,1 +1,1 @@
-percentage,discount,feet,construction,converter,decimal,split,bill,tax,gst,scaler,kitchen,cup,gram
+mortgage,discount,age,date,gpa,converter,recipe,split,bill,inch,cup,hst,percentage,rent,metric

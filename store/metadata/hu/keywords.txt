@@ -1,1 +1,1 @@
-átváltó,matek,borravaló,kedvezmény,százalék,csésze,gramm,hüvelyk,tizedes,vonalzó,feladat
+borravaló,kedvezmény,recept,jelzálog,életkor,dátum,átlag,csésze,hüvelyk,átváltó,kamat

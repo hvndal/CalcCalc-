@@ -1,1 +1,1 @@
-resipi,resepi,kongsi,bil,tip,sukatan,cawan,sudu,gram,inci,perpuluhan,matematik,converter,percentage
+pinjaman,gadai janji,umur,tarikh,gred,gpa,bmi,diskaun,tukar,cawan,gram,sewa,perpuluhan,bil,loan

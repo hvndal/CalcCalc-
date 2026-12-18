@@ -6,10 +6,14 @@ QUÈ INCLOU
 • Bricolatge: suma i resta fraccions de polzada, arrodoneix a 1/16, converteix polzades i mil·límetres.
 • Diners: propina, dividir el compte, descomptes.
 • Escola: fraccions amb el desenvolupament pas a pas.
+• Préstecs: quotes de préstecs i d’hipoteques, i llogar o comprar.
+• Salut: índex de massa corporal (IMC) per a adults, en unitats mètriques o imperials.
+• Dates: dies entre dues dates, sumar dies, edat en una data i temps treballat.
+• Notes: GPA a partir de les notes dels cursos, amb ponderacions d’honors i d’AP i un GPA anterior.
 • Laboratori (calcCalc Pro): derivades i integrals de polinomis, factors primers, xifres de pi i d’arrels quadrades, matrius exactes.
 
 Sense compte i sense anuncis. Tot funciona al teu dispositiu, també sense connexió.
 
-calcCalc Pro afegeix la lògica, el laboratori, paletes de color extra i icones de l’app; la resta d’eines funcionen sense. Pots comprar-lo una sola vegada i quedar-te’l, o subscriure’t cada mes o cada any. Les subscripcions es facturen al teu compte d’Apple i es renoven automàticament tret que les cancel·lis almenys 24 hores abans del final del període. Gestiona-les o cancel·la-les als ajustos del teu compte d’Apple.
+calcCalc Pro afegeix la lògica, el laboratori, la taula completa de pagaments del préstec, els pagaments extra del préstec, llogar o comprar, paletes de color extra i icones de l’app; la resta d’eines funcionen sense. Pots comprar-lo una sola vegada i quedar-te’l, o subscriure’t cada mes o cada any. Les subscripcions es facturen al teu compte d’Apple i es renoven automàticament tret que les cancel·lis almenys 24 hores abans del final del període. Gestiona-les o cancel·la-les als ajustos del teu compte d’Apple.
 
 Condicions d’ús (EULA estàndard d’Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

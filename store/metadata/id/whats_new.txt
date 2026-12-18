@@ -1,1 +1,1 @@
-Rilis pertama: kalkulator pecahan eksak, memasak, pecahan inci, uang, langkah untuk sekolah, dan lab.
+Rilis pertama: kalkulator dengan pecahan eksak, memasak, pecahan inci untuk DIY, uang, langkah pengerjaan untuk sekolah, lab, pinjaman, BMI, tanggal, dan nilai.

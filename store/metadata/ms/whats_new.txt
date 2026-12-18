@@ -1,1 +1,1 @@
-Keluaran pertama: kalkulator pecahan tepat, masakan, pecahan inci, wang, langkah untuk sekolah dan makmal.
+Keluaran pertama: kalkulator dengan pecahan tepat, masakan, pecahan inci DIY, wang, langkah sekolah, makmal, pinjaman, BMI, tarikh dan gred.

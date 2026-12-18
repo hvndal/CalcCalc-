@@ -1,1 +1,1 @@
-Première version : calculatrice à fractions exactes, cuisine, bricolage en pouces, argent, calcul pas à pas et laboratoire.
+Première version : calculatrice à fractions exactes, cuisine, fractions de pouce pour le bricolage, argent, étapes pour l’école, laboratoire, crédits, IMC, dates et notes.

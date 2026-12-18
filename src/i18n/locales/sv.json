@@ -31,6 +31,22 @@
     "discrete": {
       "name": "logik",
       "blurb": "kolla ett resonemang, sanningstabeller"
+    },
+    "loans": {
+      "name": "lån",
+      "blurb": "lån, bolån, hyra eller köpa"
+    },
+    "dates": {
+      "name": "datum",
+      "blurb": "dagar emellan, ålder, tid"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "metriskt eller imperiskt"
+    },
+    "grades": {
+      "name": "betyg",
+      "blurb": "GPA, viktat, kumulativt"
     }
   },
   "home": {
@@ -357,7 +373,84 @@
       "tax": "{{pct}} % moms ovanpå blir {{final}}."
     },
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "procent",
+    "tax": "skatt",
+    "pct": {
+      "kind": {
+        "of": "x % av y",
+        "what": "hur många procent",
+        "change": "ändring",
+        "adjust": "lägg till eller dra av"
+      },
+      "hint": "skriv två tal så ser du svaret.",
+      "percent": "procent",
+      "ofNumber": "av det här talet",
+      "part": "delen",
+      "whole": "helheten",
+      "from": "från",
+      "to": "till",
+      "number": "tal",
+      "plus": "lägg till",
+      "minus": "dra av",
+      "of": "procent av ett tal",
+      "what": "hur många procent",
+      "change": "procentändring",
+      "adjust": "lägg till eller dra av procent",
+      "result": "resultat",
+      "toCent": "till närmaste cent",
+      "asFraction": "som bråk",
+      "difference": "skillnad",
+      "added": "tillagt",
+      "takenOff": "avdraget",
+      "dir": {
+        "up": "ökning",
+        "down": "minskning",
+        "same": "ingen ändring"
+      },
+      "errZero": "helheten kan inte vara noll, eftersom ingenting kan vara en andel av noll.",
+      "errZeroFrom": "startvärdet kan inte vara noll, eftersom en ändring från noll inte har någon procent.",
+      "say": {
+        "means": "{{pct}} % betyder {{pct}} av varje 100.",
+        "of": "{{pct}} % av {{base}} är {{result}}.",
+        "share": "{{part}} av {{whole}} är en andel av helheten.",
+        "what": "{{part}} är {{percent}} av {{whole}}.",
+        "start": "det gick från {{from}} till {{to}}.",
+        "up": "det är {{change}} mer än {{from}}, en ökning på {{percent}}.",
+        "down": "det är {{change}} mindre än {{from}}, en minskning på {{percent}}.",
+        "plus": "{{pct}} % av {{base}} är {{amount}}, så om du lägger till det blir det {{result}}.",
+        "minus": "{{pct}} % av {{base}} är {{amount}}, så om du drar av det återstår {{result}}.",
+        "same": "det är samma som {{from}}, så ändringen är {{percent}}."
+      },
+      "note": "exakt aritmetik. ett värde märkt ≈ är bara avrundat i visningen.",
+      "noteChange": "procentändring mäts mot startvärdet, så en ökning med 25 % och sedan tillbaka ner är inte samma sak som en minskning med 25 %.",
+      "name": {
+        "of": "procent av",
+        "ratio": "som andel",
+        "percent": "som procent",
+        "difference": "ändringen",
+        "amount": "beloppet",
+        "result": "resultatet"
+      }
+    },
+    "save": {
+      "pill": "besparing",
+      "title": "så mycket sparar du",
+      "first": "första rabatten %",
+      "second": "sedan ytterligare % (valfritt)",
+      "together": "tillsammans blir det",
+      "errRange": "en rabatt måste ligga mellan 0 % och 100 %, och skatten får inte vara negativ.",
+      "note": "rabatter tas en i taget, var och en av priset som är kvar efter den förra. pengar räknas exakt och avrundas till cent först i slutet.",
+      "notAdded": "{{added}} adderat är inte {{effective}}: att stapla ger mindre än att addera, en skillnad på {{difference}}.",
+      "say": {
+        "two": "{{first}} % rabatt, sedan {{second}} % rabatt på det nya priset, sparar {{saved}} totalt. det är {{effective}} rabatt, inte de två adderade."
+      },
+      "name": {
+        "first": "första rabatten",
+        "next": "nästa rabatt",
+        "together": "sparat i procent"
+      }
+    }
   },
   "school": {
     "title": "skola",
@@ -545,6 +638,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "logik, resonemang, bevis, sanningstabell, slutledning"
+    },
+    "loans": {
+      "how": "Räkna ut en lånebetalning eller bolånebetalning. Pro lägger till hela betalningstabellen, extra betalningar och hyra eller köpa.",
+      "ex1": "lån på 20000, 7 % ränta, 5 år",
+      "ex2": "bostad för 400000, 20 % kontantinsats, 6,5 %, 30 år",
+      "ex3": "hyra 2200 i månaden eller köpa en bostad för 400000",
+      "keywords": "lån, bolån, ränta, betalning, effektiv ränta, apr, hyra, köpa, hus, bil"
+    },
+    "dates": {
+      "how": "Räkna dagarna mellan två datum, lägg till eller dra av dagar, ta reda på en ålder, eller tidsätt ett skift som går över midnatt.",
+      "ex1": "dagar från 3 mars till 31 december 2026",
+      "ex2": "ålder för en födelsedag den 15 maj 1990",
+      "ex3": "22:00 till 06:00",
+      "keywords": "datum, dagar, ålder, födelsedag, veckodag, tid, timmar, kalender"
+    },
+    "health": {
+      "how": "Räkna ut BMI för en vuxen i kilogram och centimeter, eller pund, fot och tum.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 ft 9 in",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "bmi, body mass index, vikt, längd, kg, lb"
+    },
+    "grades": {
+      "how": "Räkna ut ett GPA från bokstavsbetyg och studiepoäng, med viktade kurser och ett kumulativt GPA.",
+      "ex1": "A 3 studiepoäng, B+ 4 studiepoäng, C 3 studiepoäng, A- 2 studiepoäng",
+      "ex2": "samma termin med en honors- och en AP-kurs, viktat",
+      "ex3": "3,50 GPA på 60 studiepoäng, plus den här terminen",
+      "keywords": "gpa, betyg, studiepoäng, termin, honors, ap, skola, högskola"
     }
   },
   "tasks": {
@@ -627,6 +748,99 @@
     "partial-derivative": {
       "title": "partiell derivata",
       "keywords": "flera variabler, gradient"
+    },
+    "tip-amount": {
+      "title": "räkna ut dricks",
+      "keywords": "dricksräknare, dricks, restaurang, procent"
+    },
+    "percent-of": {
+      "title": "hitta en procentandel av ett tal",
+      "keywords": "procent av, procentandel, 20 % av, del av",
+      "example": "18 % av 240"
+    },
+    "what-percent": {
+      "title": "se hur många procent ett tal är av ett annat",
+      "keywords": "hur många procent, förhållande, andel, poäng",
+      "example": "45 är hur många procent av 60"
+    },
+    "percent-change": {
+      "title": "hitta procentändringen mellan två tal",
+      "keywords": "ökning, minskning, tillväxt, fall, skillnad",
+      "example": "80 till 100"
+    },
+    "add-percent": {
+      "title": "lägg till eller dra av en procentandel",
+      "keywords": "skatt, påslag, moms, dra av procent, plus procent",
+      "example": "49,99 plus 8 %"
+    },
+    "how-much-saved": {
+      "title": "se hur mycket en rabatt sparar",
+      "keywords": "besparing, procent rabatt, rea, reapris, pris efter rabatt"
+    },
+    "two-discounts": {
+      "title": "dra av en andra rabatt från reapriset",
+      "keywords": "extra rabatt, kupong, staplad rabatt, dubbel rabatt",
+      "example": "100 med 20 % rabatt, sedan 10 % rabatt"
+    },
+    "loan-payment": {
+      "title": "räkna ut en lånebetalning",
+      "keywords": "månadsbetalning, billån, privatlån, studielån, ränta, effektiv ränta"
+    },
+    "mortgage-payment": {
+      "title": "räkna ut en bolånebetalning",
+      "keywords": "hus, bostadslån, kontantinsats, skatt, försäkring, pmi, hoa"
+    },
+    "loan-amortization": {
+      "title": "se varje betalning i ett lån",
+      "keywords": "betalningstabell, schema, total ränta, slutdatum, saldo"
+    },
+    "extra-payment": {
+      "title": "se vad extra betalningar sparar",
+      "keywords": "betala av i förtid, sparad ränta, varannan vecka, engångsbelopp"
+    },
+    "rent-vs-buy": {
+      "title": "jämför att hyra med att köpa",
+      "keywords": "hyra eller köpa, break even, äga eller hyra, bostad, antaganden"
+    },
+    "days-between": {
+      "title": "räkna dagarna mellan två datum",
+      "keywords": "hur många dagar, tills, sedan, nedräkning, veckor"
+    },
+    "date-add": {
+      "title": "lägg till eller dra av dagar, veckor eller månader",
+      "keywords": "datum plus, datum minus, förfallodag, deadline, dagar från nu"
+    },
+    "weekday-of": {
+      "title": "hitta veckodagen för ett datum",
+      "keywords": "veckodag, vilken dag, måndag, fredag"
+    },
+    "age-on-date": {
+      "title": "räkna ut en ålder",
+      "keywords": "hur gammal, födelsedag, år månader dagar, född"
+    },
+    "hours-between": {
+      "title": "räkna ut timmarna mellan två klockslag",
+      "keywords": "tid, skift, natt, midnatt, tidrapport, rast"
+    },
+    "bmi-metric": {
+      "title": "räkna ut BMI i kilogram och centimeter",
+      "keywords": "body mass index, vikt, längd, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "räkna ut BMI i pund, fot och tum",
+      "keywords": "body mass index, vikt, längd, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "räkna ut ett GPA",
+      "keywords": "medelbetyg, betyg, studiepoäng, termin, bokstavsbetyg"
+    },
+    "weighted-gpa": {
+      "title": "räkna ut ett viktat GPA",
+      "keywords": "honors, ap, ib, 5,0-skala, viktat"
+    },
+    "cumulative-gpa": {
+      "title": "räkna ut ett kumulativt GPA",
+      "keywords": "totalt gpa, tidigare gpa, betygsutdrag, studiepoäng hittills"
     }
   },
   "share": {
@@ -933,5 +1147,424 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "Räntan för varje betalning avrundas till cent. Den sista betalningen betalar av det som är kvar.",
+      "estimateIncomeTax": "En uppskattning av de siffror du angav. Den utelämnar avgifter, ränteändringar och inkomstskatt, och är inte ekonomisk rådgivning.",
+      "mortgageAssumed": "Skatt, försäkring, HOA och PMI är de belopp du angav, fördelade på 12 månader. Den här kalkylatorn antar att PMI upphör när lånet är nere på 80 % av priset; din långivare avgör när det faktiskt upphör."
+    },
+    "title": "lån",
+    "start": "ange ett lån för att börja",
+    "mode": {
+      "loan": "lån",
+      "mortgage": "bolån",
+      "rentbuy": "hyra eller köpa"
+    },
+    "amount": "lånebelopp",
+    "rate": "ränta % per år",
+    "term": "löptid",
+    "unit": {
+      "years": "år",
+      "months": "månader"
+    },
+    "payment": "månadsbetalning",
+    "payments": "betalningar",
+    "payoff": "slutbetalt",
+    "totalInterest": "total ränta",
+    "totalPaid": "totalt betalt",
+    "work": {
+      "rate": "ränta per månad"
+    },
+    "say": {
+      "payment_one": "betalningen är {{payment}} i månaden, i {{count}} månad.",
+      "payment_other": "betalningen är {{payment}} i månaden, i {{count}} månader.",
+      "rate": "räntan varje månad är {{rate}} %, årsräntan delad med 12.",
+      "interest": "du betalar {{interest}} i ränta, {{total}} totalt.",
+      "payoff": "den sista betalningen sker i {{date}}.",
+      "extraSaved": "ändringarna sparar {{saved}} i ränta och gör att du blir klar {{span}} tidigare.",
+      "extraNothing": "de här ändringarna sparar ingenting än.",
+      "extraCounts": "betalningarna går från {{before}} till {{after}}."
+    },
+    "error": {
+      "principal": "lånebeloppet måste vara över 0 och inte över en biljon.",
+      "rate": "räntan måste ligga mellan 0 och 100 procent.",
+      "term": "löptiden måste vara ett helt antal månader, från 1 till 600 (50 år).",
+      "extra": "en extra betalning måste vara 0 eller mer och högst lika stor som lånet, och en engångsbetalning måste infalla på en betalning som lånet har.",
+      "date": "det är inget riktigt datum.",
+      "price": "bostadens pris måste vara över 0.",
+      "down": "kontantinsatsen måste vara 0 eller mer, och mindre än priset.",
+      "costs": "en kostnad eller en procentsats är utanför intervallet. ingen av dem får vara negativ.",
+      "growth": "tillväxt- och avkastningstal måste ligga mellan -20 och 30 procent.",
+      "rent": "hyran måste vara över 0.",
+      "horizon": "antalet år att jämföra måste vara ett heltal från 1 till 40."
+    },
+    "time": {
+      "years_one": "{{count}} år",
+      "years_other": "{{count}} år",
+      "months_one": "{{count}} månad",
+      "months_other": "{{count}} månader",
+      "none": "ingen tid"
+    },
+    "table": {
+      "title": "betalningstabellen",
+      "lasts_one": "{{span}} · {{count}} betalning",
+      "lasts_other": "{{span}} · {{count}} betalningar",
+      "byYear": "per år",
+      "each": "varje betalning",
+      "year": "år",
+      "payment": "betalning",
+      "balance": "kvar att betala",
+      "more_one": "visa {{count}} till",
+      "more_other": "visa {{count}} till",
+      "rowSay": "betalning {{n}}, {{date}}: ränta {{interest}}, lån {{principal}}, {{balance}} kvar att betala",
+      "yearSay": "år {{year}}: ränta {{interest}}, lån {{principal}}, {{balance}} kvar att betala",
+      "last": "den sista betalningen är {{amount}}. den betalar av det som är kvar."
+    },
+    "bar": {
+      "label": "av allt du betalar går {{principal}} till att betala av lånet och {{interest}} är ränta.",
+      "principal": "lån",
+      "interest": "ränta"
+    },
+    "extra": {
+      "title": "vad extra betalningar sparar",
+      "each": "extra vid varje betalning",
+      "lump": "extra engångsbetalning",
+      "at": "vid betalning",
+      "biweekly": "betala hälften varannan vecka",
+      "saved": "sparad ränta",
+      "sooner": "slutbetalt tidigare med",
+      "before": "ränta som det är",
+      "after": "ränta med ändringen",
+      "biweeklyNote": "Att betala varannan vecka betyder halva månadsbetalningen, 26 gånger om året. Det blir 13 månadsbetalningar om året i stället för 12."
+    },
+    "locked": {
+      "cta": "lås upp",
+      "table": "betalningstabellen ingår i Pro",
+      "tableBody": "se varje betalning och hur mycket av det du betalar som är ränta.",
+      "extra": "extra betalningar ingår i Pro",
+      "extraBody": "se hur mycket tid och ränta extra betalningar sparar.",
+      "rentbuy": "hyra eller köpa ingår i Pro",
+      "rentbuyBody": "jämför att hyra med att köpa år för år, med alla antaganden synliga och möjliga att ändra.",
+      "rentbuyChange": "ändra siffrorna",
+      "rentbuyChangeBody": "det här exemplet är gratis. lås upp Pro för att ändra priset, hyran och alla antaganden."
+    },
+    "m": {
+      "price": "bostadspris",
+      "downPct": "kontantinsats %",
+      "downAmount": "kontantinsats",
+      "asPercent": "% av priset",
+      "asAmount": "ett belopp",
+      "years": "löptid i år",
+      "costsHint": "kostnaderna för att äga är valfria. lämna en tom för ingen.",
+      "taxYear": "fastighetsskatt per år",
+      "insuranceYear": "hemförsäkring per år",
+      "hoaMonth": "HOA per månad",
+      "pmiPct": "bolåneförsäkring % per år",
+      "monthly": "månadsbetalning",
+      "pi": "lån och ränta",
+      "tax": "fastighetsskatt",
+      "insurance": "hemförsäkring",
+      "hoa": "HOA",
+      "pmi": "bolåneförsäkring",
+      "loan": "lånat belopp",
+      "down": "kontantinsats",
+      "say": {
+        "total": "hela månadsbetalningen är {{total}}, varav {{pi}} är lånet och dess ränta.",
+        "loan": "du lånar {{loan}}: priset {{price}} minus en kontantinsats på {{down}}.",
+        "length": "lånet löper i {{span}}."
+      },
+      "pmiEndsAssumed": "Den här kalkylatorn antar att bolåneförsäkringen upphör efter betalning {{n}} ({{span}} in), när lånet är nere på 80 % av priset. Din långivare avgör när den faktiskt upphör. Efter det är månadsbetalningen {{after}}."
+    },
+    "rb": {
+      "example": "det här är gratisexemplet. dess siffror är fasta.",
+      "assumptions": "antaganden",
+      "assumptionsHint": "varje siffra här kan ändras, och svaret följer med.",
+      "assumptionsLocked": "det här är siffrorna bakom exemplet.",
+      "reset": "tillbaka till de vanliga siffrorna",
+      "ahead": "att köpa ligger före från år {{year}}.",
+      "behind_one": "inom {{count}} år ligger hyra fortfarande före.",
+      "behind_other": "inom {{count}} år ligger hyra fortfarande före.",
+      "afterBuy_one": "köpa, efter {{count}} år",
+      "afterBuy_other": "köpa, efter {{count}} år",
+      "afterRent_one": "hyra, efter {{count}} år",
+      "afterRent_other": "hyra, efter {{count}} år",
+      "difference": "köpa minus hyra",
+      "buyingAhead": "att köpa lämnar mer i slutet.",
+      "rentingAhead": "att hyra lämnar mer i slutet.",
+      "chart": "vad vart och ett kostar per år",
+      "lineBuy": "äga (heldragen linje)",
+      "lineRent": "hyra (streckad linje)",
+      "span": "år 1 till år {{last}}",
+      "rentPaid": "betald hyra",
+      "ownPaid": "betalt för ägande",
+      "advantage": "köp före",
+      "rowSay": "år {{year}}: betald hyra {{rent}}, betalt för ägande {{own}}, köpa minus hyra {{advantage}}",
+      "shareAhead": "köp före från",
+      "shareYear": "år {{year}}",
+      "shareNone_one": "inte inom {{count}} år",
+      "shareNone_other": "inte inom {{count}} år",
+      "work": {
+        "upfront": "i förväg",
+        "loan": "lån",
+        "payment": "betalning",
+        "year1": "år 1: hyra | ägande"
+      },
+      "say": {
+        "upfront": "du behöver {{upfront}} i förväg. bolånebetalningen är sedan {{payment}} i månaden.",
+        "year1": "under år 1 kostar hyra {{rent}} och ägande {{own}}.",
+        "end_one": "efter {{count}} år blir {{buy}} kvar om du köper och {{rent}} om du hyr.",
+        "end_other": "efter {{count}} år blir {{buy}} kvar om du köper och {{rent}} om du hyr."
+      },
+      "aheadThenBehind": "att köpa låg före i några år, men hyra lämnar mer vid år {{years}}."
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "En grov jämförelse byggd på antagandena som listas här. Ändra något av dem så ändras svaret. Det är inte ekonomisk rådgivning.",
+      "method": "Varje månad lägger båda sidor ut vad deras boende kostar, och den som betalar mindre sparar mellanskillnaden. Att köpa ligger före när det en försäljning av bostaden skulle ge, plus eventuella besparingar, är minst lika mycket som hyresgästens besparingar.",
+      "notIncluded": "Ingår inte: effekter på inkomstskatten, flyttkostnader, bolåneförsäkring, en ränta som ändras, eller försäljning vid någon annan tidpunkt."
+    },
+    "field": {
+      "homePrice": "bostadspris",
+      "monthlyRent": "hyra per månad, första året",
+      "downPaymentPct": "kontantinsats (% av priset)",
+      "mortgageRatePct": "bolåneränta (% per år)",
+      "termYears": "bolånets löptid (år)",
+      "closingCostsPct": "köpkostnader (% av priset)",
+      "sellingCostsPct": "försäljningskostnader (% av försäljningspriset)",
+      "propertyTaxPct": "fastighetsskatt (% av värdet per år)",
+      "insurancePct": "hemförsäkring (% av värdet per år)",
+      "maintenancePct": "underhåll (% av värdet per år)",
+      "homeGrowthPct": "värdeökning på bostaden (% per år)",
+      "rentGrowthPct": "hyreshöjning (% per år)",
+      "rentersInsuranceYearly": "hyresgästens försäkring (per år)",
+      "investReturnPct": "avkastning på sparande (% per år)",
+      "years": "år att jämföra"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "Endast för vuxna. Barn och tonåringar mäts på ett annat sätt.",
+      "roughScreen": "BMI är ett grovt screeningtal. Det ser inte muskler, skelett, ålder eller kroppsbyggnad, och säger inget säkert om en enskild person."
+    },
+    "category": {
+      "underweight": "Intervall för undervikt (under 18,5)",
+      "healthy": "Intervall för normalvikt (18,5 till 24,9)",
+      "overweight": "Intervall för övervikt (25 till 29,9)",
+      "obese": "Intervall för fetma (30 eller mer)"
+    },
+    "title": "bmi",
+    "bmi": "bmi",
+    "metric": "metriskt",
+    "imperial": "imperiskt",
+    "weight": "vikt",
+    "height": "längd",
+    "weightKg": "vikt (kg)",
+    "weightLb": "vikt (lb)",
+    "heightCm": "längd (cm)",
+    "feet": "fot",
+    "inches": "tum",
+    "hint": "för vuxna. skriv din vikt och längd.",
+    "bad": "kan inte läsa det talet",
+    "error": {
+      "weight": "vikten måste ligga mellan {{min}} och {{max}}.",
+      "height": "längden måste ligga mellan {{min}} och {{max}}."
+    },
+    "working": {
+      "height": "längd i meter",
+      "squared": "längd i kvadrat"
+    },
+    "say": {
+      "divide": "{{weight}} delat med {{squared}} är {{bmi}}.",
+      "shown": "visat med en decimal: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "Är du 18 eller äldre?",
+      "yes": "18 eller äldre",
+      "no": "under 18",
+      "needed": "Svara på frågan ovan först. BMI-kategorier gäller vuxna."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Använder tabellen med bokstäver och poäng som visas här. Ändra vilken rad som helst så att den passar din skola.",
+      "weighted": "Viktat: honors-kurser lägger till 0,5 och AP- eller IB-kurser lägger till 1,0 på varje godkänt betyg. Ändra tilläggen så att de passar din skola.",
+      "school": "Skolor räknar betyg på olika sätt. Kolla hur din skola gör innan du förlitar dig på det här talet."
+    },
+    "title": "gpa",
+    "hint": "lägg till betyg och studiepoäng för varje kurs.",
+    "gpa": "gpa",
+    "gpaTerm": "gpa för terminen",
+    "gpaCumulative": "kumulativt gpa",
+    "creditsTotal": "studiepoäng den här terminen",
+    "creditsAll": "studiepoäng totalt",
+    "points": "kvalitetspoäng",
+    "priorPoints": "tidigare kvalitetspoäng",
+    "courseGrade": "kurs {{n}}: {{grade}}",
+    "gradeN": "betyg {{n}}",
+    "credits": "studiepoäng",
+    "removeN": "ta bort kurs {{n}}",
+    "add": "lägg till en kurs",
+    "weighted": "viktat",
+    "prior": "tidigare gpa",
+    "priorGpa": "tidigare gpa",
+    "priorCredits": "tidigare studiepoäng",
+    "scale": "betygsskala",
+    "scaleHint": "ändra ett värde om din skola poängsätter en bokstav annorlunda.",
+    "bonusHonors": "honors-tillägg",
+    "bonusAp": "ap-tillägg",
+    "resetScale": "återställ skalan",
+    "level": {
+      "regular": "vanlig",
+      "honors": "honors",
+      "ap": "ap"
+    },
+    "say": {
+      "term_one": "{{count}} kurs blir tillsammans {{credits}} studiepoäng.",
+      "term_other": "{{count}} kurser blir tillsammans {{credits}} studiepoäng.",
+      "points": "betygspoäng gånger studiepoäng, sammanlagt, blir {{points}} kvalitetspoäng.",
+      "divide": "{{points}} delat med {{credits}} är {{gpa}}.",
+      "cumulative": "med {{credits}} tidigare studiepoäng på {{prior}} inräknade blir det kumulativa gpa:t {{gpa}}."
+    },
+    "error": {
+      "missingGrade": "kurs {{n}} behöver ett betyg.",
+      "unknownGrade": "kurs {{n}}: \"{{grade}}\" finns inte på betygsskalan.",
+      "missingCredits": "kurs {{n}} behöver sina studiepoäng.",
+      "credits": "kurs {{n}}: studiepoäng måste vara ett tal över noll.",
+      "points": "kurs {{n}}: betygspoäng måste ligga mellan 0 och {{max}}.",
+      "scale": "skalvärdet för {{letter}} måste ligga mellan 0 och {{max}}.",
+      "bonusHonors": "honors-tillägget måste ligga mellan 0 och {{max}}.",
+      "bonusAp": "ap-tillägget måste ligga mellan 0 och {{max}}.",
+      "prior": "tidigare gpa måste ligga mellan 0 och {{max}}.",
+      "count": "det är fler kurser än det här kan rymma ({{max}}).",
+      "noCredits": "lägg till minst en kurs med studiepoäng."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "Ett datum i slutet av en månad flyttas till sista dagen i en kortare månad: 31 jan plus 1 månad blir 28 feb (29 under skottår).",
+      "leapBirthday": "En födelsedag den 29 februari räknas den 28 februari under år som inte är skottår.",
+      "midnight": "Ett tidsintervall som slutar tidigare än det börjar fortsätter förbi midnatt till nästa dag.",
+      "span": "År och månader räknas i hela månader från det tidigare datumet. Dagarna är det som blir över."
+    },
+    "title": "datum",
+    "mode": {
+      "between": "dagar emellan",
+      "add": "lägg till eller dra av",
+      "age": "ålder",
+      "time": "tid emellan"
+    },
+    "today": "idag",
+    "month": "månad",
+    "day": "dag",
+    "year": "år",
+    "from": "från",
+    "to": "till",
+    "start": "startdatum",
+    "birth": "född den",
+    "on": "på det här datumet",
+    "plus": "lägg till",
+    "minus": "dra av",
+    "years": "år",
+    "months": "månader",
+    "weeks": "veckor",
+    "days": "dagar",
+    "hour": "timme",
+    "minute": "minut",
+    "am": "fm",
+    "pm": "em",
+    "h24": "24-timmars",
+    "fullDay": "samma tid = hel dag",
+    "breakField": "rast (minuter)",
+    "startTime": "starttid",
+    "endTime": "sluttid",
+    "hint": {
+      "between": "fyll i båda datumen för att räkna dagarna.",
+      "add": "fyll i ett startdatum och hur mycket som ska läggas till eller dras av.",
+      "age": "fyll i födelsedatumet och datumet att mäta på.",
+      "time": "fyll i en start- och sluttid."
+    },
+    "err": {
+      "range": "det datumet ligger utanför intervallet som det här klarar av.",
+      "order": "födelsedatumet måste vara samma dag som eller före det andra datumet.",
+      "break": "rasten kan inte vara längre än tiden emellan."
+    },
+    "badDate": "det är inget riktigt datum än.",
+    "badDateCalm": "det är inget riktigt datum än. kolla månad, dag och år.",
+    "badTime": "det är ingen riktig tid än.",
+    "badTimeCalm": "det är ingen riktig tid än. kolla timme och minut.",
+    "apart": "dagar isär",
+    "calendar": "i kalendertermer",
+    "wholeMonths": "hela månader",
+    "daysLeft": "dagar över",
+    "theDate": "datumet",
+    "weekdayOf": "veckodag",
+    "age": "ålder",
+    "inMonths": "i månader",
+    "inWeeks": "i veckor",
+    "inDays": "i dagar",
+    "bornOn": "född en",
+    "nextBirthday": "nästa födelsedag",
+    "toGo": "kvar",
+    "span": "tid emellan",
+    "break": "rast",
+    "worked": "arbetad tid",
+    "asHours": "som decimaltimmar",
+    "hours": "{{hours}} h",
+    "hm": "{{h}} h {{m}} min",
+    "reversed": "datumen var i omvänd ordning, så de byttes plats. antalet är detsamma oavsett.",
+    "nYears_one": "{{n}} år",
+    "nYears_other": "{{n}} år",
+    "nMonths_one": "{{n}} månad",
+    "nMonths_other": "{{n}} månader",
+    "nWeeks_one": "{{n}} vecka",
+    "nWeeks_other": "{{n}} veckor",
+    "nDays_one": "{{n}} dag",
+    "nDays_other": "{{n}} dagar",
+    "weekday": {
+      "0": "söndag",
+      "1": "måndag",
+      "2": "tisdag",
+      "3": "onsdag",
+      "4": "torsdag",
+      "5": "fredag",
+      "6": "lördag"
+    },
+    "say": {
+      "between": "från {{from}} till {{to}} är {{days}}.",
+      "weeks": "det är {{weeks}}.",
+      "span": "i kalendertermer: {{span}}.",
+      "plus": "{{start}} plus {{amount}} är {{result}}, en {{day}}.",
+      "minus": "{{start}} minus {{amount}} är {{result}}, en {{day}}.",
+      "age": "född {{birth}} är man {{age}} gammal den {{on}}.",
+      "ageTotal": "det är {{months}} totalt, eller {{days}}.",
+      "birthday": "det är födelsedag idag.",
+      "nextBirthday": "nästa födelsedag är om {{days}}, den {{date}}.",
+      "born": "född en {{day}}.",
+      "time": "från {{from}} till {{to}} är {{total}}.",
+      "break": "om en rast på {{minutes}} minuter dras av återstår {{worked}}.",
+      "decimal": "som decimaltimmar är det {{hours}}."
+    },
+    "minutes": "{{minutes}} min"
+  },
+  "review": {
+    "section": "Betygsätt och feedback",
+    "rate": "Betygsätt calcCalc i App Store",
+    "rateHint": "Öppnar App Store, där du kan skriva en recension.",
+    "feedback": "Skicka feedback",
+    "feedbackHint": "Öppnar ett mejl till oss. Det stannar mellan oss och publiceras inte någonstans.",
+    "feedbackSubject": "calcCalc feedback"
   }
 }

@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Rat } from '../src/engine/rat';
 import { clampPct, discount, tipSplit } from '../src/engine/money';
+import { adjustByPercent, percentChangeBetween, percentOfAmount, savings, whatPercent } from '../src/engine/percent';
 import { formatRatDecimal } from '../src/engine/format';
 import { resolveNumberSyntax } from '../src/engine/numberSyntax';
 import { formatMoney, parseAmount, unevenShares } from '../src/features/money';
@@ -13,6 +14,9 @@ import { shotEnum, shotNum, shotStr } from '../src/shot/params';
 import type { ModuleExample } from '../src/modules/examples';
 import { Card, Enter, Field, Pill, ResultLand, Row, Rule, Screen, ShareLink, Stepper, Text, useTheme, withTool } from '../src/ui';
 import { CoinSlot, Receipt, useSettled } from '../src/ui/Receipt';
+import { Notes, Notice } from '../src/modules/everyday/kit';
+import { isExactWithin, shownNumber, shownPercent } from '../src/modules/everyday/format';
+import { adjustSums, changeSums, moneyWorkingFmt, percentOfSums, plainFmt, savingsSums, whatPercentSums, type Sum } from '../src/modules/everyday/percentView';
 
 const DIG = { fontFamily: 'CourierPrime_700Bold' } as const;
 const TIPS = ['10', '15', '18', '20'];
@@ -239,9 +243,280 @@ function Discount({ seed }: { seed?: DiscountSeed }) {
   );
 }
 
+// ---------------------------------------------------------------------------------------------
+// percentages and savings (the "percent" and "save" modes)
+
+type PctKind = 'of' | 'what' | 'change' | 'adjust';
+const PCT_KINDS = ['of', 'what', 'change', 'adjust'] as const;
+
+/** A percentage result: the answer big, a few lines under it, share, the working, and the note. Numbers stay exact; see percentView. */
+function PctOut({ title, big, rows, sums, says, share, notes }: {
+  title: string;
+  big: { label: string; value: string };
+  rows?: readonly { label: string; value: string }[];
+  sums: readonly Sum[];
+  says: readonly string[];
+  share: readonly { label: string; value: string }[];
+  notes: readonly string[];
+}) {
+  const { t } = useTranslation();
+  const { fill } = useTheme();
+  const live = `${big.value}|${rows?.map((r) => r.value).join('|') ?? ''}`;
+  const landed = useSettled(live, 450);
+  return (
+    <>
+      <ResultLand resultKey={landed} skipOn={live} minHeight={110 + (rows?.length ?? 0) * 30}>
+        <Card fill={fill} style={{ padding: 16 }}>
+          {rows?.map((r) => <Line key={r.label} label={r.label} value={r.value} />)}
+          {rows?.length ? <Rule /> : null}
+          <Line big label={big.label} value={big.value} />
+        </Card>
+      </ResultLand>
+      <View style={{ alignItems: 'flex-end', marginTop: 4 }}>
+        <ShareLink card={{ tool: 'money', title, lines: [...share, { label: big.label, value: big.value, big: true }] }} />
+      </View>
+      <Reason sums={sums.map((x) => ({ name: t(x.nameKey), sum: x.sum }))} says={says} />
+      <Notes lines={notes} />
+    </>
+  );
+}
+
+function useSyntax() {
+  const lang = useSettings((s) => s.language) ?? i18n.language;
+  return useMemo(() => resolveNumberSyntax(lang), [lang]);
+}
+
+function PercentOf() {
+  const { t } = useTranslation();
+  const syntax = useSyntax();
+  const [pct, setPct] = useState(shotStr('pct1', '18'));
+  const [base, setBase] = useState(shotStr('base1', '240'));
+  const p = parseAmount(pct, syntax);
+  const x = parseAmount(base, syntax);
+  const res = p && x ? percentOfAmount(p, x) : null;
+  const n = plainFmt(syntax);
+  return (
+    <>
+      <Fld example="18" label={t('money.pct.percent')} value={pct} onChangeText={setPct} keyboardType="decimal-pad" digits invalid={!!pct.trim() && !p} />
+      <Fld example="240" label={t('money.pct.ofNumber')} value={base} onChangeText={setBase} keyboardType="decimal-pad" digits invalid={!!base.trim() && !x} />
+      {res && p && x ? (
+        <PctOut
+          title={t('money.pct.of')}
+          big={{ label: t('money.pct.result'), value: shownNumber(res, syntax) }}
+          rows={isExactWithin(res, 2) ? undefined : [{ label: t('money.pct.toCent'), value: formatMoney(res, syntax) }]}
+          sums={percentOfSums(p, x, res, n)}
+          says={[t('money.pct.say.means', { pct: n(p) }), t('money.pct.say.of', { pct: n(p), base: n(x), result: shownNumber(res, syntax) })]}
+          share={[{ label: t('money.pct.percent'), value: `${n(p)}%` }, { label: t('money.pct.ofNumber'), value: n(x) }]}
+          notes={[t('money.pct.note')]}
+        />
+      ) : <Notice text={pct.trim() || base.trim() ? t('money.bad') : t('money.pct.hint')} problem={!!(pct.trim() || base.trim())} />}
+    </>
+  );
+}
+
+function WhatPercent() {
+  const { t } = useTranslation();
+  const syntax = useSyntax();
+  const [part, setPart] = useState(shotStr('part', '45'));
+  const [whole, setWhole] = useState(shotStr('whole', '60'));
+  const a = parseAmount(part, syntax);
+  const b = parseAmount(whole, syntax);
+  const res = a && b ? whatPercent(a, b) : null;
+  const n = plainFmt(syntax);
+  return (
+    <>
+      <Fld example="45" label={t('money.pct.part')} value={part} onChangeText={setPart} keyboardType="decimal-pad" digits invalid={!!part.trim() && !a} />
+      <Fld example="60" label={t('money.pct.whole')} value={whole} onChangeText={setWhole} keyboardType="decimal-pad" digits invalid={!!whole.trim() && !b} />
+      {res && !res.ok ? <Notice text={t('money.pct.errZero')} problem /> : res && res.ok && a && b ? (
+        <PctOut
+          title={t('money.pct.what')}
+          big={{ label: t('money.pct.percent'), value: shownPercent(res.value.percent, syntax) }}
+          rows={res.value.ratio.isInt() ? undefined : [{ label: t('money.pct.asFraction'), value: res.value.ratio.toString() }]}
+          sums={whatPercentSums(a, b, res.value.ratio, res.value.percent, n, syntax)}
+          says={[t('money.pct.say.share', { part: n(a), whole: n(b) }), t('money.pct.say.what', { part: n(a), whole: n(b), percent: shownPercent(res.value.percent, syntax) })]}
+          share={[{ label: t('money.pct.part'), value: n(a) }, { label: t('money.pct.whole'), value: n(b) }]}
+          notes={[t('money.pct.note')]}
+        />
+      ) : <Notice text={part.trim() || whole.trim() ? t('money.bad') : t('money.pct.hint')} problem={!!(part.trim() || whole.trim())} />}
+    </>
+  );
+}
+
+function PercentChange() {
+  const { t } = useTranslation();
+  const syntax = useSyntax();
+  const [from, setFrom] = useState(shotStr('from', '80'));
+  const [to, setTo] = useState(shotStr('to', '100'));
+  const a = parseAmount(from, syntax);
+  const b = parseAmount(to, syntax);
+  const res = a && b ? percentChangeBetween(a, b) : null;
+  const n = plainFmt(syntax);
+  return (
+    <>
+      <Fld example="80" label={t('money.pct.from')} value={from} onChangeText={setFrom} keyboardType="decimal-pad" digits invalid={!!from.trim() && !a} />
+      <Fld example="100" label={t('money.pct.to')} value={to} onChangeText={setTo} keyboardType="decimal-pad" digits invalid={!!to.trim() && !b} />
+      {res && !res.ok ? <Notice text={t('money.pct.errZeroFrom')} problem /> : res && res.ok && a && b ? (
+        <PctOut
+          title={t('money.pct.change')}
+          big={{ label: t(`money.pct.dir.${res.value.direction}`), value: `${res.value.direction === 'up' ? '+' : ''}${shownPercent(res.value.percent, syntax)}` }}
+          rows={[{ label: t('money.pct.difference'), value: n(res.value.change) }]}
+          sums={changeSums(a, b, res.value, n, syntax)}
+          says={[
+            t('money.pct.say.start', { from: n(a), to: n(b) }),
+            t(`money.pct.say.${res.value.direction}`, { change: n(res.value.change.abs()), from: n(a), percent: shownPercent(res.value.percent.abs(), syntax) }),
+          ]}
+          share={[{ label: t('money.pct.from'), value: n(a) }, { label: t('money.pct.to'), value: n(b) }]}
+          notes={[t('money.pct.note'), t('money.pct.noteChange')]}
+        />
+      ) : <Notice text={from.trim() || to.trim() ? t('money.bad') : t('money.pct.hint')} problem={!!(from.trim() || to.trim())} />}
+    </>
+  );
+}
+
+function AdjustPercent() {
+  const { t } = useTranslation();
+  const syntax = useSyntax();
+  const [base, setBase] = useState(shotStr('base2', '49.99'));
+  const [pct, setPct] = useState(shotStr('pct2', '8'));
+  const [minus, setMinus] = useState(false);
+  const b = parseAmount(base, syntax);
+  const p = parseAmount(pct, syntax);
+  const dir = minus ? 'subtract' : 'add';
+  const res = b && p ? adjustByPercent(b, p, dir) : null;
+  const n = plainFmt(syntax);
+  return (
+    <>
+      <Fld example="49.99" label={t('money.pct.number')} value={base} onChangeText={setBase} keyboardType="decimal-pad" digits invalid={!!base.trim() && !b} />
+      <Row style={{ marginBottom: 8 }}>
+        <Pill label={t('money.pct.plus')} selected={!minus} onPress={() => setMinus(false)} />
+        <Pill label={t('money.pct.minus')} selected={minus} onPress={() => setMinus(true)} />
+      </Row>
+      <Fld example="8" label={t('money.pct.percent')} value={pct} onChangeText={setPct} keyboardType="decimal-pad" digits invalid={!!pct.trim() && !p} />
+      {res && b && p ? (
+        <PctOut
+          title={t('money.pct.adjust')}
+          big={{ label: t('money.pct.result'), value: shownNumber(res.result, syntax) }}
+          rows={[
+            { label: minus ? t('money.pct.takenOff') : t('money.pct.added'), value: shownNumber(res.amount, syntax) },
+            ...(isExactWithin(res.result, 2) ? [] : [{ label: t('money.pct.toCent'), value: formatMoney(res.result, syntax) }]),
+          ]}
+          sums={adjustSums(b, p, res, dir, n)}
+          says={[
+            t('money.pct.say.means', { pct: n(p) }),
+            t(minus ? 'money.pct.say.minus' : 'money.pct.say.plus', { base: n(b), pct: n(p), amount: n(res.amount), result: shownNumber(res.result, syntax) }),
+          ]}
+          share={[{ label: t('money.pct.number'), value: n(b) }, { label: `${minus ? '−' : '+'} ${n(p)}%`, value: shownNumber(res.amount, syntax) }]}
+          notes={[t('money.pct.note')]}
+        />
+      ) : <Notice text={base.trim() || pct.trim() ? t('money.bad') : t('money.pct.hint')} problem={!!(base.trim() || pct.trim())} />}
+    </>
+  );
+}
+
+function Percent() {
+  const { t } = useTranslation();
+  const [kind, setKind] = useState<PctKind>(shotEnum('pct', PCT_KINDS, 'of'));
+  return (
+    <>
+      <Row style={{ marginBottom: 8 }}>
+        {PCT_KINDS.map((k) => (
+          <Pill key={k} label={t(`money.pct.kind.${k}`)} selected={kind === k} onPress={() => setKind(k)} />
+        ))}
+      </Row>
+      <Enter key={kind}>
+        {kind === 'of' ? <PercentOf /> : kind === 'what' ? <WhatPercent /> : kind === 'change' ? <PercentChange /> : <AdjustPercent />}
+      </Enter>
+    </>
+  );
+}
+
+/** How much you save with one discount, or two taken one after the other (20% off, then 10% off is 28% off, not 30%). */
+function Save() {
+  const { t } = useTranslation();
+  const { fill } = useTheme();
+  const syntax = useSyntax();
+  const [price, setPrice] = useState(shotStr('sprice', '100'));
+  const [first, setFirst] = useState(shotStr('off1', '20'));
+  const [second, setSecond] = useState(shotStr('off2', '10'));
+  const [tax, setTax] = useState(shotStr('stax', ''));
+  const p = parseAmount(price, syntax);
+  const d1 = parseAmount(first, syntax);
+  const d2 = second.trim() ? parseAmount(second, syntax) : null;
+  const x = tax.trim() ? parseAmount(tax, syntax) : Rat.ZERO;
+  const ready = !!(p && d1 && x && (!second.trim() || d2));
+  const out = ready ? savings(p!, d2 ? [d1!, d2] : [d1!], x!) : null;
+  const m = (r: Rat) => formatMoney(r, syntax);
+  const n = plainFmt(syntax);
+  const live = out && out.ok ? `${m(out.value.final)}|${m(out.value.saved)}` : '';
+  const landed = useSettled(live, 450);
+
+  let result: React.ReactNode = <Notice text={price.trim() || first.trim() ? t('money.bad') : t('money.pct.hint')} problem={!!(price.trim() || first.trim())} />;
+  if (out && !out.ok) result = <Notice text={t('money.save.errRange')} problem />;
+  if (out && out.ok && p && d1 && x) {
+    const s = out.value;
+    const two = s.steps.length > 1;
+    const effective = shownPercent(s.effectivePct, syntax, 2);
+    const says = [
+      t('money.say.price', { price: m(p) }),
+      two
+        ? t('money.save.say.two', { first: n(d1), second: n(d2!), saved: m(s.saved), effective })
+        : t('money.say.off', { pct: n(d1), saved: m(s.saved) }),
+      t('money.say.after', { after: m(s.discounted) }),
+      ...(x.sign() !== 0 ? [t('money.say.tax', { pct: n(x), final: m(s.final) })] : []),
+    ];
+    result = (
+      <>
+        <ResultLand resultKey={landed} skipOn={live} minHeight={two ? 190 : 150}>
+          <Card fill={fill} style={{ padding: 16 }}>
+            <Line label={t('money.price')} value={m(s.price)} />
+            <Line label={t('money.saved')} value={m(s.saved)} />
+            {two ? <Line label={t('money.save.together')} value={effective} /> : null}
+            {x.sign() !== 0 ? <Line label={t('money.tax')} value={m(s.tax)} /> : null}
+            <Rule />
+            <Line big label={t('money.final')} value={m(s.final)} />
+            {two && s.overstated.sign() > 0 ? (
+              <Text variant="small" tone="soft" style={{ marginTop: 6 }}>
+                {t('money.save.notAdded', { added: shownPercent(s.addedPct, syntax, 2), effective, difference: m(s.overstated) })}
+              </Text>
+            ) : null}
+          </Card>
+        </ResultLand>
+        <View style={{ alignItems: 'flex-end', marginTop: 4 }}>
+          <ShareLink
+            card={{
+              tool: 'money',
+              title: t('money.save.title'),
+              lines: [
+                { label: t('money.price'), value: m(s.price) },
+                { label: t('money.saved'), value: `${m(s.saved)} (${effective})` },
+                { label: t('money.final'), value: m(s.final), big: true },
+              ],
+              note: two ? t('money.save.notAdded', { added: shownPercent(s.addedPct, syntax, 2), effective, difference: m(s.overstated) }) : undefined,
+            }}
+          />
+        </View>
+        <Reason sums={savingsSums(s, x, n, moneyWorkingFmt(syntax), syntax).map((r) => ({ name: t(r.nameKey), sum: r.sum }))} says={says} />
+        <Notes lines={[t('money.save.note')]} />
+      </>
+    );
+  }
+  const eg = m(Rat.of(1250, 100));
+  return (
+    <>
+      <Fld example={eg} label={t('money.price')} value={price} onChangeText={setPrice} keyboardType="decimal-pad" digits invalid={!!price.trim() && !p} />
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', columnGap: 12 }}>
+        <Fld example="20" flex={1} label={t('money.save.first')} value={first} onChangeText={setFirst} keyboardType="decimal-pad" digits invalid={!!first.trim() && !d1} />
+        <Fld example="10" flex={1} label={t('money.save.second')} value={second} onChangeText={setSecond} keyboardType="decimal-pad" digits invalid={!!second.trim() && !d2} />
+      </View>
+      <Fld example="8" label={t('money.taxPct')} value={tax} onChangeText={setTax} keyboardType="decimal-pad" digits invalid={!!tax.trim() && !x} />
+      {result}
+    </>
+  );
+}
+
 function Money() {
   const { t } = useTranslation();
-  const [mode, setMode] = useState<'split' | 'discount'>(shotEnum('mode', ['split', 'discount'] as const, 'split'));
+  const [mode, setMode] = useState<'split' | 'discount' | 'percent' | 'save'>(shotEnum('mode', ['split', 'discount', 'percent', 'save'] as const, 'split'));
   // a tapped example remounts the form (new key) with that example's numbers
   const [seed, setSeed] = useState<{ n: number; ex: SplitSeed | DiscountSeed } | null>(null);
   const applyExample = (e: ModuleExample) => {
@@ -255,12 +530,15 @@ function Money() {
       <Row style={{ marginBottom: 8 }}>
         <Pill label={t('money.split')} selected={mode === 'split'} onPress={() => setMode('split')} />
         <Pill label={t('money.discount')} selected={mode === 'discount'} onPress={() => setMode('discount')} />
+        <Pill label={t('money.percent')} selected={mode === 'percent'} onPress={() => setMode('percent')} />
+        <Pill label={t('money.save.pill')} selected={mode === 'save'} onPress={() => setMode('save')} />
       </Row>
       {/* the form steps in (the enter token) whenever it is new: first show, the other mode, or an example filled in */}
       <Enter key={`${mode}-${seed?.n ?? 0}`}>
-        {mode === 'split'
-          ? <Split seed={ex?.mode === 'split' ? ex : undefined} />
-          : <Discount seed={ex?.mode === 'discount' ? ex : undefined} />}
+        {mode === 'split' ? <Split seed={ex?.mode === 'split' ? ex : undefined} />
+          : mode === 'discount' ? <Discount seed={ex?.mode === 'discount' ? ex : undefined} />
+          : mode === 'percent' ? <Percent />
+          : <Save />}
       </Enter>
     </Screen>
   );

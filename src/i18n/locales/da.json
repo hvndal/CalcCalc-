@@ -31,6 +31,22 @@
     "discrete": {
       "name": "logik",
       "blurb": "tjek et argument, sandhedstabeller"
+    },
+    "loans": {
+      "name": "lån",
+      "blurb": "lån, boliglån, leje eller køb"
+    },
+    "dates": {
+      "name": "datoer",
+      "blurb": "dage imellem, alder, tid"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "metrisk eller imperisk"
+    },
+    "grades": {
+      "name": "karakterer",
+      "blurb": "GPA, vægtet, samlet"
     }
   },
   "home": {
@@ -357,7 +373,84 @@
       "tax": "{{pct}} % moms oveni giver {{final}}."
     },
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "procent",
+    "tax": "moms",
+    "pct": {
+      "kind": {
+        "of": "x % af y",
+        "what": "hvor mange procent",
+        "change": "ændring",
+        "adjust": "læg til eller træk fra"
+      },
+      "hint": "skriv to tal for at se svaret.",
+      "percent": "procent",
+      "ofNumber": "af dette tal",
+      "part": "delen",
+      "whole": "helheden",
+      "from": "fra",
+      "to": "til",
+      "number": "tal",
+      "plus": "læg til",
+      "minus": "træk fra",
+      "of": "procent af et tal",
+      "what": "hvor mange procent",
+      "change": "ændring i procent",
+      "adjust": "læg en procent til eller træk den fra",
+      "result": "resultat",
+      "toCent": "afrundet til nærmeste øre",
+      "asFraction": "som brøk",
+      "difference": "forskel",
+      "added": "lagt til",
+      "takenOff": "trukket fra",
+      "dir": {
+        "up": "stigning",
+        "down": "fald",
+        "same": "ingen ændring"
+      },
+      "errZero": "helheden kan ikke være nul, for intet kan være en andel af nul.",
+      "errZeroFrom": "starttallet kan ikke være nul, for en ændring fra nul har ingen procent.",
+      "say": {
+        "means": "{{pct}} % betyder {{pct}} ud af hver 100.",
+        "of": "{{pct}} % af {{base}} er {{result}}.",
+        "share": "{{part}} ud af {{whole}} er en andel af helheden.",
+        "what": "{{part}} er {{percent}} af {{whole}}.",
+        "start": "det gik fra {{from}} til {{to}}.",
+        "up": "det er {{change}} mere end {{from}}, en stigning på {{percent}}.",
+        "down": "det er {{change}} mindre end {{from}}, et fald på {{percent}}.",
+        "plus": "{{pct}} % af {{base}} er {{amount}}, så når det lægges til, giver det {{result}}.",
+        "minus": "{{pct}} % af {{base}} er {{amount}}, så når det trækkes fra, er der {{result}} tilbage.",
+        "same": "det er det samme som {{from}}, så ændringen er {{percent}}."
+      },
+      "note": "præcis regning. en værdi markeret med ≈ er kun afrundet i visningen.",
+      "noteChange": "ændring i procent måles i forhold til starttallet, så 25 % op og derefter ned igen er ikke det samme som 25 % ned.",
+      "name": {
+        "of": "procent af",
+        "ratio": "som andel",
+        "percent": "i procent",
+        "difference": "ændringen",
+        "amount": "beløbet",
+        "result": "resultatet"
+      }
+    },
+    "save": {
+      "pill": "besparelse",
+      "title": "hvor meget du sparer",
+      "first": "første rabat %",
+      "second": "derefter endnu en % (valgfri)",
+      "together": "samlet bliver det",
+      "errRange": "en rabat skal være mellem 0 % og 100 %, og moms kan ikke være negativ.",
+      "note": "rabatter trækkes fra én ad gangen, hver af den pris, der er tilbage efter den forrige. pengene regnes præcist og rundes først af til øre til sidst.",
+      "notAdded": "{{added}} lagt sammen er ikke {{effective}}: rabatter oven i hinanden giver mindre end at lægge dem sammen, en forskel på {{difference}}.",
+      "say": {
+        "two": "{{first}} % rabat og derefter {{second}} % rabat på den nye pris sparer {{saved}} i alt. det er {{effective}} rabat, ikke de to lagt sammen."
+      },
+      "name": {
+        "first": "første rabat",
+        "next": "næste rabat",
+        "together": "sparet i procent"
+      }
+    }
   },
   "school": {
     "title": "skole",
@@ -545,6 +638,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "logik, argument, bevis, sandhedstabel, ræsonnement"
+    },
+    "loans": {
+      "how": "Regn en ydelse ud på et lån eller boliglån. Pro giver hele ydelsestabellen, ekstra indbetalinger og leje eller køb.",
+      "ex1": "lån på 20000, 7 % rente, 5 år",
+      "ex2": "bolig til 400000, 20 % udbetaling, 6,5 %, 30 år",
+      "ex3": "leje 2200 om måneden eller køb en bolig til 400000",
+      "keywords": "lån, boliglån, rente, ydelse, åop, leje, køb, hus, bil"
+    },
+    "dates": {
+      "how": "Tæl dagene mellem to datoer, læg dage til eller træk dem fra, find en alder, eller tag tid på en vagt, der går over midnat.",
+      "ex1": "dage fra 3. marts til 31. december 2026",
+      "ex2": "alder for en fødselsdag den 15. maj 1990",
+      "ex3": "22:00 til 06:00",
+      "keywords": "dato, dage, alder, fødselsdag, ugedag, tid, timer, kalender"
+    },
+    "health": {
+      "how": "Regn BMI ud for en voksen i kilogram og centimeter, eller i pund, fod og tommer.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 ft 9 in",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "bmi, body mass index, vægt, højde, kg, lb"
+    },
+    "grades": {
+      "how": "Regn en GPA ud fra bogstavkarakterer og point, med vægtede kurser og en samlet GPA.",
+      "ex1": "A 3 point, B+ 4 point, C 3 point, A- 2 point",
+      "ex2": "det samme semester med et honors- og et AP-kursus, vægtet",
+      "ex3": "GPA 3,50 over 60 point, plus dette semester",
+      "keywords": "gpa, karakterer, point, semester, honors, ap, skole, college"
     }
   },
   "tasks": {
@@ -627,6 +748,99 @@
     "partial-derivative": {
       "title": "partiel afledet",
       "keywords": "flere variable, gradient"
+    },
+    "tip-amount": {
+      "title": "regn drikkepenge ud",
+      "keywords": "drikkepenge, tip, restaurant, procent"
+    },
+    "percent-of": {
+      "title": "find en procentdel af et tal",
+      "keywords": "procent af, procentdel, 20 % af, brøkdel af",
+      "example": "18 % af 240"
+    },
+    "what-percent": {
+      "title": "se hvor mange procent ét tal er af et andet",
+      "keywords": "hvor mange procent, forhold, andel, point",
+      "example": "45 er hvor mange procent af 60"
+    },
+    "percent-change": {
+      "title": "find ændringen i procent mellem to tal",
+      "keywords": "stigning, fald, vækst, nedgang, forskel",
+      "example": "80 til 100"
+    },
+    "add-percent": {
+      "title": "læg en procent til eller træk den fra",
+      "keywords": "moms, avance, træk procent fra, læg procent til",
+      "example": "49,99 plus 8 %"
+    },
+    "how-much-saved": {
+      "title": "se hvor meget en rabat sparer",
+      "keywords": "besparelse, procent rabat, udsalg, udsalgspris, pris efter rabat"
+    },
+    "two-discounts": {
+      "title": "træk en ekstra rabat fra udsalgsprisen",
+      "keywords": "ekstra rabat, kupon, rabat oven i rabat, dobbelt rabat",
+      "example": "100 med 20 % rabat, derefter 10 % rabat"
+    },
+    "loan-payment": {
+      "title": "regn en ydelse ud på et lån",
+      "keywords": "månedlig ydelse, billån, forbrugslån, studielån, rente, åop"
+    },
+    "mortgage-payment": {
+      "title": "regn en ydelse ud på et boliglån",
+      "keywords": "hus, boliglån, udbetaling, ejendomsskat, forsikring, låneforsikring, fællesudgifter"
+    },
+    "loan-amortization": {
+      "title": "se hver ydelse på et lån",
+      "keywords": "ydelsestabel, afdragsplan, renter i alt, slutdato, restgæld"
+    },
+    "extra-payment": {
+      "title": "se hvad ekstra indbetalinger sparer",
+      "keywords": "betal ud før tid, sparet rente, hver 14. dag, engangsbeløb"
+    },
+    "rent-vs-buy": {
+      "title": "sammenlign at leje med at købe",
+      "keywords": "leje eller køb, break-even, eje eller leje, bolig, antagelser"
+    },
+    "days-between": {
+      "title": "tæl dagene mellem to datoer",
+      "keywords": "hvor mange dage, indtil, siden, nedtælling, uger"
+    },
+    "date-add": {
+      "title": "læg dage, uger eller måneder til eller træk dem fra",
+      "keywords": "dato plus, dato minus, termin, frist, dage fra i dag"
+    },
+    "weekday-of": {
+      "title": "find ugedagen for en dato",
+      "keywords": "ugedag, hvilken dag, mandag, fredag"
+    },
+    "age-on-date": {
+      "title": "regn en alder ud",
+      "keywords": "hvor gammel, fødselsdag, år måneder dage, født"
+    },
+    "hours-between": {
+      "title": "regn timerne ud mellem to tidspunkter",
+      "keywords": "tid, vagt, nattevagt, midnat, timeseddel, pause"
+    },
+    "bmi-metric": {
+      "title": "regn BMI ud i kilogram og centimeter",
+      "keywords": "body mass index, vægt, højde, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "regn BMI ud i pund, fod og tommer",
+      "keywords": "body mass index, vægt, højde, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "regn en GPA ud",
+      "keywords": "karaktergennemsnit, grade point average, karakterer, point, semester, bogstavkarakter"
+    },
+    "weighted-gpa": {
+      "title": "regn en vægtet GPA ud",
+      "keywords": "honors, ap, ib, 5,0-skala, vægtet"
+    },
+    "cumulative-gpa": {
+      "title": "regn en samlet GPA ud",
+      "keywords": "samlet gpa, tidligere gpa, karakterudskrift, point indtil nu"
     }
   },
   "share": {
@@ -933,5 +1147,424 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "Renten i hver ydelse rundes af til øre. Den sidste ydelse dækker det, der er tilbage.",
+      "estimateIncomeTax": "Et skøn ud fra de tal, du har indtastet. Det medregner ikke gebyrer, renteændringer og indkomstskat, og det er ikke økonomisk rådgivning.",
+      "mortgageAssumed": "Ejendomsskat, forsikring, HOA og PMI er de beløb, du har indtastet, fordelt over 12 måneder. Denne beregner går ud fra, at PMI ophører, når lånet er nede på 80 % af prisen; din långiver afgør, hvornår den faktisk ophører."
+    },
+    "title": "lån",
+    "start": "indtast et lån for at starte",
+    "mode": {
+      "loan": "lån",
+      "mortgage": "boliglån",
+      "rentbuy": "leje eller køb"
+    },
+    "amount": "lånebeløb",
+    "rate": "rente % om året",
+    "term": "løbetid",
+    "unit": {
+      "years": "år",
+      "months": "måneder"
+    },
+    "payment": "månedlig ydelse",
+    "payments": "ydelser",
+    "payoff": "færdigbetalt",
+    "totalInterest": "renter i alt",
+    "totalPaid": "betalt i alt",
+    "work": {
+      "rate": "rente pr. måned"
+    },
+    "say": {
+      "payment_one": "ydelsen er {{payment}} om måneden i {{count}} måned.",
+      "payment_other": "ydelsen er {{payment}} om måneden i {{count}} måneder.",
+      "rate": "renten hver måned er {{rate}} %, årsrenten delt med 12.",
+      "interest": "du betaler {{interest}} i renter, {{total}} i alt.",
+      "payoff": "den sidste ydelse er i {{date}}.",
+      "extraSaved": "ændringerne sparer {{saved}} i renter og gør lånet færdigt {{span}} før.",
+      "extraNothing": "disse ændringer sparer ikke noget endnu.",
+      "extraCounts": "antallet af ydelser går fra {{before}} til {{after}}."
+    },
+    "error": {
+      "principal": "lånebeløbet skal være mere end 0 og ikke over en billion.",
+      "rate": "renten skal være mellem 0 og 100 procent.",
+      "term": "løbetiden skal være et helt antal måneder, fra 1 til 600 (50 år).",
+      "extra": "en ekstra indbetaling skal være 0 eller mere og ikke mere end lånet, og en engangsindbetaling skal falde på en ydelse, som lånet har.",
+      "date": "det er ikke en rigtig dato.",
+      "price": "boligens pris skal være mere end 0.",
+      "down": "udbetalingen skal være 0 eller mere og mindre end prisen.",
+      "costs": "en udgift eller en procent er uden for det mulige område. ingen af dem må være negative.",
+      "growth": "vækst og afkast skal være mellem -20 og 30 procent.",
+      "rent": "huslejen skal være mere end 0.",
+      "horizon": "antal år at sammenligne skal være et helt tal fra 1 til 40."
+    },
+    "time": {
+      "years_one": "{{count}} år",
+      "years_other": "{{count}} år",
+      "months_one": "{{count}} måned",
+      "months_other": "{{count}} måneder",
+      "none": "ingen tid"
+    },
+    "table": {
+      "title": "ydelsestabellen",
+      "lasts_one": "{{span}} · {{count}} ydelse",
+      "lasts_other": "{{span}} · {{count}} ydelser",
+      "byYear": "pr. år",
+      "each": "hver ydelse",
+      "year": "år",
+      "payment": "ydelse",
+      "balance": "restgæld",
+      "more_one": "vis {{count}} til",
+      "more_other": "vis {{count}} til",
+      "rowSay": "ydelse {{n}}, {{date}}: rente {{interest}}, afdrag {{principal}}, {{balance}} i restgæld",
+      "yearSay": "år {{year}}: rente {{interest}}, afdrag {{principal}}, {{balance}} i restgæld",
+      "last": "den sidste ydelse er {{amount}}. den dækker det, der er tilbage."
+    },
+    "bar": {
+      "label": "af alt det, du betaler, går {{principal}} til at betale lånet af, og {{interest}} er renter.",
+      "principal": "afdrag",
+      "interest": "renter"
+    },
+    "extra": {
+      "title": "hvad ekstra indbetalinger sparer",
+      "each": "ekstra med hver ydelse",
+      "lump": "ekstra engangsindbetaling",
+      "at": "ved ydelse",
+      "biweekly": "betal det halve hver 14. dag",
+      "saved": "sparet rente",
+      "sooner": "betalt ud før med",
+      "before": "renter som nu",
+      "after": "renter med ændringen",
+      "biweeklyNote": "At betale hver 14. dag betyder den halve månedlige ydelse 26 gange om året. Det er 13 månedlige ydelser om året i stedet for 12."
+    },
+    "locked": {
+      "cta": "lås op",
+      "table": "ydelsestabellen er en del af Pro",
+      "tableBody": "se hver ydelse, og hvor meget af det, du betaler, der er renter.",
+      "extra": "ekstra indbetalinger er en del af Pro",
+      "extraBody": "se hvor meget tid og rente ekstra indbetalinger sparer.",
+      "rentbuy": "leje eller køb er en del af Pro",
+      "rentbuyBody": "sammenlign at leje med at købe år for år, med alle antagelser synlige og åbne for ændringer.",
+      "rentbuyChange": "ændr tallene",
+      "rentbuyChangeBody": "dette eksempel er gratis. lås Pro op for at ændre prisen, huslejen og alle antagelser."
+    },
+    "m": {
+      "price": "boligens pris",
+      "downPct": "udbetaling %",
+      "downAmount": "udbetaling",
+      "asPercent": "% af prisen",
+      "asAmount": "et beløb",
+      "years": "løbetid i år",
+      "costsHint": "udgifterne ved at eje er valgfrie. lad et felt stå tomt for ingen.",
+      "taxYear": "ejendomsskat om året",
+      "insuranceYear": "husforsikring om året",
+      "hoaMonth": "fællesudgifter om måneden",
+      "pmiPct": "låneforsikring % om året",
+      "monthly": "månedlig ydelse",
+      "pi": "afdrag og renter",
+      "tax": "ejendomsskat",
+      "insurance": "husforsikring",
+      "hoa": "fællesudgifter",
+      "pmi": "låneforsikring",
+      "loan": "lånt beløb",
+      "down": "udbetaling",
+      "say": {
+        "total": "den samlede månedlige ydelse er {{total}}, hvoraf {{pi}} er lånet og dets renter.",
+        "loan": "du låner {{loan}}: prisen {{price}} minus en udbetaling på {{down}}.",
+        "length": "lånet løber i {{span}}."
+      },
+      "pmiEndsAssumed": "Denne beregner går ud fra, at låneforsikringen ophører efter ydelse {{n}} ({{span}} inde i lånet), når lånet er nede på 80 % af prisen. Din långiver afgør, hvornår den faktisk ophører. Derefter er den månedlige ydelse {{after}}."
+    },
+    "rb": {
+      "example": "dette er det gratis eksempel. tallene ligger fast.",
+      "assumptions": "antagelser",
+      "assumptionsHint": "hvert tal her kan ændres, og svaret følger med.",
+      "assumptionsLocked": "dette er tallene bag eksemplet.",
+      "reset": "tilbage til de normale tal",
+      "ahead": "køb ligger foran fra år {{year}}.",
+      "behind_one": "inden for {{count}} år ligger leje stadig foran.",
+      "behind_other": "inden for {{count}} år ligger leje stadig foran.",
+      "afterBuy_one": "køb, efter {{count}} år",
+      "afterBuy_other": "køb, efter {{count}} år",
+      "afterRent_one": "leje, efter {{count}} år",
+      "afterRent_other": "leje, efter {{count}} år",
+      "difference": "køb minus leje",
+      "buyingAhead": "køb efterlader mere til sidst.",
+      "rentingAhead": "leje efterlader mere til sidst.",
+      "chart": "hvad hver af dem koster om året",
+      "lineBuy": "eje (fuld linje)",
+      "lineRent": "leje (stiplet linje)",
+      "span": "år 1 til år {{last}}",
+      "rentPaid": "betalt i leje",
+      "ownPaid": "betalt for at eje",
+      "advantage": "køb foran",
+      "rowSay": "år {{year}}: betalt i leje {{rent}}, betalt for at eje {{own}}, køb minus leje {{advantage}}",
+      "shareAhead": "køb ligger foran fra",
+      "shareYear": "år {{year}}",
+      "shareNone_one": "ikke inden for {{count}} år",
+      "shareNone_other": "ikke inden for {{count}} år",
+      "work": {
+        "upfront": "ved købet",
+        "loan": "lån",
+        "payment": "ydelse",
+        "year1": "år 1: leje | eje"
+      },
+      "say": {
+        "upfront": "du skal bruge {{upfront}} ved købet. ydelsen på boliglånet er derefter {{payment}} om måneden.",
+        "year1": "i år 1 koster det {{rent}} at leje og {{own}} at eje.",
+        "end_one": "efter {{count}} år efterlader køb {{buy}} og leje {{rent}}.",
+        "end_other": "efter {{count}} år efterlader køb {{buy}} og leje {{rent}}."
+      },
+      "aheadThenBehind": "at købe var foran i nogle år, men at leje efterlader mere ved år {{years}}."
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "En grov sammenligning bygget på de antagelser, der står her. Ændr en af dem, og svaret ændrer sig. Det er ikke økonomisk rådgivning.",
+      "method": "Hver måned bruger begge sider det, deres bolig koster, og den, der betaler mindst, sparer forskellen op. Køb ligger foran, når det, et salg af boligen ville efterlade, plus eventuel opsparing, er mindst lige så meget som lejerens opsparing.",
+      "notIncluded": "Ikke med: virkninger på indkomstskatten, flytteudgifter, låneforsikring, en rente der ændrer sig, eller salg på et andet tidspunkt."
+    },
+    "field": {
+      "homePrice": "boligens pris",
+      "monthlyRent": "husleje pr. måned, første år",
+      "downPaymentPct": "udbetaling (% af prisen)",
+      "mortgageRatePct": "rente på boliglånet (% om året)",
+      "termYears": "boliglånets løbetid (år)",
+      "closingCostsPct": "handelsomkostninger (% af prisen)",
+      "sellingCostsPct": "salgsomkostninger (% af salgsprisen)",
+      "propertyTaxPct": "ejendomsskat (% af værdien om året)",
+      "insurancePct": "husforsikring (% af værdien om året)",
+      "maintenancePct": "vedligeholdelse (% af værdien om året)",
+      "homeGrowthPct": "stigning i boligens værdi (% om året)",
+      "rentGrowthPct": "huslejestigning (% om året)",
+      "rentersInsuranceYearly": "indboforsikring som lejer (om året)",
+      "investReturnPct": "afkast på opsparing (% om året)",
+      "years": "år at sammenligne"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "Kun for voksne. Børn og unge måles på en anden måde.",
+      "roughScreen": "BMI er et groft screeningstal. Det ser ikke muskler, knogler, alder eller kropsbygning, og det siger intet sikkert om den enkelte person."
+    },
+    "category": {
+      "underweight": "Område for undervægt (under 18,5)",
+      "healthy": "Område for normal vægt (18,5 til 24,9)",
+      "overweight": "Område for overvægt (25 til 29,9)",
+      "obese": "Område for svær overvægt (30 eller mere)"
+    },
+    "title": "bmi",
+    "bmi": "bmi",
+    "metric": "metrisk",
+    "imperial": "imperisk",
+    "weight": "vægt",
+    "height": "højde",
+    "weightKg": "vægt (kg)",
+    "weightLb": "vægt (lb)",
+    "heightCm": "højde (cm)",
+    "feet": "fod",
+    "inches": "tommer",
+    "hint": "for voksne. skriv din vægt og højde.",
+    "bad": "kan ikke læse det tal",
+    "error": {
+      "weight": "vægten skal være mellem {{min}} og {{max}}.",
+      "height": "højden skal være mellem {{min}} og {{max}}."
+    },
+    "working": {
+      "height": "højde i meter",
+      "squared": "højde i anden"
+    },
+    "say": {
+      "divide": "{{weight}} delt med {{squared}} er {{bmi}}.",
+      "shown": "vist med én decimal: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "Er du 18 år eller ældre?",
+      "yes": "18 år eller ældre",
+      "no": "under 18 år",
+      "needed": "Besvar spørgsmålet ovenfor først. BMI-kategorierne gælder for voksne."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Bruger tabellen her, der omsætter bogstaver til point. Ændr en række, så den passer til din skole.",
+      "weighted": "Vægtet: honors-kurser lægger 0,5 og AP- eller IB-kurser lægger 1,0 til hver bestået karakter. Ændr tillæggene, så de passer til din skole.",
+      "school": "Skoler tæller karakterer på forskellige måder. Tjek din skoles regler, før du stoler på dette tal."
+    },
+    "title": "gpa",
+    "hint": "tilføj hvert kursus' karakter og point.",
+    "gpa": "gpa",
+    "gpaTerm": "semesterets gpa",
+    "gpaCumulative": "samlet gpa",
+    "creditsTotal": "point dette semester",
+    "creditsAll": "point i alt",
+    "points": "kvalitetspoint",
+    "priorPoints": "tidligere kvalitetspoint",
+    "courseGrade": "kursus {{n}}: {{grade}}",
+    "gradeN": "karakter {{n}}",
+    "credits": "point",
+    "removeN": "fjern kursus {{n}}",
+    "add": "tilføj et kursus",
+    "weighted": "vægtet",
+    "prior": "tidligere gpa",
+    "priorGpa": "tidligere gpa",
+    "priorCredits": "tidligere point",
+    "scale": "karakterskala",
+    "scaleHint": "ændr en værdi, hvis din skole giver et bogstav en anden værdi.",
+    "bonusHonors": "honors-tillæg",
+    "bonusAp": "ap-tillæg",
+    "resetScale": "nulstil skalaen",
+    "level": {
+      "regular": "almindelig",
+      "honors": "honors",
+      "ap": "ap"
+    },
+    "say": {
+      "term_one": "{{count}} kursus giver i alt {{credits}} point.",
+      "term_other": "{{count}} kurser giver i alt {{credits}} point.",
+      "points": "karakterpoint gange point, lagt sammen, giver {{points}} kvalitetspoint.",
+      "divide": "{{points}} delt med {{credits}} er {{gpa}}.",
+      "cumulative": "når {{credits}} tidligere point med {{prior}} tælles med, er den samlede gpa {{gpa}}."
+    },
+    "error": {
+      "missingGrade": "kursus {{n}} mangler en karakter.",
+      "unknownGrade": "kursus {{n}}: \"{{grade}}\" står ikke på karakterskalaen.",
+      "missingCredits": "kursus {{n}} mangler sine point.",
+      "credits": "kursus {{n}}: point skal være et tal over nul.",
+      "points": "kursus {{n}}: karakterpoint skal være mellem 0 og {{max}}.",
+      "scale": "skalaværdien for {{letter}} skal være mellem 0 og {{max}}.",
+      "bonusHonors": "honors-tillægget skal være mellem 0 og {{max}}.",
+      "bonusAp": "ap-tillægget skal være mellem 0 og {{max}}.",
+      "prior": "den tidligere gpa skal være mellem 0 og {{max}}.",
+      "count": "det er flere kurser, end der er plads til ({{max}}).",
+      "noCredits": "tilføj mindst ét kursus med point."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "En dato i slutningen af en måned flyttes til den sidste dag i en kortere måned: 31. jan. plus 1 måned er 28. feb. (29. i et skudår).",
+      "leapBirthday": "En fødselsdag den 29. februar tælles den 28. februar i år, der ikke er skudår.",
+      "midnight": "Et tidsrum, der slutter tidligere, end det starter, går over midnat ind i næste dag.",
+      "span": "År og måneder tælles i hele måneder fra den tidligste dato. Dagene er det, der er tilbage."
+    },
+    "title": "datoer",
+    "mode": {
+      "between": "dage imellem",
+      "add": "læg til eller træk fra",
+      "age": "alder",
+      "time": "tid imellem"
+    },
+    "today": "i dag",
+    "month": "måned",
+    "day": "dag",
+    "year": "år",
+    "from": "fra",
+    "to": "til",
+    "start": "startdato",
+    "birth": "født den",
+    "on": "på denne dato",
+    "plus": "læg til",
+    "minus": "træk fra",
+    "years": "år",
+    "months": "måneder",
+    "weeks": "uger",
+    "days": "dage",
+    "hour": "time",
+    "minute": "minut",
+    "am": "am",
+    "pm": "pm",
+    "h24": "24-timers",
+    "fullDay": "samme tid = hel dag",
+    "breakField": "pause (minutter)",
+    "startTime": "starttid",
+    "endTime": "sluttid",
+    "hint": {
+      "between": "udfyld begge datoer for at tælle dagene.",
+      "add": "udfyld en startdato, og hvor meget der skal lægges til eller trækkes fra.",
+      "age": "udfyld fødselsdatoen og den dato, der skal måles på.",
+      "time": "udfyld en start- og en sluttid."
+    },
+    "err": {
+      "range": "den dato ligger uden for det område, dette kan regne med.",
+      "order": "fødselsdatoen skal være på eller før den anden dato.",
+      "break": "pausen kan ikke være længere end tiden imellem."
+    },
+    "badDate": "det er ikke en rigtig dato endnu.",
+    "badDateCalm": "det er ikke en rigtig dato endnu. tjek måned, dag og år.",
+    "badTime": "det er ikke et rigtigt tidspunkt endnu.",
+    "badTimeCalm": "det er ikke et rigtigt tidspunkt endnu. tjek time og minut.",
+    "apart": "dage imellem",
+    "calendar": "i kalendertid",
+    "wholeMonths": "hele måneder",
+    "daysLeft": "dage tilbage",
+    "theDate": "datoen",
+    "weekdayOf": "ugedag",
+    "age": "alder",
+    "inMonths": "i måneder",
+    "inWeeks": "i uger",
+    "inDays": "i dage",
+    "bornOn": "født en",
+    "nextBirthday": "næste fødselsdag",
+    "toGo": "tilbage",
+    "span": "tid imellem",
+    "break": "pause",
+    "worked": "arbejdstid",
+    "asHours": "som decimaltimer",
+    "hours": "{{hours}} t",
+    "hm": "{{h}} t {{m}} min",
+    "reversed": "datoerne stod omvendt, så de blev byttet om. antallet er det samme begge veje.",
+    "nYears_one": "{{n}} år",
+    "nYears_other": "{{n}} år",
+    "nMonths_one": "{{n}} måned",
+    "nMonths_other": "{{n}} måneder",
+    "nWeeks_one": "{{n}} uge",
+    "nWeeks_other": "{{n}} uger",
+    "nDays_one": "{{n}} dag",
+    "nDays_other": "{{n}} dage",
+    "weekday": {
+      "0": "søndag",
+      "1": "mandag",
+      "2": "tirsdag",
+      "3": "onsdag",
+      "4": "torsdag",
+      "5": "fredag",
+      "6": "lørdag"
+    },
+    "say": {
+      "between": "fra {{from}} til {{to}} er der {{days}}.",
+      "weeks": "det er {{weeks}}.",
+      "span": "i kalendertid: {{span}}.",
+      "plus": "{{start}} plus {{amount}} er {{result}}, en {{day}}.",
+      "minus": "{{start}} minus {{amount}} er {{result}}, en {{day}}.",
+      "age": "født {{birth}}, og den {{on}} er man {{age}} gammel.",
+      "ageTotal": "det er {{months}} i alt, eller {{days}}.",
+      "birthday": "der er fødselsdag i dag.",
+      "nextBirthday": "den næste fødselsdag er om {{days}}, den {{date}}.",
+      "born": "født en {{day}}.",
+      "time": "fra {{from}} til {{to}} er der {{total}}.",
+      "break": "når en pause på {{minutes}} minutter trækkes fra, er der {{worked}} tilbage.",
+      "decimal": "som decimaltimer er det {{hours}}."
+    },
+    "minutes": "{{minutes}} min"
+  },
+  "review": {
+    "section": "Bedøm og giv feedback",
+    "rate": "Bedøm calcCalc i App Store",
+    "rateHint": "Åbner App Store, hvor du kan skrive en anmeldelse.",
+    "feedback": "Send feedback",
+    "feedbackHint": "Åbner en e-mail til os. Den bliver mellem os og bliver ikke offentliggjort nogen steder.",
+    "feedbackSubject": "Feedback om calcCalc"
   }
 }

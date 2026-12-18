@@ -25,6 +25,8 @@ Each tool has one fixed pastel, `toolFills` in `src/design/tokens.ts`. The same 
 | build | sky `#C5E3F6` | | discrete (planned) | orchid `#EFCDEF` |
 | money | sage `#CFE3B4` | | calc 1 / 2 / 3 (planned) | blush `#F9C9C0` / sand `#E8DCC3` / lime `#E4EDA6` |
 | school | butter `#F7E08A` | | | |
+| loans | apricot `#F0C987` | | dates | teal `#9FD3D0` |
+| health (BMI) | iris `#CDBFEF` | | grades | khaki `#D9D09A` |
 
 Rules:
 - A tool screen gets its colour from `withTool('<id>', Screen)` at the bottom of its route file; inside it `useTheme().fill` is the tool's colour, so cards and pills need no extra code. New tools: add the id to `toolFills` and wrap the route.

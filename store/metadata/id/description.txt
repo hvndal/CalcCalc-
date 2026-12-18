@@ -6,10 +6,14 @@ ISINYA
 • DIY: jumlahkan dan kurangkan pecahan inci, bulatkan ke 1/16, konversi inci dan milimeter.
 • Uang: tip, membagi tagihan, diskon.
 • Sekolah: pecahan dengan langkah pengerjaan satu per satu.
+• Pinjaman: cicilan pinjaman dan KPR, serta sewa atau beli.
+• Kesehatan: indeks massa tubuh (BMI) untuk orang dewasa, dalam satuan metrik atau imperial.
+• Tanggal: selisih hari antara dua tanggal, menambah hari, usia pada suatu tanggal, dan waktu kerja.
+• Nilai: GPA dari nilai mata pelajaran, dengan bobot honors dan AP serta GPA sebelumnya.
 • Lab (calcCalc Pro): turunan dan integral polinomial, faktor prima, digit pi dan akar kuadrat, matriks eksak.
 
 Tanpa akun dan tanpa iklan. Semuanya berjalan di perangkat Anda, bahkan saat offline.
 
-calcCalc Pro membuka logika, lab, tema warna tambahan, dan ikon aplikasi; alat lainnya berfungsi tanpa Pro. Anda bisa membelinya sekali dan memilikinya selamanya, atau berlangganan bulanan atau tahunan. Langganan ditagih ke akun Apple Anda dan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Kelola atau batalkan di pengaturan akun Apple Anda.
+calcCalc Pro menambahkan logika, lab, tabel cicilan pinjaman lengkap, cicilan tambahan, sewa atau beli, tema warna tambahan, dan ikon aplikasi; alat lainnya berfungsi tanpa Pro. Anda bisa membelinya sekali dan memilikinya selamanya, atau berlangganan bulanan atau tahunan. Langganan ditagih ke akun Apple Anda dan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Kelola atau batalkan di pengaturan akun Apple Anda.
 
 Ketentuan Penggunaan (EULA standar Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

@@ -31,6 +31,22 @@
     "discrete": {
       "name": "論理",
       "blurb": "主張を確かめる、真理値表"
+    },
+    "loans": {
+      "name": "ローン",
+      "blurb": "ローン、住宅ローン、賃貸か購入か"
+    },
+    "dates": {
+      "name": "日付",
+      "blurb": "日数、年齢、時間"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "メートル法かヤード・ポンド法"
+    },
+    "grades": {
+      "name": "成績",
+      "blurb": "GPA、加重、通算"
     }
   },
   "home": {
@@ -357,7 +373,84 @@
       "tax": "税{{pct}}%を足すと{{final}}です。"
     },
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "パーセント",
+    "tax": "税",
+    "pct": {
+      "kind": {
+        "of": "yのx%",
+        "what": "何%か",
+        "change": "変化率",
+        "adjust": "足す・引く"
+      },
+      "hint": "2つの数字を入力すると答えが出ます。",
+      "percent": "パーセント",
+      "ofNumber": "この数の",
+      "part": "一部",
+      "whole": "全体",
+      "from": "から",
+      "to": "へ",
+      "number": "数",
+      "plus": "足す",
+      "minus": "引く",
+      "of": "数の何%か",
+      "what": "何%か",
+      "change": "変化率",
+      "adjust": "%を足す・引く",
+      "result": "結果",
+      "toCent": "セント単位に四捨五入",
+      "asFraction": "分数で",
+      "difference": "差",
+      "added": "足した分",
+      "takenOff": "引いた分",
+      "dir": {
+        "up": "増加",
+        "down": "減少",
+        "same": "変化なし"
+      },
+      "errZero": "全体は0にできません。0に対する割合はないからです。",
+      "errZeroFrom": "元の数は0にできません。0からの変化には変化率がないからです。",
+      "say": {
+        "means": "{{pct}}%は、100のうち{{pct}}ということです。",
+        "of": "{{base}}の{{pct}}%は{{result}}です。",
+        "share": "{{whole}}のうち{{part}}は、全体に対する割合です。",
+        "what": "{{part}}は{{whole}}の{{percent}}です。",
+        "start": "{{from}}から{{to}}になりました。",
+        "up": "{{from}}より{{change}}多く、{{percent}}の増加です。",
+        "down": "{{from}}より{{change}}少なく、{{percent}}の減少です。",
+        "plus": "{{base}}の{{pct}}%は{{amount}}なので、足すと{{result}}です。",
+        "minus": "{{base}}の{{pct}}%は{{amount}}なので、引くと{{result}}が残ります。",
+        "same": "{{from}}と同じなので、変化は{{percent}}です。"
+      },
+      "note": "計算は正確です。≈ の付いた値は、表示のためだけに丸めています。",
+      "noteChange": "変化率は元の数を基準に測るので、25%上がってから元に戻る場合と、25%下がる場合は同じではありません。",
+      "name": {
+        "of": "の何%か",
+        "ratio": "割合として",
+        "percent": "パーセントとして",
+        "difference": "変化",
+        "amount": "その額",
+        "result": "結果"
+      }
+    },
+    "save": {
+      "pill": "節約",
+      "title": "いくら得するか",
+      "first": "1回目の割引 %",
+      "second": "さらに % (任意)",
+      "together": "合わせると",
+      "errRange": "割引は0%から100%の間にしてください。税はマイナスにできません。",
+      "note": "割引は順番に、前の割引後に残った価格から引きます。金額は正確に計算し、最後にセント単位で丸めます。",
+      "notAdded": "{{added}}を足しても{{effective}}にはなりません。重ねた割引は足し算より小さくなり、差は{{difference}}です。",
+      "say": {
+        "two": "{{first}}%引きのあと、新しい価格からさらに{{second}}%引くと、合計で{{saved}}お得です。割引率は{{effective}}で、2つを足した数にはなりません。"
+      },
+      "name": {
+        "first": "1回目の割引",
+        "next": "次の割引",
+        "together": "割引率として"
+      }
+    }
   },
   "school": {
     "title": "勉強",
@@ -545,6 +638,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "論理, 主張, 証明, 真理値表, 推論"
+    },
+    "loans": {
+      "how": "ローンや住宅ローンの返済額を計算します。Pro では、全期間の返済表、追加返済、賃貸か購入かの比較が使えます。",
+      "ex1": "ローン20000、利率7%、5年",
+      "ex2": "400000の家、頭金20%、6.5%、30年",
+      "ex3": "家賃は月2200、または400000の家を購入",
+      "keywords": "ローン, 住宅ローン, 利息, 返済, 金利, 家賃, 購入, 家, 車"
+    },
+    "dates": {
+      "how": "2つの日付の間の日数を数えます。日数を足したり引いたり、年齢を調べたり、真夜中をまたぐシフトの時間を計ったりもできます。",
+      "ex1": "3月3日から2026年12月31日までの日数",
+      "ex2": "1990年5月15日生まれの年齢",
+      "ex3": "午後10時から午前6時",
+      "keywords": "日付, 日数, 年齢, 誕生日, 曜日, 時間, 時間数, カレンダー"
+    },
+    "health": {
+      "how": "大人のBMIを、キログラムとセンチメートル、またはポンド、フィート、インチから計算します。",
+      "ex1": "70 kg、175 cm",
+      "ex2": "160 lb、5 ft 9 in",
+      "ex3": "82 kg、190 cm",
+      "keywords": "BMI, 体格指数, 体重, 身長, kg, lb"
+    },
+    "grades": {
+      "how": "成績の評価と単位からGPAを計算します。加重科目や通算GPAにも対応します。",
+      "ex1": "A 3単位、B+ 4単位、C 3単位、A- 2単位",
+      "ex2": "同じ学期に、オナーズとAPの科目があり、加重あり",
+      "ex3": "60単位で3.50のGPAに、今学期を加える",
+      "keywords": "GPA, 成績, 単位, 学期, オナーズ, AP, 学校, 大学"
     }
   },
   "tasks": {
@@ -627,6 +748,99 @@
     "partial-derivative": {
       "title": "偏微分",
       "keywords": "多変数, 勾配"
+    },
+    "tip-amount": {
+      "title": "チップを計算する",
+      "keywords": "チップ計算, 心付け, レストラン, パーセント"
+    },
+    "percent-of": {
+      "title": "数の何%かを求める",
+      "keywords": "何%, 割合, 20%の, 分数",
+      "example": "240の18%"
+    },
+    "what-percent": {
+      "title": "ある数がもう一方の何%かを調べる",
+      "keywords": "何%, 比, 割合, 点数",
+      "example": "45は60の何%"
+    },
+    "percent-change": {
+      "title": "2つの数の変化率を求める",
+      "keywords": "増加, 減少, 成長, 下落, 差",
+      "example": "80から100へ"
+    },
+    "add-percent": {
+      "title": "%を足したり引いたりする",
+      "keywords": "税, 上乗せ, VAT, %を引く, %を足す",
+      "example": "49.99に8%を足す"
+    },
+    "how-much-saved": {
+      "title": "割引でいくら得するか調べる",
+      "keywords": "節約, %引き, セール, セール価格, 割引後の価格"
+    },
+    "two-discounts": {
+      "title": "セール価格からさらに割引する",
+      "keywords": "追加割引, クーポン, 重ねた割引, ダブル割引",
+      "example": "100から20%引き、さらに10%引き"
+    },
+    "loan-payment": {
+      "title": "ローンの返済額を計算する",
+      "keywords": "月々の返済, 自動車ローン, 個人ローン, 奨学金, 利息, 年利"
+    },
+    "mortgage-payment": {
+      "title": "住宅ローンの返済額を計算する",
+      "keywords": "家, 住宅ローン, 頭金, 税, 保険, PMI, HOA"
+    },
+    "loan-amortization": {
+      "title": "ローンの毎回の返済を見る",
+      "keywords": "返済表, 返済計画, 利息の合計, 完済日, 残高"
+    },
+    "extra-payment": {
+      "title": "追加返済でどれだけ得するか見る",
+      "keywords": "繰り上げ返済, 減った利息, 隔週, 一括"
+    },
+    "rent-vs-buy": {
+      "title": "賃貸と購入を比べる",
+      "keywords": "賃貸か購入か, 損益分岐, 持ち家か賃貸, 家, 前提"
+    },
+    "days-between": {
+      "title": "2つの日付の間の日数を数える",
+      "keywords": "何日, まで, から, カウントダウン, 週"
+    },
+    "date-add": {
+      "title": "日、週、月を足したり引いたりする",
+      "keywords": "日付に足す, 日付から引く, 期限, 締め切り, 何日後"
+    },
+    "weekday-of": {
+      "title": "日付の曜日を調べる",
+      "keywords": "曜日, 何曜日, 月曜日, 金曜日"
+    },
+    "age-on-date": {
+      "title": "年齢を計算する",
+      "keywords": "何歳, 誕生日, 年月日, 生まれ"
+    },
+    "hours-between": {
+      "title": "2つの時刻の間の時間を計算する",
+      "keywords": "時間, シフト, 夜通し, 真夜中, タイムシート, 休憩"
+    },
+    "bmi-metric": {
+      "title": "キログラムとセンチメートルでBMIを計算する",
+      "keywords": "体格指数, 体重, 身長, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "ポンド、フィート、インチでBMIを計算する",
+      "keywords": "体格指数, 体重, 身長, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "GPAを計算する",
+      "keywords": "成績平均, 成績, 単位, 学期, 評価"
+    },
+    "weighted-gpa": {
+      "title": "加重GPAを計算する",
+      "keywords": "オナーズ, AP, IB, 5.0スケール, 加重"
+    },
+    "cumulative-gpa": {
+      "title": "通算GPAを計算する",
+      "keywords": "全体のGPA, これまでのGPA, 成績証明書, これまでの単位"
     }
   },
   "share": {
@@ -933,5 +1147,424 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "毎回の返済の利息は、セント単位に丸めます。最後の返済で、残りをすべて払い終えます。",
+      "estimateIncomeTax": "入力した数字からの見積もりです。手数料、金利の変動、所得税は含まれません。金融アドバイスではありません。",
+      "mortgageAssumed": "税、保険、HOA、PMIは入力した金額を12か月に分けたものです。この計算機では、ローンが価格の80%まで減るとPMIが終わると仮定しています。実際にいつ終わるかは貸し手が決めます。"
+    },
+    "title": "ローン",
+    "start": "ローンを入力してはじめましょう",
+    "mode": {
+      "loan": "ローン",
+      "mortgage": "住宅ローン",
+      "rentbuy": "賃貸か購入か"
+    },
+    "amount": "借入額",
+    "rate": "年利 %",
+    "term": "期間",
+    "unit": {
+      "years": "年",
+      "months": "か月"
+    },
+    "payment": "月々の返済額",
+    "payments": "返済回数",
+    "payoff": "完済",
+    "totalInterest": "利息の合計",
+    "totalPaid": "支払総額",
+    "work": {
+      "rate": "月の利率"
+    },
+    "say": {
+      "payment_one": "the payment is {{payment}} a month, for {{count}} month.",
+      "payment_other": "返済額は月{{payment}}で、{{count}}か月間です。",
+      "rate": "月の利率は{{rate}}%で、年利を12で割った値です。",
+      "interest": "利息は{{interest}}、合計で{{total}}を支払います。",
+      "payoff": "最後の返済は{{date}}です。",
+      "extraSaved": "この変更で利息が{{saved}}減り、{{span}}早く完済できます。",
+      "extraNothing": "この変更では、まだ何も節約できません。",
+      "extraCounts": "返済回数は{{before}}から{{after}}になります。"
+    },
+    "error": {
+      "principal": "借入額は0より大きく、1兆以下にしてください。",
+      "rate": "金利は0から100パーセントの間にしてください。",
+      "term": "期間は、1から600(50年)までの整数の月数にしてください。",
+      "extra": "追加返済は0以上でローンの額以下にしてください。一括の追加返済は、ローンにある返済回に合わせてください。",
+      "date": "実在する日付ではありません。",
+      "price": "住宅価格は0より大きくしてください。",
+      "down": "頭金は0以上で、価格より小さくしてください。",
+      "costs": "費用または割合が範囲外です。マイナスにできるものはありません。",
+      "growth": "上昇率と利回りは、-20から30パーセントの間にしてください。",
+      "rent": "家賃は0より大きくしてください。",
+      "horizon": "比べる年数は、1から40の整数にしてください。"
+    },
+    "time": {
+      "years_one": "{{count}} year",
+      "years_other": "{{count}}年",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}}か月",
+      "none": "期間なし"
+    },
+    "table": {
+      "title": "返済表",
+      "lasts_one": "{{span}} · {{count}} payment",
+      "lasts_other": "{{span}} · {{count}}回",
+      "byYear": "年ごと",
+      "each": "毎回の返済",
+      "year": "年",
+      "payment": "返済額",
+      "balance": "残り",
+      "more_one": "show {{count}} more",
+      "more_other": "さらに{{count}}件を表示",
+      "rowSay": "{{n}}回目、{{date}}: 利息{{interest}}、元金{{principal}}、残り{{balance}}",
+      "yearSay": "{{year}}年目: 利息{{interest}}、元金{{principal}}、残り{{balance}}",
+      "last": "最後の返済は{{amount}}です。残りをすべて払い終えます。"
+    },
+    "bar": {
+      "label": "支払総額のうち、{{principal}}がローンの返済、{{interest}}が利息です。",
+      "principal": "元金",
+      "interest": "利息"
+    },
+    "extra": {
+      "title": "追加返済でどれだけ得するか",
+      "each": "毎回の追加分",
+      "lump": "一括の追加返済",
+      "at": "何回目に",
+      "biweekly": "2週間ごとに半額を払う",
+      "saved": "減った利息",
+      "sooner": "早く完済できる期間",
+      "before": "今のままの利息",
+      "after": "変更後の利息",
+      "biweeklyNote": "2週間ごとの返済は、月の返済額の半分を年26回払うことです。1年に月の返済13回分で、12回分より多くなります。"
+    },
+    "locked": {
+      "cta": "ロック解除",
+      "table": "返済表は Pro の機能です",
+      "tableBody": "毎回の返済と、そのうち利息がいくらかを確認できます。",
+      "extra": "追加返済は Pro の機能です",
+      "extraBody": "追加返済で、期間と利息がどれだけ減るかを確認できます。",
+      "rentbuy": "賃貸か購入かは Pro の機能です",
+      "rentbuyBody": "賃貸と購入を年ごとに比べます。前提はすべて見えて、変更もできます。",
+      "rentbuyChange": "数字を変える",
+      "rentbuyChangeBody": "この例は無料です。Pro にすると、価格、家賃、すべての前提を変更できます。"
+    },
+    "m": {
+      "price": "住宅価格",
+      "downPct": "頭金 %",
+      "downAmount": "頭金",
+      "asPercent": "価格に対する%",
+      "asAmount": "金額",
+      "years": "期間(年)",
+      "costsHint": "持ち家の費用は任意です。ない場合は空欄にしてください。",
+      "taxYear": "固定資産税(年)",
+      "insuranceYear": "住宅保険(年)",
+      "hoaMonth": "HOA費(月)",
+      "pmiPct": "住宅ローン保険 %(年)",
+      "monthly": "月々の支払額",
+      "pi": "ローンと利息",
+      "tax": "固定資産税",
+      "insurance": "住宅保険",
+      "hoa": "HOA費",
+      "pmi": "住宅ローン保険",
+      "loan": "借入額",
+      "down": "頭金",
+      "say": {
+        "total": "毎月の支払総額は{{total}}で、うち{{pi}}がローンと利息です。",
+        "loan": "借入額は{{loan}}です。価格{{price}}から頭金{{down}}を引いた額です。",
+        "length": "ローンの期間は{{span}}です。"
+      },
+      "pmiEndsAssumed": "この計算機では、ローンが価格の80%まで減る{{n}}回目の返済({{span}}後)で、住宅ローン保険が終わると仮定しています。実際にいつ終わるかは貸し手が決めます。その後の月々の支払額は{{after}}です。"
+    },
+    "rb": {
+      "example": "これは無料の例です。数字は固定されています。",
+      "assumptions": "前提",
+      "assumptionsHint": "ここにある数字はすべて変更でき、答えもそれに合わせて変わります。",
+      "assumptionsLocked": "例の背景にある数字です。",
+      "reset": "いつもの数字に戻す",
+      "ahead": "{{year}}年目から、購入が有利です。",
+      "behind_one": "within {{count}} year, renting stays ahead.",
+      "behind_other": "{{count}}年以内は、賃貸が有利なままです。",
+      "afterBuy_one": "buying, after {{count}} year",
+      "afterBuy_other": "購入、{{count}}年後",
+      "afterRent_one": "renting, after {{count}} year",
+      "afterRent_other": "賃貸、{{count}}年後",
+      "difference": "購入マイナス賃貸",
+      "buyingAhead": "最後に手元に残るのは、購入のほうが多いです。",
+      "rentingAhead": "最後に手元に残るのは、賃貸のほうが多いです。",
+      "chart": "それぞれの年間の費用",
+      "lineBuy": "持ち家(実線)",
+      "lineRent": "賃貸(破線)",
+      "span": "1年目から{{last}}年目",
+      "rentPaid": "支払った家賃",
+      "ownPaid": "持ち家の支払い",
+      "advantage": "購入が有利な額",
+      "rowSay": "{{year}}年目: 家賃の支払い{{rent}}、持ち家の支払い{{own}}、購入マイナス賃貸{{advantage}}",
+      "shareAhead": "購入が有利になる時期",
+      "shareYear": "{{year}}年目から",
+      "shareNone_one": "not within {{count}} year",
+      "shareNone_other": "{{count}}年以内にはなし",
+      "work": {
+        "upfront": "最初に必要な額",
+        "loan": "借入",
+        "payment": "返済額",
+        "year1": "1年目: 賃貸 | 持ち家"
+      },
+      "say": {
+        "upfront": "最初に{{upfront}}が必要です。そのあとの住宅ローンの返済は月{{payment}}です。",
+        "year1": "1年目は、賃貸が{{rent}}、持ち家が{{own}}かかります。",
+        "end_one": "after {{count}} year, buying leaves {{buy}} and renting leaves {{rent}}.",
+        "end_other": "{{count}}年後、購入では{{buy}}、賃貸では{{rent}}が手元に残ります。"
+      },
+      "aheadThenBehind": "購入が有利な年もありましたが、{{years}}年目には賃貸のほうが多く残ります。"
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "ここにある前提から作った、大まかな比較です。どれかを変えると、答えも変わります。金融アドバイスではありません。",
+      "method": "毎月、どちらも住居費を払い、安いほうが差額を貯めます。家を売ったときに手元に残る額と貯蓄の合計が、賃貸側の貯蓄以上になれば、購入が有利です。",
+      "notIncluded": "含まれないもの: 所得税の影響、引っ越し費用、住宅ローン保険、変動する金利、ほかの時期での売却。"
+    },
+    "field": {
+      "homePrice": "住宅価格",
+      "monthlyRent": "家賃(月、1年目)",
+      "downPaymentPct": "頭金(価格の%)",
+      "mortgageRatePct": "住宅ローン金利(年%)",
+      "termYears": "住宅ローンの期間(年)",
+      "closingCostsPct": "購入時の諸費用(価格の%)",
+      "sellingCostsPct": "売却時の費用(売却価格の%)",
+      "propertyTaxPct": "固定資産税(価値の%、年)",
+      "insurancePct": "住宅保険(価値の%、年)",
+      "maintenancePct": "維持費(価値の%、年)",
+      "homeGrowthPct": "住宅価値の上昇率(年%)",
+      "rentGrowthPct": "家賃の上昇率(年%)",
+      "rentersInsuranceYearly": "借家人保険(年)",
+      "investReturnPct": "貯蓄の利回り(年%)",
+      "years": "比べる年数"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "大人向けです。子どもや10代は測り方が異なります。",
+      "roughScreen": "BMIはおおまかな目安の数字です。筋肉、骨、年齢、体格は見えず、一人ひとりについて確かなことは言えません。"
+    },
+    "category": {
+      "underweight": "低体重の範囲(18.5未満)",
+      "healthy": "健康的な体重の範囲(18.5〜24.9)",
+      "overweight": "過体重の範囲(25〜29.9)",
+      "obese": "肥満の範囲(30以上)"
+    },
+    "title": "BMI",
+    "bmi": "BMI",
+    "metric": "メートル法",
+    "imperial": "ヤード・ポンド法",
+    "weight": "体重",
+    "height": "身長",
+    "weightKg": "体重(kg)",
+    "weightLb": "体重(lb)",
+    "heightCm": "身長(cm)",
+    "feet": "フィート",
+    "inches": "インチ",
+    "hint": "大人向けです。体重と身長を入力してください。",
+    "bad": "数字を読み取れません",
+    "error": {
+      "weight": "体重は{{min}}から{{max}}の間にしてください。",
+      "height": "身長は{{min}}から{{max}}の間にしてください。"
+    },
+    "working": {
+      "height": "身長(メートル)",
+      "squared": "身長の2乗"
+    },
+    "say": {
+      "divide": "{{weight}}を{{squared}}で割ると{{bmi}}です。",
+      "shown": "小数第1位まで表示すると{{bmi}}です。"
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "18歳以上ですか?",
+      "yes": "18歳以上",
+      "no": "18歳未満",
+      "needed": "先に上の質問に答えてください。BMIの区分は大人向けです。"
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "ここに表示している、評価と点数の表を使います。学校に合わせて、どの行も変更できます。",
+      "weighted": "加重: オナーズの科目は、合格したすべての成績に0.5、APまたはIBの科目は1.0を加えます。学校に合わせて、ボーナスを変更できます。",
+      "school": "成績の数え方は学校ごとに違います。この数字を頼りにする前に、学校の方法を確認してください。"
+    },
+    "title": "GPA",
+    "hint": "各科目の成績と単位を入力してください。",
+    "gpa": "GPA",
+    "gpaTerm": "学期のGPA",
+    "gpaCumulative": "通算GPA",
+    "creditsTotal": "今学期の単位",
+    "creditsAll": "合計単位",
+    "points": "クオリティポイント",
+    "priorPoints": "これまでのクオリティポイント",
+    "courseGrade": "科目{{n}}: {{grade}}",
+    "gradeN": "成績{{n}}",
+    "credits": "単位",
+    "removeN": "科目{{n}}を削除",
+    "add": "科目を追加",
+    "weighted": "加重",
+    "prior": "これまでのGPA",
+    "priorGpa": "これまでのGPA",
+    "priorCredits": "これまでの単位",
+    "scale": "成績の表",
+    "scaleHint": "学校で評価の点数が違う場合は、値を変更してください。",
+    "bonusHonors": "オナーズのボーナス",
+    "bonusAp": "APのボーナス",
+    "resetScale": "表をリセット",
+    "level": {
+      "regular": "通常",
+      "honors": "オナーズ",
+      "ap": "AP"
+    },
+    "say": {
+      "term_one": "{{count}} course adds up to {{credits}} credits.",
+      "term_other": "{{count}}科目で、合計{{credits}}単位です。",
+      "points": "成績の点数 × 単位を合計すると、{{points}}クオリティポイントです。",
+      "divide": "{{points}}を{{credits}}で割ると{{gpa}}です。",
+      "cumulative": "これまでの{{credits}}単位({{prior}})を含めると、通算GPAは{{gpa}}です。"
+    },
+    "error": {
+      "missingGrade": "科目{{n}}に成績を入力してください。",
+      "unknownGrade": "科目{{n}}: 「{{grade}}」は成績の表にありません。",
+      "missingCredits": "科目{{n}}に単位を入力してください。",
+      "credits": "科目{{n}}: 単位は0より大きい数字にしてください。",
+      "points": "科目{{n}}: 成績の点数は0から{{max}}の間にしてください。",
+      "scale": "{{letter}}の点数は0から{{max}}の間にしてください。",
+      "bonusHonors": "オナーズのボーナスは0から{{max}}の間にしてください。",
+      "bonusAp": "APのボーナスは0から{{max}}の間にしてください。",
+      "prior": "これまでのGPAは0から{{max}}の間にしてください。",
+      "count": "科目が多すぎます(上限{{max}})。",
+      "noCredits": "単位のある科目を1つ以上追加してください。"
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "月末の日付は、短い月では月の最終日になります。1月31日に1か月足すと2月28日です(うるう年は29日)。",
+      "leapBirthday": "2月29日生まれの誕生日は、うるう年でない年には2月28日として数えます。",
+      "midnight": "終わりの時刻が始まりより早い場合は、真夜中をまたいで翌日までの時間として扱います。",
+      "span": "年と月は、早いほうの日付から数えた満月数です。日は残りの日数です。"
+    },
+    "title": "日付",
+    "mode": {
+      "between": "日数",
+      "add": "足す・引く",
+      "age": "年齢",
+      "time": "時間の差"
+    },
+    "today": "今日",
+    "month": "月",
+    "day": "日",
+    "year": "年",
+    "from": "から",
+    "to": "まで",
+    "start": "開始日",
+    "birth": "生まれた日",
+    "on": "この日の時点",
+    "plus": "足す",
+    "minus": "引く",
+    "years": "年",
+    "months": "か月",
+    "weeks": "週",
+    "days": "日",
+    "hour": "時",
+    "minute": "分",
+    "am": "午前",
+    "pm": "午後",
+    "h24": "24時間表記",
+    "fullDay": "同じ時刻 = 丸1日",
+    "breakField": "休憩(分)",
+    "startTime": "開始時刻",
+    "endTime": "終了時刻",
+    "hint": {
+      "between": "2つの日付を入力すると、日数を数えます。",
+      "add": "開始日と、足す・引く量を入力してください。",
+      "age": "生まれた日と、年齢を測る日を入力してください。",
+      "time": "開始と終了の時刻を入力してください。"
+    },
+    "err": {
+      "range": "その日付は、扱える範囲の外です。",
+      "order": "生まれた日は、もう一方の日付と同じか、それより前にしてください。",
+      "break": "休憩は、間の時間より長くできません。"
+    },
+    "badDate": "まだ実在する日付ではありません。",
+    "badDateCalm": "まだ実在する日付ではありません。月、日、年を確かめてください。",
+    "badTime": "まだ実在する時刻ではありません。",
+    "badTimeCalm": "まだ実在する時刻ではありません。時と分を確かめてください。",
+    "apart": "日の差",
+    "calendar": "暦で数えると",
+    "wholeMonths": "満月数",
+    "daysLeft": "残りの日数",
+    "theDate": "日付",
+    "weekdayOf": "曜日",
+    "age": "年齢",
+    "inMonths": "月で",
+    "inWeeks": "週で",
+    "inDays": "日で",
+    "bornOn": "生まれた曜日",
+    "nextBirthday": "次の誕生日",
+    "toGo": "あと",
+    "span": "間の時間",
+    "break": "休憩",
+    "worked": "働いた時間",
+    "asHours": "小数の時間で",
+    "hours": "{{hours}}時間",
+    "hm": "{{h}}時間{{m}}分",
+    "reversed": "日付が逆になっていたので、入れ替えました。どちらの順でも日数は同じです。",
+    "nYears_one": "{{n}} year",
+    "nYears_other": "{{n}}年",
+    "nMonths_one": "{{n}} month",
+    "nMonths_other": "{{n}}か月",
+    "nWeeks_one": "{{n}} week",
+    "nWeeks_other": "{{n}}週間",
+    "nDays_one": "{{n}} day",
+    "nDays_other": "{{n}}日",
+    "weekday": {
+      "0": "日曜日",
+      "1": "月曜日",
+      "2": "火曜日",
+      "3": "水曜日",
+      "4": "木曜日",
+      "5": "金曜日",
+      "6": "土曜日"
+    },
+    "say": {
+      "between": "{{from}}から{{to}}までは{{days}}です。",
+      "weeks": "{{weeks}}にあたります。",
+      "span": "暦で数えると: {{span}}。",
+      "plus": "{{start}}の{{amount}}後は{{result}}、{{day}}です。",
+      "minus": "{{start}}の{{amount}}前は{{result}}、{{day}}です。",
+      "age": "{{birth}}生まれの人は、{{on}}の時点で{{age}}です。",
+      "ageTotal": "合計で{{months}}、日数では{{days}}です。",
+      "birthday": "今日は誕生日です。",
+      "nextBirthday": "次の誕生日は{{days}}後の{{date}}です。",
+      "born": "生まれた曜日は{{day}}です。",
+      "time": "{{from}}から{{to}}までは{{total}}です。",
+      "break": "{{minutes}}分の休憩を除くと、{{worked}}です。",
+      "decimal": "小数の時間では{{hours}}です。"
+    },
+    "minutes": "{{minutes}}分"
+  },
+  "review": {
+    "section": "評価とフィードバック",
+    "rate": "App Storeで calcCalc を評価",
+    "rateHint": "App Storeが開き、レビューを書けます。",
+    "feedback": "フィードバックを送る",
+    "feedbackHint": "私たちへのメールが開きます。やり取りは私たちの間だけで、どこにも公開されません。",
+    "feedbackSubject": "calcCalc フィードバック"
   }
 }

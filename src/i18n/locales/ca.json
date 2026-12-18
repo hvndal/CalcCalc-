@@ -31,6 +31,22 @@
     "discrete": {
       "name": "lògica",
       "blurb": "comprova un argument, taules de veritat"
+    },
+    "loans": {
+      "name": "préstecs",
+      "blurb": "préstec, hipoteca, llogar o comprar"
+    },
+    "dates": {
+      "name": "dates",
+      "blurb": "dies entre dates, edat, hores"
+    },
+    "health": {
+      "name": "IMC",
+      "blurb": "mètric o imperial"
+    },
+    "grades": {
+      "name": "notes",
+      "blurb": "mitjana (GPA), ponderada, acumulada"
     }
   },
   "home": {
@@ -339,7 +355,6 @@
     "final": "preu final",
     "error": "introdueix un import per començar",
     "uneven_one": "{{count}} persona paga {{amount}}",
-    "uneven_many": "{{count}} persones paguen {{amount}}",
     "uneven_other": "{{count}} persones paguen {{amount}}",
     "bad": "no entenc aquest import",
     "mode": "mode",
@@ -351,15 +366,93 @@
       "tip": "{{pct}}% de propina afegeix {{tip}}.",
       "total": "en total són {{total}} a pagar.",
       "each_one": "una persona ho paga tot: {{each}}.",
-      "each_many": "repartit entre {{count}}, són {{each}} cadascú.",
       "each_other": "repartit entre {{count}}, són {{each}} cadascú.",
       "price": "el preu és {{price}}.",
       "off": "{{pct}}% de descompte treu {{saved}}.",
       "after": "així que costa {{after}}.",
-      "tax": "{{pct}}% d'impost a sobre fa {{final}}."
+      "tax": "{{pct}}% d'impost a sobre fa {{final}}.",
+      "each_many": "repartit entre {{count}}, són {{each}} cadascú."
     },
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "percentatge",
+    "tax": "impost",
+    "pct": {
+      "kind": {
+        "of": "x% de y",
+        "what": "quin percentatge",
+        "change": "variació",
+        "adjust": "sumar o treure"
+      },
+      "hint": "escriu dos nombres per veure la resposta.",
+      "percent": "percentatge",
+      "ofNumber": "d'aquest nombre",
+      "part": "la part",
+      "whole": "el total",
+      "from": "de",
+      "to": "a",
+      "number": "nombre",
+      "plus": "suma",
+      "minus": "treu",
+      "of": "percentatge d'un nombre",
+      "what": "quin percentatge",
+      "change": "variació percentual",
+      "adjust": "suma o treu un percentatge",
+      "result": "resultat",
+      "toCent": "arrodonit al cèntim",
+      "asFraction": "com a fracció",
+      "difference": "diferència",
+      "added": "sumat",
+      "takenOff": "tret",
+      "dir": {
+        "up": "augment",
+        "down": "disminució",
+        "same": "sense canvi"
+      },
+      "errZero": "el total no pot ser zero, perquè res no pot ser una part de zero.",
+      "errZeroFrom": "el nombre de partida no pot ser zero, perquè un canvi des de zero no té percentatge.",
+      "say": {
+        "means": "{{pct}}% vol dir {{pct}} de cada 100.",
+        "of": "un {{pct}}% de {{base}} és {{result}}.",
+        "share": "{{part}} de {{whole}} és una part del total.",
+        "what": "{{part}} és un {{percent}} de {{whole}}.",
+        "start": "ha passat de {{from}} a {{to}}.",
+        "up": "són {{change}} més que {{from}}, un augment d'un {{percent}}.",
+        "down": "són {{change}} menys que {{from}}, una disminució d'un {{percent}}.",
+        "plus": "un {{pct}}% de {{base}} és {{amount}}, així que si el sumes dona {{result}}.",
+        "minus": "un {{pct}}% de {{base}} és {{amount}}, així que si el treus queda {{result}}.",
+        "same": "és igual que {{from}}, així que el canvi és del {{percent}}."
+      },
+      "note": "aritmètica exacta. un valor marcat amb ≈ només s'arrodoneix per mostrar-lo.",
+      "noteChange": "la variació percentual es mesura respecte al nombre de partida, així que pujar un 25% i tornar a baixar no és el mateix que baixar un 25%.",
+      "name": {
+        "of": "percentatge de",
+        "ratio": "com a part",
+        "percent": "com a percentatge",
+        "difference": "el canvi",
+        "amount": "l'import",
+        "result": "el resultat"
+      }
+    },
+    "save": {
+      "pill": "estalvi",
+      "title": "quant estalvies",
+      "first": "primer descompte %",
+      "second": "després un altre % (opcional)",
+      "together": "junts fan",
+      "errRange": "un descompte ha d'estar entre 0% i 100%, i l'impost no pot ser negatiu.",
+      "note": "els descomptes s'apliquen un darrere l'altre, cadascun sobre el preu que ha deixat l'anterior. els diners es calculen amb exactitud i només s'arrodoneixen al cèntim al final.",
+      "notAdded": "{{added}} sumats no fan {{effective}}: encadenar-los treu menys que sumar-los, una diferència de {{difference}}.",
+      "say": {
+        "two": "un {{first}}% de descompte i després un {{second}}% sobre el preu nou estalvien {{saved}} en total. és un {{effective}} de descompte, no la suma dels dos."
+      },
+      "name": {
+        "first": "primer descompte",
+        "next": "descompte següent",
+        "together": "estalvi en percentatge"
+      }
+    },
+    "uneven_many": "{{count}} persones paguen {{amount}}"
   },
   "school": {
     "title": "escola",
@@ -421,7 +514,6 @@
     "count": "decimals",
     "badRadicand": "introdueix un nombre, 0 o més",
     "digitsCount_one": "{{count}} dígit",
-    "digitsCount_many": "{{count}} dígits",
     "digitsCount_other": "{{count}} dígits",
     "size": "mida",
     "cell": "fila {{r}}, columna {{c}}",
@@ -437,7 +529,8 @@
     "sieveKey": "prime (grid shows 1 to {{max}})",
     "replay": "replay",
     "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example"
+    "freeExample": "free example",
+    "digitsCount_many": "{{count}} dígits"
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -548,6 +641,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "lògica, argument, demostració, taula de veritat, raonament"
+    },
+    "loans": {
+      "how": "Calcula la quota d'un préstec o d'una hipoteca. Pro hi afegeix la taula completa de pagaments, els pagaments extra i llogar o comprar.",
+      "ex1": "préstec de 20000, 7% d'interès, 5 anys",
+      "ex2": "habitatge de 400000, 20% d'entrada, 6.5%, 30 anys",
+      "ex3": "llogar per 2200 al mes o comprar un habitatge de 400000",
+      "keywords": "préstec, hipoteca, interès, quota, tae, lloguer, comprar, casa, cotxe"
+    },
+    "dates": {
+      "how": "Compta els dies entre dues dates, suma o resta dies, calcula una edat o el temps d'un torn que passa de mitjanit.",
+      "ex1": "dies del 3 de març al 31 de desembre de 2026",
+      "ex2": "edat per a un aniversari el 15 de maig de 1990",
+      "ex3": "de 10:00 p. m. a 6:00 a. m.",
+      "keywords": "data, dies, edat, aniversari, dia de la setmana, hora, hores, calendari"
+    },
+    "health": {
+      "how": "Calcula l'IMC d'un adult en quilograms i centímetres, o en lliures, peus i polzades.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 ft 9 in",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "imc, bmi, índex de massa corporal, pes, alçada, kg, lb"
+    },
+    "grades": {
+      "how": "Calcula una mitjana (GPA) a partir de notes amb lletra i crèdits, amb cursos ponderats i una mitjana acumulada.",
+      "ex1": "A 3 crèdits, B+ 4 crèdits, C 3 crèdits, A- 2 crèdits",
+      "ex2": "el mateix període amb un curs honors i un d'AP, ponderat",
+      "ex3": "mitjana de 3.50 en 60 crèdits, més aquest període",
+      "keywords": "gpa, mitjana, notes, crèdits, semestre, honors, ap, escola, universitat"
     }
   },
   "tasks": {
@@ -630,6 +751,99 @@
     "partial-derivative": {
       "title": "derivada parcial",
       "keywords": "diverses variables, gradient"
+    },
+    "tip-amount": {
+      "title": "calcula una propina",
+      "keywords": "calculadora de propines, propina, restaurant, percentatge"
+    },
+    "percent-of": {
+      "title": "calcula el percentatge d'un nombre",
+      "keywords": "percentatge de, percentatge, 20% de, fracció de",
+      "example": "18% de 240"
+    },
+    "what-percent": {
+      "title": "mira quin percentatge és un nombre d'un altre",
+      "keywords": "quin percentatge, raó, part, puntuació",
+      "example": "quin percentatge de 60 és 45"
+    },
+    "percent-change": {
+      "title": "calcula la variació percentual entre dos nombres",
+      "keywords": "augment, disminució, creixement, baixada, diferència",
+      "example": "de 80 a 100"
+    },
+    "add-percent": {
+      "title": "suma o treu un percentatge",
+      "keywords": "impost, marge, iva, restar percentatge, sumar percentatge",
+      "example": "49.99 més un 8%"
+    },
+    "how-much-saved": {
+      "title": "mira quant estalvies amb un descompte",
+      "keywords": "estalvi, percentatge de descompte, rebaixes, preu rebaixat, preu amb descompte"
+    },
+    "two-discounts": {
+      "title": "aplica un segon descompte al preu rebaixat",
+      "keywords": "descompte extra, cupó, descomptes encadenats, doble descompte",
+      "example": "100 amb un 20% de descompte, després un 10% més"
+    },
+    "loan-payment": {
+      "title": "calcula la quota d'un préstec",
+      "keywords": "quota mensual, préstec de cotxe, préstec personal, préstec d'estudis, interès, tae"
+    },
+    "mortgage-payment": {
+      "title": "calcula la quota d'una hipoteca",
+      "keywords": "casa, préstec hipotecari, entrada, impost, assegurança, pmi, comunitat"
+    },
+    "loan-amortization": {
+      "title": "mira cada pagament d'un préstec",
+      "keywords": "taula de pagaments, calendari, interessos totals, data de liquidació, saldo"
+    },
+    "extra-payment": {
+      "title": "mira quant estalvien els pagaments extra",
+      "keywords": "liquidar abans, interessos estalviats, cada dues setmanes, pagament únic"
+    },
+    "rent-vs-buy": {
+      "title": "compara llogar amb comprar",
+      "keywords": "llogar o comprar, punt d'equilibri, tenir o llogar, habitatge, supòsits"
+    },
+    "days-between": {
+      "title": "compta els dies entre dues dates",
+      "keywords": "quants dies, fins a, des de, compte enrere, setmanes"
+    },
+    "date-add": {
+      "title": "suma o resta dies, setmanes o mesos",
+      "keywords": "data més, data menys, data de venciment, termini, d'aquí a uns dies"
+    },
+    "weekday-of": {
+      "title": "troba el dia de la setmana d'una data",
+      "keywords": "dia de la setmana, quin dia, dilluns, divendres"
+    },
+    "age-on-date": {
+      "title": "calcula una edat",
+      "keywords": "quants anys, aniversari, anys mesos dies, nascut"
+    },
+    "hours-between": {
+      "title": "calcula les hores entre dues hores",
+      "keywords": "hora, torn, de nit, mitjanit, full d'hores, pausa"
+    },
+    "bmi-metric": {
+      "title": "calcula l'IMC en quilograms i centímetres",
+      "keywords": "índex de massa corporal, pes, alçada, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "calcula l'IMC en lliures, peus i polzades",
+      "keywords": "índex de massa corporal, pes, alçada, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "calcula una mitjana (GPA)",
+      "keywords": "mitjana de notes, notes, crèdits, semestre, nota amb lletra"
+    },
+    "weighted-gpa": {
+      "title": "calcula una mitjana ponderada (GPA)",
+      "keywords": "honors, ap, ib, escala de 5.0, ponderada"
+    },
+    "cumulative-gpa": {
+      "title": "calcula una mitjana acumulada (GPA)",
+      "keywords": "mitjana global, mitjana anterior, expedient, crèdits fins ara"
     }
   },
   "share": {
@@ -649,7 +863,6 @@
     "next": "pas següent",
     "count": "pas {{n}} de {{total}}",
     "more_one": "{{count}} pas més",
-    "more_many": "{{count}} passos més",
     "more_other": "{{count}} passos més",
     "rule": {
       "brackets": {
@@ -684,7 +897,8 @@
         "name": "d'esquerra a dreta",
         "why": "hi ha dos passos del mateix tipus esperant: el de l'esquerra va primer."
       }
-    }
+    },
+    "more_many": "{{count}} passos més"
   },
   "assist": {
     "about": "uns {{n}}",
@@ -937,5 +1151,439 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "L'interès de cada pagament s'arrodoneix al cèntim. L'últim pagament liquida el que quedi.",
+      "estimateIncomeTax": "Una estimació a partir dels nombres que has introduït. No inclou comissions, canvis del tipus d'interès ni l'impost sobre la renda, i no és assessorament financer.",
+      "mortgageAssumed": "Els impostos, l'assegurança, l'HOA i el PMI són els imports que has introduït, repartits en 12 mesos. Aquesta calculadora suposa que el PMI s'acaba quan el préstec baixa fins al 80% del preu; quan s'acaba de veritat ho decideix la teva entitat de crèdit."
+    },
+    "title": "préstecs",
+    "start": "introdueix un préstec per començar",
+    "mode": {
+      "loan": "préstec",
+      "mortgage": "hipoteca",
+      "rentbuy": "llogar o comprar"
+    },
+    "amount": "import del préstec",
+    "rate": "tipus d'interès % anual",
+    "term": "termini",
+    "unit": {
+      "years": "anys",
+      "months": "mesos"
+    },
+    "payment": "quota mensual",
+    "payments": "pagaments",
+    "payoff": "liquidat",
+    "totalInterest": "interessos totals",
+    "totalPaid": "total pagat",
+    "work": {
+      "rate": "tipus mensual"
+    },
+    "say": {
+      "payment_one": "la quota és {{payment}} al mes, durant {{count}} mes.",
+      "payment_other": "la quota és {{payment}} al mes, durant {{count}} mesos.",
+      "rate": "el tipus de cada mes és {{rate}}%, el tipus anual dividit entre 12.",
+      "interest": "pagues {{interest}} d'interessos, {{total}} en total.",
+      "payoff": "data de l'últim pagament: {{date}}.",
+      "extraSaved": "els canvis estalvien {{saved}} d'interessos i acaben {{span}} abans.",
+      "extraNothing": "aquests canvis encara no estalvien res.",
+      "extraCounts": "els pagaments passen de {{before}} a {{after}}.",
+      "payment_many": "la quota és {{payment}} al mes, durant {{count}} mesos."
+    },
+    "error": {
+      "principal": "l'import del préstec ha de ser més de 0, i no més d'un bilió.",
+      "rate": "el tipus d'interès ha d'estar entre el 0 i el 100 per cent.",
+      "term": "el termini ha de ser un nombre enter de mesos, d'1 a 600 (50 anys).",
+      "extra": "un pagament extra ha de ser 0 o més i no més que el préstec, i un pagament únic ha de caure en un pagament que el préstec tingui.",
+      "date": "aquesta data no existeix.",
+      "price": "el preu de l'habitatge ha de ser més de 0.",
+      "down": "l'entrada ha de ser 0 o més, i menys que el preu.",
+      "costs": "un cost o un percentatge està fora de límits. cap no pot ser negatiu.",
+      "growth": "els percentatges de creixement i de rendiment han d'estar entre -20 i 30 per cent.",
+      "rent": "el lloguer ha de ser més de 0.",
+      "horizon": "els anys a comparar han de ser un nombre enter d'1 a 40."
+    },
+    "time": {
+      "years_one": "{{count}} any",
+      "years_other": "{{count}} anys",
+      "months_one": "{{count}} mes",
+      "months_other": "{{count}} mesos",
+      "none": "gens de temps",
+      "years_many": "{{count}} anys",
+      "months_many": "{{count}} mesos"
+    },
+    "table": {
+      "title": "la taula de pagaments",
+      "lasts_one": "{{span}} · {{count}} pagament",
+      "lasts_other": "{{span}} · {{count}} pagaments",
+      "byYear": "per any",
+      "each": "cada pagament",
+      "year": "any",
+      "payment": "pagament",
+      "balance": "pendent",
+      "more_one": "mostra'n {{count}} més",
+      "more_other": "mostra'n {{count}} més",
+      "rowSay": "pagament {{n}}, {{date}}: interès {{interest}}, préstec {{principal}}, {{balance}} pendents",
+      "yearSay": "any {{year}}: interès {{interest}}, préstec {{principal}}, {{balance}} pendents",
+      "last": "l'últim pagament és {{amount}}. liquida el que quedi.",
+      "lasts_many": "{{span}} · {{count}} pagaments",
+      "more_many": "mostra'n {{count}} més"
+    },
+    "bar": {
+      "label": "de tot el que pagues, {{principal}} retorna el préstec i {{interest}} són interessos.",
+      "principal": "préstec",
+      "interest": "interès"
+    },
+    "extra": {
+      "title": "què estalvien els pagaments extra",
+      "each": "extra amb cada pagament",
+      "lump": "pagament extra únic",
+      "at": "al pagament",
+      "biweekly": "paga la meitat cada 2 setmanes",
+      "saved": "interessos estalviats",
+      "sooner": "liquidat abans per",
+      "before": "interessos tal com està",
+      "after": "interessos amb el canvi",
+      "biweeklyNote": "Pagar cada 2 setmanes vol dir la meitat de la quota mensual, 26 vegades l'any. Són 13 quotes mensuals l'any en lloc de 12."
+    },
+    "locked": {
+      "cta": "desbloqueja",
+      "table": "la taula de pagaments és part de Pro",
+      "tableBody": "mira cada pagament, i quina part del que pagues són interessos.",
+      "extra": "els pagaments extra són part de Pro",
+      "extraBody": "mira quant temps i quants interessos estalvien els pagaments extra.",
+      "rentbuy": "llogar o comprar és part de Pro",
+      "rentbuyBody": "compara llogar amb comprar any per any, amb tots els supòsits a la vista i oberts a canvis.",
+      "rentbuyChange": "canvia els números",
+      "rentbuyChangeBody": "aquest exemple és gratis. desbloqueja Pro per canviar el preu, el lloguer i tots els supòsits."
+    },
+    "m": {
+      "price": "preu de l'habitatge",
+      "downPct": "entrada %",
+      "downAmount": "entrada",
+      "asPercent": "% del preu",
+      "asAmount": "un import",
+      "years": "termini en anys",
+      "costsHint": "els costos de tenir l'habitatge són opcionals. deixa'n un en blanc si no n'hi ha.",
+      "taxYear": "impost sobre béns immobles a l'any",
+      "insuranceYear": "assegurança de la llar a l'any",
+      "hoaMonth": "comunitat (HOA) al mes",
+      "pmiPct": "assegurança hipotecària % anual",
+      "monthly": "quota mensual",
+      "pi": "préstec i interessos",
+      "tax": "impost sobre béns immobles",
+      "insurance": "assegurança de la llar",
+      "hoa": "comunitat (HOA)",
+      "pmi": "assegurança hipotecària",
+      "loan": "import prestat",
+      "down": "entrada",
+      "say": {
+        "total": "la quota mensual completa és {{total}}, de la qual {{pi}} és el préstec i els seus interessos.",
+        "loan": "demanes {{loan}}: el preu, {{price}}, menys una entrada de {{down}}.",
+        "length": "el préstec dura {{span}}."
+      },
+      "pmiEndsAssumed": "Aquesta calculadora suposa que l'assegurança hipotecària s'acaba després del pagament {{n}} (al cap de {{span}}), quan el préstec baixa fins al 80% del preu. Quan s'acaba de veritat ho decideix la teva entitat de crèdit. Després, la quota mensual és de {{after}}."
+    },
+    "rb": {
+      "example": "aquest és l'exemple gratuït. els seus números són fixos.",
+      "assumptions": "supòsits",
+      "assumptionsHint": "aquí es pot canviar qualsevol número, i la resposta s'hi adapta.",
+      "assumptionsLocked": "aquests són els números de l'exemple.",
+      "reset": "torna als números habituals",
+      "ahead": "comprar passa al davant a partir de l'any {{year}}.",
+      "behind_one": "en {{count}} any, llogar continua al davant.",
+      "behind_other": "en {{count}} anys, llogar continua al davant.",
+      "afterBuy_one": "comprant, al cap de {{count}} any",
+      "afterBuy_other": "comprant, al cap de {{count}} anys",
+      "afterRent_one": "llogant, al cap de {{count}} any",
+      "afterRent_other": "llogant, al cap de {{count}} anys",
+      "difference": "comprar menys llogar",
+      "buyingAhead": "comprar deixa més al final.",
+      "rentingAhead": "llogar deixa més al final.",
+      "chart": "què costa cada opció a l'any",
+      "lineBuy": "propietat (línia contínua)",
+      "lineRent": "lloguer (línia discontínua)",
+      "span": "de l'any 1 a l'any {{last}}",
+      "rentPaid": "lloguer pagat",
+      "ownPaid": "propietat pagada",
+      "advantage": "avantatge de comprar",
+      "rowSay": "any {{year}}: lloguer pagat {{rent}}, propietat pagada {{own}}, comprar menys llogar {{advantage}}",
+      "shareAhead": "comprar passa al davant des de",
+      "shareYear": "any {{year}}",
+      "shareNone_one": "no en {{count}} any",
+      "shareNone_other": "no en {{count}} anys",
+      "work": {
+        "upfront": "d'entrada",
+        "loan": "préstec",
+        "payment": "quota",
+        "year1": "any 1: lloguer | propietat"
+      },
+      "say": {
+        "upfront": "necessites {{upfront}} d'entrada. després la quota de la hipoteca és {{payment}} al mes.",
+        "year1": "l'any 1, llogar costa {{rent}} i ser propietari costa {{own}}.",
+        "end_one": "al cap de {{count}} any, comprar deixa {{buy}} i llogar deixa {{rent}}.",
+        "end_other": "al cap de {{count}} anys, comprar deixa {{buy}} i llogar deixa {{rent}}.",
+        "end_many": "al cap de {{count}} anys, comprar deixa {{buy}} i llogar deixa {{rent}}."
+      },
+      "aheadThenBehind": "comprar anava per davant durant uns anys, però a l'any {{years}} llogar deixa més.",
+      "behind_many": "en {{count}} anys, llogar continua al davant.",
+      "afterBuy_many": "comprant, al cap de {{count}} anys",
+      "afterRent_many": "llogant, al cap de {{count}} anys",
+      "shareNone_many": "no en {{count}} anys"
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "Una comparació aproximada feta amb els supòsits que hi ha aquí. Si en canvies algun, la resposta canvia. No és assessorament financer.",
+      "method": "Cada mes, les dues opcions gasten el que costa l'habitatge, i la que paga menys estalvia la diferència. Comprar surt a compte quan el que quedaria en vendre l'habitatge, més l'estalvi que hi hagi, és com a mínim l'estalvi de qui lloga.",
+      "notIncluded": "No inclou: efectes en l'impost sobre la renda, costos de mudança, assegurança hipotecària, un tipus que canviï ni vendre en cap altre moment."
+    },
+    "field": {
+      "homePrice": "preu de l'habitatge",
+      "monthlyRent": "lloguer al mes, primer any",
+      "downPaymentPct": "entrada (% del preu)",
+      "mortgageRatePct": "tipus de la hipoteca (% anual)",
+      "termYears": "termini de la hipoteca (anys)",
+      "closingCostsPct": "despeses de compra (% del preu)",
+      "sellingCostsPct": "despeses de venda (% del preu de venda)",
+      "propertyTaxPct": "impost sobre béns immobles (% del valor anual)",
+      "insurancePct": "assegurança de la llar (% del valor anual)",
+      "maintenancePct": "manteniment (% del valor anual)",
+      "homeGrowthPct": "revaloració de l'habitatge (% anual)",
+      "rentGrowthPct": "pujada del lloguer (% anual)",
+      "rentersInsuranceYearly": "assegurança de llogater (a l'any)",
+      "investReturnPct": "rendiment de l'estalvi (% anual)",
+      "years": "anys a comparar"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "Només per a adults. Els infants i els adolescents es mesuren d'una altra manera.",
+      "roughScreen": "L'IMC és un número orientatiu de cribratge. No veu el múscul, els ossos, l'edat ni la complexió, i no diu res segur sobre una persona concreta."
+    },
+    "category": {
+      "underweight": "Interval de pes baix (menys de 18,5)",
+      "healthy": "Interval de pes saludable (18,5 a 24,9)",
+      "overweight": "Interval de sobrepès (25 a 29,9)",
+      "obese": "Interval d'obesitat (30 o més)"
+    },
+    "title": "imc",
+    "bmi": "imc",
+    "metric": "mètric",
+    "imperial": "imperial",
+    "weight": "pes",
+    "height": "alçada",
+    "weightKg": "pes (kg)",
+    "weightLb": "pes (lb)",
+    "heightCm": "alçada (cm)",
+    "feet": "peus",
+    "inches": "polzades",
+    "hint": "per a adults. escriu el teu pes i la teva alçada.",
+    "bad": "no entenc aquest número",
+    "error": {
+      "weight": "el pes ha d'estar entre {{min}} i {{max}}.",
+      "height": "l'alçada ha d'estar entre {{min}} i {{max}}."
+    },
+    "working": {
+      "height": "alçada en metres",
+      "squared": "alçada al quadrat"
+    },
+    "say": {
+      "divide": "{{weight}} dividit entre {{squared}} és {{bmi}}.",
+      "shown": "amb un decimal: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "Tens 18 anys o més?",
+      "yes": "18 anys o més",
+      "no": "menys de 18 anys",
+      "needed": "Primer respon la pregunta de dalt. Les categories de l'IMC són per a adults."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Fa servir la taula de lletres a punts que es mostra aquí. Canvia qualsevol fila perquè coincideixi amb la teva escola.",
+      "weighted": "Ponderada: els cursos honors sumen 0,5 i els cursos AP o IB sumen 1,0 a cada nota aprovada. Canvia les bonificacions perquè coincideixin amb la teva escola.",
+      "school": "Cada escola compta les notes a la seva manera. Comprova com ho fa la teva abans de refiar-te d'aquest número."
+    },
+    "title": "mitjana",
+    "hint": "afegeix la nota i els crèdits de cada curs.",
+    "gpa": "mitjana",
+    "gpaTerm": "mitjana del període",
+    "gpaCumulative": "mitjana acumulada",
+    "creditsTotal": "crèdits d'aquest període",
+    "creditsAll": "crèdits en total",
+    "points": "punts de qualitat",
+    "priorPoints": "punts de qualitat anteriors",
+    "courseGrade": "curs {{n}}: {{grade}}",
+    "gradeN": "nota {{n}}",
+    "credits": "crèdits",
+    "removeN": "treu el curs {{n}}",
+    "add": "afegeix un curs",
+    "weighted": "ponderada",
+    "prior": "mitjana anterior",
+    "priorGpa": "mitjana anterior",
+    "priorCredits": "crèdits anteriors",
+    "scale": "escala de notes",
+    "scaleHint": "canvia un valor si la teva escola puntua una lletra d'una altra manera.",
+    "bonusHonors": "bonificació honors",
+    "bonusAp": "bonificació AP",
+    "resetScale": "restableix l'escala",
+    "level": {
+      "regular": "normal",
+      "honors": "honors",
+      "ap": "AP"
+    },
+    "say": {
+      "term_one": "{{count}} curs suma {{credits}} crèdits.",
+      "term_other": "{{count}} cursos sumen {{credits}} crèdits.",
+      "points": "els punts de cada nota per els crèdits, sumats, fan {{points}} punts de qualitat.",
+      "divide": "{{points}} dividit entre {{credits}} és {{gpa}}.",
+      "cumulative": "comptant {{credits}} crèdits anteriors amb {{prior}}, la mitjana acumulada és {{gpa}}.",
+      "term_many": "{{count}} cursos sumen {{credits}} crèdits."
+    },
+    "error": {
+      "missingGrade": "el curs {{n}} necessita una nota.",
+      "unknownGrade": "curs {{n}}: \"{{grade}}\" no és a l'escala de notes.",
+      "missingCredits": "el curs {{n}} necessita els seus crèdits.",
+      "credits": "curs {{n}}: els crèdits han de ser un nombre més gran que zero.",
+      "points": "curs {{n}}: els punts de la nota han d'estar entre 0 i {{max}}.",
+      "scale": "el valor de l'escala per a {{letter}} ha d'estar entre 0 i {{max}}.",
+      "bonusHonors": "la bonificació honors ha d'estar entre 0 i {{max}}.",
+      "bonusAp": "la bonificació AP ha d'estar entre 0 i {{max}}.",
+      "prior": "la mitjana anterior ha d'estar entre 0 i {{max}}.",
+      "count": "són més cursos dels que hi caben ({{max}}).",
+      "noCredits": "afegeix almenys un curs amb crèdits."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "Una data de final de mes passa a l'últim dia d'un mes més curt: el 31 de gener més 1 mes és el 28 de febrer (el 29 en un any de traspàs).",
+      "leapBirthday": "Un aniversari el 29 de febrer es compta el 28 de febrer els anys que no són de traspàs.",
+      "midnight": "Un interval d'hores que acaba abans que comenci passa de mitjanit al dia següent.",
+      "span": "Els anys i els mesos es compten en mesos sencers des de la data més antiga. Els dies són el que sobra."
+    },
+    "title": "dates",
+    "mode": {
+      "between": "dies entre",
+      "add": "suma o resta",
+      "age": "edat",
+      "time": "temps entre"
+    },
+    "today": "avui",
+    "month": "mes",
+    "day": "dia",
+    "year": "any",
+    "from": "de",
+    "to": "a",
+    "start": "data d'inici",
+    "birth": "data de naixement",
+    "on": "en aquesta data",
+    "plus": "suma",
+    "minus": "resta",
+    "years": "anys",
+    "months": "mesos",
+    "weeks": "setmanes",
+    "days": "dies",
+    "hour": "hora",
+    "minute": "minut",
+    "am": "a. m.",
+    "pm": "p. m.",
+    "h24": "24 hores",
+    "fullDay": "mateixa hora = dia sencer",
+    "breakField": "pausa (minuts)",
+    "startTime": "hora d'inici",
+    "endTime": "hora de final",
+    "hint": {
+      "between": "omple les dues dates per comptar els dies.",
+      "add": "omple una data d'inici i quant vols sumar o restar.",
+      "age": "omple la data de naixement i la data en què vols mesurar.",
+      "time": "omple una hora d'inici i una de final."
+    },
+    "err": {
+      "range": "aquesta data és fora de l'interval amb què pot treballar.",
+      "order": "la data de naixement ha de ser el mateix dia o abans que l'altra data.",
+      "break": "la pausa no pot ser més llarga que el temps entre les hores."
+    },
+    "badDate": "encara no és una data real.",
+    "badDateCalm": "encara no és una data real. revisa el mes, el dia i l'any.",
+    "badTime": "encara no és una hora real.",
+    "badTimeCalm": "encara no és una hora real. revisa l'hora i el minut.",
+    "apart": "dies de diferència",
+    "calendar": "en termes de calendari",
+    "wholeMonths": "mesos sencers",
+    "daysLeft": "dies que sobren",
+    "theDate": "la data",
+    "weekdayOf": "dia de la setmana",
+    "age": "edat",
+    "inMonths": "en mesos",
+    "inWeeks": "en setmanes",
+    "inDays": "en dies",
+    "bornOn": "va néixer un",
+    "nextBirthday": "proper aniversari",
+    "toGo": "que falten",
+    "span": "temps entre",
+    "break": "pausa",
+    "worked": "temps treballat",
+    "asHours": "en hores decimals",
+    "hours": "{{hours}} h",
+    "hm": "{{h}} h {{m}} min",
+    "reversed": "les dates estaven al revés, així que s'han intercanviat. el compte és el mateix igualment.",
+    "nYears_one": "{{n}} any",
+    "nYears_other": "{{n}} anys",
+    "nMonths_one": "{{n}} mes",
+    "nMonths_other": "{{n}} mesos",
+    "nWeeks_one": "{{n}} setmana",
+    "nWeeks_other": "{{n}} setmanes",
+    "nDays_one": "{{n}} dia",
+    "nDays_other": "{{n}} dies",
+    "weekday": {
+      "0": "diumenge",
+      "1": "dilluns",
+      "2": "dimarts",
+      "3": "dimecres",
+      "4": "dijous",
+      "5": "divendres",
+      "6": "dissabte"
+    },
+    "say": {
+      "between": "entre {{from}} i {{to}} hi ha {{days}}.",
+      "weeks": "són {{weeks}}.",
+      "span": "en termes de calendari: {{span}}.",
+      "plus": "{{start}} més {{amount}} és {{result}}, un {{day}}.",
+      "minus": "{{start}} menys {{amount}} és {{result}}, un {{day}}.",
+      "age": "data de naixement {{birth}}: el dia {{on}} té {{age}}.",
+      "ageTotal": "són {{months}} en total, o {{days}}.",
+      "birthday": "avui és un aniversari.",
+      "nextBirthday": "el proper aniversari és d'aquí a {{days}}, el dia {{date}}.",
+      "born": "va néixer un {{day}}.",
+      "time": "entre {{from}} i {{to}} hi ha {{total}}.",
+      "break": "si treus una pausa de {{minutes}} minuts, queden {{worked}}.",
+      "decimal": "en hores decimals són {{hours}}."
+    },
+    "minutes": "{{minutes}} min",
+    "nYears_many": "{{n}} anys",
+    "nMonths_many": "{{n}} mesos",
+    "nWeeks_many": "{{n}} setmanes",
+    "nDays_many": "{{n}} dies"
+  },
+  "review": {
+    "section": "Valoració i comentaris",
+    "rate": "Valora calcCalc a l'App Store",
+    "rateHint": "Obre l'App Store, on pots escriure una ressenya.",
+    "feedback": "Envia comentaris",
+    "feedbackHint": "Obre un correu electrònic per a nosaltres. Queda entre nosaltres i no es publica enlloc.",
+    "feedbackSubject": "Comentaris sobre calcCalc"
   }
 }

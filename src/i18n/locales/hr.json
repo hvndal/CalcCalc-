@@ -31,6 +31,22 @@
     "discrete": {
       "name": "logika",
       "blurb": "provjeri zaključivanje, tablice istinitosti"
+    },
+    "loans": {
+      "name": "krediti",
+      "blurb": "kredit, stambeni kredit, najam ili kupnja"
+    },
+    "dates": {
+      "name": "datumi",
+      "blurb": "dani između, dob, vrijeme"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "metrički ili imperijalni"
+    },
+    "grades": {
+      "name": "ocjene",
+      "blurb": "GPA, ponderirani, kumulativni"
     }
   },
   "home": {
@@ -350,16 +366,93 @@
       "tip": "napojnica od {{pct}}% dodaje {{tip}}.",
       "total": "ukupno se plaća {{total}}.",
       "each_one": "jedna osoba plaća sve: {{each}}.",
-      "each_few": "podijeljeno na {{count}} je {{each}} po osobi.",
       "each_other": "podijeljeno na {{count}} je {{each}} po osobi.",
       "price": "cijena je {{price}}.",
       "off": "popust od {{pct}}% oduzima {{saved}}.",
       "after": "pa košta {{after}}.",
-      "tax": "porez od {{pct}}% povrh toga daje {{final}}."
+      "tax": "porez od {{pct}}% povrh toga daje {{final}}.",
+      "each_few": "podijeljeno na {{count}} je {{each}} po osobi."
     },
-    "uneven_few": "{{count}} osobe plaćaju {{amount}}",
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "postotak",
+    "tax": "porez",
+    "pct": {
+      "kind": {
+        "of": "x% od y",
+        "what": "koliki postotak",
+        "change": "promjena",
+        "adjust": "dodaj ili oduzmi"
+      },
+      "hint": "upiši dva broja da vidiš odgovor.",
+      "percent": "postotak",
+      "ofNumber": "od ovog broja",
+      "part": "dio",
+      "whole": "cjelina",
+      "from": "od",
+      "to": "do",
+      "number": "broj",
+      "plus": "dodaj",
+      "minus": "oduzmi",
+      "of": "postotak nekog broja",
+      "what": "koliki postotak",
+      "change": "postotna promjena",
+      "adjust": "dodaj ili oduzmi postotak",
+      "result": "rezultat",
+      "toCent": "na najbliži cent",
+      "asFraction": "kao razlomak",
+      "difference": "razlika",
+      "added": "dodano",
+      "takenOff": "oduzeto",
+      "dir": {
+        "up": "povećanje",
+        "down": "smanjenje",
+        "same": "bez promjene"
+      },
+      "errZero": "cjelina ne može biti nula, jer ništa ne može biti dio nule.",
+      "errZeroFrom": "početni broj ne može biti nula, jer promjena od nule nema postotak.",
+      "say": {
+        "means": "{{pct}}% znači {{pct}} od svakih 100.",
+        "of": "{{pct}}% od {{base}} je {{result}}.",
+        "share": "{{part}} od {{whole}} je dio cjeline.",
+        "what": "{{part}} je {{percent}} od {{whole}}.",
+        "start": "promijenilo se s {{from}} na {{to}}.",
+        "up": "to je {{change}} više od {{from}}, povećanje od {{percent}}.",
+        "down": "to je {{change}} manje od {{from}}, smanjenje od {{percent}}.",
+        "plus": "{{pct}}% od {{base}} je {{amount}}, pa zbrajanjem dobiješ {{result}}.",
+        "minus": "{{pct}}% od {{base}} je {{amount}}, pa kad to oduzmeš, ostaje {{result}}.",
+        "same": "to je isto kao {{from}}, pa je promjena {{percent}}."
+      },
+      "note": "točna aritmetika. vrijednost označena s ≈ zaokružena je samo za prikaz.",
+      "noteChange": "postotna promjena mjeri se prema početnom broju, pa rast od 25% i povratak nije isto što i pad od 25%.",
+      "name": {
+        "of": "postotak od",
+        "ratio": "kao udio",
+        "percent": "kao postotak",
+        "difference": "promjena",
+        "amount": "iznos",
+        "result": "rezultat"
+      }
+    },
+    "save": {
+      "pill": "ušteda",
+      "title": "koliko uštediš",
+      "first": "prvi popust %",
+      "second": "pa još jedan % (nije obavezno)",
+      "together": "zajedno to je",
+      "errRange": "popust mora biti između 0% i 100%, a porez ne može biti negativan.",
+      "note": "popusti se primjenjuju jedan za drugim, svaki na cijenu koja ostane nakon prethodnog. novac se računa točno i zaokružuje na cent tek na kraju.",
+      "notAdded": "{{added}} zbrojeno nije {{effective}}: slaganje popusta daje manje nego zbrajanje, razlika je {{difference}}.",
+      "say": {
+        "two": "{{first}}% popusta, pa {{second}}% popusta na novu cijenu, ukupno štedi {{saved}}. to je {{effective}} popusta, a ne zbroj ta dva."
+      },
+      "name": {
+        "first": "prvi popust",
+        "next": "sljedeći popust",
+        "together": "ušteda kao postotak"
+      }
+    },
+    "uneven_few": "{{count}} osobe plaćaju {{amount}}"
   },
   "school": {
     "title": "škola",
@@ -430,14 +523,14 @@
     "badMatrix": "u svako polje upiši broj",
     "mode": "način",
     "kind": "odjeljak",
-    "digitsCount_few": "{{count}} znamenke",
     "graph": "graph of the polynomial and its {{what}}",
     "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
     "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
     "sieveKey": "prime (grid shows 1 to {{max}})",
     "replay": "replay",
     "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example"
+    "freeExample": "free example",
+    "digitsCount_few": "{{count}} znamenke"
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -548,6 +641,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "logika, zaključivanje, dokaz, tablica istinitosti, razmišljanje"
+    },
+    "loans": {
+      "how": "Izračunaj ratu kredita ili stambenog kredita. Pro dodaje punu tablicu otplate, dodatne uplate i najam naspram kupnje.",
+      "ex1": "kredit 20000, kamata 7%, 5 godina",
+      "ex2": "kuća 400000, 20% učešća, 6,5%, 30 godina",
+      "ex3": "najam 2200 mjesečno ili kupnja kuće od 400000",
+      "keywords": "kredit, hipoteka, kamata, rata, otplata, najam, kupnja, kuća, auto, stambeni kredit"
+    },
+    "dates": {
+      "how": "Izbroji dane između dva datuma, dodaj ili oduzmi dane, nađi dob ili izračunaj smjenu koja prelazi ponoć.",
+      "ex1": "dani od 3. ožujka do 31. prosinca 2026",
+      "ex2": "dob za rođendan 15. svibnja 1990",
+      "ex3": "22:00 do 6:00",
+      "keywords": "datum, dani, dob, rođendan, dan u tjednu, vrijeme, sati, kalendar"
+    },
+    "health": {
+      "how": "Izračunaj BMI odrasle osobe u kilogramima i centimetrima ili u funtama, stopama i inčima.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 ft 9 in",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "bmi, indeks tjelesne mase, itm, težina, visina, kg, lb"
+    },
+    "grades": {
+      "how": "Izračunaj GPA iz slovnih ocjena i bodova, s ponderiranim predmetima i kumulativnim GPA.",
+      "ex1": "A 3 boda, B+ 4 boda, C 3 boda, A- 2 boda",
+      "ex2": "isti semestar s honors i AP predmetom, ponderirano",
+      "ex3": "GPA 3,50 kroz 60 bodova, plus ovaj semestar",
+      "keywords": "gpa, ocjene, bodovi, semestar, honors, ap, škola, fakultet, prosjek ocjena"
     }
   },
   "tasks": {
@@ -630,6 +751,99 @@
     "partial-derivative": {
       "title": "parcijalna derivacija",
       "keywords": "više varijabli, gradijent"
+    },
+    "tip-amount": {
+      "title": "izračunaj napojnicu",
+      "keywords": "kalkulator napojnice, napojnica, restoran, postotak"
+    },
+    "percent-of": {
+      "title": "nađi postotak nekog broja",
+      "keywords": "postotak od, posto, 20% od, dio od",
+      "example": "18% od 240"
+    },
+    "what-percent": {
+      "title": "vidi koliki je postotak jedan broj drugoga",
+      "keywords": "koliki postotak, omjer, udio, rezultat",
+      "example": "45 je koliki postotak od 60"
+    },
+    "percent-change": {
+      "title": "nađi postotnu promjenu između dva broja",
+      "keywords": "povećanje, smanjenje, rast, pad, razlika",
+      "example": "80 do 100"
+    },
+    "add-percent": {
+      "title": "dodaj ili oduzmi postotak",
+      "keywords": "porez, pdv, marža, oduzmi postotak, plus postotak",
+      "example": "49,99 plus 8%"
+    },
+    "how-much-saved": {
+      "title": "vidi koliko popust uštedi",
+      "keywords": "ušteda, postotak popusta, rasprodaja, snižena cijena, cijena nakon popusta"
+    },
+    "two-discounts": {
+      "title": "oduzmi drugi popust od snižene cijene",
+      "keywords": "dodatni popust, kupon, dva popusta, dvostruki popust",
+      "example": "100 uz 20% popusta, pa 10% popusta"
+    },
+    "loan-payment": {
+      "title": "izračunaj ratu kredita",
+      "keywords": "mjesečna rata, auto kredit, gotovinski kredit, studentski kredit, kamata, eks"
+    },
+    "mortgage-payment": {
+      "title": "izračunaj ratu stambenog kredita",
+      "keywords": "kuća, stambeni kredit, učešće, porez, osiguranje, pmi, hoa"
+    },
+    "loan-amortization": {
+      "title": "vidi svaku ratu kredita",
+      "keywords": "tablica otplate, plan otplate, ukupna kamata, datum otplate, stanje"
+    },
+    "extra-payment": {
+      "title": "vidi koliko štede dodatne uplate",
+      "keywords": "prijevremena otplata, ušteđena kamata, svaka dva tjedna, jednokratna uplata"
+    },
+    "rent-vs-buy": {
+      "title": "usporedi najam s kupnjom",
+      "keywords": "najam ili kupnja, točka isplativosti, vlastiti dom, najam, kuća, pretpostavke"
+    },
+    "days-between": {
+      "title": "izbroji dane između dva datuma",
+      "keywords": "koliko dana, do, od, odbrojavanje, tjedni"
+    },
+    "date-add": {
+      "title": "dodaj ili oduzmi dane, tjedne ili mjesece",
+      "keywords": "datum plus, datum minus, rok, krajnji rok, dani od danas"
+    },
+    "weekday-of": {
+      "title": "nađi dan u tjednu za datum",
+      "keywords": "dan u tjednu, koji dan, ponedjeljak, petak"
+    },
+    "age-on-date": {
+      "title": "izračunaj dob",
+      "keywords": "koliko godina, rođendan, godine mjeseci dani, rođen"
+    },
+    "hours-between": {
+      "title": "izračunaj sate između dva vremena",
+      "keywords": "vrijeme, smjena, noćna smjena, ponoć, evidencija sati, pauza"
+    },
+    "bmi-metric": {
+      "title": "izračunaj BMI u kilogramima i centimetrima",
+      "keywords": "indeks tjelesne mase, težina, visina, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "izračunaj BMI u funtama, stopama i inčima",
+      "keywords": "indeks tjelesne mase, težina, visina, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "izračunaj GPA",
+      "keywords": "prosjek ocjena, ocjene, bodovi, semestar, slovna ocjena"
+    },
+    "weighted-gpa": {
+      "title": "izračunaj ponderirani GPA",
+      "keywords": "honors, ap, ib, ljestvica 5,0, ponderirani"
+    },
+    "cumulative-gpa": {
+      "title": "izračunaj kumulativni GPA",
+      "keywords": "ukupni gpa, raniji gpa, prijepis ocjena, dosadašnji bodovi"
     }
   },
   "share": {
@@ -649,7 +863,6 @@
     "next": "sljedeći korak",
     "count": "korak {{n}} od {{total}}",
     "more_one": "još {{count}} korak",
-    "more_few": "još {{count}} koraka",
     "more_other": "još {{count}} koraka",
     "rule": {
       "brackets": {
@@ -684,7 +897,8 @@
         "name": "slijeva udesno",
         "why": "čekaju dva koraka iste vrste: onaj lijevo ide prvi."
       }
-    }
+    },
+    "more_few": "još {{count}} koraka"
   },
   "assist": {
     "about": "oko {{n}}",
@@ -937,5 +1151,439 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "Kamata svake rate zaokružuje se na cent. Posljednja rata pokriva sve što ostane.",
+      "estimateIncomeTax": "Procjena iz brojeva koje si unio. Ne uključuje naknade, promjene kamatne stope ni porez na dohodak i nije financijski savjet.",
+      "mortgageAssumed": "Porez, osiguranje, HOA i PMI su iznosi iz unosa, raspoređeni na 12 mjeseci. Kalkulator pretpostavlja da PMI prestaje kad kredit padne na 80% cijene; zajmodavac odlučuje kada zaista prestaje."
+    },
+    "title": "krediti",
+    "start": "unesi kredit za početak",
+    "mode": {
+      "loan": "kredit",
+      "mortgage": "stambeni kredit",
+      "rentbuy": "najam ili kupnja"
+    },
+    "amount": "iznos kredita",
+    "rate": "kamatna stopa % godišnje",
+    "term": "rok",
+    "unit": {
+      "years": "godina",
+      "months": "mjeseci"
+    },
+    "payment": "mjesečna rata",
+    "payments": "rate",
+    "payoff": "otplaćeno",
+    "totalInterest": "ukupna kamata",
+    "totalPaid": "ukupno plaćeno",
+    "work": {
+      "rate": "stopa po mjesecu"
+    },
+    "say": {
+      "payment_one": "rata je {{payment}} mjesečno, kroz {{count}} mjesec.",
+      "payment_other": "rata je {{payment}} mjesečno, kroz {{count}} mjeseci.",
+      "rate": "mjesečna stopa je {{rate}}%, godišnja stopa podijeljena s 12.",
+      "interest": "plaćaš {{interest}} kamate, ukupno {{total}}.",
+      "payoff": "posljednja rata je {{date}}.",
+      "extraSaved": "promjene štede {{saved}} kamate, a otplata završava ranije za {{span}}.",
+      "extraNothing": "ove promjene za sada ništa ne štede.",
+      "extraCounts": "broj rata ide s {{before}} na {{after}}.",
+      "payment_few": "rata je {{payment}} mjesečno, kroz {{count}} mjeseca."
+    },
+    "error": {
+      "principal": "iznos kredita mora biti veći od 0 i ne veći od bilijun.",
+      "rate": "kamatna stopa mora biti između 0 i 100 posto.",
+      "term": "rok mora biti cijeli broj mjeseci, od 1 do 600 (50 godina).",
+      "extra": "dodatna uplata mora biti 0 ili više i ne veća od kredita, a jednokratna uplata mora pasti na ratu koja u kreditu postoji.",
+      "date": "to nije stvaran datum.",
+      "price": "cijena kuće mora biti veća od 0.",
+      "down": "učešće mora biti 0 ili više i manje od cijene.",
+      "costs": "trošak ili postotak je izvan raspona. nijedan ne smije biti negativan.",
+      "growth": "rast i prinos moraju biti između -20 i 30 posto.",
+      "rent": "najam mora biti veći od 0.",
+      "horizon": "broj godina za usporedbu mora biti cijeli broj od 1 do 40."
+    },
+    "time": {
+      "years_one": "{{count}} godina",
+      "years_other": "{{count}} godina",
+      "months_one": "{{count}} mjesec",
+      "months_other": "{{count}} mjeseci",
+      "none": "bez vremena",
+      "years_few": "{{count}} godine",
+      "months_few": "{{count}} mjeseca"
+    },
+    "table": {
+      "title": "tablica otplate",
+      "lasts_one": "{{span}} · {{count}} rata",
+      "lasts_other": "{{span}} · {{count}} rata",
+      "byYear": "po godini",
+      "each": "svaka rata",
+      "year": "godina",
+      "payment": "rata",
+      "balance": "preostalo za platiti",
+      "more_one": "prikaži još {{count}}",
+      "more_other": "prikaži još {{count}}",
+      "rowSay": "rata {{n}}, {{date}}: kamata {{interest}}, kredit {{principal}}, preostalo za platiti {{balance}}",
+      "yearSay": "godina {{year}}: kamata {{interest}}, kredit {{principal}}, preostalo za platiti {{balance}}",
+      "last": "posljednja rata je {{amount}}. pokriva sve što ostane.",
+      "lasts_few": "{{span}} · {{count}} rate",
+      "more_few": "prikaži još {{count}}"
+    },
+    "bar": {
+      "label": "od svega što platiš, {{principal}} otplaćuje kredit, a {{interest}} je kamata.",
+      "principal": "kredit",
+      "interest": "kamata"
+    },
+    "extra": {
+      "title": "koliko štede dodatne uplate",
+      "each": "dodatno uz svaku ratu",
+      "lump": "jednokratna dodatna uplata",
+      "at": "kod rate",
+      "biweekly": "plaćaj pola svaka 2 tjedna",
+      "saved": "ušteđena kamata",
+      "sooner": "otplaćeno ranije za",
+      "before": "kamata kakva je",
+      "after": "kamata s promjenom",
+      "biweeklyNote": "Plaćanje svaka 2 tjedna znači pola mjesečne rate, 26 puta godišnje. To je 13 mjesečnih rata godišnje umjesto 12."
+    },
+    "locked": {
+      "cta": "otključaj",
+      "table": "tablica otplate dolazi uz Pro",
+      "tableBody": "vidi svaku ratu i koliko od onoga što plaćaš je kamata.",
+      "extra": "dodatne uplate dolaze uz Pro",
+      "extraBody": "vidi koliko vremena i kamate štede dodatne uplate.",
+      "rentbuy": "najam ili kupnja dolazi uz Pro",
+      "rentbuyBody": "usporedi najam s kupnjom godinu po godinu, sa svim pretpostavkama na vidiku i spremnima za promjenu.",
+      "rentbuyChange": "promijeni brojeve",
+      "rentbuyChangeBody": "ovaj primjer je besplatan. otključaj Pro da promijeniš cijenu, najam i sve pretpostavke."
+    },
+    "m": {
+      "price": "cijena kuće",
+      "downPct": "učešće %",
+      "downAmount": "učešće",
+      "asPercent": "% cijene",
+      "asAmount": "iznos",
+      "years": "rok u godinama",
+      "costsHint": "troškovi vlasništva nisu obavezni. ostavi prazno za nula.",
+      "taxYear": "porez na nekretninu godišnje",
+      "insuranceYear": "osiguranje kuće godišnje",
+      "hoaMonth": "HOA mjesečno",
+      "pmiPct": "osiguranje kredita % godišnje",
+      "monthly": "mjesečna rata",
+      "pi": "kredit i kamata",
+      "tax": "porez na nekretninu",
+      "insurance": "osiguranje kuće",
+      "hoa": "HOA",
+      "pmi": "osiguranje kredita",
+      "loan": "posuđeni iznos",
+      "down": "učešće",
+      "say": {
+        "total": "puna mjesečna rata je {{total}}, od čega je {{pi}} kredit s kamatom.",
+        "loan": "posuđuješ {{loan}}: cijena {{price}} minus učešće od {{down}}.",
+        "length": "kredit traje {{span}}."
+      },
+      "pmiEndsAssumed": "Kalkulator pretpostavlja da osiguranje kredita prestaje nakon rate {{n}} ({{span}} od početka), kad kredit padne na 80% cijene. Zajmodavac odlučuje kada zaista prestaje. Nakon toga mjesečna rata je {{after}}."
+    },
+    "rb": {
+      "example": "ovo je besplatni primjer. njegovi brojevi su fiksni.",
+      "assumptions": "pretpostavke",
+      "assumptionsHint": "svaki broj ovdje možeš promijeniti, a odgovor ga prati.",
+      "assumptionsLocked": "ovo su brojevi iza primjera.",
+      "reset": "natrag na uobičajene brojeve",
+      "ahead": "kupnja je u prednosti od godine {{year}}.",
+      "behind_one": "kroz {{count}} godinu najam ostaje u prednosti.",
+      "behind_other": "kroz {{count}} godina najam ostaje u prednosti.",
+      "afterBuy_one": "kupnja, nakon {{count}} godine",
+      "afterBuy_other": "kupnja, nakon {{count}} godina",
+      "afterRent_one": "najam, nakon {{count}} godine",
+      "afterRent_other": "najam, nakon {{count}} godina",
+      "difference": "kupnja minus najam",
+      "buyingAhead": "kupnja na kraju ostavlja više.",
+      "rentingAhead": "najam na kraju ostavlja više.",
+      "chart": "koliko svako košta godišnje",
+      "lineBuy": "vlasništvo (puna crta)",
+      "lineRent": "najam (isprekidana crta)",
+      "span": "godina 1 do godine {{last}}",
+      "rentPaid": "plaćen najam",
+      "ownPaid": "plaćeno vlasništvo",
+      "advantage": "prednost kupnje",
+      "rowSay": "godina {{year}}: plaćen najam {{rent}}, plaćeno vlasništvo {{own}}, kupnja minus najam {{advantage}}",
+      "shareAhead": "kupnja u prednosti od",
+      "shareYear": "godina {{year}}",
+      "shareNone_one": "ne kroz {{count}} godinu",
+      "shareNone_other": "ne kroz {{count}} godina",
+      "work": {
+        "upfront": "unaprijed",
+        "loan": "kredit",
+        "payment": "rata",
+        "year1": "godina 1: najam | vlasništvo"
+      },
+      "say": {
+        "upfront": "unaprijed ti treba {{upfront}}. rata kredita je tada {{payment}} mjesečno.",
+        "year1": "u godini 1 najam košta {{rent}}, a vlasništvo {{own}}.",
+        "end_one": "nakon {{count}} godine kupnja ostavlja {{buy}}, a najam {{rent}}.",
+        "end_other": "nakon {{count}} godina kupnja ostavlja {{buy}}, a najam {{rent}}.",
+        "end_few": "nakon {{count}} godine kupnja ostavlja {{buy}}, a najam {{rent}}."
+      },
+      "aheadThenBehind": "kupnja je neko vrijeme bila u prednosti, ali do godine {{years}} najam ostavlja više.",
+      "behind_few": "kroz {{count}} godine najam ostaje u prednosti.",
+      "afterBuy_few": "kupnja, nakon {{count}} godine",
+      "afterRent_few": "najam, nakon {{count}} godine",
+      "shareNone_few": "ne kroz {{count}} godine"
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "Gruba usporedba izrađena iz ovdje navedenih pretpostavki. Promijeni bilo koju i odgovor se mijenja. Nije financijski savjet.",
+      "method": "Svaki mjesec obje strane troše koliko ih košta stanovanje, a tko plati manje, štedi razliku. Kupnja je u prednosti kad ono što bi ostalo nakon prodaje kuće, plus ušteđevina, iznosi barem koliko ušteđevina onoga tko unajmljuje.",
+      "notIncluded": "Nije uključeno: učinci poreza na dohodak, troškovi selidbe, osiguranje kredita, promjenjiva kamatna stopa ni prodaja u neko drugo vrijeme."
+    },
+    "field": {
+      "homePrice": "cijena kuće",
+      "monthlyRent": "najam mjesečno, prva godina",
+      "downPaymentPct": "učešće (% cijene)",
+      "mortgageRatePct": "kamatna stopa kredita (% godišnje)",
+      "termYears": "rok kredita (godine)",
+      "closingCostsPct": "troškovi kupnje (% cijene)",
+      "sellingCostsPct": "troškovi prodaje (% prodajne cijene)",
+      "propertyTaxPct": "porez na nekretninu (% vrijednosti godišnje)",
+      "insurancePct": "osiguranje kuće (% vrijednosti godišnje)",
+      "maintenancePct": "održavanje (% vrijednosti godišnje)",
+      "homeGrowthPct": "rast vrijednosti kuće (% godišnje)",
+      "rentGrowthPct": "povećanje najma (% godišnje)",
+      "rentersInsuranceYearly": "osiguranje stanara (godišnje)",
+      "investReturnPct": "prinos na ušteđevinu (% godišnje)",
+      "years": "godine za usporedbu"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "Samo za odrasle. Djeca i tinejdžeri mjere se drugačije.",
+      "roughScreen": "BMI je gruba probirna brojka. Ne vidi mišiće, kosti, dob ni građu i ne govori ništa sigurno o jednoj osobi."
+    },
+    "category": {
+      "underweight": "Raspon pothranjenosti (ispod 18,5)",
+      "healthy": "Raspon zdrave težine (18,5 do 24,9)",
+      "overweight": "Raspon prekomjerne težine (25 do 29,9)",
+      "obese": "Raspon pretilosti (30 ili više)"
+    },
+    "title": "bmi",
+    "bmi": "bmi",
+    "metric": "metrički",
+    "imperial": "imperijalni",
+    "weight": "težina",
+    "height": "visina",
+    "weightKg": "težina (kg)",
+    "weightLb": "težina (lb)",
+    "heightCm": "visina (cm)",
+    "feet": "stope",
+    "inches": "inči",
+    "hint": "za odrasle. upiši težinu i visinu.",
+    "bad": "ne mogu pročitati taj broj",
+    "error": {
+      "weight": "težina mora biti između {{min}} i {{max}}.",
+      "height": "visina mora biti između {{min}} i {{max}}."
+    },
+    "working": {
+      "height": "visina u metrima",
+      "squared": "visina na kvadrat"
+    },
+    "say": {
+      "divide": "{{weight}} podijeljeno s {{squared}} je {{bmi}}.",
+      "shown": "prikazano na jednu decimalu: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "Imaš li 18 godina ili više?",
+      "yes": "18 ili više",
+      "no": "mlađi od 18",
+      "needed": "Prvo odgovori na pitanje gore. BMI kategorije vrijede za odrasle."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Koristi tablicu slova i bodova prikazanu ovdje. Promijeni bilo koji redak da odgovara tvojoj školi.",
+      "weighted": "Ponderirano: honors predmeti dodaju 0,5, a AP ili IB predmeti 1,0 svakoj prolaznoj ocjeni. Promijeni bonuse da odgovaraju tvojoj školi.",
+      "school": "Škole broje ocjene na različite načine. Provjeri svoju prije nego što se osloniš na ovaj broj."
+    },
+    "title": "gpa",
+    "hint": "dodaj ocjenu i bodove svakog predmeta.",
+    "gpa": "gpa",
+    "gpaTerm": "gpa semestra",
+    "gpaCumulative": "kumulativni gpa",
+    "creditsTotal": "bodovi ovog semestra",
+    "creditsAll": "ukupno bodova",
+    "points": "bodovi kvalitete",
+    "priorPoints": "raniji bodovi kvalitete",
+    "courseGrade": "predmet {{n}}: {{grade}}",
+    "gradeN": "ocjena {{n}}",
+    "credits": "bodovi",
+    "removeN": "ukloni predmet {{n}}",
+    "add": "dodaj predmet",
+    "weighted": "ponderirano",
+    "prior": "raniji gpa",
+    "priorGpa": "raniji gpa",
+    "priorCredits": "raniji bodovi",
+    "scale": "ljestvica ocjena",
+    "scaleHint": "promijeni vrijednost ako tvoja škola drugačije boduje neko slovo.",
+    "bonusHonors": "honors bonus",
+    "bonusAp": "ap bonus",
+    "resetScale": "vrati ljestvicu",
+    "level": {
+      "regular": "redovni",
+      "honors": "honors",
+      "ap": "ap"
+    },
+    "say": {
+      "term_one": "{{count}} predmet: ukupno {{credits}} bodova.",
+      "term_other": "{{count}} predmeta: ukupno {{credits}} bodova.",
+      "points": "bodovi ocjene puta bodovi, zbrojeni, daju {{points}} bodova kvalitete.",
+      "divide": "{{points}} podijeljeno s {{credits}} je {{gpa}}.",
+      "cumulative": "uz {{credits}} ranijih bodova na {{prior}}, kumulativni gpa je {{gpa}}.",
+      "term_few": "{{count}} predmeta: ukupno {{credits}} bodova."
+    },
+    "error": {
+      "missingGrade": "predmet {{n}} treba ocjenu.",
+      "unknownGrade": "predmet {{n}}: „{{grade}}“ nije na ljestvici ocjena.",
+      "missingCredits": "predmet {{n}} treba bodove.",
+      "credits": "predmet {{n}}: bodovi moraju biti broj veći od nule.",
+      "points": "predmet {{n}}: bodovi ocjene moraju biti između 0 i {{max}}.",
+      "scale": "vrijednost ljestvice za {{letter}} mora biti između 0 i {{max}}.",
+      "bonusHonors": "honors bonus mora biti između 0 i {{max}}.",
+      "bonusAp": "ap bonus mora biti između 0 i {{max}}.",
+      "prior": "raniji gpa mora biti između 0 i {{max}}.",
+      "count": "to je više predmeta nego što ovo može primiti ({{max}}).",
+      "noCredits": "dodaj barem jedan predmet s bodovima."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "Datum s kraja mjeseca pomiče se na zadnji dan kraćeg mjeseca: 31. siječnja plus 1 mjesec je 28. veljače (29. u prijestupnoj godini).",
+      "leapBirthday": "Rođendan 29. veljače u godinama koje nisu prijestupne računa se 28. veljače.",
+      "midnight": "Vremenski raspon koji završava ranije nego što počinje prelazi ponoć u sljedeći dan.",
+      "span": "Godine i mjeseci računaju se u cijelim mjesecima od ranijeg datuma. Dani su ono što ostane."
+    },
+    "title": "datumi",
+    "mode": {
+      "between": "dani između",
+      "add": "dodaj ili oduzmi",
+      "age": "dob",
+      "time": "vrijeme između"
+    },
+    "today": "danas",
+    "month": "mjesec",
+    "day": "dan",
+    "year": "godina",
+    "from": "od",
+    "to": "do",
+    "start": "početni datum",
+    "birth": "datum rođenja",
+    "on": "na dan",
+    "plus": "dodaj",
+    "minus": "oduzmi",
+    "years": "godine",
+    "months": "mjeseci",
+    "weeks": "tjedni",
+    "days": "dani",
+    "hour": "sat",
+    "minute": "minuta",
+    "am": "am",
+    "pm": "pm",
+    "h24": "24-satno",
+    "fullDay": "isto vrijeme = cijeli dan",
+    "breakField": "pauza (minute)",
+    "startTime": "vrijeme početka",
+    "endTime": "vrijeme završetka",
+    "hint": {
+      "between": "unesi oba datuma da izbrojim dane.",
+      "add": "unesi početni datum i koliko dodati ili oduzeti.",
+      "age": "unesi datum rođenja i datum na koji se dob mjeri.",
+      "time": "unesi vrijeme početka i završetka."
+    },
+    "err": {
+      "range": "taj datum je izvan raspona s kojim ovo može raditi.",
+      "order": "datum rođenja mora biti na isti dan kao drugi datum ili prije njega.",
+      "break": "pauza ne može biti duža od vremena između."
+    },
+    "badDate": "to još nije stvaran datum.",
+    "badDateCalm": "to još nije stvaran datum. provjeri mjesec, dan i godinu.",
+    "badTime": "to još nije stvarno vrijeme.",
+    "badTimeCalm": "to još nije stvarno vrijeme. provjeri sat i minutu.",
+    "apart": "dana razlike",
+    "calendar": "kalendarski",
+    "wholeMonths": "cijeli mjeseci",
+    "daysLeft": "preostali dani",
+    "theDate": "datum",
+    "weekdayOf": "dan u tjednu",
+    "age": "dob",
+    "inMonths": "u mjesecima",
+    "inWeeks": "u tjednima",
+    "inDays": "u danima",
+    "bornOn": "dan rođenja",
+    "nextBirthday": "sljedeći rođendan",
+    "toGo": "preostalo",
+    "span": "vrijeme između",
+    "break": "pauza",
+    "worked": "odrađeno vrijeme",
+    "asHours": "kao decimalni sati",
+    "hours": "{{hours}} h",
+    "hm": "{{h}} h {{m}} min",
+    "reversed": "datumi su bili obrnutim redoslijedom pa su zamijenjeni. broj je isti u oba slučaja.",
+    "nYears_one": "{{n}} godina",
+    "nYears_other": "{{n}} godina",
+    "nMonths_one": "{{n}} mjesec",
+    "nMonths_other": "{{n}} mjeseci",
+    "nWeeks_one": "{{n}} tjedan",
+    "nWeeks_other": "{{n}} tjedana",
+    "nDays_one": "{{n}} dan",
+    "nDays_other": "{{n}} dana",
+    "weekday": {
+      "0": "nedjelja",
+      "1": "ponedjeljak",
+      "2": "utorak",
+      "3": "srijeda",
+      "4": "četvrtak",
+      "5": "petak",
+      "6": "subota"
+    },
+    "say": {
+      "between": "od {{from}} do {{to}} je {{days}}.",
+      "weeks": "to je {{weeks}}.",
+      "span": "kalendarski: {{span}}.",
+      "plus": "{{start}} plus {{amount}} je {{result}}, {{day}}.",
+      "minus": "{{start}} minus {{amount}} je {{result}}, {{day}}.",
+      "age": "datum rođenja {{birth}}; na dan {{on}} dob je {{age}}.",
+      "ageTotal": "to je ukupno {{months}}, odnosno {{days}}.",
+      "birthday": "danas je rođendan.",
+      "nextBirthday": "sljedeći rođendan je za {{days}}, {{date}}.",
+      "born": "dan rođenja: {{day}}.",
+      "time": "od {{from}} do {{to}} je {{total}}.",
+      "break": "kad oduzmeš pauzu od {{minutes}} min, ostaje {{worked}}.",
+      "decimal": "kao decimalni sati to je {{hours}}."
+    },
+    "minutes": "{{minutes}} min",
+    "nYears_few": "{{n}} godine",
+    "nMonths_few": "{{n}} mjeseca",
+    "nWeeks_few": "{{n}} tjedna",
+    "nDays_few": "{{n}} dana"
+  },
+  "review": {
+    "section": "Ocijeni i javi nam",
+    "rate": "Ocijeni calcCalc u App Storeu",
+    "rateHint": "Otvara App Store, gdje možeš napisati recenziju.",
+    "feedback": "Pošalji povratne informacije",
+    "feedbackHint": "Otvara e-poštu za nas. Ostaje između nas i nigdje se ne objavljuje.",
+    "feedbackSubject": "calcCalc povratne informacije"
   }
 }

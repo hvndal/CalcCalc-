@@ -1,1 +1,1 @@
-Første version: lommeregner med eksakte brøker, madlavning, tommer, penge, trin til skolen og laboratoriet.
+Første version: lommeregner med eksakte brøker, madlavning, tommebrøker til gør-det-selv, penge, trin til skolen, laboratoriet, lån, BMI, datoer og karakterer.

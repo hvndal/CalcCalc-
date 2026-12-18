@@ -46,6 +46,10 @@ describe('search', () => {
     expect(search('gratuity', t)[0]).toMatchObject({ kind: 'task', task: { id: 'split-bill' } });
     expect(search('pemdas', t)[0]).toMatchObject({ kind: 'task', task: { id: 'order-of-operations' } });
   });
+  it('finds the percentage task by GST as well as by VAT', () => {
+    expect(search('gst', t)[0]).toMatchObject({ kind: 'task', task: { id: 'add-percent' } });
+    expect(search('vat', t)[0]).toMatchObject({ kind: 'task', task: { id: 'add-percent' } });
+  });
   it('a tool typed by name comes first, followed by its tasks; tools also match their own keywords', () => {
     const hits = search('cooking', t);
     expect(hits[0]).toMatchObject({ kind: 'module', module: { id: 'cooking' } });
@@ -79,9 +83,73 @@ describe('tasks a person can open', () => {
     expect(open.map((x) => x.id)).toContain('split-bill');
   });
   it('the free example of a paid tool is that tool\'s first example', () => {
-    for (const task of TASKS.filter((x) => x.freeExample)) expect(task.exampleKey.endsWith('.ex1')).toBe(true);
+    // (a Pro task inside a free tool, such as rent versus buy, has its own free example: its own slot)
+    for (const task of TASKS.filter((x) => x.freeExample && !x.pro)) expect(task.exampleKey.endsWith('.ex1')).toBe(true);
   });
   it('canOpenTask agrees with openTasks', () => {
     for (const task of availableTasks()) expect(canOpenTask(task, false)).toBe(openTasks(false).includes(task));
+  });
+});
+
+describe('loans, dates, BMI, grades and percentages', () => {
+  const byId = (id: string) => TASKS.find((x) => x.id === id)!;
+  const ids = (xs: readonly { id: string }[]) => xs.map((x) => x.id);
+
+  it('every new task points at the module that handles it', () => {
+    const where: Record<string, string[]> = {
+      money: ['tip-amount', 'percent-of', 'what-percent', 'percent-change', 'add-percent', 'how-much-saved', 'two-discounts'],
+      loans: ['loan-payment', 'mortgage-payment', 'loan-amortization', 'extra-payment', 'rent-vs-buy'],
+      dates: ['days-between', 'date-add', 'weekday-of', 'age-on-date', 'hours-between'],
+      health: ['bmi-metric', 'bmi-imperial'],
+      grades: ['gpa-calculator', 'weighted-gpa', 'cumulative-gpa'],
+    };
+    for (const [module, list] of Object.entries(where)) for (const id of list) expect([id, byId(id).module]).toEqual([id, module]);
+  });
+  it('a task that points at a "?" example uses one of the module\'s three', () => {
+    for (const task of TASKS.filter((x) => ['loans', 'dates', 'health', 'grades'].includes(x.module))) {
+      expect([task.id, task.exampleKey]).toEqual([task.id, `modules.${task.module}.ex${task.exampleKey.slice(-1)}`]);
+      expect(['1', '2', '3']).toContain(task.exampleKey.slice(-1));
+    }
+  });
+  it('the basic loan, mortgage, dates, BMI, grades and percentage tasks are free', () => {
+    for (const id of ['loan-payment', 'mortgage-payment', 'days-between', 'date-add', 'weekday-of', 'age-on-date', 'hours-between', 'bmi-metric', 'bmi-imperial', 'gpa-calculator', 'weighted-gpa', 'cumulative-gpa', 'percent-of', 'what-percent', 'percent-change', 'add-percent', 'how-much-saved', 'two-discounts', 'tip-amount']) {
+      expect([id, canOpenTask(byId(id), false)]).toEqual([id, true]);
+    }
+  });
+  it('the amortization table and extra payments are Pro with no free example; rent versus buy is Pro with one', () => {
+    for (const id of ['loan-amortization', 'extra-payment']) {
+      expect(byId(id)).toMatchObject({ pro: true });
+      expect(byId(id).freeExample).toBeUndefined();
+      expect(canOpenTask(byId(id), false)).toBe(false);
+      expect(canOpenTask(byId(id), true)).toBe(true);
+    }
+    expect(byId('rent-vs-buy')).toMatchObject({ pro: true, freeExample: true });
+    expect(canOpenTask(byId('rent-vs-buy'), false)).toBe(true);
+  });
+  it('without Pro the calm list never leads to the Pro tasks of loans', () => {
+    const free = ids(openTasks(false));
+    expect(free).toContain('loan-payment');
+    expect(free).not.toContain('loan-amortization');
+    expect(free).not.toContain('extra-payment');
+    const pro = ids(openTasks(true));
+    expect(pro).toEqual(expect.arrayContaining(['loan-amortization', 'extra-payment', 'rent-vs-buy']));
+  });
+  it('people find them by the words they type', () => {
+    const STR: Record<string, string> = {
+      'tasks.loan-payment.title': 'what a loan payment is',
+      'tasks.loan-payment.keywords': 'car, personal, monthly',
+      'tasks.mortgage-payment.title': 'what a mortgage payment is',
+      'tasks.mortgage-payment.keywords': 'house, home',
+      'tasks.bmi-metric.title': 'work out BMI in kg and cm',
+      'tasks.bmi-metric.keywords': 'weight, height',
+      'tasks.gpa-calculator.title': 'work out a GPA',
+      'tasks.gpa-calculator.keywords': 'grades, semester',
+    };
+    const tr = (k: string) => STR[k] ?? k;
+    const first = (q: string) => { const h = search(q, tr)[0]; return h.kind === 'task' ? h.task.id : h.module.id; };
+    expect(first('mortgage calculator')).toBe('mortgage-payment');
+    expect(first('loan calculator')).toBe('loan-payment');
+    expect(first('bmi calculator')).toBe('bmi-metric');
+    expect(first('gpa calculator')).toBe('gpa-calculator');
   });
 });

@@ -6,10 +6,14 @@ INSIDE
 • DIY: add and subtract inch fractions, round to 1/16, convert inches and millimetres.
 • Money: tip, split the bill, discounts.
 • School: fractions with the working shown step by step.
+• Loans: loan and mortgage payments, and rent versus buy.
+• Health: body mass index (BMI) for adults, in metric or imperial units.
+• Dates: days between two dates, adding days, age on a date, and time worked.
+• Grades: GPA from course grades, with honors and AP weights and a prior GPA.
 • Lab (calcCalc Pro): derivatives and integrals of polynomials, prime factors, digits of pi and square roots, exact matrices.
 
 No account and no ads. Everything runs on your device, offline.
 
-calcCalc Pro adds logic, the lab, extra colorways and app icons; the other tools work without it. You can buy it once and keep it, or subscribe monthly or yearly. Subscriptions are billed to your Apple Account and renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel in your Apple Account settings.
+calcCalc Pro adds logic, the lab, the full loan payment table, extra loan payments, rent versus buy, extra colorways and app icons; the other tools work without it. You can buy it once and keep it, or subscribe monthly or yearly. Subscriptions are billed to your Apple Account and renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel in your Apple Account settings.
 
 Terms of Use (Apple standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, I18nManager, Image, ScrollView, TextInput, View } from 'react-native';
+import { AccessibilityInfo, I18nManager, Image, Linking, ScrollView, TextInput, View } from 'react-native';
 import Animated, { Easing, interpolateColor, useAnimatedStyle, useSharedValue, withSpring, withDelay, withTiming } from 'react-native-reanimated';
 import { Press } from '../src/ui/Press';
 import { router } from 'expo-router';
@@ -14,6 +14,7 @@ import { filterLanguages, languageLabel } from '../src/i18n/languageNames';
 import { canChangeIcon, currentIcon, setIcon } from '../src/feel/appIcon';
 import { usePro } from '../src/state/pro';
 import { useMode } from '../src/features/mode';
+import { feedbackLink, reviewLink } from '../src/features/reviewPrompt';
 import { SPACES } from '../src/features/profile';
 import { useSettings, type PaperTint, type ThemeChoice } from '../src/state/settings';
 import { Card, Pill, Row, Screen, Text, useTheme } from '../src/ui';
@@ -328,6 +329,10 @@ export default function Settings() {
   const { space } = useMode();
   const mode = useMotionMode();
 
+  // Rate / feedback links: each row is hidden only while its address is unknown (no App Store id, no support email yet)
+  const rateUrl = reviewLink();
+  const feedbackUrl = feedbackLink(t('review.feedbackSubject'));
+
   // Restore Purchases: the same logic as the paywall (src/entitlements/restore.ts), with the same offline message.
   const [restoring, setRestoring] = useState(false);
   const [restoreMsg, setRestoreMsg] = useState<string | null>(null);
@@ -484,6 +489,24 @@ export default function Settings() {
       {canChangeIcon() ? (
         <Section title={t('settings.appIcon')}>
           <AppIcons />
+        </Section>
+      ) : null}
+
+      {rateUrl || feedbackUrl ? (
+        <Section title={t('review.section')}>
+          {/* Both rows are always there for everyone, side by side and styled alike: neither is shown or hidden by how the person feels. */}
+          {rateUrl ? (
+            <Press kind="open" accessibilityRole="link" accessibilityLabel={t('review.rate')} onPress={() => { Linking.openURL(rateUrl).catch(() => undefined); }} style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
+              <Text variant="bodyBold">{t('review.rate')}</Text>
+              <Text variant="small" tone="soft">{t('review.rateHint')}</Text>
+            </Press>
+          ) : null}
+          {feedbackUrl ? (
+            <Press kind="open" accessibilityRole="link" accessibilityLabel={t('review.feedback')} onPress={() => { Linking.openURL(feedbackUrl).catch(() => undefined); }} style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
+              <Text variant="bodyBold">{t('review.feedback')}</Text>
+              <Text variant="small" tone="soft">{t('review.feedbackHint')}</Text>
+            </Press>
+          ) : null}
         </Section>
       ) : null}
 

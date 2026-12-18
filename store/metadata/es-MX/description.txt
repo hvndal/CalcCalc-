@@ -6,10 +6,14 @@ QUÉ INCLUYE
 • Bricolaje: suma y resta fracciones de pulgada, redondea a 1/16, convierte pulgadas y milímetros.
 • Dinero: propina, dividir la cuenta, descuentos.
 • Escuela: fracciones con el procedimiento paso a paso.
+• Préstamos: pagos de préstamos e hipotecas, y rentar o comprar.
+• Salud: índice de masa corporal (IMC) para adultos, en unidades métricas o imperiales.
+• Fechas: días entre dos fechas, sumar días, edad en una fecha y tiempo trabajado.
+• Calificaciones: GPA a partir de las calificaciones de cada curso, con ponderación para cursos honors y AP, y un GPA anterior.
 • Laboratorio (calcCalc Pro): derivadas e integrales de polinomios, factores primos, dígitos de pi y de raíces cuadradas, matrices exactas.
 
 Sin cuenta y sin anuncios. Todo funciona en tu dispositivo, sin conexión.
 
-calcCalc Pro agrega la lógica, el laboratorio, paletas de color extra e íconos de la app; el resto de las herramientas funcionan sin ella. Puedes comprarlo una vez y conservarlo, o suscribirte cada mes o cada año. Las suscripciones se cobran a tu cuenta de Apple y se renuevan automáticamente a menos que las canceles al menos 24 horas antes del final del periodo. Administra o cancela en los ajustes de tu cuenta de Apple.
+calcCalc Pro agrega la lógica, el laboratorio, la tabla completa de pagos del préstamo, los pagos adicionales al préstamo, rentar o comprar, paletas de color extra e íconos de la app; el resto de las herramientas funcionan sin ella. Puedes comprarlo una vez y conservarlo, o suscribirte cada mes o cada año. Las suscripciones se cobran a tu cuenta de Apple y se renuevan automáticamente a menos que las canceles al menos 24 horas antes del final del periodo. Administra o cancela en los ajustes de tu cuenta de Apple.
 
 Términos de uso (EULA estándar de Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

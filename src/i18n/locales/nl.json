@@ -31,6 +31,22 @@
     "discrete": {
       "name": "logica",
       "blurb": "een redenering controleren, waarheidstabellen"
+    },
+    "loans": {
+      "name": "leningen",
+      "blurb": "lening, hypotheek, huren of kopen"
+    },
+    "dates": {
+      "name": "data",
+      "blurb": "dagen ertussen, leeftijd, tijd"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "metrisch of imperiaal"
+    },
+    "grades": {
+      "name": "cijfers",
+      "blurb": "GPA, gewogen, cumulatief"
     }
   },
   "home": {
@@ -357,7 +373,84 @@
       "tax": "{{pct}}% btw erbovenop maakt {{final}}."
     },
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "procent",
+    "tax": "belasting",
+    "pct": {
+      "kind": {
+        "of": "x% van y",
+        "what": "hoeveel procent",
+        "change": "verandering",
+        "adjust": "erbij of eraf"
+      },
+      "hint": "typ twee getallen om het antwoord te zien.",
+      "percent": "procent",
+      "ofNumber": "van dit getal",
+      "part": "het deel",
+      "whole": "het geheel",
+      "from": "van",
+      "to": "naar",
+      "number": "getal",
+      "plus": "erbij",
+      "minus": "eraf",
+      "of": "procent van een getal",
+      "what": "hoeveel procent",
+      "change": "procentuele verandering",
+      "adjust": "een procent erbij of eraf",
+      "result": "uitkomst",
+      "toCent": "op de cent nauwkeurig",
+      "asFraction": "als breuk",
+      "difference": "verschil",
+      "added": "erbij",
+      "takenOff": "eraf",
+      "dir": {
+        "up": "stijging",
+        "down": "daling",
+        "same": "geen verandering"
+      },
+      "errZero": "het geheel kan niet nul zijn, want niets kan een deel van nul zijn.",
+      "errZeroFrom": "het startgetal kan niet nul zijn, want een verandering vanaf nul heeft geen procent.",
+      "say": {
+        "means": "{{pct}}% betekent {{pct}} van elke 100.",
+        "of": "{{pct}}% van {{base}} is {{result}}.",
+        "share": "{{part}} van de {{whole}} is een deel van het geheel.",
+        "what": "{{part}} is {{percent}} van {{whole}}.",
+        "start": "het ging van {{from}} naar {{to}}.",
+        "up": "dat is {{change}} meer dan {{from}}, een stijging van {{percent}}.",
+        "down": "dat is {{change}} minder dan {{from}}, een daling van {{percent}}.",
+        "plus": "{{pct}}% van {{base}} is {{amount}}, dus erbij optellen geeft {{result}}.",
+        "minus": "{{pct}}% van {{base}} is {{amount}}, dus eraf halen laat {{result}} over.",
+        "same": "dat is hetzelfde als {{from}}, dus de verandering is {{percent}}."
+      },
+      "note": "exact gerekend. een waarde met ≈ is alleen voor de weergave afgerond.",
+      "noteChange": "procentuele verandering wordt gemeten ten opzichte van het startgetal, dus 25% omhoog en dan weer omlaag is niet hetzelfde als 25% omlaag.",
+      "name": {
+        "of": "procent van",
+        "ratio": "als aandeel",
+        "percent": "als percentage",
+        "difference": "de verandering",
+        "amount": "het bedrag",
+        "result": "de uitkomst"
+      }
+    },
+    "save": {
+      "pill": "besparing",
+      "title": "hoeveel je bespaart",
+      "first": "eerste korting %",
+      "second": "daarna nog een % (optioneel)",
+      "together": "samen is dat",
+      "errRange": "een korting moet tussen 0% en 100% liggen, en belasting mag niet negatief zijn.",
+      "note": "kortingen worden na elkaar toegepast, elk op de prijs die de vorige overlaat. geld wordt exact berekend en pas aan het eind op de cent afgerond.",
+      "notAdded": "{{added}} bij elkaar opgeteld is niet {{effective}}: stapelen levert minder op dan optellen, een verschil van {{difference}}.",
+      "say": {
+        "two": "{{first}}% korting, daarna {{second}}% korting op de nieuwe prijs, bespaart in totaal {{saved}}. dat is {{effective}} korting, niet de twee bij elkaar opgeteld."
+      },
+      "name": {
+        "first": "eerste korting",
+        "next": "volgende korting",
+        "together": "bespaard als percentage"
+      }
+    }
   },
   "school": {
     "title": "school",
@@ -545,6 +638,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "logica, redenering, bewijs, waarheidstabel, conclusie"
+    },
+    "loans": {
+      "how": "Bereken de betaling van een lening of hypotheek. Pro voegt de volledige betalingstabel, extra betalingen en huren of kopen toe.",
+      "ex1": "lening van 20000, 7% rente, 5 jaar",
+      "ex2": "woning van 400000, 20% aanbetaling, 6,5%, 30 jaar",
+      "ex3": "2200 huur per maand of een woning van 400000 kopen",
+      "keywords": "lening, hypotheek, rente, betaling, jaarlijks kostenpercentage, huur, kopen, huis, auto"
+    },
+    "dates": {
+      "how": "Tel de dagen tussen twee data, tel dagen op of trek ze af, bereken een leeftijd of meet een dienst die over middernacht gaat.",
+      "ex1": "dagen van 3 maart tot 31 december 2026",
+      "ex2": "leeftijd bij een verjaardag op 15 mei 1990",
+      "ex3": "10:00 pm tot 6:00 am",
+      "keywords": "datum, dagen, leeftijd, verjaardag, weekdag, tijd, uren, kalender"
+    },
+    "health": {
+      "how": "Bereken de BMI van een volwassene in kilogram en centimeter, of in pond, voet en inch.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 ft 9 in",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "bmi, bodymassa-index, gewicht, lengte, kg, lb"
+    },
+    "grades": {
+      "how": "Bereken een GPA uit lettercijfers en credits, met gewogen vakken en een cumulatieve GPA.",
+      "ex1": "A 3 credits, B+ 4 credits, C 3 credits, A- 2 credits",
+      "ex2": "dezelfde periode met een honors- en een AP-vak, gewogen",
+      "ex3": "3,50 GPA over 60 credits, plus deze periode",
+      "keywords": "gpa, cijfers, credits, semester, honors, ap, school, universiteit"
     }
   },
   "tasks": {
@@ -627,6 +748,99 @@
     "partial-derivative": {
       "title": "partiële afgeleide",
       "keywords": "meerdere variabelen, gradiënt"
+    },
+    "tip-amount": {
+      "title": "fooi uitrekenen",
+      "keywords": "fooirekenmachine, fooi, restaurant, procent"
+    },
+    "percent-of": {
+      "title": "een percentage van een getal vinden",
+      "keywords": "procent van, percentage, 20% van, deel van",
+      "example": "18% van 240"
+    },
+    "what-percent": {
+      "title": "zien hoeveel procent het ene getal van het andere is",
+      "keywords": "hoeveel procent, verhouding, aandeel, score",
+      "example": "45 is hoeveel procent van 60"
+    },
+    "percent-change": {
+      "title": "de procentuele verandering tussen twee getallen vinden",
+      "keywords": "stijging, daling, groei, afname, verschil",
+      "example": "80 naar 100"
+    },
+    "add-percent": {
+      "title": "een percentage erbij of eraf doen",
+      "keywords": "belasting, winstopslag, btw, procent aftrekken, procent erbij",
+      "example": "49,99 plus 8%"
+    },
+    "how-much-saved": {
+      "title": "zien hoeveel een korting bespaart",
+      "keywords": "besparing, procent korting, uitverkoop, actieprijs, prijs na korting"
+    },
+    "two-discounts": {
+      "title": "een tweede korting van de actieprijs afhalen",
+      "keywords": "extra korting, kortingsbon, gestapelde korting, dubbele korting",
+      "example": "100 met 20% korting, daarna 10% korting"
+    },
+    "loan-payment": {
+      "title": "de betaling van een lening berekenen",
+      "keywords": "maandbedrag, autolening, persoonlijke lening, studielening, rente, jaarlijks kostenpercentage"
+    },
+    "mortgage-payment": {
+      "title": "de betaling van een hypotheek berekenen",
+      "keywords": "huis, woninglening, aanbetaling, belasting, verzekering, pmi, vve"
+    },
+    "loan-amortization": {
+      "title": "elke betaling van een lening zien",
+      "keywords": "betalingstabel, schema, totale rente, einddatum, saldo"
+    },
+    "extra-payment": {
+      "title": "zien wat extra betalingen besparen",
+      "keywords": "eerder aflossen, bespaarde rente, tweewekelijks, eenmalig bedrag"
+    },
+    "rent-vs-buy": {
+      "title": "huren en kopen vergelijken",
+      "keywords": "huren of kopen, break-even, eigen woning of huur, huis, aannames"
+    },
+    "days-between": {
+      "title": "de dagen tussen twee data tellen",
+      "keywords": "hoeveel dagen, tot, sinds, aftellen, weken"
+    },
+    "date-add": {
+      "title": "dagen, weken of maanden erbij of eraf doen",
+      "keywords": "datum plus, datum min, deadline, uiterste datum, dagen vanaf nu"
+    },
+    "weekday-of": {
+      "title": "de dag van de week bij een datum vinden",
+      "keywords": "weekdag, welke dag, maandag, vrijdag"
+    },
+    "age-on-date": {
+      "title": "een leeftijd berekenen",
+      "keywords": "hoe oud, verjaardag, jaren maanden dagen, geboren"
+    },
+    "hours-between": {
+      "title": "de uren tussen twee tijden berekenen",
+      "keywords": "tijd, dienst, nacht, middernacht, urenstaat, pauze"
+    },
+    "bmi-metric": {
+      "title": "BMI berekenen in kilogram en centimeter",
+      "keywords": "bodymassa-index, gewicht, lengte, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "BMI berekenen in pond, voet en inch",
+      "keywords": "bodymassa-index, gewicht, lengte, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "een GPA berekenen",
+      "keywords": "gemiddeld cijfer, cijfers, credits, semester, lettercijfer"
+    },
+    "weighted-gpa": {
+      "title": "een gewogen GPA berekenen",
+      "keywords": "honors, ap, ib, 5,0 schaal, gewogen"
+    },
+    "cumulative-gpa": {
+      "title": "een cumulatieve GPA berekenen",
+      "keywords": "totale gpa, eerdere gpa, cijferlijst, credits tot nu toe"
     }
   },
   "share": {
@@ -933,5 +1147,424 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "De rente van elke betaling wordt op de cent afgerond. De laatste betaling lost af wat er nog over is.",
+      "estimateIncomeTax": "Een schatting op basis van de getallen die je invulde. Kosten, rentewijzigingen en inkomstenbelasting zijn niet meegenomen, en het is geen financieel advies.",
+      "mortgageAssumed": "Belasting, verzekering, VvE en PMI zijn de bedragen die je invulde, gespreid over 12 maanden. Deze rekenmachine gaat ervan uit dat PMI stopt zodra de lening tot 80% van de prijs is gedaald; je geldverstrekker bepaalt wanneer het echt stopt."
+    },
+    "title": "leningen",
+    "start": "vul een lening in om te beginnen",
+    "mode": {
+      "loan": "lening",
+      "mortgage": "hypotheek",
+      "rentbuy": "huren of kopen"
+    },
+    "amount": "leningbedrag",
+    "rate": "rente % per jaar",
+    "term": "looptijd",
+    "unit": {
+      "years": "jaar",
+      "months": "maanden"
+    },
+    "payment": "maandbedrag",
+    "payments": "betalingen",
+    "payoff": "afgelost",
+    "totalInterest": "totale rente",
+    "totalPaid": "totaal betaald",
+    "work": {
+      "rate": "rente per maand"
+    },
+    "say": {
+      "payment_one": "de betaling is {{payment}} per maand, voor {{count}} maand.",
+      "payment_other": "de betaling is {{payment}} per maand, voor {{count}} maanden.",
+      "rate": "de rente per maand is {{rate}}%, de jaarrente gedeeld door 12.",
+      "interest": "je betaalt {{interest}} aan rente, {{total}} in totaal.",
+      "payoff": "de laatste betaling is in {{date}}.",
+      "extraSaved": "de wijzigingen besparen {{saved}} aan rente en je bent {{span}} eerder klaar.",
+      "extraNothing": "deze wijzigingen besparen nog niets.",
+      "extraCounts": "het aantal betalingen gaat van {{before}} naar {{after}}."
+    },
+    "error": {
+      "principal": "het leningbedrag moet meer dan 0 zijn, en niet hoger dan een biljoen.",
+      "rate": "de rente moet tussen 0 en 100 procent liggen.",
+      "term": "de looptijd moet een geheel aantal maanden zijn, van 1 tot 600 (50 jaar).",
+      "extra": "een extra betaling moet 0 of meer zijn en niet meer dan de lening, en een eenmalige betaling moet op een betaling van de lening vallen.",
+      "date": "dat is geen echte datum.",
+      "price": "de woningprijs moet meer dan 0 zijn.",
+      "down": "de aanbetaling moet 0 of meer zijn, en lager dan de prijs.",
+      "costs": "een bedrag of percentage valt buiten het bereik. geen van alle mag negatief zijn.",
+      "growth": "groei en rendement moeten tussen -20 en 30 procent liggen.",
+      "rent": "de huur moet meer dan 0 zijn.",
+      "horizon": "de jaren om te vergelijken moeten een geheel getal van 1 tot 40 zijn."
+    },
+    "time": {
+      "years_one": "{{count}} jaar",
+      "years_other": "{{count}} jaar",
+      "months_one": "{{count}} maand",
+      "months_other": "{{count}} maanden",
+      "none": "geen tijd"
+    },
+    "table": {
+      "title": "de betalingstabel",
+      "lasts_one": "{{span}} · {{count}} betaling",
+      "lasts_other": "{{span}} · {{count}} betalingen",
+      "byYear": "per jaar",
+      "each": "elke betaling",
+      "year": "jaar",
+      "payment": "betaling",
+      "balance": "nog te betalen",
+      "more_one": "toon nog {{count}}",
+      "more_other": "toon nog {{count}}",
+      "rowSay": "betaling {{n}}, {{date}}: rente {{interest}}, lening {{principal}}, {{balance}} nog te betalen",
+      "yearSay": "jaar {{year}}: rente {{interest}}, lening {{principal}}, {{balance}} nog te betalen",
+      "last": "de laatste betaling is {{amount}}. die lost af wat er nog over is."
+    },
+    "bar": {
+      "label": "van alles wat je betaalt, lost {{principal}} de lening af en is {{interest}} rente.",
+      "principal": "lening",
+      "interest": "rente"
+    },
+    "extra": {
+      "title": "wat extra betalingen besparen",
+      "each": "extra bij elke betaling",
+      "lump": "eenmalige extra betaling",
+      "at": "bij betaling",
+      "biweekly": "betaal de helft elke 2 weken",
+      "saved": "bespaarde rente",
+      "sooner": "eerder afgelost met",
+      "before": "rente zoals het nu is",
+      "after": "rente met de wijziging",
+      "biweeklyNote": "Elke 2 weken betalen betekent de helft van het maandbedrag, 26 keer per jaar. Dat zijn 13 maandbedragen per jaar in plaats van 12."
+    },
+    "locked": {
+      "cta": "ontgrendel",
+      "table": "de betalingstabel hoort bij Pro",
+      "tableBody": "zie elke betaling, en hoeveel van wat je betaalt rente is.",
+      "extra": "extra betalingen horen bij Pro",
+      "extraBody": "zie hoeveel tijd en rente extra betalingen besparen.",
+      "rentbuy": "huren of kopen hoort bij Pro",
+      "rentbuyBody": "vergelijk huren met kopen jaar voor jaar, met elke aanname in beeld en aan te passen.",
+      "rentbuyChange": "pas de getallen aan",
+      "rentbuyChangeBody": "dit voorbeeld is gratis. ontgrendel Pro om de prijs, de huur en elke aanname te wijzigen."
+    },
+    "m": {
+      "price": "woningprijs",
+      "downPct": "aanbetaling %",
+      "downAmount": "aanbetaling",
+      "asPercent": "% van de prijs",
+      "asAmount": "een bedrag",
+      "years": "looptijd in jaren",
+      "costsHint": "de kosten van een eigen woning zijn optioneel. laat er een leeg voor geen.",
+      "taxYear": "onroerendezaakbelasting per jaar",
+      "insuranceYear": "woningverzekering per jaar",
+      "hoaMonth": "VvE per maand",
+      "pmiPct": "hypotheekverzekering % per jaar",
+      "monthly": "maandbedrag",
+      "pi": "lening en rente",
+      "tax": "onroerendezaakbelasting",
+      "insurance": "woningverzekering",
+      "hoa": "VvE",
+      "pmi": "hypotheekverzekering",
+      "loan": "geleend bedrag",
+      "down": "aanbetaling",
+      "say": {
+        "total": "het volledige maandbedrag is {{total}}, waarvan {{pi}} voor de lening en de rente.",
+        "loan": "je leent {{loan}}: de prijs {{price}} min een aanbetaling van {{down}}.",
+        "length": "de lening loopt {{span}}."
+      },
+      "pmiEndsAssumed": "Deze rekenmachine gaat ervan uit dat de hypotheekverzekering stopt na betaling {{n}} ({{span}} na de start), wanneer de lening tot 80% van de prijs is gedaald. Je geldverstrekker bepaalt wanneer het echt stopt. Daarna is het maandbedrag {{after}}."
+    },
+    "rb": {
+      "example": "dit is het gratis voorbeeld. de getallen staan vast.",
+      "assumptions": "aannames",
+      "assumptionsHint": "elk getal hier kan worden gewijzigd, en het antwoord volgt.",
+      "assumptionsLocked": "dit zijn de getallen achter het voorbeeld.",
+      "reset": "terug naar de gebruikelijke getallen",
+      "ahead": "kopen komt voordeliger uit vanaf jaar {{year}}.",
+      "behind_one": "binnen {{count}} jaar blijft huren voordeliger.",
+      "behind_other": "binnen {{count}} jaar blijft huren voordeliger.",
+      "afterBuy_one": "kopen, na {{count}} jaar",
+      "afterBuy_other": "kopen, na {{count}} jaar",
+      "afterRent_one": "huren, na {{count}} jaar",
+      "afterRent_other": "huren, na {{count}} jaar",
+      "difference": "kopen min huren",
+      "buyingAhead": "kopen laat aan het eind meer over.",
+      "rentingAhead": "huren laat aan het eind meer over.",
+      "chart": "wat elk per jaar kost",
+      "lineBuy": "kopen (doorgetrokken lijn)",
+      "lineRent": "huren (gestreepte lijn)",
+      "span": "jaar 1 tot jaar {{last}}",
+      "rentPaid": "betaalde huur",
+      "ownPaid": "betaald bij kopen",
+      "advantage": "kopen voor",
+      "rowSay": "jaar {{year}}: huur betaald {{rent}}, kopen betaald {{own}}, kopen min huren {{advantage}}",
+      "shareAhead": "kopen voor vanaf",
+      "shareYear": "jaar {{year}}",
+      "shareNone_one": "niet binnen {{count}} jaar",
+      "shareNone_other": "niet binnen {{count}} jaar",
+      "work": {
+        "upfront": "vooraf",
+        "loan": "lening",
+        "payment": "betaling",
+        "year1": "jaar 1: huren | kopen"
+      },
+      "say": {
+        "upfront": "je hebt {{upfront}} vooraf nodig. de hypotheekbetaling is dan {{payment}} per maand.",
+        "year1": "in jaar 1 kost huren {{rent}} en kopen {{own}}.",
+        "end_one": "na {{count}} jaar laat kopen {{buy}} over en huren {{rent}}.",
+        "end_other": "na {{count}} jaar laat kopen {{buy}} over en huren {{rent}}."
+      },
+      "aheadThenBehind": "kopen was een aantal jaren voordeliger, maar huren laat tegen jaar {{years}} meer over."
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "Een grove vergelijking op basis van de aannames die hier staan. Verander er een en het antwoord verandert. Het is geen financieel advies.",
+      "method": "Elke maand geven beide kanten uit wat hun wonen kost, en wie minder betaalt, spaart het verschil. Kopen loopt voor wanneer wat de verkoop van de woning zou opleveren, plus eventueel spaargeld, minstens zo veel is als het spaargeld van de huurder.",
+      "notIncluded": "Niet meegenomen: gevolgen voor de inkomstenbelasting, verhuiskosten, hypotheekverzekering, een rente die verandert, of verkopen op een ander moment."
+    },
+    "field": {
+      "homePrice": "woningprijs",
+      "monthlyRent": "huur per maand, eerste jaar",
+      "downPaymentPct": "aanbetaling (% van de prijs)",
+      "mortgageRatePct": "hypotheekrente (% per jaar)",
+      "termYears": "looptijd hypotheek (jaren)",
+      "closingCostsPct": "aankoopkosten (% van de prijs)",
+      "sellingCostsPct": "verkoopkosten (% van de verkoopprijs)",
+      "propertyTaxPct": "onroerendezaakbelasting (% van de waarde per jaar)",
+      "insurancePct": "woningverzekering (% van de waarde per jaar)",
+      "maintenancePct": "onderhoud (% van de waarde per jaar)",
+      "homeGrowthPct": "waardegroei van de woning (% per jaar)",
+      "rentGrowthPct": "huurverhoging (% per jaar)",
+      "rentersInsuranceYearly": "inboedelverzekering van de huurder (per jaar)",
+      "investReturnPct": "rendement op spaargeld (% per jaar)",
+      "years": "jaren om te vergelijken"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "Alleen voor volwassenen. Kinderen en tieners worden anders gemeten.",
+      "roughScreen": "BMI is een grof screeningsgetal. Het ziet geen spieren, botten, leeftijd of bouw, en zegt niets zeker over één persoon."
+    },
+    "category": {
+      "underweight": "Bereik ondergewicht (onder 18,5)",
+      "healthy": "Bereik gezond gewicht (18,5 tot 24,9)",
+      "overweight": "Bereik overgewicht (25 tot 29,9)",
+      "obese": "Bereik obesitas (30 of meer)"
+    },
+    "title": "bmi",
+    "bmi": "bmi",
+    "metric": "metrisch",
+    "imperial": "imperiaal",
+    "weight": "gewicht",
+    "height": "lengte",
+    "weightKg": "gewicht (kg)",
+    "weightLb": "gewicht (lb)",
+    "heightCm": "lengte (cm)",
+    "feet": "voet",
+    "inches": "inch",
+    "hint": "voor volwassenen. typ je gewicht en lengte.",
+    "bad": "kan dat getal niet lezen",
+    "error": {
+      "weight": "gewicht moet tussen {{min}} en {{max}} liggen.",
+      "height": "lengte moet tussen {{min}} en {{max}} liggen."
+    },
+    "working": {
+      "height": "lengte in meters",
+      "squared": "lengte in het kwadraat"
+    },
+    "say": {
+      "divide": "{{weight}} gedeeld door {{squared}} is {{bmi}}.",
+      "shown": "op één decimaal getoond: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "Ben je 18 of ouder?",
+      "yes": "18 of ouder",
+      "no": "onder 18",
+      "needed": "Beantwoord eerst de vraag hierboven. BMI-categorieën zijn voor volwassenen."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Gebruikt de tabel van letter naar punten die hier staat. Pas elke rij aan voor jouw school.",
+      "weighted": "Gewogen: honors-vakken tellen 0,5 extra en AP- of IB-vakken 1,0 extra bij elk voldoende cijfer. Pas de bonussen aan voor jouw school.",
+      "school": "Scholen tellen cijfers op verschillende manieren. Controleer die van jou voordat je op dit getal vertrouwt."
+    },
+    "title": "gpa",
+    "hint": "voeg van elk vak het cijfer en de credits toe.",
+    "gpa": "gpa",
+    "gpaTerm": "gpa van deze periode",
+    "gpaCumulative": "cumulatieve gpa",
+    "creditsTotal": "credits deze periode",
+    "creditsAll": "credits in totaal",
+    "points": "kwaliteitspunten",
+    "priorPoints": "eerdere kwaliteitspunten",
+    "courseGrade": "vak {{n}}: {{grade}}",
+    "gradeN": "cijfer {{n}}",
+    "credits": "credits",
+    "removeN": "vak {{n}} verwijderen",
+    "add": "een vak toevoegen",
+    "weighted": "gewogen",
+    "prior": "eerdere gpa",
+    "priorGpa": "eerdere gpa",
+    "priorCredits": "eerdere credits",
+    "scale": "puntenschaal",
+    "scaleHint": "wijzig een waarde als jouw school een letter anders scoort.",
+    "bonusHonors": "honors-bonus",
+    "bonusAp": "ap-bonus",
+    "resetScale": "de schaal herstellen",
+    "level": {
+      "regular": "regulier",
+      "honors": "honors",
+      "ap": "ap"
+    },
+    "say": {
+      "term_one": "{{count}} vak telt op tot {{credits}} credits.",
+      "term_other": "{{count}} vakken tellen op tot {{credits}} credits.",
+      "points": "cijferpunten maal credits, bij elkaar opgeteld, zijn {{points}} kwaliteitspunten.",
+      "divide": "{{points}} gedeeld door {{credits}} is {{gpa}}.",
+      "cumulative": "met {{credits}} eerdere credits op {{prior}} meegeteld is de cumulatieve gpa {{gpa}}."
+    },
+    "error": {
+      "missingGrade": "vak {{n}} heeft een cijfer nodig.",
+      "unknownGrade": "vak {{n}}: \"{{grade}}\" staat niet op de puntenschaal.",
+      "missingCredits": "vak {{n}} heeft zijn credits nodig.",
+      "credits": "vak {{n}}: credits moeten een getal boven nul zijn.",
+      "points": "vak {{n}}: cijferpunten moeten tussen 0 en {{max}} liggen.",
+      "scale": "de schaalwaarde voor {{letter}} moet tussen 0 en {{max}} liggen.",
+      "bonusHonors": "de honors-bonus moet tussen 0 en {{max}} liggen.",
+      "bonusAp": "de ap-bonus moet tussen 0 en {{max}} liggen.",
+      "prior": "de eerdere gpa moet tussen 0 en {{max}} liggen.",
+      "count": "dat zijn meer vakken dan hier passen ({{max}}).",
+      "noCredits": "voeg minstens één vak met credits toe."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "Een datum aan het eind van een maand schuift naar de laatste dag van een kortere maand: 31 jan plus 1 maand is 28 feb (29 in een schrikkeljaar).",
+      "leapBirthday": "Een verjaardag op 29 februari wordt in jaren zonder schrikkeldag op 28 februari geteld.",
+      "midnight": "Een tijdsbereik dat eerder eindigt dan het begint, loopt na middernacht door in de volgende dag.",
+      "span": "Jaren en maanden worden geteld in hele maanden vanaf de eerdere datum. De dagen zijn wat overblijft."
+    },
+    "title": "data",
+    "mode": {
+      "between": "dagen ertussen",
+      "add": "erbij of eraf",
+      "age": "leeftijd",
+      "time": "tijd ertussen"
+    },
+    "today": "vandaag",
+    "month": "maand",
+    "day": "dag",
+    "year": "jaar",
+    "from": "van",
+    "to": "tot",
+    "start": "begindatum",
+    "birth": "geboren op",
+    "on": "op deze datum",
+    "plus": "erbij",
+    "minus": "eraf",
+    "years": "jaren",
+    "months": "maanden",
+    "weeks": "weken",
+    "days": "dagen",
+    "hour": "uur",
+    "minute": "minuut",
+    "am": "am",
+    "pm": "pm",
+    "h24": "24-uurs",
+    "fullDay": "zelfde tijd = hele dag",
+    "breakField": "pauze (minuten)",
+    "startTime": "begintijd",
+    "endTime": "eindtijd",
+    "hint": {
+      "between": "vul beide data in om de dagen te tellen.",
+      "add": "vul een begindatum in en hoeveel erbij of eraf moet.",
+      "age": "vul de geboortedatum in en de datum waarop je wilt meten.",
+      "time": "vul een begin- en eindtijd in."
+    },
+    "err": {
+      "range": "die datum valt buiten het bereik waarmee dit kan rekenen.",
+      "order": "de geboortedatum moet op of vóór de andere datum liggen.",
+      "break": "de pauze kan niet langer zijn dan de tijd ertussen."
+    },
+    "badDate": "dat is nog geen echte datum.",
+    "badDateCalm": "dat is nog geen echte datum. controleer de maand, de dag en het jaar.",
+    "badTime": "dat is nog geen echte tijd.",
+    "badTimeCalm": "dat is nog geen echte tijd. controleer het uur en de minuut.",
+    "apart": "dagen verschil",
+    "calendar": "in kalendertermen",
+    "wholeMonths": "hele maanden",
+    "daysLeft": "dagen over",
+    "theDate": "de datum",
+    "weekdayOf": "dag van de week",
+    "age": "leeftijd",
+    "inMonths": "in maanden",
+    "inWeeks": "in weken",
+    "inDays": "in dagen",
+    "bornOn": "geboren op een",
+    "nextBirthday": "volgende verjaardag",
+    "toGo": "nog te gaan",
+    "span": "tijd ertussen",
+    "break": "pauze",
+    "worked": "gewerkte tijd",
+    "asHours": "als decimale uren",
+    "hours": "{{hours}} u",
+    "hm": "{{h}} u {{m}} min",
+    "reversed": "de data stonden andersom, dus ze zijn omgewisseld. het aantal is hetzelfde.",
+    "nYears_one": "{{n}} jaar",
+    "nYears_other": "{{n}} jaar",
+    "nMonths_one": "{{n}} maand",
+    "nMonths_other": "{{n}} maanden",
+    "nWeeks_one": "{{n}} week",
+    "nWeeks_other": "{{n}} weken",
+    "nDays_one": "{{n}} dag",
+    "nDays_other": "{{n}} dagen",
+    "weekday": {
+      "0": "zondag",
+      "1": "maandag",
+      "2": "dinsdag",
+      "3": "woensdag",
+      "4": "donderdag",
+      "5": "vrijdag",
+      "6": "zaterdag"
+    },
+    "say": {
+      "between": "van {{from}} tot {{to}} is {{days}}.",
+      "weeks": "dat is {{weeks}}.",
+      "span": "in kalendertermen: {{span}}.",
+      "plus": "{{start}} plus {{amount}} is {{result}}, een {{day}}.",
+      "minus": "{{start}} min {{amount}} is {{result}}, een {{day}}.",
+      "age": "geboren op {{birth}}, op {{on}} is dat {{age}} oud.",
+      "ageTotal": "dat is {{months}} in totaal, of {{days}}.",
+      "birthday": "het is vandaag een verjaardag.",
+      "nextBirthday": "de volgende verjaardag is over {{days}}, op {{date}}.",
+      "born": "geboren op een {{day}}.",
+      "time": "van {{from}} tot {{to}} is {{total}}.",
+      "break": "een pauze van {{minutes}} minuten eraf halen laat {{worked}} over.",
+      "decimal": "als decimale uren is dat {{hours}}."
+    },
+    "minutes": "{{minutes}} min"
+  },
+  "review": {
+    "section": "Beoordeling en feedback",
+    "rate": "Beoordeel calcCalc in de App Store",
+    "rateHint": "Opent de App Store, waar je een recensie kunt schrijven.",
+    "feedback": "Feedback sturen",
+    "feedbackHint": "Opent een e-mail aan ons. Het blijft tussen ons en wordt nergens geplaatst.",
+    "feedbackSubject": "calcCalc feedback"
   }
 }

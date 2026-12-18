@@ -1,1 +1,1 @@
-tip,split,bill,gst,tax,feet,inch,construction,converter,decimal,scaler,kitchen,cup,gram,prime,maths
+home,mortgage,discount,tip,age,date,gpa,converter,recipe,split,bill,inch,gram,metric,rent

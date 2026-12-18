@@ -31,6 +31,22 @@
     "discrete": {
       "name": "logic",
       "blurb": "check an argument, truth tables"
+    },
+    "loans": {
+      "name": "loans",
+      "blurb": "loan, mortgage, rent or buy"
+    },
+    "dates": {
+      "name": "dates",
+      "blurb": "days between, age, time"
+    },
+    "health": {
+      "name": "BMI",
+      "blurb": "metric or imperial"
+    },
+    "grades": {
+      "name": "grades",
+      "blurb": "GPA, weighted, cumulative"
     }
   },
   "home": {
@@ -357,7 +373,84 @@
       "tax": "{{pct}}% tax on top makes {{final}}."
     },
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "percent",
+    "tax": "tax",
+    "pct": {
+      "kind": {
+        "of": "x% of y",
+        "what": "what percent",
+        "change": "change",
+        "adjust": "add or take off"
+      },
+      "hint": "type two numbers to see the answer.",
+      "percent": "percent",
+      "ofNumber": "of this number",
+      "part": "the part",
+      "whole": "the whole",
+      "from": "from",
+      "to": "to",
+      "number": "number",
+      "plus": "add",
+      "minus": "take off",
+      "of": "percent of a number",
+      "what": "what percent",
+      "change": "percent change",
+      "adjust": "add or take off a percent",
+      "result": "result",
+      "toCent": "to the nearest cent",
+      "asFraction": "as a fraction",
+      "difference": "difference",
+      "added": "added",
+      "takenOff": "taken off",
+      "dir": {
+        "up": "increase",
+        "down": "decrease",
+        "same": "no change"
+      },
+      "errZero": "the whole can't be zero, because nothing can be a share of zero.",
+      "errZeroFrom": "the starting number can't be zero, because a change from zero has no percent.",
+      "say": {
+        "means": "{{pct}}% means {{pct}} out of every 100.",
+        "of": "{{pct}}% of {{base}} is {{result}}.",
+        "share": "{{part}} out of {{whole}} is a share of the whole.",
+        "what": "{{part}} is {{percent}} of {{whole}}.",
+        "start": "it went from {{from}} to {{to}}.",
+        "up": "that is {{change}} more than {{from}}, an increase of {{percent}}.",
+        "down": "that is {{change}} less than {{from}}, a decrease of {{percent}}.",
+        "plus": "{{pct}}% of {{base}} is {{amount}}, so adding it gives {{result}}.",
+        "minus": "{{pct}}% of {{base}} is {{amount}}, so taking it off leaves {{result}}.",
+        "same": "that is the same as {{from}}, so the change is {{percent}}."
+      },
+      "note": "exact arithmetic. a value marked ≈ is rounded for display only.",
+      "noteChange": "percent change is measured against the starting number, so going up 25% and back down is not the same as 25% down.",
+      "name": {
+        "of": "percent of",
+        "ratio": "as a share",
+        "percent": "as a percent",
+        "difference": "the change",
+        "amount": "the amount",
+        "result": "the result"
+      }
+    },
+    "save": {
+      "pill": "savings",
+      "title": "how much you save",
+      "first": "first discount %",
+      "second": "then another % (optional)",
+      "together": "together that is",
+      "errRange": "a discount has to be between 0% and 100%, and tax can't be negative.",
+      "note": "discounts are taken one after the other, each off the price left by the one before. money is worked out exactly and rounded to the cent only at the end.",
+      "notAdded": "{{added}} added up is not {{effective}}: stacking takes less than adding, a difference of {{difference}}.",
+      "say": {
+        "two": "{{first}}% off, then {{second}}% off the new price, saves {{saved}} in all. that is {{effective}} off, not the two added together."
+      },
+      "name": {
+        "first": "first discount",
+        "next": "next discount",
+        "together": "saved as a percent"
+      }
+    }
   },
   "school": {
     "title": "school",
@@ -545,6 +638,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "logic, argument, proof, truth table, reasoning"
+    },
+    "loans": {
+      "how": "Work out a loan or mortgage payment. Pro adds the full payment table, extra payments and rent versus buy.",
+      "ex1": "20000 loan, 7% interest, 5 years",
+      "ex2": "400000 home, 20% down, 6.5%, 30 years",
+      "ex3": "rent 2200 a month or buy a 400000 home",
+      "keywords": "loan, mortgage, interest, payment, apr, rent, buy, house, car"
+    },
+    "dates": {
+      "how": "Count the days between two dates, add or take away days, find an age, or time a shift that crosses midnight.",
+      "ex1": "days from 3 March to 31 December 2026",
+      "ex2": "age for a birthday on 15 May 1990",
+      "ex3": "10:00 pm to 6:00 am",
+      "keywords": "date, days, age, birthday, weekday, time, hours, calendar"
+    },
+    "health": {
+      "how": "Work out BMI for an adult in kilograms and centimetres, or pounds, feet and inches.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 ft 9 in",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "bmi, body mass index, weight, height, kg, lb"
+    },
+    "grades": {
+      "how": "Work out a GPA from letter grades and credits, with weighted courses and a cumulative GPA.",
+      "ex1": "A 3 credits, B+ 4 credits, C 3 credits, A- 2 credits",
+      "ex2": "the same term with an honors and an AP course, weighted",
+      "ex3": "3.50 GPA over 60 credits, plus this term",
+      "keywords": "gpa, grades, credits, semester, honors, ap, school, college"
     }
   },
   "tasks": {
@@ -627,6 +748,99 @@
     "partial-derivative": {
       "title": "partial derivative",
       "keywords": "several variables, gradient"
+    },
+    "tip-amount": {
+      "title": "work out a tip",
+      "keywords": "tip calculator, gratuity, restaurant, percent"
+    },
+    "percent-of": {
+      "title": "find a percentage of a number",
+      "keywords": "percent of, percentage, 20% of, fraction of",
+      "example": "18% of 240"
+    },
+    "what-percent": {
+      "title": "see what percent one number is of another",
+      "keywords": "what percent, ratio, share, score",
+      "example": "45 is what percent of 60"
+    },
+    "percent-change": {
+      "title": "find the percent change between two numbers",
+      "keywords": "increase, decrease, growth, drop, difference",
+      "example": "80 to 100"
+    },
+    "add-percent": {
+      "title": "add or take off a percentage",
+      "keywords": "tax, markup, vat, subtract percent, plus percent",
+      "example": "49.99 plus 8%"
+    },
+    "how-much-saved": {
+      "title": "see how much a discount saves",
+      "keywords": "savings, percent off, sale, sale price, price after discount"
+    },
+    "two-discounts": {
+      "title": "take a second discount off the sale price",
+      "keywords": "extra off, coupon, stacked discount, double discount",
+      "example": "100 with 20% off, then 10% off"
+    },
+    "loan-payment": {
+      "title": "work out a loan payment",
+      "keywords": "monthly payment, car loan, personal loan, student loan, interest, apr"
+    },
+    "mortgage-payment": {
+      "title": "work out a mortgage payment",
+      "keywords": "house, home loan, down payment, tax, insurance, pmi, hoa"
+    },
+    "loan-amortization": {
+      "title": "see every payment of a loan",
+      "keywords": "payment table, schedule, interest total, payoff date, balance"
+    },
+    "extra-payment": {
+      "title": "see what extra payments save",
+      "keywords": "pay off early, interest saved, biweekly, lump sum"
+    },
+    "rent-vs-buy": {
+      "title": "compare renting with buying",
+      "keywords": "rent or buy, break even, own or rent, home, assumptions"
+    },
+    "days-between": {
+      "title": "count the days between two dates",
+      "keywords": "how many days, until, since, countdown, weeks"
+    },
+    "date-add": {
+      "title": "add or take away days, weeks or months",
+      "keywords": "date plus, date minus, due date, deadline, days from now"
+    },
+    "weekday-of": {
+      "title": "find the day of the week for a date",
+      "keywords": "weekday, what day, monday, friday"
+    },
+    "age-on-date": {
+      "title": "work out an age",
+      "keywords": "how old, birthday, years months days, born"
+    },
+    "hours-between": {
+      "title": "work out the hours between two times",
+      "keywords": "time, shift, overnight, midnight, timesheet, break"
+    },
+    "bmi-metric": {
+      "title": "work out BMI in kilograms and centimetres",
+      "keywords": "body mass index, weight, height, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "work out BMI in pounds, feet and inches",
+      "keywords": "body mass index, weight, height, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "work out a GPA",
+      "keywords": "grade point average, grades, credits, semester, letter grade"
+    },
+    "weighted-gpa": {
+      "title": "work out a weighted GPA",
+      "keywords": "honors, ap, ib, 5.0 scale, weighted"
+    },
+    "cumulative-gpa": {
+      "title": "work out a cumulative GPA",
+      "keywords": "overall gpa, prior gpa, transcript, credits so far"
     }
   },
   "share": {
@@ -933,5 +1147,424 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "Each payment's interest is rounded to the cent. The last payment clears whatever is left.",
+      "estimateIncomeTax": "An estimate from the numbers you entered. It leaves out fees, rate changes and income tax, and it is not financial advice.",
+      "mortgageAssumed": "Tax, insurance, HOA and PMI are the amounts you entered, spread over 12 months. This calculator assumes PMI stops once the loan is down to 80% of the price; your lender decides when it actually stops."
+    },
+    "title": "loans",
+    "start": "enter a loan to start",
+    "mode": {
+      "loan": "loan",
+      "mortgage": "mortgage",
+      "rentbuy": "rent or buy"
+    },
+    "amount": "loan amount",
+    "rate": "interest rate % a year",
+    "term": "term",
+    "unit": {
+      "years": "years",
+      "months": "months"
+    },
+    "payment": "monthly payment",
+    "payments": "payments",
+    "payoff": "paid off",
+    "totalInterest": "total interest",
+    "totalPaid": "total paid",
+    "work": {
+      "rate": "rate per month"
+    },
+    "say": {
+      "payment_one": "the payment is {{payment}} a month, for {{count}} month.",
+      "payment_other": "the payment is {{payment}} a month, for {{count}} months.",
+      "rate": "the rate each month is {{rate}}%, the yearly rate divided by 12.",
+      "interest": "you pay {{interest}} in interest, {{total}} in all.",
+      "payoff": "the last payment is in {{date}}.",
+      "extraSaved": "the changes save {{saved}} in interest and finish {{span}} sooner.",
+      "extraNothing": "these changes do not save anything yet.",
+      "extraCounts": "payments go from {{before}} to {{after}}."
+    },
+    "error": {
+      "principal": "the loan amount must be more than 0, and not above a trillion.",
+      "rate": "the interest rate must be between 0 and 100 percent.",
+      "term": "the term must be a whole number of months, from 1 to 600 (50 years).",
+      "extra": "an extra payment must be 0 or more and no more than the loan, and a one-time payment must fall on a payment the loan has.",
+      "date": "that is not a real date.",
+      "price": "the home price must be more than 0.",
+      "down": "the down payment must be 0 or more, and less than the price.",
+      "costs": "a cost or a percentage is out of range. none of them can be negative.",
+      "growth": "growth and return rates must be between -20 and 30 percent.",
+      "rent": "the rent must be more than 0.",
+      "horizon": "the years to compare must be a whole number from 1 to 40."
+    },
+    "time": {
+      "years_one": "{{count}} year",
+      "years_other": "{{count}} years",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} months",
+      "none": "no time"
+    },
+    "table": {
+      "title": "the payment table",
+      "lasts_one": "{{span}} · {{count}} payment",
+      "lasts_other": "{{span}} · {{count}} payments",
+      "byYear": "by year",
+      "each": "every payment",
+      "year": "year",
+      "payment": "payment",
+      "balance": "left to pay",
+      "more_one": "show {{count}} more",
+      "more_other": "show {{count}} more",
+      "rowSay": "payment {{n}}, {{date}}: interest {{interest}}, loan {{principal}}, {{balance}} left to pay",
+      "yearSay": "year {{year}}: interest {{interest}}, loan {{principal}}, {{balance}} left to pay",
+      "last": "the last payment is {{amount}}. it clears whatever is left."
+    },
+    "bar": {
+      "label": "of everything you pay, {{principal}} pays off the loan and {{interest}} is interest.",
+      "principal": "loan",
+      "interest": "interest"
+    },
+    "extra": {
+      "title": "what extra payments save",
+      "each": "extra with every payment",
+      "lump": "one-time extra payment",
+      "at": "at payment",
+      "biweekly": "pay half every 2 weeks",
+      "saved": "interest saved",
+      "sooner": "paid off sooner by",
+      "before": "interest as it is",
+      "after": "interest with the change",
+      "biweeklyNote": "Paying every 2 weeks means half the monthly payment, 26 times a year. That is 13 monthly payments a year instead of 12."
+    },
+    "locked": {
+      "cta": "unlock",
+      "table": "the payment table is part of Pro",
+      "tableBody": "see every payment, and how much of what you pay is interest.",
+      "extra": "extra payments are part of Pro",
+      "extraBody": "see how much time and interest extra payments save.",
+      "rentbuy": "rent or buy is part of Pro",
+      "rentbuyBody": "compare renting with buying year by year, with every assumption in view and open to change.",
+      "rentbuyChange": "change the numbers",
+      "rentbuyChangeBody": "this example is free. unlock Pro to change the price, the rent and every assumption."
+    },
+    "m": {
+      "price": "home price",
+      "downPct": "down payment %",
+      "downAmount": "down payment",
+      "asPercent": "% of the price",
+      "asAmount": "an amount",
+      "years": "term in years",
+      "costsHint": "the costs of owning are optional. leave one blank for none.",
+      "taxYear": "property tax a year",
+      "insuranceYear": "home insurance a year",
+      "hoaMonth": "HOA a month",
+      "pmiPct": "mortgage insurance % a year",
+      "monthly": "monthly payment",
+      "pi": "loan and interest",
+      "tax": "property tax",
+      "insurance": "home insurance",
+      "hoa": "HOA",
+      "pmi": "mortgage insurance",
+      "loan": "amount borrowed",
+      "down": "down payment",
+      "say": {
+        "total": "the full monthly payment is {{total}}, of which {{pi}} is the loan and its interest.",
+        "loan": "you borrow {{loan}}: the price {{price}} less a down payment of {{down}}.",
+        "length": "the loan runs for {{span}}."
+      },
+      "pmiEndsAssumed": "This calculator assumes mortgage insurance stops after payment {{n}} ({{span}} in), when the loan is down to 80% of the price. Your lender decides when it actually stops. After that the monthly payment is {{after}}."
+    },
+    "rb": {
+      "example": "this is the free example. its numbers are fixed.",
+      "assumptions": "assumptions",
+      "assumptionsHint": "every number here can be changed, and the answer follows.",
+      "assumptionsLocked": "these are the numbers behind the example.",
+      "reset": "back to the usual numbers",
+      "ahead": "buying comes out ahead from year {{year}}.",
+      "behind_one": "within {{count}} year, renting stays ahead.",
+      "behind_other": "within {{count}} years, renting stays ahead.",
+      "afterBuy_one": "buying, after {{count}} year",
+      "afterBuy_other": "buying, after {{count}} years",
+      "afterRent_one": "renting, after {{count}} year",
+      "afterRent_other": "renting, after {{count}} years",
+      "difference": "buying minus renting",
+      "buyingAhead": "buying leaves more at the end.",
+      "rentingAhead": "renting leaves more at the end.",
+      "chart": "what each costs a year",
+      "lineBuy": "owning (solid line)",
+      "lineRent": "renting (dashed line)",
+      "span": "year 1 to year {{last}}",
+      "rentPaid": "rent paid",
+      "ownPaid": "owning paid",
+      "advantage": "buy ahead",
+      "rowSay": "year {{year}}: rent paid {{rent}}, owning paid {{own}}, buying minus renting {{advantage}}",
+      "shareAhead": "buying ahead from",
+      "shareYear": "year {{year}}",
+      "shareNone_one": "not within {{count}} year",
+      "shareNone_other": "not within {{count}} years",
+      "work": {
+        "upfront": "up front",
+        "loan": "loan",
+        "payment": "payment",
+        "year1": "year 1: rent | owning"
+      },
+      "say": {
+        "upfront": "you need {{upfront}} up front. the mortgage payment is then {{payment}} a month.",
+        "year1": "in year 1, renting costs {{rent}} and owning costs {{own}}.",
+        "end_one": "after {{count}} year, buying leaves {{buy}} and renting leaves {{rent}}.",
+        "end_other": "after {{count}} years, buying leaves {{buy}} and renting leaves {{rent}}."
+      },
+      "aheadThenBehind": "buying was ahead for some years, but renting leaves more by year {{years}}."
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "A rough comparison built from the assumptions listed here. Change any of them and the answer changes. It is not financial advice.",
+      "method": "Each month both sides spend what their housing costs, and whoever pays less saves the difference. Buying is ahead when what selling the home would leave, plus any savings, is at least the renter's savings.",
+      "notIncluded": "Not included: income-tax effects, moving costs, mortgage insurance, a rate that changes, or selling at any other time."
+    },
+    "field": {
+      "homePrice": "home price",
+      "monthlyRent": "rent per month, first year",
+      "downPaymentPct": "down payment (% of price)",
+      "mortgageRatePct": "mortgage rate (% a year)",
+      "termYears": "mortgage term (years)",
+      "closingCostsPct": "closing costs (% of price)",
+      "sellingCostsPct": "selling costs (% of sale price)",
+      "propertyTaxPct": "property tax (% of value a year)",
+      "insurancePct": "home insurance (% of value a year)",
+      "maintenancePct": "upkeep (% of value a year)",
+      "homeGrowthPct": "home value growth (% a year)",
+      "rentGrowthPct": "rent increase (% a year)",
+      "rentersInsuranceYearly": "renter's insurance (a year)",
+      "investReturnPct": "return on savings (% a year)",
+      "years": "years to compare"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "For adults only. Children and teens are measured differently.",
+      "roughScreen": "BMI is a rough screening number. It does not see muscle, bone, age or build, and it says nothing certain about one person."
+    },
+    "category": {
+      "underweight": "Underweight range (below 18.5)",
+      "healthy": "Healthy weight range (18.5 to 24.9)",
+      "overweight": "Overweight range (25 to 29.9)",
+      "obese": "Obesity range (30 or more)"
+    },
+    "title": "bmi",
+    "bmi": "bmi",
+    "metric": "metric",
+    "imperial": "imperial",
+    "weight": "weight",
+    "height": "height",
+    "weightKg": "weight (kg)",
+    "weightLb": "weight (lb)",
+    "heightCm": "height (cm)",
+    "feet": "feet",
+    "inches": "inches",
+    "hint": "for adults. type your weight and height.",
+    "bad": "can't read that number",
+    "error": {
+      "weight": "weight needs to be between {{min}} and {{max}}.",
+      "height": "height needs to be between {{min}} and {{max}}."
+    },
+    "working": {
+      "height": "height in metres",
+      "squared": "height squared"
+    },
+    "say": {
+      "divide": "{{weight}} divided by {{squared}} is {{bmi}}.",
+      "shown": "shown to one decimal place: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "Are you 18 or over?",
+      "yes": "18 or over",
+      "no": "under 18",
+      "needed": "Answer the question above first. BMI categories are for adults."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Uses the letter-to-points table shown here. Change any row to match your school.",
+      "weighted": "Weighted: honors courses add 0.5 and AP or IB courses add 1.0 to every passing grade. Change the bonuses to match your school.",
+      "school": "Schools count grades in different ways. Check yours before relying on this number."
+    },
+    "title": "gpa",
+    "hint": "add each course's grade and credits.",
+    "gpa": "gpa",
+    "gpaTerm": "term gpa",
+    "gpaCumulative": "cumulative gpa",
+    "creditsTotal": "credits this term",
+    "creditsAll": "credits in all",
+    "points": "quality points",
+    "priorPoints": "earlier quality points",
+    "courseGrade": "course {{n}}: {{grade}}",
+    "gradeN": "grade {{n}}",
+    "credits": "credits",
+    "removeN": "remove course {{n}}",
+    "add": "add a course",
+    "weighted": "weighted",
+    "prior": "earlier gpa",
+    "priorGpa": "earlier gpa",
+    "priorCredits": "earlier credits",
+    "scale": "grade scale",
+    "scaleHint": "change a value if your school scores a letter differently.",
+    "bonusHonors": "honors bonus",
+    "bonusAp": "ap bonus",
+    "resetScale": "reset the scale",
+    "level": {
+      "regular": "regular",
+      "honors": "honors",
+      "ap": "ap"
+    },
+    "say": {
+      "term_one": "{{count}} course adds up to {{credits}} credits.",
+      "term_other": "{{count}} courses add up to {{credits}} credits.",
+      "points": "grade points times credits, added up, make {{points}} quality points.",
+      "divide": "{{points}} divided by {{credits}} is {{gpa}}.",
+      "cumulative": "counting {{credits}} earlier credits at {{prior}}, the cumulative gpa is {{gpa}}."
+    },
+    "error": {
+      "missingGrade": "course {{n}} needs a grade.",
+      "unknownGrade": "course {{n}}: \"{{grade}}\" is not on the grade scale.",
+      "missingCredits": "course {{n}} needs its credits.",
+      "credits": "course {{n}}: credits need to be a number above zero.",
+      "points": "course {{n}}: grade points need to be between 0 and {{max}}.",
+      "scale": "the scale value for {{letter}} needs to be between 0 and {{max}}.",
+      "bonusHonors": "the honors bonus needs to be between 0 and {{max}}.",
+      "bonusAp": "the ap bonus needs to be between 0 and {{max}}.",
+      "prior": "the earlier gpa needs to be between 0 and {{max}}.",
+      "count": "that is more courses than this can hold ({{max}}).",
+      "noCredits": "add at least one course with credits."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "A month-end date moves to the last day of a shorter month: 31 Jan plus 1 month is 28 Feb (29 in a leap year).",
+      "leapBirthday": "A 29 February birthday is counted on 28 February in years that are not leap years.",
+      "midnight": "A time range that ends earlier than it starts runs past midnight into the next day.",
+      "span": "Years and months are counted in whole months from the earlier date. The days are what is left over."
+    },
+    "title": "dates",
+    "mode": {
+      "between": "days between",
+      "add": "add or take off",
+      "age": "age",
+      "time": "time between"
+    },
+    "today": "today",
+    "month": "month",
+    "day": "day",
+    "year": "year",
+    "from": "from",
+    "to": "to",
+    "start": "starting date",
+    "birth": "born on",
+    "on": "on this date",
+    "plus": "add",
+    "minus": "take off",
+    "years": "years",
+    "months": "months",
+    "weeks": "weeks",
+    "days": "days",
+    "hour": "hour",
+    "minute": "minute",
+    "am": "am",
+    "pm": "pm",
+    "h24": "24-hour",
+    "fullDay": "same time = full day",
+    "breakField": "break (minutes)",
+    "startTime": "start time",
+    "endTime": "end time",
+    "hint": {
+      "between": "fill in both dates to count the days.",
+      "add": "fill in a start date and how much to add or take off.",
+      "age": "fill in the birth date and the date to measure on.",
+      "time": "fill in a start and end time."
+    },
+    "err": {
+      "range": "that date is outside the range this can work with.",
+      "order": "the birth date has to be on or before the other date.",
+      "break": "the break can't be longer than the time between."
+    },
+    "badDate": "that is not a real date yet.",
+    "badDateCalm": "that is not a real date yet. check the month, day and year.",
+    "badTime": "that is not a real time yet.",
+    "badTimeCalm": "that is not a real time yet. check the hour and minute.",
+    "apart": "days apart",
+    "calendar": "in calendar terms",
+    "wholeMonths": "whole months",
+    "daysLeft": "days left over",
+    "theDate": "the date",
+    "weekdayOf": "day of the week",
+    "age": "age",
+    "inMonths": "in months",
+    "inWeeks": "in weeks",
+    "inDays": "in days",
+    "bornOn": "born on a",
+    "nextBirthday": "next birthday",
+    "toGo": "to go",
+    "span": "time between",
+    "break": "break",
+    "worked": "time worked",
+    "asHours": "as decimal hours",
+    "hours": "{{hours}} h",
+    "hm": "{{h}} h {{m}} min",
+    "reversed": "the dates were the other way round, so they were swapped. the count is the same either way.",
+    "nYears_one": "{{n}} year",
+    "nYears_other": "{{n}} years",
+    "nMonths_one": "{{n}} month",
+    "nMonths_other": "{{n}} months",
+    "nWeeks_one": "{{n}} week",
+    "nWeeks_other": "{{n}} weeks",
+    "nDays_one": "{{n}} day",
+    "nDays_other": "{{n}} days",
+    "weekday": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    },
+    "say": {
+      "between": "from {{from}} to {{to}} is {{days}}.",
+      "weeks": "that is {{weeks}}.",
+      "span": "in calendar terms: {{span}}.",
+      "plus": "{{start}} plus {{amount}} is {{result}}, a {{day}}.",
+      "minus": "{{start}} minus {{amount}} is {{result}}, a {{day}}.",
+      "age": "born {{birth}}, on {{on}} that is {{age}} old.",
+      "ageTotal": "that is {{months}} in all, or {{days}}.",
+      "birthday": "it is a birthday today.",
+      "nextBirthday": "the next birthday is in {{days}}, on {{date}}.",
+      "born": "born on a {{day}}.",
+      "time": "from {{from}} to {{to}} is {{total}}.",
+      "break": "taking off a {{minutes}} minute break leaves {{worked}}.",
+      "decimal": "as decimal hours that is {{hours}}."
+    },
+    "minutes": "{{minutes}} min"
+  },
+  "review": {
+    "section": "Rate and feedback",
+    "rate": "Rate calcCalc on the App Store",
+    "rateHint": "Opens the App Store, where you can write a review.",
+    "feedback": "Send feedback",
+    "feedbackHint": "Opens an email to us. It stays between us and is not posted anywhere.",
+    "feedbackSubject": "calcCalc feedback"
   }
 }

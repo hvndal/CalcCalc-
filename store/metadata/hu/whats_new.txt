@@ -1,1 +1,1 @@
-Első verzió: számológép pontos törtekkel, főzés, hüvelyk, pénz, iskolai lépések és labor.
+Első kiadás: számológép pontos törtekkel, főzés, hüvelyktörtek barkácsoláshoz, pénz, iskolai számítási lépések, labor, hitelek, BMI, dátumok és jegyek.

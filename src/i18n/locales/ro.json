@@ -31,6 +31,22 @@
     "discrete": {
       "name": "logică",
       "blurb": "verifică un argument, tabele de adevăr"
+    },
+    "loans": {
+      "name": "credite",
+      "blurb": "credit, ipotecar, chirie sau cumpărare"
+    },
+    "dates": {
+      "name": "calendar",
+      "blurb": "zile între date, vârstă, ore"
+    },
+    "health": {
+      "name": "IMC",
+      "blurb": "metric sau imperial"
+    },
+    "grades": {
+      "name": "note",
+      "blurb": "GPA, ponderat, cumulat"
     }
   },
   "home": {
@@ -350,16 +366,93 @@
       "tip": "bacșișul de {{pct}}% adaugă {{tip}}.",
       "total": "în total, de plătit: {{total}}.",
       "each_one": "o persoană plătește tot: {{each}}.",
-      "each_few": "împărțit la {{count}}, fiecare plătește {{each}}.",
       "each_other": "împărțit la {{count}}, fiecare plătește {{each}}.",
       "price": "prețul este {{price}}.",
       "off": "reducerea de {{pct}}% scade {{saved}}.",
       "after": "deci costă {{after}}.",
-      "tax": "taxa de {{pct}}% în plus face {{final}}."
+      "tax": "taxa de {{pct}}% în plus face {{final}}.",
+      "each_few": "împărțit la {{count}}, fiecare plătește {{each}}."
     },
-    "uneven_few": "{{count}} persoane plătesc {{amount}}",
     "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "percent": "procent",
+    "tax": "taxă",
+    "pct": {
+      "kind": {
+        "of": "x% din y",
+        "what": "ce procent",
+        "change": "variație",
+        "adjust": "adaugă sau scade"
+      },
+      "hint": "scrie două numere ca să vezi răspunsul.",
+      "percent": "procent",
+      "ofNumber": "din acest număr",
+      "part": "partea",
+      "whole": "întregul",
+      "from": "de la",
+      "to": "la",
+      "number": "număr",
+      "plus": "adaugă",
+      "minus": "scade",
+      "of": "procent dintr-un număr",
+      "what": "ce procent",
+      "change": "variație procentuală",
+      "adjust": "adaugă sau scade un procent",
+      "result": "rezultat",
+      "toCent": "rotunjit la cel mai apropiat cent",
+      "asFraction": "ca fracție",
+      "difference": "diferență",
+      "added": "adăugat",
+      "takenOff": "scăzut",
+      "dir": {
+        "up": "creștere",
+        "down": "scădere",
+        "same": "nicio schimbare"
+      },
+      "errZero": "întregul nu poate fi zero, pentru că nimic nu poate fi o parte din zero.",
+      "errZeroFrom": "numărul de pornire nu poate fi zero, pentru că o schimbare față de zero nu are procent.",
+      "say": {
+        "means": "{{pct}}% înseamnă {{pct}} din fiecare 100.",
+        "of": "{{pct}}% din {{base}} este {{result}}.",
+        "share": "{{part}} din {{whole}} este o parte din întreg.",
+        "what": "{{part}} reprezintă {{percent}} din {{whole}}.",
+        "start": "a trecut de la {{from}} la {{to}}.",
+        "up": "este cu {{change}} mai mult decât {{from}}, o creștere de {{percent}}.",
+        "down": "este cu {{change}} mai puțin decât {{from}}, o scădere de {{percent}}.",
+        "plus": "{{pct}}% din {{base}} este {{amount}}, deci adăugat dă {{result}}.",
+        "minus": "{{pct}}% din {{base}} este {{amount}}, deci scăzut rămân {{result}}.",
+        "same": "este la fel ca {{from}}, deci schimbarea este {{percent}}."
+      },
+      "note": "calcul exact. o valoare marcată cu ≈ este rotunjită doar pentru afișare.",
+      "noteChange": "variația procentuală se măsoară față de numărul de pornire, așa că o creștere de 25% și apoi o scădere înapoi nu este același lucru cu o scădere de 25%.",
+      "name": {
+        "of": "procent din",
+        "ratio": "ca parte",
+        "percent": "ca procent",
+        "difference": "schimbarea",
+        "amount": "suma",
+        "result": "rezultatul"
+      }
+    },
+    "save": {
+      "pill": "economii",
+      "title": "cât economisești",
+      "first": "prima reducere %",
+      "second": "apoi încă un % (opțional)",
+      "together": "împreună înseamnă",
+      "errRange": "o reducere trebuie să fie între 0% și 100%, iar taxa nu poate fi negativă.",
+      "note": "reducerile se aplică una după alta, fiecare din prețul rămas după cea dinainte. banii se calculează exact și se rotunjesc la cent abia la sfârșit.",
+      "notAdded": "{{added}} adunate nu fac {{effective}}: reducerile cumulate scad mai puțin decât suma lor, o diferență de {{difference}}.",
+      "say": {
+        "two": "{{first}}% reducere, apoi {{second}}% din prețul nou, economisești {{saved}} în total. asta înseamnă {{effective}} reducere, nu cele două adunate."
+      },
+      "name": {
+        "first": "prima reducere",
+        "next": "următoarea reducere",
+        "together": "economisit, în procente"
+      }
+    },
+    "uneven_few": "{{count}} persoane plătesc {{amount}}"
   },
   "school": {
     "title": "școală",
@@ -430,14 +523,14 @@
     "badMatrix": "completează fiecare celulă cu un număr",
     "mode": "mod",
     "kind": "secțiune",
-    "digitsCount_few": "{{count}} cifre",
     "graph": "graph of the polynomial and its {{what}}",
     "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
     "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
     "sieveKey": "prime (grid shows 1 to {{max}})",
     "replay": "replay",
     "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example"
+    "freeExample": "free example",
+    "digitsCount_few": "{{count}} cifre"
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -548,6 +641,34 @@
       "ex2": "(p → q) ↔ (¬q → ¬p)",
       "ex3": "p → q, q ∴ p",
       "keywords": "logică, argument, demonstrație, tabel de adevăr, raționament"
+    },
+    "loans": {
+      "how": "Calculează rata unui credit sau a unui credit ipotecar. Pro adaugă tabelul complet de plăți, plățile suplimentare și compararea chiriei cu cumpărarea.",
+      "ex1": "credit 20000, dobândă 7%, 5 ani",
+      "ex2": "casă de 400000, avans 20%, 6,5%, 30 de ani",
+      "ex3": "chirie 2200 pe lună sau cumpărarea unei case de 400000",
+      "keywords": "credit, ipotecar, dobândă, rată, dae, chirie, cumpărare, casă, mașină"
+    },
+    "dates": {
+      "how": "Numără zilele dintre două date, adaugă sau scade zile, află o vârstă sau măsoară o tură care trece de miezul nopții.",
+      "ex1": "zilele de la 3 martie la 31 decembrie 2026",
+      "ex2": "vârsta pentru o naștere pe 15 mai 1990",
+      "ex3": "de la 22:00 la 6:00",
+      "keywords": "dată, zile, vârstă, ziua de naștere, ziua săptămânii, oră, ore, calendar"
+    },
+    "health": {
+      "how": "Calculează IMC pentru un adult, în kilograme și centimetri sau în livre, picioare și inci.",
+      "ex1": "70 kg, 175 cm",
+      "ex2": "160 lb, 5 ft 9 in",
+      "ex3": "82 kg, 190 cm",
+      "keywords": "imc, indice de masă corporală, greutate, înălțime, kg, lb"
+    },
+    "grades": {
+      "how": "Calculează un GPA din note cu litere și credite, cu cursuri ponderate și un GPA cumulat.",
+      "ex1": "A 3 credite, B+ 4 credite, C 3 credite, A- 2 credite",
+      "ex2": "același semestru cu un curs honors și unul AP, ponderat",
+      "ex3": "GPA 3,50 pe 60 de credite, plus acest semestru",
+      "keywords": "gpa, note, credite, semestru, honors, ap, școală, facultate"
     }
   },
   "tasks": {
@@ -630,6 +751,99 @@
     "partial-derivative": {
       "title": "derivată parțială",
       "keywords": "mai multe variabile, gradient"
+    },
+    "tip-amount": {
+      "title": "calculează un bacșiș",
+      "keywords": "calculator de bacșiș, bacșiș, restaurant, procent"
+    },
+    "percent-of": {
+      "title": "află un procent dintr-un număr",
+      "keywords": "procent din, procentaj, 20% din, fracție din",
+      "example": "18% din 240"
+    },
+    "what-percent": {
+      "title": "vezi ce procent este un număr din altul",
+      "keywords": "ce procent, raport, parte, scor",
+      "example": "45 din 60, ce procent"
+    },
+    "percent-change": {
+      "title": "află variația procentuală dintre două numere",
+      "keywords": "creștere, scădere, evoluție, diferență",
+      "example": "de la 80 la 100"
+    },
+    "add-percent": {
+      "title": "adaugă sau scade un procent",
+      "keywords": "taxă, adaos, tva, scade procent, plus procent",
+      "example": "49,99 plus 8%"
+    },
+    "how-much-saved": {
+      "title": "vezi cât economisește o reducere",
+      "keywords": "economii, procent reducere, ofertă, preț redus, preț după reducere"
+    },
+    "two-discounts": {
+      "title": "aplică o a doua reducere la prețul redus",
+      "keywords": "reducere în plus, cupon, reduceri cumulate, dublă reducere",
+      "example": "100 cu reducere de 20%, apoi încă 10%"
+    },
+    "loan-payment": {
+      "title": "calculează rata unui credit",
+      "keywords": "rată lunară, credit auto, credit de nevoi personale, credit de studii, dobândă, dae"
+    },
+    "mortgage-payment": {
+      "title": "calculează rata unui credit ipotecar",
+      "keywords": "casă, credit pentru locuință, avans, taxă, asigurare, pmi, hoa"
+    },
+    "loan-amortization": {
+      "title": "vezi fiecare plată a unui credit",
+      "keywords": "tabel de plăți, grafic, dobândă totală, data achitării, sold"
+    },
+    "extra-payment": {
+      "title": "vezi ce economisesc plățile suplimentare",
+      "keywords": "achitare anticipată, dobândă economisită, la două săptămâni, sumă unică"
+    },
+    "rent-vs-buy": {
+      "title": "compară chiria cu cumpărarea",
+      "keywords": "chirie sau cumpărare, punct de echilibru, proprietate sau chirie, casă, ipoteze"
+    },
+    "days-between": {
+      "title": "numără zilele dintre două date",
+      "keywords": "câte zile, până la, de la, numărătoare inversă, săptămâni"
+    },
+    "date-add": {
+      "title": "adaugă sau scade zile, săptămâni sau luni",
+      "keywords": "dată plus, dată minus, termen, scadență, zile de acum"
+    },
+    "weekday-of": {
+      "title": "află ziua săptămânii pentru o dată",
+      "keywords": "ziua săptămânii, ce zi, luni, vineri"
+    },
+    "age-on-date": {
+      "title": "calculează o vârstă",
+      "keywords": "câți ani, ziua de naștere, ani luni zile, născut"
+    },
+    "hours-between": {
+      "title": "calculează orele dintre două momente",
+      "keywords": "oră, tură, peste noapte, miezul nopții, pontaj, pauză"
+    },
+    "bmi-metric": {
+      "title": "calculează IMC în kilograme și centimetri",
+      "keywords": "indice de masă corporală, greutate, înălțime, kg, cm"
+    },
+    "bmi-imperial": {
+      "title": "calculează IMC în livre, picioare și inci",
+      "keywords": "indice de masă corporală, greutate, înălțime, lb, ft, in"
+    },
+    "gpa-calculator": {
+      "title": "calculează un GPA",
+      "keywords": "medie generală, note, credite, semestru, notă cu litere"
+    },
+    "weighted-gpa": {
+      "title": "calculează un GPA ponderat",
+      "keywords": "honors, ap, ib, scara 5,0, ponderat"
+    },
+    "cumulative-gpa": {
+      "title": "calculează un GPA cumulat",
+      "keywords": "gpa total, gpa anterior, foaie matricolă, credite până acum"
     }
   },
   "share": {
@@ -649,7 +863,6 @@
     "next": "pasul următor",
     "count": "pasul {{n}} din {{total}}",
     "more_one": "încă {{count}} pas",
-    "more_few": "încă {{count}} pași",
     "more_other": "încă {{count}} de pași",
     "rule": {
       "brackets": {
@@ -684,7 +897,8 @@
         "name": "de la stânga la dreapta",
         "why": "doi pași de același fel așteaptă: cel din stânga merge primul."
       }
-    }
+    },
+    "more_few": "încă {{count}} pași"
   },
   "assist": {
     "about": "aproximativ {{n}}",
@@ -937,5 +1151,439 @@
     "skip": "Skip to answer",
     "replay": "Replay",
     "panelOf": "Step {{i}} of {{n}}"
+  },
+  "loans": {
+    "note": {
+      "rounding": "Dobânda fiecărei plăți este rotunjită la cent. Ultima plată acoperă tot ce a rămas.",
+      "estimateIncomeTax": "O estimare pe baza numerelor introduse. Nu include comisioane, schimbări ale dobânzii și impozitul pe venit și nu este sfat financiar.",
+      "mortgageAssumed": "Taxa, asigurarea, HOA și PMI sunt sumele introduse de tine, împărțite pe 12 luni. Acest calculator presupune că PMI se oprește când creditul scade la 80% din preț; creditorul decide când se oprește de fapt."
+    },
+    "title": "credite",
+    "start": "introdu un credit ca să începi",
+    "mode": {
+      "loan": "credit",
+      "mortgage": "credit ipotecar",
+      "rentbuy": "chirie sau cumpărare"
+    },
+    "amount": "suma creditului",
+    "rate": "dobânda % pe an",
+    "term": "durata",
+    "unit": {
+      "years": "ani",
+      "months": "luni"
+    },
+    "payment": "rata lunară",
+    "payments": "plăți",
+    "payoff": "achitat",
+    "totalInterest": "dobândă totală",
+    "totalPaid": "total plătit",
+    "work": {
+      "rate": "dobânda pe lună"
+    },
+    "say": {
+      "payment_one": "rata este {{payment}} pe lună, timp de {{count}} lună.",
+      "payment_other": "rata este {{payment}} pe lună, timp de {{count}} de luni.",
+      "rate": "dobânda lunară este {{rate}}%, adică dobânda anuală împărțită la 12.",
+      "interest": "plătești {{interest}} dobândă, {{total}} în total.",
+      "payoff": "ultima plată este în {{date}}.",
+      "extraSaved": "modificările economisesc {{saved}} din dobândă și termină cu {{span}} mai devreme.",
+      "extraNothing": "aceste modificări nu economisesc nimic încă.",
+      "extraCounts": "numărul plăților trece de la {{before}} la {{after}}.",
+      "payment_few": "rata este {{payment}} pe lună, timp de {{count}} luni."
+    },
+    "error": {
+      "principal": "suma creditului trebuie să fie mai mare de 0 și să nu depășească un trilion.",
+      "rate": "dobânda trebuie să fie între 0 și 100 la sută.",
+      "term": "durata trebuie să fie un număr întreg de luni, de la 1 la 600 (50 de ani).",
+      "extra": "o plată suplimentară trebuie să fie 0 sau mai mult și cel mult cât creditul, iar o plată unică trebuie să cadă pe o plată pe care o are creditul.",
+      "date": "aceasta nu este o dată reală.",
+      "price": "prețul casei trebuie să fie mai mare de 0.",
+      "down": "avansul trebuie să fie 0 sau mai mult și mai mic decât prețul.",
+      "costs": "un cost sau un procent este în afara limitelor. niciunul nu poate fi negativ.",
+      "growth": "ratele de creștere și de randament trebuie să fie între -20 și 30 la sută.",
+      "rent": "chiria trebuie să fie mai mare de 0.",
+      "horizon": "anii de comparat trebuie să fie un număr întreg de la 1 la 40."
+    },
+    "time": {
+      "years_one": "{{count}} an",
+      "years_other": "{{count}} de ani",
+      "months_one": "{{count}} lună",
+      "months_other": "{{count}} de luni",
+      "none": "fără timp",
+      "years_few": "{{count}} ani",
+      "months_few": "{{count}} luni"
+    },
+    "table": {
+      "title": "tabelul de plăți",
+      "lasts_one": "{{span}} · {{count}} plată",
+      "lasts_other": "{{span}} · {{count}} de plăți",
+      "byYear": "pe ani",
+      "each": "fiecare plată",
+      "year": "an",
+      "payment": "plată",
+      "balance": "rest de plată",
+      "more_one": "arată încă {{count}}",
+      "more_other": "arată încă {{count}}",
+      "rowSay": "plata {{n}}, {{date}}: dobândă {{interest}}, credit {{principal}}, {{balance}} rest de plată",
+      "yearSay": "anul {{year}}: dobândă {{interest}}, credit {{principal}}, {{balance}} rest de plată",
+      "last": "ultima plată este {{amount}}. ea acoperă tot ce a rămas.",
+      "lasts_few": "{{span}} · {{count}} plăți",
+      "more_few": "arată încă {{count}}"
+    },
+    "bar": {
+      "label": "din tot ce plătești, {{principal}} achită creditul și {{interest}} este dobândă.",
+      "principal": "credit",
+      "interest": "dobândă"
+    },
+    "extra": {
+      "title": "ce economisesc plățile suplimentare",
+      "each": "suplimentar la fiecare plată",
+      "lump": "plată suplimentară unică",
+      "at": "la plata",
+      "biweekly": "plătește jumătate la fiecare 2 săptămâni",
+      "saved": "dobândă economisită",
+      "sooner": "achitat mai devreme cu",
+      "before": "dobânda așa cum este",
+      "after": "dobânda cu modificarea",
+      "biweeklyNote": "A plăti la 2 săptămâni înseamnă jumătate din rata lunară, de 26 de ori pe an. Adică 13 rate lunare pe an în loc de 12."
+    },
+    "locked": {
+      "cta": "deblochează",
+      "table": "tabelul de plăți face parte din Pro",
+      "tableBody": "vezi fiecare plată și cât din ce plătești este dobândă.",
+      "extra": "plățile suplimentare fac parte din Pro",
+      "extraBody": "vezi cât timp și câtă dobândă economisesc plățile suplimentare.",
+      "rentbuy": "chirie sau cumpărare face parte din Pro",
+      "rentbuyBody": "compară chiria cu cumpărarea an cu an, cu fiecare ipoteză la vedere și gata de modificat.",
+      "rentbuyChange": "schimbă numerele",
+      "rentbuyChangeBody": "acest exemplu este gratuit. deblochează Pro ca să schimbi prețul, chiria și fiecare ipoteză."
+    },
+    "m": {
+      "price": "prețul casei",
+      "downPct": "avans %",
+      "downAmount": "avans",
+      "asPercent": "% din preț",
+      "asAmount": "o sumă",
+      "years": "durata în ani",
+      "costsHint": "costurile de proprietar sunt opționale. lasă un câmp gol dacă nu ai acel cost.",
+      "taxYear": "impozit pe proprietate pe an",
+      "insuranceYear": "asigurarea locuinței pe an",
+      "hoaMonth": "HOA pe lună",
+      "pmiPct": "asigurare ipotecară % pe an",
+      "monthly": "rata lunară",
+      "pi": "credit și dobândă",
+      "tax": "impozit pe proprietate",
+      "insurance": "asigurarea locuinței",
+      "hoa": "HOA",
+      "pmi": "asigurare ipotecară",
+      "loan": "suma împrumutată",
+      "down": "avans",
+      "say": {
+        "total": "rata lunară completă este {{total}}, din care {{pi}} reprezintă creditul și dobânda lui.",
+        "loan": "împrumuți {{loan}}: prețul de {{price}} minus un avans de {{down}}.",
+        "length": "creditul durează {{span}}."
+      },
+      "pmiEndsAssumed": "Acest calculator presupune că asigurarea ipotecară se oprește după plata {{n}} (la {{span}} de la început), când creditul scade la 80% din preț. Creditorul decide când se oprește de fapt. După aceea, rata lunară este {{after}}."
+    },
+    "rb": {
+      "example": "acesta este exemplul gratuit. numerele lui sunt fixe.",
+      "assumptions": "ipoteze",
+      "assumptionsHint": "fiecare număr de aici poate fi schimbat, iar răspunsul îl urmează.",
+      "assumptionsLocked": "acestea sunt numerele din spatele exemplului.",
+      "reset": "înapoi la numerele obișnuite",
+      "ahead": "cumpărarea iese în avantaj din anul {{year}}.",
+      "behind_one": "în {{count}} an, chiria rămâne în avantaj.",
+      "behind_other": "în {{count}} de ani, chiria rămâne în avantaj.",
+      "afterBuy_one": "cumpărare, după {{count}} an",
+      "afterBuy_other": "cumpărare, după {{count}} de ani",
+      "afterRent_one": "chirie, după {{count}} an",
+      "afterRent_other": "chirie, după {{count}} de ani",
+      "difference": "cumpărare minus chirie",
+      "buyingAhead": "cumpărarea lasă mai mult la final.",
+      "rentingAhead": "chiria lasă mai mult la final.",
+      "chart": "cât costă fiecare pe an",
+      "lineBuy": "proprietate (linie continuă)",
+      "lineRent": "chirie (linie întreruptă)",
+      "span": "anul 1 până la anul {{last}}",
+      "rentPaid": "chirie plătită",
+      "ownPaid": "plătit ca proprietar",
+      "advantage": "avantaj cumpărare",
+      "rowSay": "anul {{year}}: chirie plătită {{rent}}, plătit ca proprietar {{own}}, cumpărare minus chirie {{advantage}}",
+      "shareAhead": "cumpărarea în avantaj din",
+      "shareYear": "anul {{year}}",
+      "shareNone_one": "nu în {{count}} an",
+      "shareNone_other": "nu în {{count}} de ani",
+      "work": {
+        "upfront": "la început",
+        "loan": "credit",
+        "payment": "rată",
+        "year1": "anul 1: chirie | proprietate"
+      },
+      "say": {
+        "upfront": "ai nevoie de {{upfront}} la început. rata creditului ipotecar este apoi {{payment}} pe lună.",
+        "year1": "în anul 1, chiria costă {{rent}}, iar proprietatea costă {{own}}.",
+        "end_one": "după {{count}} an, cumpărarea lasă {{buy}}, iar chiria lasă {{rent}}.",
+        "end_other": "după {{count}} de ani, cumpărarea lasă {{buy}}, iar chiria lasă {{rent}}.",
+        "end_few": "după {{count}} ani, cumpărarea lasă {{buy}}, iar chiria lasă {{rent}}."
+      },
+      "aheadThenBehind": "cumpărarea a fost în avantaj câțiva ani, dar chiria lasă mai mult până în anul {{years}}.",
+      "behind_few": "în {{count}} ani, chiria rămâne în avantaj.",
+      "afterBuy_few": "cumpărare, după {{count}} ani",
+      "afterRent_few": "chirie, după {{count}} ani",
+      "shareNone_few": "nu în {{count}} ani"
+    }
+  },
+  "rentbuy": {
+    "note": {
+      "estimate": "O comparație aproximativă, construită pe ipotezele listate aici. Schimbă oricare dintre ele și răspunsul se schimbă. Nu este sfat financiar.",
+      "method": "În fiecare lună, ambele părți cheltuiesc cât le costă locuința, iar cine plătește mai puțin economisește diferența. Cumpărarea este în avantaj când ce ar rămâne din vânzarea casei, plus eventualele economii, este cel puțin cât economiile chiriașului.",
+      "notIncluded": "Nu sunt incluse: efectele impozitului pe venit, costurile mutării, asigurarea ipotecară, o dobândă care se schimbă sau vânzarea în alt moment."
+    },
+    "field": {
+      "homePrice": "prețul casei",
+      "monthlyRent": "chirie pe lună, primul an",
+      "downPaymentPct": "avans (% din preț)",
+      "mortgageRatePct": "dobânda creditului ipotecar (% pe an)",
+      "termYears": "durata creditului ipotecar (ani)",
+      "closingCostsPct": "costuri la cumpărare (% din preț)",
+      "sellingCostsPct": "costuri la vânzare (% din prețul de vânzare)",
+      "propertyTaxPct": "impozit pe proprietate (% din valoare pe an)",
+      "insurancePct": "asigurarea locuinței (% din valoare pe an)",
+      "maintenancePct": "întreținere (% din valoare pe an)",
+      "homeGrowthPct": "creșterea valorii casei (% pe an)",
+      "rentGrowthPct": "creșterea chiriei (% pe an)",
+      "rentersInsuranceYearly": "asigurarea chiriașului (pe an)",
+      "investReturnPct": "randamentul economiilor (% pe an)",
+      "years": "ani de comparat"
+    }
+  },
+  "body": {
+    "note": {
+      "adultsOnly": "Doar pentru adulți. Copiii și adolescenții se măsoară diferit.",
+      "roughScreen": "IMC este un număr orientativ de triere. Nu ține cont de mușchi, oase, vârstă sau constituție și nu spune nimic sigur despre o anumită persoană."
+    },
+    "category": {
+      "underweight": "Interval de subponderal (sub 18,5)",
+      "healthy": "Interval de greutate sănătoasă (18,5 până la 24,9)",
+      "overweight": "Interval de supraponderal (25 până la 29,9)",
+      "obese": "Interval de obezitate (30 sau mai mult)"
+    },
+    "title": "imc",
+    "bmi": "imc",
+    "metric": "metric",
+    "imperial": "imperial",
+    "weight": "greutate",
+    "height": "înălțime",
+    "weightKg": "greutate (kg)",
+    "weightLb": "greutate (lb)",
+    "heightCm": "înălțime (cm)",
+    "feet": "picioare",
+    "inches": "inci",
+    "hint": "pentru adulți. scrie greutatea și înălțimea.",
+    "bad": "nu pot citi numărul",
+    "error": {
+      "weight": "greutatea trebuie să fie între {{min}} și {{max}}.",
+      "height": "înălțimea trebuie să fie între {{min}} și {{max}}."
+    },
+    "working": {
+      "height": "înălțimea în metri",
+      "squared": "înălțimea la pătrat"
+    },
+    "say": {
+      "divide": "{{weight}} împărțit la {{squared}} este {{bmi}}.",
+      "shown": "afișat cu o zecimală: {{bmi}}."
+    },
+    "unit": {
+      "lb": "lb",
+      "in": "in",
+      "ft": "ft"
+    },
+    "adult": {
+      "question": "Ai 18 ani împliniți?",
+      "yes": "18 ani sau mai mult",
+      "no": "sub 18 ani",
+      "needed": "Răspunde mai întâi la întrebarea de mai sus. Categoriile IMC sunt pentru adulți."
+    }
+  },
+  "grades": {
+    "note": {
+      "scale": "Folosește tabelul de la litere la puncte afișat aici. Schimbă orice rând ca să se potrivească școlii tale.",
+      "weighted": "Ponderat: cursurile honors adaugă 0,5, iar cursurile AP sau IB adaugă 1,0 la fiecare notă de trecere. Schimbă bonusurile ca să se potrivească școlii tale.",
+      "school": "Școlile numără notele în moduri diferite. Verifică modul școlii tale înainte să te bazezi pe acest număr."
+    },
+    "title": "gpa",
+    "hint": "adaugă nota și creditele fiecărui curs.",
+    "gpa": "gpa",
+    "gpaTerm": "gpa semestru",
+    "gpaCumulative": "gpa cumulat",
+    "creditsTotal": "credite în acest semestru",
+    "creditsAll": "credite în total",
+    "points": "puncte de calitate",
+    "priorPoints": "puncte de calitate anterioare",
+    "courseGrade": "cursul {{n}}: {{grade}}",
+    "gradeN": "nota {{n}}",
+    "credits": "credite",
+    "removeN": "elimină cursul {{n}}",
+    "add": "adaugă un curs",
+    "weighted": "ponderat",
+    "prior": "gpa anterior",
+    "priorGpa": "gpa anterior",
+    "priorCredits": "credite anterioare",
+    "scale": "scara notelor",
+    "scaleHint": "schimbă o valoare dacă școala ta punctează altfel o literă.",
+    "bonusHonors": "bonus honors",
+    "bonusAp": "bonus ap",
+    "resetScale": "resetează scara",
+    "level": {
+      "regular": "obișnuit",
+      "honors": "honors",
+      "ap": "ap"
+    },
+    "say": {
+      "term_one": "{{count}} curs, iar creditele lui se adună la {{credits}}.",
+      "term_other": "{{count}} de cursuri, iar creditele lor se adună la {{credits}}.",
+      "points": "puncte de notă ori credite, adunate, dau {{points}} puncte de calitate.",
+      "divide": "{{points}} împărțit la {{credits}} este {{gpa}}.",
+      "cumulative": "luând în calcul {{credits}} credite anterioare la {{prior}}, gpa-ul cumulat este {{gpa}}.",
+      "term_few": "{{count}} cursuri, iar creditele lor se adună la {{credits}}."
+    },
+    "error": {
+      "missingGrade": "cursul {{n}} are nevoie de o notă.",
+      "unknownGrade": "cursul {{n}}: „{{grade}}” nu se află pe scara notelor.",
+      "missingCredits": "cursul {{n}} are nevoie de credite.",
+      "credits": "cursul {{n}}: creditele trebuie să fie un număr mai mare ca zero.",
+      "points": "cursul {{n}}: punctele de notă trebuie să fie între 0 și {{max}}.",
+      "scale": "valoarea de pe scară pentru {{letter}} trebuie să fie între 0 și {{max}}.",
+      "bonusHonors": "bonusul honors trebuie să fie între 0 și {{max}}.",
+      "bonusAp": "bonusul ap trebuie să fie între 0 și {{max}}.",
+      "prior": "gpa-ul anterior trebuie să fie între 0 și {{max}}.",
+      "count": "sunt mai multe cursuri decât poate ține ({{max}}).",
+      "noCredits": "adaugă cel puțin un curs cu credite."
+    },
+    "ph": {
+      "grade": "B+",
+      "credits": "3",
+      "gpa": "{{gpa}}",
+      "priorCredits": "60"
+    }
+  },
+  "dates": {
+    "note": {
+      "monthEnd": "O dată de la sfârșitul lunii se mută pe ultima zi a unei luni mai scurte: 31 ianuarie plus 1 lună este 28 februarie (29 într-un an bisect).",
+      "leapBirthday": "O naștere pe 29 februarie se numără pe 28 februarie în anii care nu sunt bisecți.",
+      "midnight": "Un interval de timp care se termină mai devreme decât începe trece peste miezul nopții, în ziua următoare.",
+      "span": "Anii și lunile se numără în luni întregi de la data mai veche. Zilele sunt ce rămâne."
+    },
+    "title": "calendar",
+    "mode": {
+      "between": "zile între date",
+      "add": "adaugă sau scade",
+      "age": "vârstă",
+      "time": "timp între"
+    },
+    "today": "azi",
+    "month": "lună",
+    "day": "zi",
+    "year": "an",
+    "from": "de la",
+    "to": "până la",
+    "start": "data de început",
+    "birth": "născut pe",
+    "on": "la această dată",
+    "plus": "adaugă",
+    "minus": "scade",
+    "years": "ani",
+    "months": "luni",
+    "weeks": "săptămâni",
+    "days": "zile",
+    "hour": "oră",
+    "minute": "minut",
+    "am": "am",
+    "pm": "pm",
+    "h24": "24 de ore",
+    "fullDay": "aceeași oră = zi întreagă",
+    "breakField": "pauză (minute)",
+    "startTime": "ora de început",
+    "endTime": "ora de sfârșit",
+    "hint": {
+      "between": "completează ambele date ca să numeri zilele.",
+      "add": "completează data de început și cât să adaugi sau să scazi.",
+      "age": "completează data nașterii și data la care măsori.",
+      "time": "completează ora de început și ora de sfârșit."
+    },
+    "err": {
+      "range": "data aceasta este în afara intervalului cu care se poate lucra.",
+      "order": "data nașterii trebuie să fie aceeași cu cealaltă dată sau mai veche.",
+      "break": "pauza nu poate fi mai lungă decât timpul dintre ore."
+    },
+    "badDate": "aceasta nu este încă o dată reală.",
+    "badDateCalm": "aceasta nu este încă o dată reală. verifică luna, ziua și anul.",
+    "badTime": "aceasta nu este încă o oră reală.",
+    "badTimeCalm": "aceasta nu este încă o oră reală. verifică ora și minutul.",
+    "apart": "zile distanță",
+    "calendar": "în termeni de calendar",
+    "wholeMonths": "luni întregi",
+    "daysLeft": "zile rămase",
+    "theDate": "data",
+    "weekdayOf": "ziua săptămânii",
+    "age": "vârstă",
+    "inMonths": "în luni",
+    "inWeeks": "în săptămâni",
+    "inDays": "în zile",
+    "bornOn": "ziua săptămânii nașterii",
+    "nextBirthday": "următoarea zi de naștere",
+    "toGo": "rămase",
+    "span": "timp între",
+    "break": "pauză",
+    "worked": "timp lucrat",
+    "asHours": "ca ore zecimale",
+    "hours": "{{hours}} h",
+    "hm": "{{h}} h {{m}} min",
+    "reversed": "datele erau în ordine inversă, așa că au fost schimbate între ele. numărul este același oricum.",
+    "nYears_one": "{{n}} an",
+    "nYears_other": "{{n}} de ani",
+    "nMonths_one": "{{n}} lună",
+    "nMonths_other": "{{n}} de luni",
+    "nWeeks_one": "{{n}} săptămână",
+    "nWeeks_other": "{{n}} de săptămâni",
+    "nDays_one": "{{n}} zi",
+    "nDays_other": "{{n}} de zile",
+    "weekday": {
+      "0": "duminică",
+      "1": "luni",
+      "2": "marți",
+      "3": "miercuri",
+      "4": "joi",
+      "5": "vineri",
+      "6": "sâmbătă"
+    },
+    "say": {
+      "between": "de la {{from}} la {{to}} sunt {{days}}.",
+      "weeks": "asta înseamnă {{weeks}}.",
+      "span": "în termeni de calendar: {{span}}.",
+      "plus": "{{start}} plus {{amount}} este {{result}}, o zi de {{day}}.",
+      "minus": "{{start}} minus {{amount}} este {{result}}, o zi de {{day}}.",
+      "age": "data nașterii {{birth}}; la {{on}} vârsta este {{age}}.",
+      "ageTotal": "în total sunt {{months}}, sau {{days}}.",
+      "birthday": "azi este ziua de naștere.",
+      "nextBirthday": "următoarea zi de naștere este peste {{days}}, pe {{date}}.",
+      "born": "nașterea a fost într-o zi de {{day}}.",
+      "time": "de la {{from}} la {{to}} sunt {{total}}.",
+      "break": "scăzând pauza de {{minutes}} min rămân {{worked}}.",
+      "decimal": "ca ore zecimale înseamnă {{hours}}."
+    },
+    "minutes": "{{minutes}} min",
+    "nYears_few": "{{n}} ani",
+    "nMonths_few": "{{n}} luni",
+    "nWeeks_few": "{{n}} săptămâni",
+    "nDays_few": "{{n}} zile"
+  },
+  "review": {
+    "section": "Evaluare și păreri",
+    "rate": "Evaluează calcCalc în App Store",
+    "rateHint": "Deschide App Store, unde poți scrie o recenzie.",
+    "feedback": "Trimite o părere",
+    "feedbackHint": "Deschide un e-mail către noi. Rămâne între noi și nu este postat nicăieri.",
+    "feedbackSubject": "Păreri despre calcCalc"
   }
 }

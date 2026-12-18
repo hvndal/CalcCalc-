@@ -6,10 +6,14 @@ COSA C’È DENTRO
 • Fai da te: somma e sottrai frazioni di pollice, arrotonda a 1/16, converti pollici e millimetri.
 • Denaro: mancia, divisione del conto, sconti.
 • Scuola: frazioni con i passaggi mostrati uno per uno.
+• Prestiti: rata di un prestito o di un mutuo, e affitto o acquisto.
+• Salute: indice di massa corporea (BMI) per adulti, in unità metriche o imperiali.
+• Date: giorni tra due date, aggiunta di giorni, età a una data e ore lavorate.
+• Voti: media voti da quelli dei corsi, con pesi honors e AP e una media precedente.
 • Laboratorio (calcCalc Pro): derivate e integrali di polinomi, fattori primi, cifre di pi greco e radici quadrate, matrici esatte.
 
 Nessun account e nessuna pubblicità. Tutto funziona sul tuo dispositivo, anche offline.
 
-calcCalc Pro aggiunge la logica, il laboratorio, palette di colori extra e icone dell’app; gli altri strumenti funzionano senza. Puoi acquistarlo una volta e tenerlo, oppure abbonarti ogni mese o ogni anno. Gli abbonamenti sono addebitati sul tuo account Apple e si rinnovano automaticamente se non li annulli almeno 24 ore prima della fine del periodo. Gestisci o annulla nelle impostazioni del tuo account Apple.
+calcCalc Pro aggiunge la logica, il laboratorio, la tabella completa dei pagamenti del prestito, i pagamenti extra del prestito, affitto o acquisto, palette di colori extra e icone dell’app; gli altri strumenti funzionano senza. Puoi acquistarlo una volta e tenerlo, oppure abbonarti ogni mese o ogni anno. Gli abbonamenti sono addebitati sul tuo account Apple e si rinnovano automaticamente se non li annulli almeno 24 ore prima della fine del periodo. Gestisci o annulla nelle impostazioni del tuo account Apple.
 
 Termini d’uso (EULA standard di Apple): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
