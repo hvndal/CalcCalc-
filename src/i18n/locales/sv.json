@@ -65,14 +65,14 @@
     "space": {
       "everyday": "vardag",
       "study": "studier",
-      "kitchen": "kitchen",
-      "build": "build"
+      "kitchen": "kök",
+      "build": "bygg"
     },
     "spaceHint": {
       "everyday": "matlagning, pengar, bygg och snabba uträkningar",
       "study": "kurser, med uträkningen synlig",
-      "kitchen": "scaling recipes and cups to grams",
-      "build": "feet, inches and sixteenths"
+      "kitchen": "skala recept och koppar till gram",
+      "build": "fot, tum och sextondelar"
     },
     "about": {
       "everyday": "snabba verktyg. bara svaret.",
@@ -81,15 +81,15 @@
       "all": "allt på ett ställe."
     },
     "wordmark": "calcCalc",
-    "yourTools": "your tools",
-    "count": "{{shown}} of {{total}}",
-    "calmTitle": "Calm mode",
-    "calmOn": "On: bigger numbers, no bounce.",
-    "calmOff": "Off: the usual look and motion.",
+    "yourTools": "dina verktyg",
+    "count": "{{shown}} av {{total}}",
+    "calmTitle": "Lugn vy",
+    "calmOn": "På: större siffror, ingen studs.",
+    "calmOff": "Av: vanligt utseende och rörelse.",
     "plus": "calcCalc Plus",
-    "plusCta": "see plans",
-    "plusCtaTrial": "start free trial",
-    "plusTrialGeneric": "free trial"
+    "plusCta": "se planer",
+    "plusCtaTrial": "starta gratis provperiod",
+    "plusTrialGeneric": "gratis provperiod"
   },
   "onboarding": {
     "s1": {
@@ -143,7 +143,7 @@
     "assist": {
       "title": "siffror är svåra för mig",
       "body": "lugnare skärmar: färre saker på en gång, enkla ord, inget på tid. funkar med allt ovan.",
-      "switch": "calm"
+      "switch": "lugn"
     },
     "setup": {
       "title": "dina val",
@@ -158,33 +158,33 @@
       "later": "ändra allt det här senare i inställningar",
       "edit": "redigera"
     },
-    "chooseFirst": "choose one to go on",
-    "counter": "{{n}} of {{total}}",
-    "later": "later",
-    "startCalc": "start calculating",
-    "selected": "selected",
+    "chooseFirst": "välj en för att gå vidare",
+    "counter": "{{n}} av {{total}}",
+    "later": "senare",
+    "startCalc": "börja räkna",
+    "selected": "vald",
     "proTag": "pro",
     "slide1": {
-      "title": "Maths that shows its work",
-      "body": "Type it, press =, and see the working. Fractions stay exact until you ask for a decimal.",
-      "hint": "press ="
+      "title": "Matte som visar uträkningen",
+      "body": "Skriv in det, tryck på = och se uträkningen. Bråk förblir exakta tills du ber om decimaler.",
+      "hint": "tryck på ="
     },
     "slide2": {
-      "title": "Pick your ink",
-      "body": "Six colourways. Zine is free; five more come with calcCalc Pro. Everything re-prints in your ink."
+      "title": "Välj din färg",
+      "body": "Sex färgteman. Zine är gratis; fem till kommer med calcCalc Pro. Allt trycks om i din färg."
     },
     "slide3": {
-      "title": "Calm when you want it",
-      "body": "Calm mode keeps things quiet: no bounce, plain words under the keys, one step at a time. Your phone's Reduce Motion setting is respected either way."
+      "title": "Lugn när du vill",
+      "body": "Lugn vy håller det tyst: ingen studs, enkla ord under tangenterna, ett steg i taget. Telefonens inställning Minska rörelser respekteras i båda fallen."
     },
     "calmChip": {
-      "bounce": "no bounce",
-      "words": "plain words",
-      "steps": "one step at a time"
+      "bounce": "ingen studs",
+      "words": "enkla ord",
+      "steps": "ett steg i taget"
     },
     "make": {
-      "title": "make it yours",
-      "body": "three quick answers choose what Home leads with. skip any: you can change them later in Settings."
+      "title": "gör det till ditt",
+      "body": "tre snabba svar avgör vad startsidan visar först. hoppa över vilka du vill: du kan ändra dem senare i Inställningar."
     }
   },
   "settings": {
@@ -231,26 +231,26 @@
     "haptics": "små knackningar du känner",
     "feelBody": "små klick och en knackning under fingret. ljudet är av när telefonen är på ljudlöst.",
     "appIcon": "appikon",
-    "restored": "your purchases are back",
-    "reading": "reading support",
-    "readingNote": "choices, not treatments. try them and keep what feels easier. all start off.",
-    "readingSteps": "one step at a time",
-    "readingStepsBody": "show the working one step at a time, with a count.",
-    "roomy": "roomier text",
-    "roomyBody": "more space between lines, letters and words. numbers are never respaced.",
-    "tint": "paper tint",
-    "tintNone": "none",
-    "tintCream": "cream",
-    "tintBlue": "blue",
-    "tintGreen": "green",
-    "tintNight": "the tint is not drawn in the night theme.",
-    "previewStep1": "look for a part that is on the top and on the bottom.",
-    "previewStep2": "cross out that part on both.",
-    "previewStep3": "what is left is the answer.",
-    "previewStepCount": "step {{n}} of {{total}}",
-    "previewNext": "next step",
-    "previewRoomy": "this is how a few lines of plain words read with your spacing.",
-    "previewTint": "this is how the page looks behind the words with your tint."
+    "restored": "dina köp är tillbaka",
+    "reading": "lässtöd",
+    "readingNote": "val, inte behandlingar. testa dem och behåll det som känns lättare. alla är av från början.",
+    "readingSteps": "ett steg i taget",
+    "readingStepsBody": "visa uträkningen ett steg i taget, med räknare.",
+    "roomy": "luftigare text",
+    "roomyBody": "mer utrymme mellan rader, bokstäver och ord. siffror får aldrig ändrat avstånd.",
+    "tint": "papperston",
+    "tintNone": "ingen",
+    "tintCream": "kräm",
+    "tintBlue": "blå",
+    "tintGreen": "grön",
+    "tintNight": "tonen visas inte i nattemat.",
+    "previewStep1": "leta efter en del som finns både överst och nederst.",
+    "previewStep2": "stryk den delen på båda ställena.",
+    "previewStep3": "det som blir kvar är svaret.",
+    "previewStepCount": "steg {{n}} av {{total}}",
+    "previewNext": "nästa steg",
+    "previewRoomy": "så här läses några rader enkla ord med ditt avstånd.",
+    "previewTint": "så här ser sidan bakom orden ut med din ton."
   },
   "calc": {
     "clear": "AC",
@@ -265,28 +265,28 @@
     "repeating": "{{value}} upprepas",
     "repeatingPart": "{{value}}, sedan upprepas {{digits}}",
     "answer": "svar",
-    "typing": "keep typing",
-    "delete": "delete",
-    "mixedForm": "show as mixed number",
-    "travelHint": "answer travels ↓",
-    "exactAnswer": "Exact answer",
-    "decimalAnswer": "Decimal answer",
-    "flipHint": "tap to flip · exact first",
-    "viewExact": "show exact answer",
-    "viewDecimal": "show decimal answer",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "save": "Save",
-    "saved": "Saved",
-    "negate": "plus or minus",
-    "historyTitle": "History",
-    "historyOpen": "open history",
-    "historyEmpty": "Nothing here yet. Each answer you get with = is kept here, and Save pins one.",
-    "historyUse": "use {{line}}",
-    "historyClear": "clear history",
-    "historyRemove": "remove {{line}}",
-    "historySaved": "saved"
+    "typing": "fortsätt skriva",
+    "delete": "ta bort",
+    "mixedForm": "visa som blandat tal",
+    "travelHint": "svaret åker ned ↓",
+    "exactAnswer": "Exakt svar",
+    "decimalAnswer": "Decimalsvar",
+    "flipHint": "tryck för att vända · exakt först",
+    "viewExact": "visa exakt svar",
+    "viewDecimal": "visa decimalsvar",
+    "copy": "Kopiera",
+    "copied": "Kopierat",
+    "share": "Dela",
+    "save": "Spara",
+    "saved": "Sparat",
+    "negate": "plus eller minus",
+    "historyTitle": "Historik",
+    "historyOpen": "öppna historik",
+    "historyEmpty": "Inget här än. Varje svar du får med = sparas här, och Spara fäster ett.",
+    "historyUse": "använd {{line}}",
+    "historyClear": "rensa historik",
+    "historyRemove": "ta bort {{line}}",
+    "historySaved": "sparad"
   },
   "cooking": {
     "title": "matlagning",
@@ -300,11 +300,11 @@
     "factor": "{{to}} ÷ {{from}} = {{times}}. varje mängd × {{times}}.",
     "sayFactor": "receptet blir {{from}}. du vill ha {{to}}. så varje mängd blir {{times}} gånger så stor.",
     "was": "var {{was}}",
-    "empty": "no recipe yet. paste one above, or start from an example.",
-    "tryExample": "try an example recipe",
-    "tagAsWritten": "as written",
-    "densityOf": "typical: {{g}} g per cup",
-    "share": "scaled recipe"
+    "empty": "inget recept än. klistra in ett ovan, eller börja från ett exempel.",
+    "tryExample": "testa ett exempelrecept",
+    "tagAsWritten": "som skrivet",
+    "densityOf": "vanligt: {{g}} g per kopp",
+    "share": "skalat recept"
   },
   "build": {
     "title": "bygg",
@@ -330,11 +330,11 @@
     "placeholderB": "2' 4 1/2\"",
     "operator": "räknesätt",
     "zero": "0 tum",
-    "roundedTo": "rounded to 1/{{den}}",
-    "cursor": "length cursor",
-    "cursorHint": "swipe up or down to change the length by one 1/{{den}}",
-    "footMark": "foot mark",
-    "inchMark": "inch mark"
+    "roundedTo": "avrundat till 1/{{den}}",
+    "cursor": "längdmarkör",
+    "cursorHint": "svep uppåt eller nedåt för att ändra längden med 1/{{den}}",
+    "footMark": "fotmarkering",
+    "inchMark": "tummarkering"
   },
   "money": {
     "title": "pengar",
@@ -372,8 +372,8 @@
       "after": "så det kostar {{after}}.",
       "tax": "{{pct}} % moms ovanpå blir {{final}}."
     },
-    "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "reason": "{{field}}: skriv ett tal, till exempel {{example}}",
+    "reasonCalm": "{{field}}: det här är inget tal än. testa {{example}}",
     "percent": "procent",
     "tax": "skatt",
     "pct": {
@@ -521,13 +521,13 @@
     "badMatrix": "fyll i varje ruta med ett tal",
     "mode": "läge",
     "kind": "avsnitt",
-    "graph": "graph of the polynomial and its {{what}}",
-    "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
-    "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
-    "sieveKey": "prime (grid shows 1 to {{max}})",
-    "replay": "replay",
-    "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example"
+    "graph": "graf över polynomet och dess {{what}}",
+    "sieveAlt": "rutnät med talen 1 till {{max}} där multiplarna är överstrukna. primtalen är: {{primes}}",
+    "sieveWhy": "stryk varje multipel av varje tal som ännu står kvar. det som blir kvar är primtal.",
+    "sieveKey": "primtal (rutnätet visar 1 till {{max}})",
+    "replay": "spela upp igen",
+    "check": "kontroll: matrisen gånger sin invers är identitetsmatrisen",
+    "freeExample": "gratis exempel"
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -552,29 +552,29 @@
     "save": "spara {{pct}} % jämfört med månadsvis",
     "f3": "logik: kolla alla resonemang, sanningstabeller",
     "f4": "fem extra appikoner",
-    "buy": "get {{plan}}: {{price}} {{period}}",
-    "buyOnce": "get {{plan}}: {{price}}, pay once",
-    "buying": "talking to the store...",
-    "restoring": "checking your purchases...",
-    "previewing": "previewing {{name}}",
-    "previewBody": "this is only a preview. you choose your colors in settings after you unlock them.",
-    "thanks": "you're in. thank you!",
-    "tapToContinue": "tap anywhere to continue",
-    "done": "continue",
-    "sub": "five more colourways, the lab and logic.",
-    "best": "best",
-    "unlocked": "all five colourways are unlocked.",
-    "startUsing": "start using Pro",
-    "manage": "manage or cancel in your Apple Account settings. restore on any device.",
-    "trial": "start your trial, then {{price}} {{period}}",
-    "trialFor": "start {{trial}}, then {{price}} {{period}}",
+    "buy": "skaffa {{plan}}: {{price}} {{period}}",
+    "buyOnce": "skaffa {{plan}}: {{price}}, betala en gång",
+    "buying": "pratar med butiken...",
+    "restoring": "kollar dina köp...",
+    "previewing": "förhandsgranskar {{name}}",
+    "previewBody": "det här är bara en förhandsvisning. du väljer färger i inställningarna när du har låst upp dem.",
+    "thanks": "du är med. tack!",
+    "tapToContinue": "tryck var som helst för att fortsätta",
+    "done": "fortsätt",
+    "sub": "fem färgteman till, labbet och logiken.",
+    "best": "bäst",
+    "unlocked": "alla fem färgteman är upplåsta.",
+    "startUsing": "börja använda Pro",
+    "manage": "hantera eller avsluta i inställningarna för ditt Apple-konto. återställ på valfri enhet.",
+    "trial": "starta din provperiod, sedan {{price}} {{period}}",
+    "trialFor": "starta {{trial}}, sedan {{price}} {{period}}",
     "receipt": {
       "plan": "plan",
-      "paid": "paid",
-      "renews": "renews",
-      "restored": "restored",
-      "renewsYes": "until you cancel",
-      "renewsNo": "never, pay once"
+      "paid": "betalt",
+      "renews": "förnyas",
+      "restored": "återställt",
+      "renewsYes": "tills du avslutar",
+      "renewsNo": "aldrig, engångsbetalning"
     }
   },
   "modules": {
@@ -908,8 +908,8 @@
       "brackets": "parenteser",
       "equals": "lika med",
       "clear": "rensa",
-      "delete": "delete",
-      "negate": "plus or minus"
+      "delete": "ta bort",
+      "negate": "plus eller minus"
     },
     "why": {
       "title": "varför finns den här?",
@@ -1072,81 +1072,81 @@
       "title": "det här exemplet är gratis",
       "body": "lås upp logik för att skriva egna.",
       "cta": "lås upp",
-      "try": "tap the picture below the verdict to step through it."
+      "try": "tryck på bilden under resultatet för att gå igenom det steg för steg."
     },
     "waiting": "gör raderna klara för att se om det följer.",
     "result": "resultat",
     "flow": {
-      "title": "see why",
-      "next": "next step",
-      "replay": "play again",
-      "try": "try an example",
-      "change": "change one thing",
-      "changeHint": "turn a letter over and watch whether the last line still holds.",
-      "flip": "set {{name}} to {{value}}",
+      "title": "se varför",
+      "next": "nästa steg",
+      "replay": "spela upp igen",
+      "try": "testa ett exempel",
+      "change": "ändra en sak",
+      "changeHint": "vänd på en bokstav och se om sista raden fortfarande stämmer.",
+      "flip": "sätt {{name}} till {{value}}",
       "status": {
-        "holds": "every starting line is true here, and so is the last line.",
-        "breaks": "this case breaks it: every starting line is true, and the last line is false.",
-        "idle": "a starting line is false here, so this case cannot break anything."
+        "holds": "alla startrader är sanna här, och sista raden är det också.",
+        "breaks": "det här fallet bryter det: alla startrader är sanna och sista raden är falsk.",
+        "idle": "en startrad är falsk här, så det här fallet kan inte bryta något."
       },
-      "fork": "the last line is not forced",
-      "notForced": "not forced",
-      "notShown": "not shown yet",
-      "breaks": "this case breaks it",
-      "nearest": "closest rule that does follow: {{name}}",
-      "tableValid": "in each lit row the last line is true.",
-      "tableBreak": "the coral row has every starting line true and the last line false.",
+      "fork": "sista raden är inte tvingande",
+      "notForced": "inte tvingande",
+      "notShown": "visas inte än",
+      "breaks": "det här fallet bryter det",
+      "nearest": "närmaste regel som faktiskt följer: {{name}}",
+      "tableValid": "i varje markerad rad är sista raden sann.",
+      "tableBreak": "korallraden har alla startrader sanna och sista raden falsk.",
       "modus-ponens": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is so. so {{b}} is so."
+        "caption": "om {{a}}, så {{b}}. {{a}} stämmer. alltså stämmer {{b}}."
       },
       "modus-tollens": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is not so. so {{a}} cannot be so."
+        "caption": "om {{a}}, så {{b}}. {{b}} stämmer inte. alltså kan {{a}} inte stämma."
       },
       "hypothetical-syllogism": {
-        "caption": "if {{a}}, then {{b}}. if {{b}}, then {{c}}. so if {{a}}, then {{c}}."
+        "caption": "om {{a}}, så {{b}}. om {{b}}, så {{c}}. alltså om {{a}}, så {{c}}."
       },
       "disjunctive-syllogism": {
-        "caption": "{{a}} or {{b}}. {{a}} is not so. so {{b}} is so."
+        "caption": "{{a}} eller {{b}}. {{a}} stämmer inte. alltså stämmer {{b}}."
       },
       "contraposition": {
-        "caption": "if {{a}}, then {{b}}. so if {{b}} is not so, then {{a}} is not so."
+        "caption": "om {{a}}, så {{b}}. alltså om {{b}} inte stämmer, så stämmer inte {{a}}."
       },
       "affirming-the-consequent": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is so. but {{a}} is not forced: something else could make {{b}} so."
+        "caption": "om {{a}}, så {{b}}. {{b}} stämmer. men {{a}} är inte tvingande: något annat kan få {{b}} att stämma."
       },
       "denying-the-antecedent": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is not so. but {{b}} can still be so for another reason."
+        "caption": "om {{a}}, så {{b}}. {{a}} stämmer inte. men {{b}} kan ändå stämma av en annan anledning."
       },
       "generic": {
-        "valid": "in every case where all the starting lines are true, the last line is true too.",
-        "invalid": "there is a case where all the starting lines are true and the last line is not."
+        "valid": "i varje fall där alla startrader är sanna är sista raden också sann.",
+        "invalid": "det finns ett fall där alla startrader är sanna och sista raden inte är det."
       }
     }
   },
   "cancel": {
-    "lowest": "{{n}} over {{d}} is already in lowest terms. Nothing to cancel.",
-    "big": "Both numbers divide by {{gcd}}. They are too big to draw as tiles.",
-    "sayText": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by dividing top and bottom by {{gcd}}",
-    "say": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by cancelling {{list}}",
-    "and": "and",
+    "lowest": "{{n}} över {{d}} är redan förkortat så långt det går. Inget att förkorta.",
+    "big": "Båda talen är delbara med {{gcd}}. De är för stora för att ritas som brickor.",
+    "sayText": "{{a}} över {{b}} förkortas till {{c}} över {{d}} genom att dividera täljare och nämnare med {{gcd}}",
+    "say": "{{a}} över {{b}} förkortas till {{c}} över {{d}} genom att stryka {{list}}",
+    "and": "och",
     "hint": {
-      "step": "Double tap to show the next pair. Touch and hold to play it through.",
-      "auto": "Double tap to skip to the answer, or to play it again at the end. Touch and hold to play it through."
+      "step": "Tryck två gånger för att visa nästa par. Tryck och håll för att spela upp allt.",
+      "auto": "Tryck två gånger för att hoppa till svaret, eller för att spela upp det igen på slutet. Tryck och håll för att spela upp allt."
     },
     "cap": {
-      "factor": "Split each number into prime tiles. Equal numbers share a colour and a shape.",
-      "pair": "A {{v}} on top matches a {{v}} below. Cross them out.",
-      "pairAll": "Equal tiles above and below the line are joined.",
-      "cut": "Cross out each joined pair.",
-      "close": "What is left is the answer."
+      "factor": "Dela upp varje tal i primtalsbrickor. Lika tal delar färg och form.",
+      "pair": "{{v}} överst matchar {{v}} nederst. Stryk dem.",
+      "pairAll": "Lika brickor ovanför och under strecket binds ihop.",
+      "cut": "Stryk varje ihopbundet par.",
+      "close": "Det som blir kvar är svaret."
     },
-    "back": "Back",
-    "next": "Next",
-    "nextPair": "Next pair",
-    "closeUp": "Close up",
-    "skip": "Skip to answer",
-    "replay": "Replay",
-    "panelOf": "Step {{i}} of {{n}}"
+    "back": "Tillbaka",
+    "next": "Nästa",
+    "nextPair": "Nästa par",
+    "closeUp": "Slut ihop",
+    "skip": "Hoppa till svaret",
+    "replay": "Spela upp igen",
+    "panelOf": "Steg {{i}} av {{n}}"
   },
   "loans": {
     "note": {

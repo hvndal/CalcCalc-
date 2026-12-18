@@ -65,14 +65,14 @@
     "space": {
       "everyday": "hverdag",
       "study": "studie",
-      "kitchen": "kitchen",
-      "build": "build"
+      "kitchen": "køkken",
+      "build": "byg"
     },
     "spaceHint": {
       "everyday": "madlavning, penge, byg og hurtige regnestykker",
       "study": "kurser, med udregningen vist",
-      "kitchen": "scaling recipes and cups to grams",
-      "build": "feet, inches and sixteenths"
+      "kitchen": "skaler opskrifter, kopper til gram",
+      "build": "fod, tommer og sekstendedele"
     },
     "about": {
       "everyday": "hurtige værktøjer. kun svaret.",
@@ -81,15 +81,15 @@
       "all": "alt sammen på ét sted."
     },
     "wordmark": "calcCalc",
-    "yourTools": "your tools",
-    "count": "{{shown}} of {{total}}",
-    "calmTitle": "Calm mode",
-    "calmOn": "On: bigger numbers, no bounce.",
-    "calmOff": "Off: the usual look and motion.",
+    "yourTools": "dine værktøjer",
+    "count": "{{shown}} af {{total}}",
+    "calmTitle": "Rolig visning",
+    "calmOn": "Til: større tal, ingen hop.",
+    "calmOff": "Fra: det sædvanlige udseende og de sædvanlige bevægelser.",
     "plus": "calcCalc Plus",
-    "plusCta": "see plans",
-    "plusCtaTrial": "start free trial",
-    "plusTrialGeneric": "free trial"
+    "plusCta": "se planer",
+    "plusCtaTrial": "start gratis prøveperiode",
+    "plusTrialGeneric": "gratis prøveperiode"
   },
   "onboarding": {
     "s1": {
@@ -143,7 +143,7 @@
     "assist": {
       "title": "tal er svære for mig",
       "body": "roligere skærme: færre ting ad gangen, enkle ord, intet på tid. virker sammen med alt ovenfor.",
-      "switch": "calm"
+      "switch": "rolig"
     },
     "setup": {
       "title": "dine valg",
@@ -158,33 +158,33 @@
       "later": "ændr alt det her senere i indstillinger",
       "edit": "redigér"
     },
-    "chooseFirst": "choose one to go on",
-    "counter": "{{n}} of {{total}}",
-    "later": "later",
-    "startCalc": "start calculating",
-    "selected": "selected",
+    "chooseFirst": "vælg en for at fortsætte",
+    "counter": "{{n}} af {{total}}",
+    "later": "senere",
+    "startCalc": "begynd at regne",
+    "selected": "valgt",
     "proTag": "pro",
     "slide1": {
-      "title": "Maths that shows its work",
-      "body": "Type it, press =, and see the working. Fractions stay exact until you ask for a decimal.",
-      "hint": "press ="
+      "title": "Matematik, der viser regnestykket",
+      "body": "Skriv det, tryk på = og se udregningen. Brøker forbliver præcise, indtil du beder om en decimal.",
+      "hint": "tryk på ="
     },
     "slide2": {
-      "title": "Pick your ink",
-      "body": "Six colourways. Zine is free; five more come with calcCalc Pro. Everything re-prints in your ink."
+      "title": "Vælg dit blæk",
+      "body": "Seks farvetemaer. Fanzine er gratis; fem flere følger med calcCalc Pro. Alt bliver trykt om i dit blæk."
     },
     "slide3": {
-      "title": "Calm when you want it",
-      "body": "Calm mode keeps things quiet: no bounce, plain words under the keys, one step at a time. Your phone's Reduce Motion setting is respected either way."
+      "title": "Ro, når du vil have det",
+      "body": "Rolig visning holder tingene stille: ingen hop, enkle ord under tasterne, ét trin ad gangen. Din telefons indstilling Reducer bevægelse respekteres i begge tilfælde."
     },
     "calmChip": {
-      "bounce": "no bounce",
-      "words": "plain words",
-      "steps": "one step at a time"
+      "bounce": "ingen hop",
+      "words": "enkle ord",
+      "steps": "ét trin ad gangen"
     },
     "make": {
-      "title": "make it yours",
-      "body": "three quick answers choose what Home leads with. skip any: you can change them later in Settings."
+      "title": "gør den til din",
+      "body": "tre hurtige svar bestemmer, hvad startskærmen åbner med. spring over, hvad du vil: du kan ændre dem senere i indstillinger."
     }
   },
   "settings": {
@@ -231,26 +231,26 @@
     "haptics": "små tryk du kan mærke",
     "feelBody": "små klik og et lille tryk under fingeren. lyde er slået fra, når telefonen er på lydløs.",
     "appIcon": "appikon",
-    "restored": "your purchases are back",
-    "reading": "reading support",
-    "readingNote": "choices, not treatments. try them and keep what feels easier. all start off.",
-    "readingSteps": "one step at a time",
-    "readingStepsBody": "show the working one step at a time, with a count.",
-    "roomy": "roomier text",
-    "roomyBody": "more space between lines, letters and words. numbers are never respaced.",
-    "tint": "paper tint",
-    "tintNone": "none",
-    "tintCream": "cream",
-    "tintBlue": "blue",
-    "tintGreen": "green",
-    "tintNight": "the tint is not drawn in the night theme.",
-    "previewStep1": "look for a part that is on the top and on the bottom.",
-    "previewStep2": "cross out that part on both.",
-    "previewStep3": "what is left is the answer.",
-    "previewStepCount": "step {{n}} of {{total}}",
-    "previewNext": "next step",
-    "previewRoomy": "this is how a few lines of plain words read with your spacing.",
-    "previewTint": "this is how the page looks behind the words with your tint."
+    "restored": "dine køb er tilbage",
+    "reading": "læsehjælp",
+    "readingNote": "valg, ikke behandlinger. prøv dem, og behold det, der føles lettere. alle starter slået fra.",
+    "readingSteps": "ét trin ad gangen",
+    "readingStepsBody": "vis udregningen ét trin ad gangen, med en tæller.",
+    "roomy": "luftigere tekst",
+    "roomyBody": "mere plads mellem linjer, bogstaver og ord. tal får aldrig ændret afstand.",
+    "tint": "papirfarve",
+    "tintNone": "ingen",
+    "tintCream": "creme",
+    "tintBlue": "blå",
+    "tintGreen": "grøn",
+    "tintNight": "farvetonen vises ikke i nattemaet.",
+    "previewStep1": "find en del, der står både øverst og nederst.",
+    "previewStep2": "streg den del ud begge steder.",
+    "previewStep3": "det, der er tilbage, er svaret.",
+    "previewStepCount": "trin {{n}} af {{total}}",
+    "previewNext": "næste trin",
+    "previewRoomy": "sådan læses nogle få linjer med enkle ord med din afstand.",
+    "previewTint": "sådan ser siden ud bag ordene med din farvetone."
   },
   "calc": {
     "clear": "AC",
@@ -265,28 +265,28 @@
     "repeating": "{{value}} gentages",
     "repeatingPart": "{{value}}, derefter gentages {{digits}}",
     "answer": "svar",
-    "typing": "keep typing",
-    "delete": "delete",
-    "mixedForm": "show as mixed number",
-    "travelHint": "answer travels ↓",
-    "exactAnswer": "Exact answer",
-    "decimalAnswer": "Decimal answer",
-    "flipHint": "tap to flip · exact first",
-    "viewExact": "show exact answer",
-    "viewDecimal": "show decimal answer",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "save": "Save",
-    "saved": "Saved",
-    "negate": "plus or minus",
-    "historyTitle": "History",
-    "historyOpen": "open history",
-    "historyEmpty": "Nothing here yet. Each answer you get with = is kept here, and Save pins one.",
-    "historyUse": "use {{line}}",
-    "historyClear": "clear history",
-    "historyRemove": "remove {{line}}",
-    "historySaved": "saved"
+    "typing": "bliv ved med at skrive",
+    "delete": "slet",
+    "mixedForm": "vis som blandet tal",
+    "travelHint": "svaret rejser ned ↓",
+    "exactAnswer": "Præcist svar",
+    "decimalAnswer": "Decimalsvar",
+    "flipHint": "tryk for at vende · præcis først",
+    "viewExact": "vis det præcise svar",
+    "viewDecimal": "vis decimalsvaret",
+    "copy": "Kopiér",
+    "copied": "Kopieret",
+    "share": "Del",
+    "save": "Gem",
+    "saved": "Gemt",
+    "negate": "plus eller minus",
+    "historyTitle": "Historik",
+    "historyOpen": "åbn historik",
+    "historyEmpty": "Her er der endnu intet. Hvert svar, du får med =, bliver gemt her, og Gem fastholder et.",
+    "historyUse": "brug {{line}}",
+    "historyClear": "ryd historik",
+    "historyRemove": "fjern {{line}}",
+    "historySaved": "gemt"
   },
   "cooking": {
     "title": "madlavning",
@@ -300,11 +300,11 @@
     "factor": "{{to}} ÷ {{from}} = {{times}}. hver mængde × {{times}}.",
     "sayFactor": "opskriften giver {{from}}. du vil have {{to}}. så hver mængde er {{times}} gange så stor.",
     "was": "var {{was}}",
-    "empty": "no recipe yet. paste one above, or start from an example.",
-    "tryExample": "try an example recipe",
-    "tagAsWritten": "as written",
-    "densityOf": "typical: {{g}} g per cup",
-    "share": "scaled recipe"
+    "empty": "ingen opskrift endnu. indsæt en ovenfor, eller start med et eksempel.",
+    "tryExample": "prøv en eksempelopskrift",
+    "tagAsWritten": "som skrevet",
+    "densityOf": "typisk: {{g}} g pr. kop",
+    "share": "skaleret opskrift"
   },
   "build": {
     "title": "byg",
@@ -330,11 +330,11 @@
     "placeholderB": "2' 4 1/2\"",
     "operator": "regneart",
     "zero": "0 in",
-    "roundedTo": "rounded to 1/{{den}}",
-    "cursor": "length cursor",
-    "cursorHint": "swipe up or down to change the length by one 1/{{den}}",
-    "footMark": "foot mark",
-    "inchMark": "inch mark"
+    "roundedTo": "rundet til 1/{{den}}",
+    "cursor": "længdemarkør",
+    "cursorHint": "stryg op eller ned for at ændre længden med én 1/{{den}}",
+    "footMark": "fodmærke",
+    "inchMark": "tommemærke"
   },
   "money": {
     "title": "penge",
@@ -372,8 +372,8 @@
       "after": "så det koster {{after}}.",
       "tax": "{{pct}} % moms oveni giver {{final}}."
     },
-    "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "reason": "{{field}}: skriv et tal, f.eks. {{example}}",
+    "reasonCalm": "{{field}}: det her er ikke et tal endnu. prøv {{example}}",
     "percent": "procent",
     "tax": "moms",
     "pct": {
@@ -521,13 +521,13 @@
     "badMatrix": "udfyld alle felter med et tal",
     "mode": "tilstand",
     "kind": "afsnit",
-    "graph": "graph of the polynomial and its {{what}}",
-    "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
-    "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
-    "sieveKey": "prime (grid shows 1 to {{max}})",
-    "replay": "replay",
-    "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example"
+    "graph": "graf over polynomiet og {{what}}",
+    "sieveAlt": "gitter med tallene 1 til {{max}}, hvor multiplerne er streget ud. primtallene er: {{primes}}",
+    "sieveWhy": "streg alle multipla af hvert tal, der stadig står, ud. det, der er tilbage, er primtal.",
+    "sieveKey": "primtal (gitteret viser 1 til {{max}})",
+    "replay": "afspil igen",
+    "check": "tjek: matrix gange sin inverse er identitetsmatricen",
+    "freeExample": "gratis eksempel"
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -552,29 +552,29 @@
     "save": "spar {{pct}} % i forhold til månedligt",
     "f3": "logik: tjek alle argumenter, sandhedstabeller",
     "f4": "fem ekstra appikoner",
-    "buy": "get {{plan}}: {{price}} {{period}}",
-    "buyOnce": "get {{plan}}: {{price}}, pay once",
-    "buying": "talking to the store...",
-    "restoring": "checking your purchases...",
-    "previewing": "previewing {{name}}",
-    "previewBody": "this is only a preview. you choose your colors in settings after you unlock them.",
-    "thanks": "you're in. thank you!",
-    "tapToContinue": "tap anywhere to continue",
-    "done": "continue",
-    "sub": "five more colourways, the lab and logic.",
-    "best": "best",
-    "unlocked": "all five colourways are unlocked.",
-    "startUsing": "start using Pro",
-    "manage": "manage or cancel in your Apple Account settings. restore on any device.",
-    "trial": "start your trial, then {{price}} {{period}}",
-    "trialFor": "start {{trial}}, then {{price}} {{period}}",
+    "buy": "få {{plan}}: {{price}} {{period}}",
+    "buyOnce": "få {{plan}}: {{price}}, betal én gang",
+    "buying": "snakker med butikken...",
+    "restoring": "tjekker dine køb...",
+    "previewing": "forhåndsviser {{name}}",
+    "previewBody": "det her er kun en forhåndsvisning. du vælger dine farver i indstillinger, når du har låst dem op.",
+    "thanks": "du er med. tak!",
+    "tapToContinue": "tryk hvor som helst for at fortsætte",
+    "done": "fortsæt",
+    "sub": "fem farvetemaer mere, labben og logikken.",
+    "best": "bedst",
+    "unlocked": "alle fem farvetemaer er låst op.",
+    "startUsing": "begynd at bruge Pro",
+    "manage": "administrer eller opsig i indstillingerne for din Apple-konto. gendan på enhver enhed.",
+    "trial": "start din prøveperiode, derefter {{price}} {{period}}",
+    "trialFor": "start {{trial}}, derefter {{price}} {{period}}",
     "receipt": {
       "plan": "plan",
-      "paid": "paid",
-      "renews": "renews",
-      "restored": "restored",
-      "renewsYes": "until you cancel",
-      "renewsNo": "never, pay once"
+      "paid": "betalt",
+      "renews": "fornyes",
+      "restored": "gendannet",
+      "renewsYes": "indtil du opsiger",
+      "renewsNo": "aldrig, betal én gang"
     }
   },
   "modules": {
@@ -599,9 +599,9 @@
     },
     "cooking": {
       "how": "Indsæt en opskrift og vælg antal portioner: alle mængder regnes om. Slå gram til for at veje i stedet for at måle.",
-      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
-      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
-      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "ex1": "1 1/2 kopper hvedemel\n1 kop mælk\n2 tbsp sukker",
+      "ex2": "250 g smør\n3/4 kop brun farin\n1 tsk natron",
+      "ex3": "2-3 tbsp olivenolie\n1/2 kop ris\nen knivspids salt",
       "keywords": "køkken, bagning, opskrift, dl, gram, portioner"
     },
     "build": {
@@ -908,8 +908,8 @@
       "brackets": "parenteser",
       "equals": "lig med",
       "clear": "ryd",
-      "delete": "delete",
-      "negate": "plus or minus"
+      "delete": "slet",
+      "negate": "plus eller minus"
     },
     "why": {
       "title": "hvorfor er den her?",
@@ -1072,81 +1072,81 @@
       "title": "det her eksempel er gratis",
       "body": "lås logik op for at skrive dine egne.",
       "cta": "lås op",
-      "try": "tap the picture below the verdict to step through it."
+      "try": "tryk på billedet under dommen for at gå det igennem trin for trin."
     },
     "waiting": "gør linjerne færdige for at se, om det følger.",
     "result": "resultat",
     "flow": {
-      "title": "see why",
-      "next": "next step",
-      "replay": "play again",
-      "try": "try an example",
-      "change": "change one thing",
-      "changeHint": "turn a letter over and watch whether the last line still holds.",
-      "flip": "set {{name}} to {{value}}",
+      "title": "se hvorfor",
+      "next": "næste trin",
+      "replay": "afspil igen",
+      "try": "prøv et eksempel",
+      "change": "ændr én ting",
+      "changeHint": "vend et bogstav om og se, om den sidste linje stadig holder.",
+      "flip": "sæt {{name}} til {{value}}",
       "status": {
-        "holds": "every starting line is true here, and so is the last line.",
-        "breaks": "this case breaks it: every starting line is true, and the last line is false.",
-        "idle": "a starting line is false here, so this case cannot break anything."
+        "holds": "her er alle startlinjer sande, og det er den sidste linje også.",
+        "breaks": "det her tilfælde bryder det: alle startlinjer er sande, og den sidste linje er falsk.",
+        "idle": "her er en startlinje falsk, så det her tilfælde kan ikke bryde noget."
       },
-      "fork": "the last line is not forced",
-      "notForced": "not forced",
-      "notShown": "not shown yet",
-      "breaks": "this case breaks it",
-      "nearest": "closest rule that does follow: {{name}}",
-      "tableValid": "in each lit row the last line is true.",
-      "tableBreak": "the coral row has every starting line true and the last line false.",
+      "fork": "den sidste linje er ikke tvunget",
+      "notForced": "ikke tvunget",
+      "notShown": "vises ikke endnu",
+      "breaks": "det her tilfælde bryder det",
+      "nearest": "nærmeste regel, der følger: {{name}}",
+      "tableValid": "i hver fremhævet række er den sidste linje sand.",
+      "tableBreak": "den koralfarvede række har alle startlinjer sande og den sidste linje falsk.",
       "modus-ponens": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is so. so {{b}} is so."
+        "caption": "hvis {{a}}, så {{b}}. {{a}} gælder. så gælder {{b}}."
       },
       "modus-tollens": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is not so. so {{a}} cannot be so."
+        "caption": "hvis {{a}}, så {{b}}. {{b}} gælder ikke. så kan {{a}} ikke gælde."
       },
       "hypothetical-syllogism": {
-        "caption": "if {{a}}, then {{b}}. if {{b}}, then {{c}}. so if {{a}}, then {{c}}."
+        "caption": "hvis {{a}}, så {{b}}. hvis {{b}}, så {{c}}. så hvis {{a}}, så {{c}}."
       },
       "disjunctive-syllogism": {
-        "caption": "{{a}} or {{b}}. {{a}} is not so. so {{b}} is so."
+        "caption": "{{a}} eller {{b}}. {{a}} gælder ikke. så gælder {{b}}."
       },
       "contraposition": {
-        "caption": "if {{a}}, then {{b}}. so if {{b}} is not so, then {{a}} is not so."
+        "caption": "hvis {{a}}, så {{b}}. så hvis {{b}} ikke gælder, så gælder {{a}} ikke."
       },
       "affirming-the-consequent": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is so. but {{a}} is not forced: something else could make {{b}} so."
+        "caption": "hvis {{a}}, så {{b}}. {{b}} gælder. men {{a}} er ikke tvunget: noget andet kan få {{b}} til at gælde."
       },
       "denying-the-antecedent": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is not so. but {{b}} can still be so for another reason."
+        "caption": "hvis {{a}}, så {{b}}. {{a}} gælder ikke. men {{b}} kan stadig gælde af en anden grund."
       },
       "generic": {
-        "valid": "in every case where all the starting lines are true, the last line is true too.",
-        "invalid": "there is a case where all the starting lines are true and the last line is not."
+        "valid": "i hvert tilfælde, hvor alle startlinjer er sande, er den sidste linje også sand.",
+        "invalid": "der findes et tilfælde, hvor alle startlinjer er sande, og den sidste linje ikke er det."
       }
     }
   },
   "cancel": {
-    "lowest": "{{n}} over {{d}} is already in lowest terms. Nothing to cancel.",
-    "big": "Both numbers divide by {{gcd}}. They are too big to draw as tiles.",
-    "sayText": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by dividing top and bottom by {{gcd}}",
-    "say": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by cancelling {{list}}",
-    "and": "and",
+    "lowest": "{{n}} over {{d}} er allerede uforkortelig. Der er intet at forkorte.",
+    "big": "Begge tal kan divideres med {{gcd}}. De er for store til at tegne som brikker.",
+    "sayText": "{{a}} over {{b}} forkortes til {{c}} over {{d}} ved at dividere øverst og nederst med {{gcd}}",
+    "say": "{{a}} over {{b}} forkortes til {{c}} over {{d}} ved at stryge {{list}}",
+    "and": "og",
     "hint": {
-      "step": "Double tap to show the next pair. Touch and hold to play it through.",
-      "auto": "Double tap to skip to the answer, or to play it again at the end. Touch and hold to play it through."
+      "step": "Tryk to gange for at vise næste par. Tryk og hold for at afspille det hele.",
+      "auto": "Tryk to gange for at springe til svaret eller afspille det igen til sidst. Tryk og hold for at afspille det hele."
     },
     "cap": {
-      "factor": "Split each number into prime tiles. Equal numbers share a colour and a shape.",
-      "pair": "A {{v}} on top matches a {{v}} below. Cross them out.",
-      "pairAll": "Equal tiles above and below the line are joined.",
-      "cut": "Cross out each joined pair.",
-      "close": "What is left is the answer."
+      "factor": "Del hvert tal op i primtalsbrikker. Ens tal har samme farve og form.",
+      "pair": "En {{v}} øverst matcher en {{v}} nederst. Streg dem ud.",
+      "pairAll": "Ens brikker over og under stregen forbindes.",
+      "cut": "Streg hvert forbundet par ud.",
+      "close": "Det, der er tilbage, er svaret."
     },
-    "back": "Back",
-    "next": "Next",
-    "nextPair": "Next pair",
-    "closeUp": "Close up",
-    "skip": "Skip to answer",
-    "replay": "Replay",
-    "panelOf": "Step {{i}} of {{n}}"
+    "back": "Tilbage",
+    "next": "Næste",
+    "nextPair": "Næste par",
+    "closeUp": "Luk sammen",
+    "skip": "Spring til svaret",
+    "replay": "Afspil igen",
+    "panelOf": "Trin {{i}} af {{n}}"
   },
   "loans": {
     "note": {

@@ -65,14 +65,14 @@
     "space": {
       "everyday": "hằng ngày",
       "study": "việc học",
-      "kitchen": "kitchen",
-      "build": "build"
+      "kitchen": "bếp",
+      "build": "tự làm"
     },
     "spaceHint": {
       "everyday": "nấu ăn, tiền bạc, tự làm và tính nhanh",
       "study": "các môn học, có hiện các bước giải",
-      "kitchen": "scaling recipes and cups to grams",
-      "build": "feet, inches and sixteenths"
+      "kitchen": "chia tỉ lệ công thức, cốc sang gam",
+      "build": "feet, inch và một phần mười sáu"
     },
     "about": {
       "everyday": "công cụ nhanh. chỉ có kết quả.",
@@ -81,15 +81,15 @@
       "all": "mọi thứ, ở một nơi."
     },
     "wordmark": "calcCalc",
-    "yourTools": "your tools",
-    "count": "{{shown}} of {{total}}",
-    "calmTitle": "Calm mode",
-    "calmOn": "On: bigger numbers, no bounce.",
-    "calmOff": "Off: the usual look and motion.",
+    "yourTools": "công cụ của bạn",
+    "count": "{{shown}} trên {{total}}",
+    "calmTitle": "Chế độ nhẹ nhàng",
+    "calmOn": "Bật: số to hơn, không nảy.",
+    "calmOff": "Tắt: giao diện và chuyển động như thường lệ.",
     "plus": "calcCalc Plus",
-    "plusCta": "see plans",
-    "plusCtaTrial": "start free trial",
-    "plusTrialGeneric": "free trial"
+    "plusCta": "xem các gói",
+    "plusCtaTrial": "bắt đầu dùng thử miễn phí",
+    "plusTrialGeneric": "dùng thử miễn phí"
   },
   "onboarding": {
     "s1": {
@@ -143,7 +143,7 @@
     "assist": {
       "title": "tôi thấy các con số khó",
       "body": "màn hình nhẹ nhàng hơn: ít thứ cùng lúc hơn, từ ngữ đơn giản, không tính giờ. dùng được cùng mọi lựa chọn ở trên.",
-      "switch": "calm"
+      "switch": "nhẹ nhàng"
     },
     "setup": {
       "title": "thiết lập của bạn",
@@ -158,33 +158,33 @@
       "later": "đổi bất cứ lúc nào trong cài đặt",
       "edit": "sửa"
     },
-    "chooseFirst": "choose one to go on",
-    "counter": "{{n}} of {{total}}",
-    "later": "later",
-    "startCalc": "start calculating",
-    "selected": "selected",
+    "chooseFirst": "chọn một để tiếp tục",
+    "counter": "{{n}} trên {{total}}",
+    "later": "để sau",
+    "startCalc": "bắt đầu tính",
+    "selected": "đã chọn",
     "proTag": "pro",
     "slide1": {
-      "title": "Maths that shows its work",
-      "body": "Type it, press =, and see the working. Fractions stay exact until you ask for a decimal.",
-      "hint": "press ="
+      "title": "Toán học cho thấy từng bước giải",
+      "body": "Gõ vào, nhấn = và xem các bước giải. Phân số giữ nguyên chính xác cho đến khi bạn cần số thập phân.",
+      "hint": "nhấn ="
     },
     "slide2": {
-      "title": "Pick your ink",
-      "body": "Six colourways. Zine is free; five more come with calcCalc Pro. Everything re-prints in your ink."
+      "title": "Chọn màu mực của bạn",
+      "body": "Sáu bảng màu. Zine miễn phí; năm bảng nữa đi kèm calcCalc Pro. Mọi thứ được in lại bằng màu mực của bạn."
     },
     "slide3": {
-      "title": "Calm when you want it",
-      "body": "Calm mode keeps things quiet: no bounce, plain words under the keys, one step at a time. Your phone's Reduce Motion setting is respected either way."
+      "title": "Nhẹ nhàng khi bạn muốn",
+      "body": "Chế độ nhẹ nhàng giữ mọi thứ yên tĩnh: không nảy, từ ngữ đơn giản dưới các phím, từng bước một. Cài đặt Giảm chuyển động của điện thoại bạn luôn được tôn trọng."
     },
     "calmChip": {
-      "bounce": "no bounce",
-      "words": "plain words",
-      "steps": "one step at a time"
+      "bounce": "không nảy",
+      "words": "từ ngữ đơn giản",
+      "steps": "từng bước một"
     },
     "make": {
-      "title": "make it yours",
-      "body": "three quick answers choose what Home leads with. skip any: you can change them later in Settings."
+      "title": "biến nó thành của bạn",
+      "body": "ba câu trả lời nhanh quyết định màn hình chính hiện gì trước. câu nào cũng bỏ qua được: bạn có thể đổi sau trong Cài đặt."
     }
   },
   "settings": {
@@ -231,26 +231,26 @@
     "haptics": "rung khi chạm",
     "feelBody": "tiếng tách nhỏ và một cú rung dưới ngón tay. âm thanh vẫn tắt khi điện thoại ở chế độ im lặng.",
     "appIcon": "biểu tượng ứng dụng",
-    "restored": "your purchases are back",
-    "reading": "reading support",
-    "readingNote": "choices, not treatments. try them and keep what feels easier. all start off.",
-    "readingSteps": "one step at a time",
-    "readingStepsBody": "show the working one step at a time, with a count.",
-    "roomy": "roomier text",
-    "roomyBody": "more space between lines, letters and words. numbers are never respaced.",
-    "tint": "paper tint",
-    "tintNone": "none",
-    "tintCream": "cream",
-    "tintBlue": "blue",
-    "tintGreen": "green",
-    "tintNight": "the tint is not drawn in the night theme.",
-    "previewStep1": "look for a part that is on the top and on the bottom.",
-    "previewStep2": "cross out that part on both.",
-    "previewStep3": "what is left is the answer.",
-    "previewStepCount": "step {{n}} of {{total}}",
-    "previewNext": "next step",
-    "previewRoomy": "this is how a few lines of plain words read with your spacing.",
-    "previewTint": "this is how the page looks behind the words with your tint."
+    "restored": "các giao dịch mua của bạn đã trở lại",
+    "reading": "hỗ trợ đọc",
+    "readingNote": "là lựa chọn, không phải điều trị. thử rồi giữ lại cái nào thấy dễ hơn. tất cả đều tắt lúc đầu.",
+    "readingSteps": "từng bước một",
+    "readingStepsBody": "hiện các bước giải từng bước một, kèm số đếm.",
+    "roomy": "chữ thoáng hơn",
+    "roomyBody": "thêm khoảng cách giữa dòng, chữ cái và từ. số thì không bao giờ bị giãn.",
+    "tint": "màu giấy",
+    "tintNone": "không",
+    "tintCream": "kem",
+    "tintBlue": "xanh dương",
+    "tintGreen": "xanh lá",
+    "tintNight": "màu giấy không hiện ở giao diện ban đêm.",
+    "previewStep1": "tìm phần có ở cả trên lẫn dưới.",
+    "previewStep2": "gạch bỏ phần đó ở cả hai.",
+    "previewStep3": "phần còn lại là đáp án.",
+    "previewStepCount": "bước {{n}} trên {{total}}",
+    "previewNext": "bước tiếp theo",
+    "previewRoomy": "vài dòng chữ đơn giản đọc như thế này với khoảng cách của bạn.",
+    "previewTint": "đây là nền trang phía sau chữ với màu giấy của bạn."
   },
   "calc": {
     "clear": "AC",
@@ -265,28 +265,28 @@
     "repeating": "{{value}} lặp lại",
     "repeatingPart": "{{value}}, rồi {{digits}} lặp lại",
     "answer": "đáp án",
-    "typing": "keep typing",
-    "delete": "delete",
-    "mixedForm": "show as mixed number",
-    "travelHint": "answer travels ↓",
-    "exactAnswer": "Exact answer",
-    "decimalAnswer": "Decimal answer",
-    "flipHint": "tap to flip · exact first",
-    "viewExact": "show exact answer",
-    "viewDecimal": "show decimal answer",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "save": "Save",
-    "saved": "Saved",
-    "negate": "plus or minus",
-    "historyTitle": "History",
-    "historyOpen": "open history",
-    "historyEmpty": "Nothing here yet. Each answer you get with = is kept here, and Save pins one.",
-    "historyUse": "use {{line}}",
-    "historyClear": "clear history",
-    "historyRemove": "remove {{line}}",
-    "historySaved": "saved"
+    "typing": "gõ tiếp",
+    "delete": "xóa",
+    "mixedForm": "hiện dạng hỗn số",
+    "travelHint": "đáp án trôi xuống ↓",
+    "exactAnswer": "Đáp án chính xác",
+    "decimalAnswer": "Đáp án thập phân",
+    "flipHint": "chạm để lật · chính xác trước",
+    "viewExact": "hiện đáp án chính xác",
+    "viewDecimal": "hiện đáp án thập phân",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "share": "Chia sẻ",
+    "save": "Lưu",
+    "saved": "Đã lưu",
+    "negate": "dương hoặc âm",
+    "historyTitle": "Lịch sử",
+    "historyOpen": "mở lịch sử",
+    "historyEmpty": "Chưa có gì ở đây. Mỗi đáp án bạn nhận bằng = đều được giữ ở đây, và Lưu sẽ ghim một cái.",
+    "historyUse": "dùng {{line}}",
+    "historyClear": "xóa lịch sử",
+    "historyRemove": "xóa {{line}}",
+    "historySaved": "đã lưu"
   },
   "cooking": {
     "title": "nấu ăn",
@@ -300,11 +300,11 @@
     "factor": "{{to}} ÷ {{from}} = {{times}}. mỗi lượng × {{times}}.",
     "sayFactor": "công thức này cho {{from}}. bạn muốn {{to}}. nên mỗi lượng to gấp {{times}} lần.",
     "was": "trước là {{was}}",
-    "empty": "no recipe yet. paste one above, or start from an example.",
-    "tryExample": "try an example recipe",
-    "tagAsWritten": "as written",
-    "densityOf": "typical: {{g}} g per cup",
-    "share": "scaled recipe"
+    "empty": "chưa có công thức nào. dán một công thức ở trên, hoặc bắt đầu từ ví dụ.",
+    "tryExample": "thử một công thức mẫu",
+    "tagAsWritten": "như đã viết",
+    "densityOf": "thường: {{g}} g mỗi cốc",
+    "share": "công thức đã chia tỉ lệ"
   },
   "build": {
     "title": "tự làm",
@@ -330,11 +330,11 @@
     "placeholderB": "2' 4 1/2\"",
     "operator": "phép tính",
     "zero": "0 in",
-    "roundedTo": "rounded to 1/{{den}}",
-    "cursor": "length cursor",
-    "cursorHint": "swipe up or down to change the length by one 1/{{den}}",
-    "footMark": "foot mark",
-    "inchMark": "inch mark"
+    "roundedTo": "làm tròn đến 1/{{den}}",
+    "cursor": "con trỏ chiều dài",
+    "cursorHint": "vuốt lên hoặc xuống để đổi chiều dài thêm 1/{{den}}",
+    "footMark": "vạch feet",
+    "inchMark": "vạch inch"
   },
   "money": {
     "title": "tiền bạc",
@@ -372,8 +372,8 @@
       "after": "nên giá còn {{after}}.",
       "tax": "thuế {{pct}}% cộng thêm thành {{final}}."
     },
-    "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "reason": "{{field}}: nhập một số, ví dụ {{example}}",
+    "reasonCalm": "{{field}}: đây chưa phải là số. thử {{example}}",
     "percent": "phần trăm",
     "tax": "thuế",
     "pct": {
@@ -521,13 +521,13 @@
     "badMatrix": "điền số vào mọi ô",
     "mode": "chế độ",
     "kind": "phần",
-    "graph": "graph of the polynomial and its {{what}}",
-    "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
-    "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
-    "sieveKey": "prime (grid shows 1 to {{max}})",
-    "replay": "replay",
-    "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example"
+    "graph": "đồ thị của đa thức và {{what}} của nó",
+    "sieveAlt": "lưới các số từ 1 đến {{max}} với các bội số đã gạch bỏ. các số nguyên tố là: {{primes}}",
+    "sieveWhy": "gạch bỏ mọi bội số của mỗi số còn lại. phần còn lại là số nguyên tố.",
+    "sieveKey": "số nguyên tố (lưới hiện từ 1 đến {{max}})",
+    "replay": "phát lại",
+    "check": "kiểm tra: ma trận nhân nghịch đảo của nó là ma trận đơn vị",
+    "freeExample": "ví dụ miễn phí"
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -552,29 +552,29 @@
     "save": "tiết kiệm {{pct}}% so với gói tháng",
     "f3": "logic: kiểm tra mọi lập luận, bảng chân trị",
     "f4": "thêm năm biểu tượng ứng dụng",
-    "buy": "get {{plan}}: {{price}} {{period}}",
-    "buyOnce": "get {{plan}}: {{price}}, pay once",
-    "buying": "talking to the store...",
-    "restoring": "checking your purchases...",
-    "previewing": "previewing {{name}}",
-    "previewBody": "this is only a preview. you choose your colors in settings after you unlock them.",
-    "thanks": "you're in. thank you!",
-    "tapToContinue": "tap anywhere to continue",
-    "done": "continue",
-    "sub": "five more colourways, the lab and logic.",
-    "best": "best",
-    "unlocked": "all five colourways are unlocked.",
-    "startUsing": "start using Pro",
-    "manage": "manage or cancel in your Apple Account settings. restore on any device.",
-    "trial": "start your trial, then {{price}} {{period}}",
-    "trialFor": "start {{trial}}, then {{price}} {{period}}",
+    "buy": "nhận {{plan}}: {{price}} {{period}}",
+    "buyOnce": "nhận {{plan}}: {{price}}, trả một lần",
+    "buying": "đang kết nối với cửa hàng...",
+    "restoring": "đang kiểm tra các giao dịch mua của bạn...",
+    "previewing": "đang xem trước {{name}}",
+    "previewBody": "đây chỉ là bản xem trước. bạn chọn màu trong cài đặt sau khi mở khóa.",
+    "thanks": "bạn đã vào rồi. cảm ơn bạn!",
+    "tapToContinue": "chạm vào bất cứ đâu để tiếp tục",
+    "done": "tiếp tục",
+    "sub": "thêm năm bảng màu, phòng lab và logic.",
+    "best": "tốt nhất",
+    "unlocked": "cả năm bảng màu đã được mở khóa.",
+    "startUsing": "bắt đầu dùng Pro",
+    "manage": "quản lý hoặc hủy trong cài đặt Tài khoản Apple của bạn. khôi phục trên mọi thiết bị.",
+    "trial": "bắt đầu dùng thử, sau đó {{price}} {{period}}",
+    "trialFor": "bắt đầu {{trial}}, sau đó {{price}} {{period}}",
     "receipt": {
-      "plan": "plan",
-      "paid": "paid",
-      "renews": "renews",
-      "restored": "restored",
-      "renewsYes": "until you cancel",
-      "renewsNo": "never, pay once"
+      "plan": "gói",
+      "paid": "đã trả",
+      "renews": "gia hạn",
+      "restored": "đã khôi phục",
+      "renewsYes": "đến khi bạn hủy",
+      "renewsNo": "không bao giờ, trả một lần"
     }
   },
   "modules": {
@@ -908,8 +908,8 @@
       "brackets": "ngoặc",
       "equals": "bằng",
       "clear": "xóa",
-      "delete": "delete",
-      "negate": "plus or minus"
+      "delete": "xóa",
+      "negate": "dương hoặc âm"
     },
     "why": {
       "title": "vì sao có cái này?",
@@ -1072,81 +1072,81 @@
       "title": "ví dụ này miễn phí",
       "body": "mở khóa logic để tự viết.",
       "cta": "mở khóa",
-      "try": "tap the picture below the verdict to step through it."
+      "try": "chạm vào hình dưới kết quả để xem từng bước."
     },
     "waiting": "hoàn thành các dòng để xem có suy ra được không.",
     "result": "kết quả",
     "flow": {
-      "title": "see why",
-      "next": "next step",
-      "replay": "play again",
-      "try": "try an example",
-      "change": "change one thing",
-      "changeHint": "turn a letter over and watch whether the last line still holds.",
-      "flip": "set {{name}} to {{value}}",
+      "title": "xem vì sao",
+      "next": "bước tiếp theo",
+      "replay": "phát lại",
+      "try": "thử một ví dụ",
+      "change": "đổi một thứ",
+      "changeHint": "lật một chữ cái và xem dòng cuối còn đúng không.",
+      "flip": "đặt {{name}} thành {{value}}",
       "status": {
-        "holds": "every starting line is true here, and so is the last line.",
-        "breaks": "this case breaks it: every starting line is true, and the last line is false.",
-        "idle": "a starting line is false here, so this case cannot break anything."
+        "holds": "ở đây mọi dòng đầu đều đúng, và dòng cuối cũng đúng.",
+        "breaks": "trường hợp này làm nó sai: mọi dòng đầu đúng, còn dòng cuối sai.",
+        "idle": "ở đây có một dòng đầu sai, nên trường hợp này không thể làm gì sai được."
       },
-      "fork": "the last line is not forced",
-      "notForced": "not forced",
-      "notShown": "not shown yet",
-      "breaks": "this case breaks it",
-      "nearest": "closest rule that does follow: {{name}}",
-      "tableValid": "in each lit row the last line is true.",
-      "tableBreak": "the coral row has every starting line true and the last line false.",
+      "fork": "dòng cuối không bắt buộc",
+      "notForced": "không bắt buộc",
+      "notShown": "chưa hiển thị",
+      "breaks": "trường hợp này làm nó sai",
+      "nearest": "quy tắc gần nhất mà thật sự suy ra được: {{name}}",
+      "tableValid": "ở mỗi dòng sáng, dòng cuối đều đúng.",
+      "tableBreak": "dòng màu san hô có mọi dòng đầu đúng và dòng cuối sai.",
       "modus-ponens": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is so. so {{b}} is so."
+        "caption": "nếu {{a}} thì {{b}}. {{a}} đúng. vậy {{b}} đúng."
       },
       "modus-tollens": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is not so. so {{a}} cannot be so."
+        "caption": "nếu {{a}} thì {{b}}. {{b}} không đúng. vậy {{a}} không thể đúng."
       },
       "hypothetical-syllogism": {
-        "caption": "if {{a}}, then {{b}}. if {{b}}, then {{c}}. so if {{a}}, then {{c}}."
+        "caption": "nếu {{a}} thì {{b}}. nếu {{b}} thì {{c}}. vậy nếu {{a}} thì {{c}}."
       },
       "disjunctive-syllogism": {
-        "caption": "{{a}} or {{b}}. {{a}} is not so. so {{b}} is so."
+        "caption": "{{a}} hoặc {{b}}. {{a}} không đúng. vậy {{b}} đúng."
       },
       "contraposition": {
-        "caption": "if {{a}}, then {{b}}. so if {{b}} is not so, then {{a}} is not so."
+        "caption": "nếu {{a}} thì {{b}}. vậy nếu {{b}} không đúng thì {{a}} không đúng."
       },
       "affirming-the-consequent": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is so. but {{a}} is not forced: something else could make {{b}} so."
+        "caption": "nếu {{a}} thì {{b}}. {{b}} đúng. nhưng {{a}} không bắt buộc: một điều khác cũng có thể làm {{b}} đúng."
       },
       "denying-the-antecedent": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is not so. but {{b}} can still be so for another reason."
+        "caption": "nếu {{a}} thì {{b}}. {{a}} không đúng. nhưng {{b}} vẫn có thể đúng vì lý do khác."
       },
       "generic": {
-        "valid": "in every case where all the starting lines are true, the last line is true too.",
-        "invalid": "there is a case where all the starting lines are true and the last line is not."
+        "valid": "trong mọi trường hợp mà các dòng đầu đều đúng, dòng cuối cũng đúng.",
+        "invalid": "có một trường hợp mà các dòng đầu đều đúng còn dòng cuối thì không."
       }
     }
   },
   "cancel": {
-    "lowest": "{{n}} over {{d}} is already in lowest terms. Nothing to cancel.",
-    "big": "Both numbers divide by {{gcd}}. They are too big to draw as tiles.",
-    "sayText": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by dividing top and bottom by {{gcd}}",
-    "say": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by cancelling {{list}}",
-    "and": "and",
+    "lowest": "{{n}} trên {{d}} đã ở dạng tối giản. Không có gì để giản ước.",
+    "big": "Cả hai số đều chia hết cho {{gcd}}. Chúng quá lớn để vẽ thành ô.",
+    "sayText": "{{a}} trên {{b}} rút gọn thành {{c}} trên {{d}} bằng cách chia cả tử và mẫu cho {{gcd}}",
+    "say": "{{a}} trên {{b}} rút gọn thành {{c}} trên {{d}} bằng cách giản ước {{list}}",
+    "and": "và",
     "hint": {
-      "step": "Double tap to show the next pair. Touch and hold to play it through.",
-      "auto": "Double tap to skip to the answer, or to play it again at the end. Touch and hold to play it through."
+      "step": "Chạm hai lần để hiện cặp tiếp theo. Chạm và giữ để phát toàn bộ.",
+      "auto": "Chạm hai lần để nhảy tới đáp án, hoặc phát lại khi kết thúc. Chạm và giữ để phát toàn bộ."
     },
     "cap": {
-      "factor": "Split each number into prime tiles. Equal numbers share a colour and a shape.",
-      "pair": "A {{v}} on top matches a {{v}} below. Cross them out.",
-      "pairAll": "Equal tiles above and below the line are joined.",
-      "cut": "Cross out each joined pair.",
-      "close": "What is left is the answer."
+      "factor": "Tách mỗi số thành các ô nguyên tố. Các số bằng nhau có cùng màu và hình dạng.",
+      "pair": "{{v}} ở trên khớp với {{v}} ở dưới. Gạch bỏ chúng.",
+      "pairAll": "Các ô bằng nhau ở trên và dưới vạch được nối với nhau.",
+      "cut": "Gạch bỏ từng cặp đã nối.",
+      "close": "Phần còn lại là đáp án."
     },
-    "back": "Back",
-    "next": "Next",
-    "nextPair": "Next pair",
-    "closeUp": "Close up",
-    "skip": "Skip to answer",
-    "replay": "Replay",
-    "panelOf": "Step {{i}} of {{n}}"
+    "back": "Quay lại",
+    "next": "Tiếp",
+    "nextPair": "Cặp tiếp theo",
+    "closeUp": "Thu lại",
+    "skip": "Nhảy tới đáp án",
+    "replay": "Phát lại",
+    "panelOf": "Bước {{i}} trên {{n}}"
   },
   "loans": {
     "note": {

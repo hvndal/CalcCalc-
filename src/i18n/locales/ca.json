@@ -41,7 +41,7 @@
       "blurb": "dies entre dates, edat, hores"
     },
     "health": {
-      "name": "IMC",
+      "name": "BMI",
       "blurb": "mètric o imperial"
     },
     "grades": {
@@ -65,14 +65,14 @@
     "space": {
       "everyday": "dia a dia",
       "study": "estudi",
-      "kitchen": "kitchen",
-      "build": "build"
+      "kitchen": "cuina",
+      "build": "bricolatge"
     },
     "spaceHint": {
       "everyday": "cuina, diners, bricolatge i càlculs ràpids",
       "study": "cursos, amb el pas a pas",
-      "kitchen": "scaling recipes and cups to grams",
-      "build": "feet, inches and sixteenths"
+      "kitchen": "escala receptes, de tasses a grams",
+      "build": "peus, polzades i setzens"
     },
     "about": {
       "everyday": "eines ràpides. només la resposta.",
@@ -81,15 +81,15 @@
       "all": "tot, en un sol lloc."
     },
     "wordmark": "calcCalc",
-    "yourTools": "your tools",
-    "count": "{{shown}} of {{total}}",
-    "calmTitle": "Calm mode",
-    "calmOn": "On: bigger numbers, no bounce.",
-    "calmOff": "Off: the usual look and motion.",
+    "yourTools": "les teves eines",
+    "count": "{{shown}} de {{total}}",
+    "calmTitle": "Vista calma",
+    "calmOn": "Activada: nombres més grans, sense rebots.",
+    "calmOff": "Desactivada: l'aspecte i el moviment de sempre.",
     "plus": "calcCalc Plus",
-    "plusCta": "see plans",
-    "plusCtaTrial": "start free trial",
-    "plusTrialGeneric": "free trial"
+    "plusCta": "veure els plans",
+    "plusCtaTrial": "comença la prova gratuïta",
+    "plusTrialGeneric": "prova gratuïta"
   },
   "onboarding": {
     "s1": {
@@ -143,7 +143,7 @@
     "assist": {
       "title": "els números em costen",
       "body": "pantalles més calmades: menys coses alhora, paraules senzilles, res amb temps. funciona amb tot el que hi ha a dalt.",
-      "switch": "calm"
+      "switch": "calma"
     },
     "setup": {
       "title": "la teva configuració",
@@ -158,33 +158,33 @@
       "later": "canvia-ho tot més endavant, a la configuració",
       "edit": "edita"
     },
-    "chooseFirst": "choose one to go on",
-    "counter": "{{n}} of {{total}}",
-    "later": "later",
-    "startCalc": "start calculating",
-    "selected": "selected",
+    "chooseFirst": "tria una opció per continuar",
+    "counter": "{{n}} de {{total}}",
+    "later": "més tard",
+    "startCalc": "comença a calcular",
+    "selected": "seleccionat",
     "proTag": "pro",
     "slide1": {
-      "title": "Maths that shows its work",
-      "body": "Type it, press =, and see the working. Fractions stay exact until you ask for a decimal.",
-      "hint": "press ="
+      "title": "Matemàtiques que ensenyen el procediment",
+      "body": "Escriu-ho, prem = i mira el procediment. Les fraccions es queden exactes fins que demanis un decimal.",
+      "hint": "prem ="
     },
     "slide2": {
-      "title": "Pick your ink",
-      "body": "Six colourways. Zine is free; five more come with calcCalc Pro. Everything re-prints in your ink."
+      "title": "Tria la teva tinta",
+      "body": "Sis colors. Fanzine és gratis; cinc més vénen amb calcCalc Pro. Tot es reimprimeix amb la teva tinta."
     },
     "slide3": {
-      "title": "Calm when you want it",
-      "body": "Calm mode keeps things quiet: no bounce, plain words under the keys, one step at a time. Your phone's Reduce Motion setting is respected either way."
+      "title": "Calma quan la vulguis",
+      "body": "La vista calma ho manté tot tranquil: sense rebots, paraules senzilles sota les tecles, un pas cada cop. L'ajust Redueix el moviment del telèfon es respecta en qualsevol cas."
     },
     "calmChip": {
-      "bounce": "no bounce",
-      "words": "plain words",
-      "steps": "one step at a time"
+      "bounce": "sense rebots",
+      "words": "paraules senzilles",
+      "steps": "un pas cada cop"
     },
     "make": {
-      "title": "make it yours",
-      "body": "three quick answers choose what Home leads with. skip any: you can change them later in Settings."
+      "title": "fes-la teva",
+      "body": "tres respostes ràpides trien amb què comença la pantalla d'inici. omet-ne qualsevol: les pots canviar més tard a configuració."
     }
   },
   "settings": {
@@ -231,26 +231,26 @@
     "haptics": "tocs que es noten",
     "feelBody": "petits clics i un toc sota el dit. els sons callen quan el telèfon és en silenci.",
     "appIcon": "icona de l'app",
-    "restored": "your purchases are back",
-    "reading": "reading support",
-    "readingNote": "choices, not treatments. try them and keep what feels easier. all start off.",
-    "readingSteps": "one step at a time",
-    "readingStepsBody": "show the working one step at a time, with a count.",
-    "roomy": "roomier text",
-    "roomyBody": "more space between lines, letters and words. numbers are never respaced.",
-    "tint": "paper tint",
-    "tintNone": "none",
-    "tintCream": "cream",
-    "tintBlue": "blue",
-    "tintGreen": "green",
-    "tintNight": "the tint is not drawn in the night theme.",
-    "previewStep1": "look for a part that is on the top and on the bottom.",
-    "previewStep2": "cross out that part on both.",
-    "previewStep3": "what is left is the answer.",
-    "previewStepCount": "step {{n}} of {{total}}",
-    "previewNext": "next step",
-    "previewRoomy": "this is how a few lines of plain words read with your spacing.",
-    "previewTint": "this is how the page looks behind the words with your tint."
+    "restored": "les teves compres s'han recuperat",
+    "reading": "ajuda per llegir",
+    "readingNote": "opcions, no tractaments. prova-les i queda't amb el que et resulti més fàcil. totes comencen desactivades.",
+    "readingSteps": "un pas cada cop",
+    "readingStepsBody": "mostra el procediment pas a pas, amb un recompte.",
+    "roomy": "text més espaiat",
+    "roomyBody": "més espai entre línies, lletres i paraules. els números mai es reespaien.",
+    "tint": "to del paper",
+    "tintNone": "cap",
+    "tintCream": "crema",
+    "tintBlue": "blau",
+    "tintGreen": "verd",
+    "tintNight": "el to no es mostra al tema nit.",
+    "previewStep1": "busca una part que sigui a dalt i a baix.",
+    "previewStep2": "ratlla aquesta part als dos llocs.",
+    "previewStep3": "el que queda és la resposta.",
+    "previewStepCount": "pas {{n}} de {{total}}",
+    "previewNext": "pas següent",
+    "previewRoomy": "així es llegeixen unes quantes línies de paraules senzilles amb el teu espaiat.",
+    "previewTint": "així es veu la pàgina darrere les paraules amb el teu to."
   },
   "calc": {
     "clear": "AC",
@@ -265,28 +265,28 @@
     "repeating": "{{value}} que es repeteix",
     "repeatingPart": "{{value}}, després {{digits}} que es repeteix",
     "answer": "resposta",
-    "typing": "keep typing",
-    "delete": "delete",
-    "mixedForm": "show as mixed number",
-    "travelHint": "answer travels ↓",
-    "exactAnswer": "Exact answer",
-    "decimalAnswer": "Decimal answer",
-    "flipHint": "tap to flip · exact first",
-    "viewExact": "show exact answer",
-    "viewDecimal": "show decimal answer",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "save": "Save",
-    "saved": "Saved",
-    "negate": "plus or minus",
-    "historyTitle": "History",
-    "historyOpen": "open history",
-    "historyEmpty": "Nothing here yet. Each answer you get with = is kept here, and Save pins one.",
-    "historyUse": "use {{line}}",
-    "historyClear": "clear history",
-    "historyRemove": "remove {{line}}",
-    "historySaved": "saved"
+    "typing": "segueix escrivint",
+    "delete": "esborra",
+    "mixedForm": "mostra com a nombre mixt",
+    "travelHint": "la resposta baixa ↓",
+    "exactAnswer": "Resposta exacta",
+    "decimalAnswer": "Resposta decimal",
+    "flipHint": "toca per girar · primer l'exacta",
+    "viewExact": "mostra la resposta exacta",
+    "viewDecimal": "mostra la resposta decimal",
+    "copy": "Copia",
+    "copied": "Copiat",
+    "share": "Comparteix",
+    "save": "Desa",
+    "saved": "Desat",
+    "negate": "més o menys",
+    "historyTitle": "Historial",
+    "historyOpen": "obre l'historial",
+    "historyEmpty": "Encara no hi ha res. Cada resposta que obtens amb = es guarda aquí, i Desa en fixa una.",
+    "historyUse": "fes servir {{line}}",
+    "historyClear": "esborra l'historial",
+    "historyRemove": "treu {{line}}",
+    "historySaved": "desat"
   },
   "cooking": {
     "title": "cuina",
@@ -300,11 +300,11 @@
     "factor": "{{to}} ÷ {{from}} = {{times}}. cada quantitat × {{times}}.",
     "sayFactor": "la recepta en fa {{from}}. tu en vols {{to}}. així que cada quantitat és {{times}} vegades més gran.",
     "was": "abans {{was}}",
-    "empty": "no recipe yet. paste one above, or start from an example.",
-    "tryExample": "try an example recipe",
-    "tagAsWritten": "as written",
-    "densityOf": "typical: {{g}} g per cup",
-    "share": "scaled recipe"
+    "empty": "encara no hi ha cap recepta. enganxa'n una a dalt o comença amb un exemple.",
+    "tryExample": "prova una recepta d'exemple",
+    "tagAsWritten": "tal com està escrit",
+    "densityOf": "habitual: {{g}} g per tassa",
+    "share": "recepta escalada"
   },
   "build": {
     "title": "bricolatge",
@@ -330,11 +330,11 @@
     "placeholderB": "2' 4 1/2\"",
     "operator": "operació",
     "zero": "0 in",
-    "roundedTo": "rounded to 1/{{den}}",
-    "cursor": "length cursor",
-    "cursorHint": "swipe up or down to change the length by one 1/{{den}}",
-    "footMark": "foot mark",
-    "inchMark": "inch mark"
+    "roundedTo": "arrodonit a 1/{{den}}",
+    "cursor": "cursor de longitud",
+    "cursorHint": "llisca amunt o avall per canviar la longitud en un 1/{{den}}",
+    "footMark": "marca de peus",
+    "inchMark": "marca de polzades"
   },
   "money": {
     "title": "diners",
@@ -373,8 +373,8 @@
       "tax": "{{pct}}% d'impost a sobre fa {{final}}.",
       "each_many": "repartit entre {{count}}, són {{each}} cadascú."
     },
-    "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "reason": "{{field}}: escriu un nombre, com {{example}}",
+    "reasonCalm": "{{field}}: això encara no és un nombre. prova {{example}}",
     "percent": "percentatge",
     "tax": "impost",
     "pct": {
@@ -523,13 +523,13 @@
     "badMatrix": "omple totes les cel·les amb un nombre",
     "mode": "mode",
     "kind": "secció",
-    "graph": "graph of the polynomial and its {{what}}",
-    "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
-    "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
-    "sieveKey": "prime (grid shows 1 to {{max}})",
-    "replay": "replay",
-    "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example",
+    "graph": "gràfic del polinomi i {{what}}",
+    "sieveAlt": "quadrícula dels nombres de l'1 al {{max}} amb els múltiples ratllats. els primers són: {{primes}}",
+    "sieveWhy": "ratlla tots els múltiples de cada nombre que encara no està ratllat. el que queda és primer.",
+    "sieveKey": "primer (la quadrícula mostra de l'1 al {{max}})",
+    "replay": "torna a reproduir",
+    "check": "comprovació: la matriu per la seva inversa és la identitat",
+    "freeExample": "exemple gratuït",
     "digitsCount_many": "{{count}} dígits"
   },
   "paywall": {
@@ -555,29 +555,29 @@
     "save": "estalvia un {{pct}}% respecte al pla mensual",
     "f3": "lògica: comprova qualsevol argument, taules de veritat",
     "f4": "cinc icones d'app més",
-    "buy": "get {{plan}}: {{price}} {{period}}",
-    "buyOnce": "get {{plan}}: {{price}}, pay once",
-    "buying": "talking to the store...",
-    "restoring": "checking your purchases...",
-    "previewing": "previewing {{name}}",
-    "previewBody": "this is only a preview. you choose your colors in settings after you unlock them.",
-    "thanks": "you're in. thank you!",
-    "tapToContinue": "tap anywhere to continue",
-    "done": "continue",
-    "sub": "five more colourways, the lab and logic.",
-    "best": "best",
-    "unlocked": "all five colourways are unlocked.",
-    "startUsing": "start using Pro",
-    "manage": "manage or cancel in your Apple Account settings. restore on any device.",
-    "trial": "start your trial, then {{price}} {{period}}",
-    "trialFor": "start {{trial}}, then {{price}} {{period}}",
+    "buy": "obtén {{plan}}: {{price}} {{period}}",
+    "buyOnce": "obtén {{plan}}: {{price}}, pagament únic",
+    "buying": "parlant amb la botiga...",
+    "restoring": "comprovant les teves compres...",
+    "previewing": "previsualitzant {{name}}",
+    "previewBody": "això és només una previsualització. els colors els tries a la configuració un cop els desbloquegis.",
+    "thanks": "ja ets dins. gràcies!",
+    "tapToContinue": "toca on vulguis per continuar",
+    "done": "continua",
+    "sub": "cinc colors més, el laboratori i la lògica.",
+    "best": "millor",
+    "unlocked": "els cinc colors estan desbloquejats.",
+    "startUsing": "comença a fer servir Pro",
+    "manage": "gestiona o cancel·la a la configuració del teu compte d'Apple. restaura en qualsevol dispositiu.",
+    "trial": "comença la prova, i després {{price}} {{period}}",
+    "trialFor": "comença {{trial}}, i després {{price}} {{period}}",
     "receipt": {
-      "plan": "plan",
-      "paid": "paid",
-      "renews": "renews",
-      "restored": "restored",
-      "renewsYes": "until you cancel",
-      "renewsNo": "never, pay once"
+      "plan": "pla",
+      "paid": "pagat",
+      "renews": "es renova",
+      "restored": "restaurat",
+      "renewsYes": "fins que cancel·lis",
+      "renewsNo": "mai, pagament únic"
     }
   },
   "modules": {
@@ -602,9 +602,9 @@
     },
     "cooking": {
       "how": "Enganxa una recepta i tria les racions: cada quantitat es recalcula. Activa els grams per pesar en comptes de mesurar amb tasses.",
-      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
-      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
-      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "ex1": "1 1/2 tasses de farina\n1 tassa de llet\n2 tbsp de sucre",
+      "ex2": "250 g de mantega\n3/4 tassa de sucre moreno\n1 tsp de bicarbonat",
+      "ex3": "2-3 tbsp d'oli d'oliva\n1/2 tassa d'arròs\nuna mica de sal",
       "keywords": "cuina, rebosteria, recepta, tasses, grams"
     },
     "build": {
@@ -912,8 +912,8 @@
       "brackets": "parèntesis",
       "equals": "igual",
       "clear": "esborra",
-      "delete": "delete",
-      "negate": "plus or minus"
+      "delete": "esborra",
+      "negate": "més o menys"
     },
     "why": {
       "title": "per què és aquí això?",
@@ -1076,81 +1076,81 @@
       "title": "aquest exemple és gratis",
       "body": "desbloqueja la lògica per escriure els teus.",
       "cta": "desbloqueja",
-      "try": "tap the picture below the verdict to step through it."
+      "try": "toca la imatge sota el veredicte per recórrer-la pas a pas."
     },
     "waiting": "acaba les línies per veure si la conclusió es dedueix.",
     "result": "resultat",
     "flow": {
-      "title": "see why",
-      "next": "next step",
-      "replay": "play again",
-      "try": "try an example",
-      "change": "change one thing",
-      "changeHint": "turn a letter over and watch whether the last line still holds.",
-      "flip": "set {{name}} to {{value}}",
+      "title": "mira per què",
+      "next": "pas següent",
+      "replay": "torna-ho a reproduir",
+      "try": "prova un exemple",
+      "change": "canvia una cosa",
+      "changeHint": "gira una lletra i mira si l'última línia continua sent certa.",
+      "flip": "posa {{name}} a {{value}}",
       "status": {
-        "holds": "every starting line is true here, and so is the last line.",
-        "breaks": "this case breaks it: every starting line is true, and the last line is false.",
-        "idle": "a starting line is false here, so this case cannot break anything."
+        "holds": "aquí totes les línies de partida són certes, i l'última línia també.",
+        "breaks": "aquest cas ho trenca: totes les línies de partida són certes i l'última és falsa.",
+        "idle": "aquí una línia de partida és falsa, així que aquest cas no pot trencar res."
       },
-      "fork": "the last line is not forced",
-      "notForced": "not forced",
-      "notShown": "not shown yet",
-      "breaks": "this case breaks it",
-      "nearest": "closest rule that does follow: {{name}}",
-      "tableValid": "in each lit row the last line is true.",
-      "tableBreak": "the coral row has every starting line true and the last line false.",
+      "fork": "l'última línia no és forçosa",
+      "notForced": "no forçat",
+      "notShown": "encara no es mostra",
+      "breaks": "aquest cas ho trenca",
+      "nearest": "la regla més propera que sí es dedueix: {{name}}",
+      "tableValid": "a cada fila il·luminada l'última línia és certa.",
+      "tableBreak": "la fila corall té totes les línies de partida certes i l'última falsa.",
       "modus-ponens": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is so. so {{b}} is so."
+        "caption": "si {{a}}, llavors {{b}}. {{a}} es compleix. per tant, {{b}} es compleix."
       },
       "modus-tollens": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is not so. so {{a}} cannot be so."
+        "caption": "si {{a}}, llavors {{b}}. {{b}} no es compleix. per tant, {{a}} no es pot complir."
       },
       "hypothetical-syllogism": {
-        "caption": "if {{a}}, then {{b}}. if {{b}}, then {{c}}. so if {{a}}, then {{c}}."
+        "caption": "si {{a}}, llavors {{b}}. si {{b}}, llavors {{c}}. per tant, si {{a}}, llavors {{c}}."
       },
       "disjunctive-syllogism": {
-        "caption": "{{a}} or {{b}}. {{a}} is not so. so {{b}} is so."
+        "caption": "{{a}} o {{b}}. {{a}} no es compleix. per tant, {{b}} es compleix."
       },
       "contraposition": {
-        "caption": "if {{a}}, then {{b}}. so if {{b}} is not so, then {{a}} is not so."
+        "caption": "si {{a}}, llavors {{b}}. per tant, si {{b}} no es compleix, llavors {{a}} no es compleix."
       },
       "affirming-the-consequent": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is so. but {{a}} is not forced: something else could make {{b}} so."
+        "caption": "si {{a}}, llavors {{b}}. {{b}} es compleix. però {{a}} no és forçós: una altra cosa podria fer que {{b}} es complís."
       },
       "denying-the-antecedent": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is not so. but {{b}} can still be so for another reason."
+        "caption": "si {{a}}, llavors {{b}}. {{a}} no es compleix. però {{b}} encara es pot complir per una altra raó."
       },
       "generic": {
-        "valid": "in every case where all the starting lines are true, the last line is true too.",
-        "invalid": "there is a case where all the starting lines are true and the last line is not."
+        "valid": "en tots els casos en què totes les línies de partida són certes, l'última línia també és certa.",
+        "invalid": "hi ha un cas en què totes les línies de partida són certes i l'última no."
       }
     }
   },
   "cancel": {
-    "lowest": "{{n}} over {{d}} is already in lowest terms. Nothing to cancel.",
-    "big": "Both numbers divide by {{gcd}}. They are too big to draw as tiles.",
-    "sayText": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by dividing top and bottom by {{gcd}}",
-    "say": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by cancelling {{list}}",
-    "and": "and",
+    "lowest": "{{n}} sobre {{d}} ja és irreductible. No hi ha res a simplificar.",
+    "big": "Tots dos nombres es divideixen per {{gcd}}. Són massa grans per dibuixar-los com a fitxes.",
+    "sayText": "{{a}} sobre {{b}} se simplifica a {{c}} sobre {{d}} dividint dalt i baix per {{gcd}}",
+    "say": "{{a}} sobre {{b}} se simplifica a {{c}} sobre {{d}} cancel·lant {{list}}",
+    "and": "i",
     "hint": {
-      "step": "Double tap to show the next pair. Touch and hold to play it through.",
-      "auto": "Double tap to skip to the answer, or to play it again at the end. Touch and hold to play it through."
+      "step": "Toca dues vegades per mostrar la parella següent. Mantén premut per reproduir-ho tot.",
+      "auto": "Toca dues vegades per saltar a la resposta, o per tornar-ho a reproduir al final. Mantén premut per reproduir-ho tot."
     },
     "cap": {
-      "factor": "Split each number into prime tiles. Equal numbers share a colour and a shape.",
-      "pair": "A {{v}} on top matches a {{v}} below. Cross them out.",
-      "pairAll": "Equal tiles above and below the line are joined.",
-      "cut": "Cross out each joined pair.",
-      "close": "What is left is the answer."
+      "factor": "Divideix cada nombre en fitxes primeres. Els nombres iguals comparteixen color i forma.",
+      "pair": "Un {{v}} a dalt coincideix amb un {{v}} a baix. Ratlla'ls.",
+      "pairAll": "Les fitxes iguals a dalt i a baix de la ratlla s'uneixen.",
+      "cut": "Ratlla cada parella unida.",
+      "close": "El que queda és la resposta."
     },
-    "back": "Back",
-    "next": "Next",
-    "nextPair": "Next pair",
-    "closeUp": "Close up",
-    "skip": "Skip to answer",
-    "replay": "Replay",
-    "panelOf": "Step {{i}} of {{n}}"
+    "back": "Enrere",
+    "next": "Següent",
+    "nextPair": "Parella següent",
+    "closeUp": "Juntar",
+    "skip": "Salta a la resposta",
+    "replay": "Torna a reproduir",
+    "panelOf": "Pas {{i}} de {{n}}"
   },
   "loans": {
     "note": {

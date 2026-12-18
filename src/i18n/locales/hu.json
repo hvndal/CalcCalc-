@@ -65,14 +65,14 @@
     "space": {
       "everyday": "hétköznapi",
       "study": "tanulás",
-      "kitchen": "kitchen",
-      "build": "build"
+      "kitchen": "konyha",
+      "build": "barkácsolás"
     },
     "spaceHint": {
       "everyday": "főzés, pénz, barkácsolás és gyors számolás",
       "study": "tananyagok, a levezetéssel",
-      "kitchen": "scaling recipes and cups to grams",
-      "build": "feet, inches and sixteenths"
+      "kitchen": "receptek átszámítása, csésze grammba",
+      "build": "láb, hüvelyk és tizenhatodok"
     },
     "about": {
       "everyday": "gyors eszközök. csak a válasz.",
@@ -81,15 +81,15 @@
       "all": "minden egy helyen."
     },
     "wordmark": "calcCalc",
-    "yourTools": "your tools",
-    "count": "{{shown}} of {{total}}",
-    "calmTitle": "Calm mode",
-    "calmOn": "On: bigger numbers, no bounce.",
-    "calmOff": "Off: the usual look and motion.",
+    "yourTools": "az eszközeid",
+    "count": "{{shown}} / {{total}}",
+    "calmTitle": "nyugodt mód",
+    "calmOn": "be: nagyobb számok, nincs ugrálás.",
+    "calmOff": "ki: a megszokott kinézet és mozgás.",
     "plus": "calcCalc Plus",
-    "plusCta": "see plans",
-    "plusCtaTrial": "start free trial",
-    "plusTrialGeneric": "free trial"
+    "plusCta": "csomagok",
+    "plusCtaTrial": "ingyenes próba indítása",
+    "plusTrialGeneric": "ingyenes próba"
   },
   "onboarding": {
     "s1": {
@@ -143,7 +143,7 @@
     "assist": {
       "title": "a számok nehezek nekem",
       "body": "nyugodtabb képernyők: egyszerre kevesebb dolog, egyszerű szavak, semmi időre. bármelyik fenti választással működik.",
-      "switch": "calm"
+      "switch": "nyugodt"
     },
     "setup": {
       "title": "a beállításaid",
@@ -158,33 +158,33 @@
       "later": "bármelyiket megváltoztathatod később a beállításokban",
       "edit": "szerkesztés"
     },
-    "chooseFirst": "choose one to go on",
-    "counter": "{{n}} of {{total}}",
-    "later": "later",
-    "startCalc": "start calculating",
-    "selected": "selected",
+    "chooseFirst": "válassz egyet a folytatáshoz",
+    "counter": "{{n}} / {{total}}",
+    "later": "később",
+    "startCalc": "kezdj el számolni",
+    "selected": "kiválasztva",
     "proTag": "pro",
     "slide1": {
-      "title": "Maths that shows its work",
-      "body": "Type it, press =, and see the working. Fractions stay exact until you ask for a decimal.",
-      "hint": "press ="
+      "title": "matek, ami megmutatja a levezetést",
+      "body": "Írd be, nyomd meg az = gombot, és nézd a levezetést. A törtek pontosak maradnak, amíg tizedestörtet nem kérsz.",
+      "hint": "nyomd meg: ="
     },
     "slide2": {
-      "title": "Pick your ink",
-      "body": "Six colourways. Zine is free; five more come with calcCalc Pro. Everything re-prints in your ink."
+      "title": "válaszd ki a tintád",
+      "body": "Hat színvilág. A Zine ingyenes, további öt a calcCalc Pro-val jön. Minden újranyomtatódik a te tintáddal."
     },
     "slide3": {
-      "title": "Calm when you want it",
-      "body": "Calm mode keeps things quiet: no bounce, plain words under the keys, one step at a time. Your phone's Reduce Motion setting is respected either way."
+      "title": "nyugalom, amikor akarod",
+      "body": "A nyugodt mód csendben tartja a dolgokat: nincs ugrálás, egyszerű szavak a gombok alatt, egyszerre egy lépés. A telefonod Mozgáscsökkentés beállítását mindenképp tiszteletben tartjuk."
     },
     "calmChip": {
-      "bounce": "no bounce",
-      "words": "plain words",
-      "steps": "one step at a time"
+      "bounce": "nincs ugrálás",
+      "words": "egyszerű szavak",
+      "steps": "egyszerre egy lépés"
     },
     "make": {
-      "title": "make it yours",
-      "body": "three quick answers choose what Home leads with. skip any: you can change them later in Settings."
+      "title": "tedd a sajátoddá",
+      "body": "három gyors válasz dönti el, mivel indul a kezdőlap. bármelyiket kihagyhatod: később a beállításokban módosíthatod őket."
     }
   },
   "settings": {
@@ -231,26 +231,26 @@
     "haptics": "érezhető koppintások",
     "feelBody": "apró kattanások és koppanás az ujjad alatt. a hangok nem szólnak, ha a telefon néma.",
     "appIcon": "alkalmazásikon",
-    "restored": "your purchases are back",
-    "reading": "reading support",
-    "readingNote": "choices, not treatments. try them and keep what feels easier. all start off.",
-    "readingSteps": "one step at a time",
-    "readingStepsBody": "show the working one step at a time, with a count.",
-    "roomy": "roomier text",
-    "roomyBody": "more space between lines, letters and words. numbers are never respaced.",
-    "tint": "paper tint",
-    "tintNone": "none",
-    "tintCream": "cream",
-    "tintBlue": "blue",
-    "tintGreen": "green",
-    "tintNight": "the tint is not drawn in the night theme.",
-    "previewStep1": "look for a part that is on the top and on the bottom.",
-    "previewStep2": "cross out that part on both.",
-    "previewStep3": "what is left is the answer.",
-    "previewStepCount": "step {{n}} of {{total}}",
-    "previewNext": "next step",
-    "previewRoomy": "this is how a few lines of plain words read with your spacing.",
-    "previewTint": "this is how the page looks behind the words with your tint."
+    "restored": "a vásárlásaid visszaálltak",
+    "reading": "olvasástámogatás",
+    "readingNote": "lehetőségek, nem kezelések. próbáld ki őket, és tartsd meg, ami könnyebb. mind kikapcsolva indul.",
+    "readingSteps": "egyszerre egy lépés",
+    "readingStepsBody": "mutasd a levezetést egyszerre egy lépésben, számlálóval.",
+    "roomy": "szellősebb szöveg",
+    "roomyBody": "több hely a sorok, betűk és szavak között. a számok térközét sosem változtatjuk.",
+    "tint": "papír árnyalata",
+    "tintNone": "nincs",
+    "tintCream": "krém",
+    "tintBlue": "kék",
+    "tintGreen": "zöld",
+    "tintNight": "az árnyalat az éjszakai témában nem látszik.",
+    "previewStep1": "keress egy részt, ami fent és lent is megvan.",
+    "previewStep2": "húzd ki azt a részt mindkettőn.",
+    "previewStep3": "ami megmarad, az a válasz.",
+    "previewStepCount": "{{n}}. lépés, összesen {{total}}",
+    "previewNext": "következő lépés",
+    "previewRoomy": "így olvasható néhány sor egyszerű szavakkal a te térközöddel.",
+    "previewTint": "így néz ki az oldal a szavak mögött a te árnyalatoddal."
   },
   "calc": {
     "clear": "AC",
@@ -265,28 +265,28 @@
     "repeating": "{{value}} ismétlődik",
     "repeatingPart": "{{value}}, utána ismétlődik: {{digits}}",
     "answer": "válasz",
-    "typing": "keep typing",
-    "delete": "delete",
-    "mixedForm": "show as mixed number",
-    "travelHint": "answer travels ↓",
-    "exactAnswer": "Exact answer",
-    "decimalAnswer": "Decimal answer",
-    "flipHint": "tap to flip · exact first",
-    "viewExact": "show exact answer",
-    "viewDecimal": "show decimal answer",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "save": "Save",
-    "saved": "Saved",
-    "negate": "plus or minus",
-    "historyTitle": "History",
-    "historyOpen": "open history",
-    "historyEmpty": "Nothing here yet. Each answer you get with = is kept here, and Save pins one.",
-    "historyUse": "use {{line}}",
-    "historyClear": "clear history",
-    "historyRemove": "remove {{line}}",
-    "historySaved": "saved"
+    "typing": "írj tovább",
+    "delete": "törlés",
+    "mixedForm": "megjelenítés vegyes törtként",
+    "travelHint": "a válasz lefelé megy ↓",
+    "exactAnswer": "pontos válasz",
+    "decimalAnswer": "tizedes válasz",
+    "flipHint": "koppints a váltáshoz · előbb a pontos",
+    "viewExact": "pontos válasz megjelenítése",
+    "viewDecimal": "tizedes válasz megjelenítése",
+    "copy": "másolás",
+    "copied": "másolva",
+    "share": "megosztás",
+    "save": "mentés",
+    "saved": "mentve",
+    "negate": "plusz vagy mínusz",
+    "historyTitle": "előzmények",
+    "historyOpen": "előzmények megnyitása",
+    "historyEmpty": "Itt még nincs semmi. Minden válasz, amit az = gombbal kapsz, itt marad, a „mentés” pedig kitűzi az egyiket.",
+    "historyUse": "{{line}} használata",
+    "historyClear": "előzmények törlése",
+    "historyRemove": "{{line}} eltávolítása",
+    "historySaved": "mentve"
   },
   "cooking": {
     "title": "főzés",
@@ -300,11 +300,11 @@
     "factor": "{{to}} ÷ {{from}} = {{times}}. minden mennyiség × {{times}}.",
     "sayFactor": "a recept {{from}} adagra szól. te {{to}} adagot szeretnél. ezért minden mennyiséget szorozz meg ezzel: {{times}}.",
     "was": "volt: {{was}}",
-    "empty": "no recipe yet. paste one above, or start from an example.",
-    "tryExample": "try an example recipe",
-    "tagAsWritten": "as written",
-    "densityOf": "typical: {{g}} g per cup",
-    "share": "scaled recipe"
+    "empty": "még nincs recept. illessz be egyet fent, vagy indulj egy példából.",
+    "tryExample": "próbálj ki egy példareceptet",
+    "tagAsWritten": "ahogy írták",
+    "densityOf": "jellemző: {{g}} g csészénként",
+    "share": "átszámított recept"
   },
   "build": {
     "title": "barkácsolás",
@@ -330,11 +330,11 @@
     "placeholderB": "2' 4 1/2\"",
     "operator": "művelet",
     "zero": "0 in",
-    "roundedTo": "rounded to 1/{{den}}",
-    "cursor": "length cursor",
-    "cursorHint": "swipe up or down to change the length by one 1/{{den}}",
-    "footMark": "foot mark",
-    "inchMark": "inch mark"
+    "roundedTo": "kerekítve: 1/{{den}}",
+    "cursor": "hosszkurzor",
+    "cursorHint": "húzd felfelé vagy lefelé a hossz módosításához, egy lépés: 1/{{den}}",
+    "footMark": "lábjel",
+    "inchMark": "hüvelykjel"
   },
   "money": {
     "title": "pénz",
@@ -372,8 +372,8 @@
       "after": "tehát ennyibe kerül: {{after}}.",
       "tax": "a {{pct}}% adóval együtt ennyi lesz: {{final}}."
     },
-    "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "reason": "{{field}}: írj be egy számot, például {{example}}",
+    "reasonCalm": "{{field}}: ez még nem szám. próbáld ezt: {{example}}",
     "percent": "százalék",
     "tax": "adó",
     "pct": {
@@ -521,13 +521,13 @@
     "badMatrix": "tölts ki minden cellát számmal",
     "mode": "mód",
     "kind": "rész",
-    "graph": "graph of the polynomial and its {{what}}",
-    "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
-    "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
-    "sieveKey": "prime (grid shows 1 to {{max}})",
-    "replay": "replay",
-    "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example"
+    "graph": "grafikon: polinom és {{what}}",
+    "sieveAlt": "az 1-től {{max}}-ig terjedő számok rácsa, a többszörösök áthúzva. a prímek: {{primes}}",
+    "sieveWhy": "húzd ki minden megmaradt szám összes többszörösét. ami megmarad, az prím.",
+    "sieveKey": "prím (a rács 1-től {{max}}-ig mutat)",
+    "replay": "újra",
+    "check": "ellenőrzés: a mátrix szorozva az inverzével az egységmátrix",
+    "freeExample": "ingyenes példa"
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -552,29 +552,29 @@
     "save": "{{pct}}% megtakarítás a havihoz képest",
     "f3": "logika: bármilyen érvelés ellenőrzése, igazságtáblázatok",
     "f4": "öt további alkalmazásikon",
-    "buy": "get {{plan}}: {{price}} {{period}}",
-    "buyOnce": "get {{plan}}: {{price}}, pay once",
-    "buying": "talking to the store...",
-    "restoring": "checking your purchases...",
-    "previewing": "previewing {{name}}",
-    "previewBody": "this is only a preview. you choose your colors in settings after you unlock them.",
-    "thanks": "you're in. thank you!",
-    "tapToContinue": "tap anywhere to continue",
-    "done": "continue",
-    "sub": "five more colourways, the lab and logic.",
-    "best": "best",
-    "unlocked": "all five colourways are unlocked.",
-    "startUsing": "start using Pro",
-    "manage": "manage or cancel in your Apple Account settings. restore on any device.",
-    "trial": "start your trial, then {{price}} {{period}}",
-    "trialFor": "start {{trial}}, then {{price}} {{period}}",
+    "buy": "{{plan}} megszerzése: {{price}} {{period}}",
+    "buyOnce": "{{plan}} megszerzése: {{price}}, egyszer fizetsz",
+    "buying": "kapcsolódás az áruházhoz...",
+    "restoring": "a vásárlásaid ellenőrzése...",
+    "previewing": "előnézet: {{name}}",
+    "previewBody": "ez csak előnézet. a színeket a beállításokban választod ki, miután feloldottad őket.",
+    "thanks": "bent vagy. köszönjük!",
+    "tapToContinue": "koppints bárhol a folytatáshoz",
+    "done": "tovább",
+    "sub": "még öt színvilág, a labor és a logika.",
+    "best": "legjobb",
+    "unlocked": "mind az öt színvilág fel van oldva.",
+    "startUsing": "kezdd el használni a Pro-t",
+    "manage": "kezeld vagy mondd le az Apple-fiókod beállításaiban. visszaállítás bármelyik eszközön.",
+    "trial": "indítsd el a próbát, utána {{price}} {{period}}",
+    "trialFor": "indítsd el: {{trial}}, utána {{price}} {{period}}",
     "receipt": {
-      "plan": "plan",
-      "paid": "paid",
-      "renews": "renews",
-      "restored": "restored",
-      "renewsYes": "until you cancel",
-      "renewsNo": "never, pay once"
+      "plan": "csomag",
+      "paid": "fizetve",
+      "renews": "megújul",
+      "restored": "visszaállítva",
+      "renewsYes": "amíg le nem mondod",
+      "renewsNo": "soha, egyszer fizetsz"
     }
   },
   "modules": {
@@ -599,9 +599,9 @@
     },
     "cooking": {
       "how": "Illessz be egy receptet, és válaszd ki az adagot: minden mennyiség átszámolódik. Kapcsold be a grammot, ha mérni szeretnél csészézés helyett.",
-      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
-      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
-      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "ex1": "1 1/2 cups liszt\n1 cup tej\n2 tbsp cukor",
+      "ex2": "250 g vaj\n3/4 cup barna cukor\n1 tsp szódabikarbóna",
+      "ex3": "2-3 tbsp olívaolaj\n1/2 cup rizs\negy csipet só",
       "keywords": "konyha, sütés, recept, csésze, gramm"
     },
     "build": {
@@ -908,8 +908,8 @@
       "brackets": "zárójel",
       "equals": "egyenlő",
       "clear": "törlés",
-      "delete": "delete",
-      "negate": "plus or minus"
+      "delete": "törlés",
+      "negate": "plusz vagy mínusz"
     },
     "why": {
       "title": "miért van itt ez?",
@@ -1072,81 +1072,81 @@
       "title": "ez a példa ingyenes",
       "body": "oldd fel a logikát, hogy saját példát írhass.",
       "cta": "feloldás",
-      "try": "tap the picture below the verdict to step through it."
+      "try": "koppints az eredmény alatti képre, hogy lépésről lépésre végigmenj rajta."
     },
     "waiting": "fejezd be a sorokat, és meglátod, hogy következik-e.",
     "result": "eredmény",
     "flow": {
-      "title": "see why",
-      "next": "next step",
-      "replay": "play again",
-      "try": "try an example",
-      "change": "change one thing",
-      "changeHint": "turn a letter over and watch whether the last line still holds.",
-      "flip": "set {{name}} to {{value}}",
+      "title": "nézd meg, miért",
+      "next": "következő lépés",
+      "replay": "újrajátszás",
+      "try": "próbálj ki egy példát",
+      "change": "változtass meg egy dolgot",
+      "changeHint": "fordíts meg egy betűt, és nézd, igaz marad-e a következtetés.",
+      "flip": "{{name}} beállítása: {{value}}",
       "status": {
-        "holds": "every starting line is true here, and so is the last line.",
-        "breaks": "this case breaks it: every starting line is true, and the last line is false.",
-        "idle": "a starting line is false here, so this case cannot break anything."
+        "holds": "itt minden premissza igaz, és a következtetés is igaz.",
+        "breaks": "ez az eset megdönti: minden premissza igaz, a következtetés pedig hamis.",
+        "idle": "itt az egyik premissza hamis, így ez az eset nem dönthet meg semmit."
       },
-      "fork": "the last line is not forced",
-      "notForced": "not forced",
-      "notShown": "not shown yet",
-      "breaks": "this case breaks it",
-      "nearest": "closest rule that does follow: {{name}}",
-      "tableValid": "in each lit row the last line is true.",
-      "tableBreak": "the coral row has every starting line true and the last line false.",
+      "fork": "a következtetés nem szükségszerű",
+      "notForced": "nem szükségszerű",
+      "notShown": "még nem látható",
+      "breaks": "ez az eset megdönti",
+      "nearest": "a legközelebbi szabály, ami érvényes: {{name}}",
+      "tableValid": "minden kiemelt sorban a következtetés igaz.",
+      "tableBreak": "a korallszínű sorban minden premissza igaz, a következtetés pedig hamis.",
       "modus-ponens": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is so. so {{b}} is so."
+        "caption": "ha {{a}}, akkor {{b}}. {{a}} igaz. tehát {{b}} igaz."
       },
       "modus-tollens": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is not so. so {{a}} cannot be so."
+        "caption": "ha {{a}}, akkor {{b}}. {{b}} nem igaz. tehát {{a}} nem lehet igaz."
       },
       "hypothetical-syllogism": {
-        "caption": "if {{a}}, then {{b}}. if {{b}}, then {{c}}. so if {{a}}, then {{c}}."
+        "caption": "ha {{a}}, akkor {{b}}. ha {{b}}, akkor {{c}}. tehát ha {{a}}, akkor {{c}}."
       },
       "disjunctive-syllogism": {
-        "caption": "{{a}} or {{b}}. {{a}} is not so. so {{b}} is so."
+        "caption": "{{a}} vagy {{b}}. {{a}} nem igaz. tehát {{b}} igaz."
       },
       "contraposition": {
-        "caption": "if {{a}}, then {{b}}. so if {{b}} is not so, then {{a}} is not so."
+        "caption": "ha {{a}}, akkor {{b}}. tehát ha {{b}} nem igaz, akkor {{a}} sem igaz."
       },
       "affirming-the-consequent": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is so. but {{a}} is not forced: something else could make {{b}} so."
+        "caption": "ha {{a}}, akkor {{b}}. {{b}} igaz. de nem biztos, hogy {{a}} igaz: valami más miatt is igaz lehet {{b}}."
       },
       "denying-the-antecedent": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is not so. but {{b}} can still be so for another reason."
+        "caption": "ha {{a}}, akkor {{b}}. {{a}} nem igaz. de {{b}} más okból még igaz lehet."
       },
       "generic": {
-        "valid": "in every case where all the starting lines are true, the last line is true too.",
-        "invalid": "there is a case where all the starting lines are true and the last line is not."
+        "valid": "minden esetben, amikor az összes premissza igaz, a következtetés is igaz.",
+        "invalid": "van olyan eset, amikor az összes premissza igaz, a következtetés viszont nem."
       }
     }
   },
   "cancel": {
-    "lowest": "{{n}} over {{d}} is already in lowest terms. Nothing to cancel.",
-    "big": "Both numbers divide by {{gcd}}. They are too big to draw as tiles.",
-    "sayText": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by dividing top and bottom by {{gcd}}",
-    "say": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by cancelling {{list}}",
-    "and": "and",
+    "lowest": "{{n}} per {{d}} már a legegyszerűbb alakban van. Nincs mit egyszerűsíteni.",
+    "big": "Mindkét szám osztható ezzel: {{gcd}}. Túl nagyok ahhoz, hogy csempékként ábrázoljuk őket.",
+    "sayText": "{{a}} per {{b}} egyszerűsítve {{c}} per {{d}}, ha a számlálót és a nevezőt elosztjuk ezzel: {{gcd}}",
+    "say": "{{a}} per {{b}} egyszerűsítve {{c}} per {{d}}, kihúzva: {{list}}",
+    "and": "és",
     "hint": {
-      "step": "Double tap to show the next pair. Touch and hold to play it through.",
-      "auto": "Double tap to skip to the answer, or to play it again at the end. Touch and hold to play it through."
+      "step": "Koppints duplán a következő pár megjelenítéséhez. Tartsd lenyomva a végigjátszáshoz.",
+      "auto": "Koppints duplán a válaszra ugráshoz, vagy a végén az újrajátszáshoz. Tartsd lenyomva a végigjátszáshoz."
     },
     "cap": {
-      "factor": "Split each number into prime tiles. Equal numbers share a colour and a shape.",
-      "pair": "A {{v}} on top matches a {{v}} below. Cross them out.",
-      "pairAll": "Equal tiles above and below the line are joined.",
-      "cut": "Cross out each joined pair.",
-      "close": "What is left is the answer."
+      "factor": "Bontsd minden számot prím csempékre. Az egyenlő számoknak azonos a színük és az alakjuk.",
+      "pair": "Fent {{v}}, lent {{v}}: egyező pár. Húzd ki őket.",
+      "pairAll": "Az egyenlő csempék a vonal felett és alatt össze vannak kötve.",
+      "cut": "Húzd ki az összes összekötött párt.",
+      "close": "Ami megmarad, az a válasz."
     },
-    "back": "Back",
-    "next": "Next",
-    "nextPair": "Next pair",
-    "closeUp": "Close up",
-    "skip": "Skip to answer",
-    "replay": "Replay",
-    "panelOf": "Step {{i}} of {{n}}"
+    "back": "vissza",
+    "next": "tovább",
+    "nextPair": "következő pár",
+    "closeUp": "összehúzás",
+    "skip": "ugrás a válaszra",
+    "replay": "újra",
+    "panelOf": "{{i}}. lépés, összesen {{n}}"
   },
   "loans": {
     "note": {

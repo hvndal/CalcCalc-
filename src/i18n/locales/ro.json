@@ -65,14 +65,14 @@
     "space": {
       "everyday": "zilnic",
       "study": "studiu",
-      "kitchen": "kitchen",
-      "build": "build"
+      "kitchen": "bucătărie",
+      "build": "construcții"
     },
     "spaceHint": {
       "everyday": "gătit, bani, bricolaj și calcule rapide",
       "study": "cursuri, cu calculele la vedere",
-      "kitchen": "scaling recipes and cups to grams",
-      "build": "feet, inches and sixteenths"
+      "kitchen": "scalează rețete, căni în grame",
+      "build": "picioare, inci și șaisprezecimi"
     },
     "about": {
       "everyday": "unelte rapide. doar răspunsul.",
@@ -81,15 +81,15 @@
       "all": "totul, într-un singur loc."
     },
     "wordmark": "calcCalc",
-    "yourTools": "your tools",
-    "count": "{{shown}} of {{total}}",
-    "calmTitle": "Calm mode",
-    "calmOn": "On: bigger numbers, no bounce.",
-    "calmOff": "Off: the usual look and motion.",
+    "yourTools": "uneltele tale",
+    "count": "{{shown}} din {{total}}",
+    "calmTitle": "Vedere calmă",
+    "calmOn": "Pornit: numere mai mari, fără săltări.",
+    "calmOff": "Oprit: aspectul și mișcarea obișnuite.",
     "plus": "calcCalc Plus",
-    "plusCta": "see plans",
-    "plusCtaTrial": "start free trial",
-    "plusTrialGeneric": "free trial"
+    "plusCta": "vezi planurile",
+    "plusCtaTrial": "începe proba gratuită",
+    "plusTrialGeneric": "probă gratuită"
   },
   "onboarding": {
     "s1": {
@@ -158,33 +158,33 @@
       "later": "schimbi oricând asta, în setări",
       "edit": "schimbă"
     },
-    "chooseFirst": "choose one to go on",
-    "counter": "{{n}} of {{total}}",
-    "later": "later",
-    "startCalc": "start calculating",
-    "selected": "selected",
+    "chooseFirst": "alege una ca să continui",
+    "counter": "{{n}} din {{total}}",
+    "later": "mai târziu",
+    "startCalc": "începe să calculezi",
+    "selected": "selectat",
     "proTag": "pro",
     "slide1": {
-      "title": "Maths that shows its work",
-      "body": "Type it, press =, and see the working. Fractions stay exact until you ask for a decimal.",
-      "hint": "press ="
+      "title": "Matematică ce își arată calculul",
+      "body": "Scrie, apasă = și vezi calculul. Fracțiile rămân exacte până ceri o zecimală.",
+      "hint": "apasă ="
     },
     "slide2": {
-      "title": "Pick your ink",
-      "body": "Six colourways. Zine is free; five more come with calcCalc Pro. Everything re-prints in your ink."
+      "title": "Alege-ți cerneala",
+      "body": "Șase combinații de culori. Zine este gratuită; încă cinci vin cu calcCalc Pro. Totul se retipărește în cerneala ta."
     },
     "slide3": {
-      "title": "Calm when you want it",
-      "body": "Calm mode keeps things quiet: no bounce, plain words under the keys, one step at a time. Your phone's Reduce Motion setting is respected either way."
+      "title": "Calm când vrei tu",
+      "body": "Vederea calmă păstrează liniștea: fără săltări, cuvinte simple sub taste, un pas pe rând. Setarea Reducerea mișcării a telefonului tău este respectată oricum."
     },
     "calmChip": {
-      "bounce": "no bounce",
-      "words": "plain words",
-      "steps": "one step at a time"
+      "bounce": "fără săltări",
+      "words": "cuvinte simple",
+      "steps": "un pas pe rând"
     },
     "make": {
-      "title": "make it yours",
-      "body": "three quick answers choose what Home leads with. skip any: you can change them later in Settings."
+      "title": "fă-l al tău",
+      "body": "trei răspunsuri rapide aleg ce apare primul pe ecranul principal. sari peste oricare: le poți schimba mai târziu în Setări."
     }
   },
   "settings": {
@@ -231,26 +231,26 @@
     "haptics": "vibrații la atingere",
     "feelBody": "clicuri mici și o bătaie sub deget. sunetele rămân oprite când telefonul este pe silențios.",
     "appIcon": "pictograma aplicației",
-    "restored": "your purchases are back",
-    "reading": "reading support",
-    "readingNote": "choices, not treatments. try them and keep what feels easier. all start off.",
-    "readingSteps": "one step at a time",
-    "readingStepsBody": "show the working one step at a time, with a count.",
-    "roomy": "roomier text",
-    "roomyBody": "more space between lines, letters and words. numbers are never respaced.",
-    "tint": "paper tint",
-    "tintNone": "none",
-    "tintCream": "cream",
-    "tintBlue": "blue",
-    "tintGreen": "green",
-    "tintNight": "the tint is not drawn in the night theme.",
-    "previewStep1": "look for a part that is on the top and on the bottom.",
-    "previewStep2": "cross out that part on both.",
-    "previewStep3": "what is left is the answer.",
-    "previewStepCount": "step {{n}} of {{total}}",
-    "previewNext": "next step",
-    "previewRoomy": "this is how a few lines of plain words read with your spacing.",
-    "previewTint": "this is how the page looks behind the words with your tint."
+    "restored": "achizițiile tale au revenit",
+    "reading": "ajutor la citit",
+    "readingNote": "opțiuni, nu tratamente. încearcă-le și păstrează ce ți se pare mai ușor. toate pornesc oprite.",
+    "readingSteps": "un pas pe rând",
+    "readingStepsBody": "arată calculul câte un pas, cu numărătoare.",
+    "roomy": "text mai aerisit",
+    "roomyBody": "mai mult spațiu între rânduri, litere și cuvinte. numerele nu sunt niciodată respațiate.",
+    "tint": "nuanța hârtiei",
+    "tintNone": "fără",
+    "tintCream": "crem",
+    "tintBlue": "albastru",
+    "tintGreen": "verde",
+    "tintNight": "nuanța nu apare în tema de noapte.",
+    "previewStep1": "caută o parte care apare și sus, și jos.",
+    "previewStep2": "taie acea parte de pe ambele.",
+    "previewStep3": "ce rămâne este răspunsul.",
+    "previewStepCount": "pasul {{n}} din {{total}}",
+    "previewNext": "pasul următor",
+    "previewRoomy": "așa se citesc câteva rânduri de cuvinte simple cu spațierea ta.",
+    "previewTint": "așa arată pagina din spatele cuvintelor cu nuanța ta."
   },
   "calc": {
     "clear": "AC",
@@ -265,28 +265,28 @@
     "repeating": "{{value}} se repetă",
     "repeatingPart": "{{value}}, apoi {{digits}} se repetă",
     "answer": "răspuns",
-    "typing": "keep typing",
-    "delete": "delete",
-    "mixedForm": "show as mixed number",
-    "travelHint": "answer travels ↓",
-    "exactAnswer": "Exact answer",
-    "decimalAnswer": "Decimal answer",
-    "flipHint": "tap to flip · exact first",
-    "viewExact": "show exact answer",
-    "viewDecimal": "show decimal answer",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "save": "Save",
-    "saved": "Saved",
-    "negate": "plus or minus",
-    "historyTitle": "History",
-    "historyOpen": "open history",
-    "historyEmpty": "Nothing here yet. Each answer you get with = is kept here, and Save pins one.",
-    "historyUse": "use {{line}}",
-    "historyClear": "clear history",
-    "historyRemove": "remove {{line}}",
-    "historySaved": "saved"
+    "typing": "continuă să scrii",
+    "delete": "șterge",
+    "mixedForm": "arată ca număr mixt",
+    "travelHint": "răspunsul coboară ↓",
+    "exactAnswer": "Răspuns exact",
+    "decimalAnswer": "Răspuns zecimal",
+    "flipHint": "atinge ca să întorci · întâi exact",
+    "viewExact": "arată răspunsul exact",
+    "viewDecimal": "arată răspunsul zecimal",
+    "copy": "Copiază",
+    "copied": "Copiat",
+    "share": "Partajează",
+    "save": "Salvează",
+    "saved": "Salvat",
+    "negate": "plus sau minus",
+    "historyTitle": "Istoric",
+    "historyOpen": "deschide istoricul",
+    "historyEmpty": "Nimic aici încă. Fiecare răspuns obținut cu = este păstrat aici, iar Salvează îl fixează.",
+    "historyUse": "folosește {{line}}",
+    "historyClear": "șterge istoricul",
+    "historyRemove": "elimină {{line}}",
+    "historySaved": "salvat"
   },
   "cooking": {
     "title": "gătit",
@@ -300,11 +300,11 @@
     "factor": "{{to}} ÷ {{from}} = {{times}}. fiecare cantitate × {{times}}.",
     "sayFactor": "rețeta face {{from}}. tu vrei {{to}}. deci fiecare cantitate e de {{times}} ori mai mare.",
     "was": "era {{was}}",
-    "empty": "no recipe yet. paste one above, or start from an example.",
-    "tryExample": "try an example recipe",
-    "tagAsWritten": "as written",
-    "densityOf": "typical: {{g}} g per cup",
-    "share": "scaled recipe"
+    "empty": "nicio rețetă încă. lipește una mai sus sau pornește de la un exemplu.",
+    "tryExample": "încearcă o rețetă exemplu",
+    "tagAsWritten": "cum e scris",
+    "densityOf": "tipic: {{g}} g pe cană",
+    "share": "rețetă scalată"
   },
   "build": {
     "title": "construcții",
@@ -330,11 +330,11 @@
     "placeholderB": "2' 4 1/2\"",
     "operator": "operație",
     "zero": "0 in",
-    "roundedTo": "rounded to 1/{{den}}",
-    "cursor": "length cursor",
-    "cursorHint": "swipe up or down to change the length by one 1/{{den}}",
-    "footMark": "foot mark",
-    "inchMark": "inch mark"
+    "roundedTo": "rotunjit la 1/{{den}}",
+    "cursor": "cursor de lungime",
+    "cursorHint": "trage în sus sau în jos ca să schimbi lungimea cu 1/{{den}}",
+    "footMark": "marcaj de picior",
+    "inchMark": "marcaj de inci"
   },
   "money": {
     "title": "bani",
@@ -373,8 +373,8 @@
       "tax": "taxa de {{pct}}% în plus face {{final}}.",
       "each_few": "împărțit la {{count}}, fiecare plătește {{each}}."
     },
-    "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "reason": "{{field}}: scrie un număr, de exemplu {{example}}",
+    "reasonCalm": "{{field}}: asta nu este încă un număr. încearcă {{example}}",
     "percent": "procent",
     "tax": "taxă",
     "pct": {
@@ -523,13 +523,13 @@
     "badMatrix": "completează fiecare celulă cu un număr",
     "mode": "mod",
     "kind": "secțiune",
-    "graph": "graph of the polynomial and its {{what}}",
-    "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
-    "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
-    "sieveKey": "prime (grid shows 1 to {{max}})",
-    "replay": "replay",
-    "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example",
+    "graph": "graficul polinomului și {{what}}",
+    "sieveAlt": "grila numerelor de la 1 la {{max}}, cu multiplii tăiați. numerele prime sunt: {{primes}}",
+    "sieveWhy": "taie fiecare multiplu al fiecărui număr rămas. ce rămâne este prim.",
+    "sieveKey": "prim (grila arată de la 1 la {{max}})",
+    "replay": "redă din nou",
+    "check": "verificare: matricea înmulțită cu inversa ei este matricea identitate",
+    "freeExample": "exemplu gratuit",
     "digitsCount_few": "{{count}} cifre"
   },
   "paywall": {
@@ -555,29 +555,29 @@
     "save": "economisești {{pct}}% față de lunar",
     "f3": "logică: verifică orice argument, tabele de adevăr",
     "f4": "încă cinci pictograme pentru aplicație",
-    "buy": "get {{plan}}: {{price}} {{period}}",
-    "buyOnce": "get {{plan}}: {{price}}, pay once",
-    "buying": "talking to the store...",
-    "restoring": "checking your purchases...",
-    "previewing": "previewing {{name}}",
-    "previewBody": "this is only a preview. you choose your colors in settings after you unlock them.",
-    "thanks": "you're in. thank you!",
-    "tapToContinue": "tap anywhere to continue",
-    "done": "continue",
-    "sub": "five more colourways, the lab and logic.",
-    "best": "best",
-    "unlocked": "all five colourways are unlocked.",
-    "startUsing": "start using Pro",
-    "manage": "manage or cancel in your Apple Account settings. restore on any device.",
-    "trial": "start your trial, then {{price}} {{period}}",
-    "trialFor": "start {{trial}}, then {{price}} {{period}}",
+    "buy": "ia {{plan}}: {{price}} {{period}}",
+    "buyOnce": "ia {{plan}}: {{price}}, plătești o singură dată",
+    "buying": "se vorbește cu magazinul...",
+    "restoring": "se verifică achizițiile tale...",
+    "previewing": "previzualizare {{name}}",
+    "previewBody": "aceasta este doar o previzualizare. alegi culorile în setări după ce le deblochezi.",
+    "thanks": "bine ai venit. mulțumim!",
+    "tapToContinue": "atinge oriunde ca să continui",
+    "done": "continuă",
+    "sub": "încă cinci combinații de culori, laboratorul și logica.",
+    "best": "cel mai bun",
+    "unlocked": "toate cele cinci combinații de culori sunt deblocate.",
+    "startUsing": "începe să folosești Pro",
+    "manage": "gestionează sau anulează în setările contului tău Apple. restaurează pe orice dispozitiv.",
+    "trial": "începe proba, apoi {{price}} {{period}}",
+    "trialFor": "începe {{trial}}, apoi {{price}} {{period}}",
     "receipt": {
       "plan": "plan",
-      "paid": "paid",
-      "renews": "renews",
-      "restored": "restored",
-      "renewsYes": "until you cancel",
-      "renewsNo": "never, pay once"
+      "paid": "plătit",
+      "renews": "se reînnoiește",
+      "restored": "restaurat",
+      "renewsYes": "până anulezi",
+      "renewsNo": "niciodată, plătești o dată"
     }
   },
   "modules": {
@@ -912,8 +912,8 @@
       "brackets": "paranteze",
       "equals": "egal",
       "clear": "șterge",
-      "delete": "delete",
-      "negate": "plus or minus"
+      "delete": "șterge",
+      "negate": "plus sau minus"
     },
     "why": {
       "title": "de ce este aici?",
@@ -1076,81 +1076,81 @@
       "title": "acest exemplu este gratuit",
       "body": "deblochează logica ca să scrii propriile exemple.",
       "cta": "deblochează",
-      "try": "tap the picture below the verdict to step through it."
+      "try": "atinge imaginea de sub rezultat ca să o parcurgi pas cu pas."
     },
     "waiting": "termină liniile ca să vezi dacă rezultă.",
     "result": "rezultat",
     "flow": {
-      "title": "see why",
-      "next": "next step",
-      "replay": "play again",
-      "try": "try an example",
-      "change": "change one thing",
-      "changeHint": "turn a letter over and watch whether the last line still holds.",
-      "flip": "set {{name}} to {{value}}",
+      "title": "vezi de ce",
+      "next": "pasul următor",
+      "replay": "redă din nou",
+      "try": "încearcă un exemplu",
+      "change": "schimbă un singur lucru",
+      "changeHint": "întoarce o literă și vezi dacă ultima linie rămâne valabilă.",
+      "flip": "setează {{name}} la {{value}}",
       "status": {
-        "holds": "every starting line is true here, and so is the last line.",
-        "breaks": "this case breaks it: every starting line is true, and the last line is false.",
-        "idle": "a starting line is false here, so this case cannot break anything."
+        "holds": "toate liniile de pornire sunt adevărate aici, și ultima linie la fel.",
+        "breaks": "acest caz o strică: toate liniile de pornire sunt adevărate, iar ultima linie este falsă.",
+        "idle": "o linie de pornire este falsă aici, deci acest caz nu poate strica nimic."
       },
-      "fork": "the last line is not forced",
-      "notForced": "not forced",
-      "notShown": "not shown yet",
-      "breaks": "this case breaks it",
-      "nearest": "closest rule that does follow: {{name}}",
-      "tableValid": "in each lit row the last line is true.",
-      "tableBreak": "the coral row has every starting line true and the last line false.",
+      "fork": "ultima linie nu este impusă",
+      "notForced": "neimpusă",
+      "notShown": "încă nearătat",
+      "breaks": "acest caz o strică",
+      "nearest": "cea mai apropiată regulă care chiar rezultă: {{name}}",
+      "tableValid": "în fiecare rând luminat, ultima linie este adevărată.",
+      "tableBreak": "rândul coral are toate liniile de pornire adevărate și ultima linie falsă.",
       "modus-ponens": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is so. so {{b}} is so."
+        "caption": "dacă {{a}}, atunci {{b}}. {{a}} este așa. deci {{b}} este așa."
       },
       "modus-tollens": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is not so. so {{a}} cannot be so."
+        "caption": "dacă {{a}}, atunci {{b}}. {{b}} nu este așa. deci {{a}} nu poate fi așa."
       },
       "hypothetical-syllogism": {
-        "caption": "if {{a}}, then {{b}}. if {{b}}, then {{c}}. so if {{a}}, then {{c}}."
+        "caption": "dacă {{a}}, atunci {{b}}. dacă {{b}}, atunci {{c}}. deci dacă {{a}}, atunci {{c}}."
       },
       "disjunctive-syllogism": {
-        "caption": "{{a}} or {{b}}. {{a}} is not so. so {{b}} is so."
+        "caption": "{{a}} sau {{b}}. {{a}} nu este așa. deci {{b}} este așa."
       },
       "contraposition": {
-        "caption": "if {{a}}, then {{b}}. so if {{b}} is not so, then {{a}} is not so."
+        "caption": "dacă {{a}}, atunci {{b}}. deci dacă {{b}} nu este așa, atunci {{a}} nu este așa."
       },
       "affirming-the-consequent": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is so. but {{a}} is not forced: something else could make {{b}} so."
+        "caption": "dacă {{a}}, atunci {{b}}. {{b}} este așa. dar {{a}} nu este impus: altceva ar putea face {{b}} adevărat."
       },
       "denying-the-antecedent": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is not so. but {{b}} can still be so for another reason."
+        "caption": "dacă {{a}}, atunci {{b}}. {{a}} nu este așa. dar {{b}} tot poate fi așa din alt motiv."
       },
       "generic": {
-        "valid": "in every case where all the starting lines are true, the last line is true too.",
-        "invalid": "there is a case where all the starting lines are true and the last line is not."
+        "valid": "în fiecare caz în care toate liniile de pornire sunt adevărate, și ultima linie este adevărată.",
+        "invalid": "există un caz în care toate liniile de pornire sunt adevărate, iar ultima linie nu este."
       }
     }
   },
   "cancel": {
-    "lowest": "{{n}} over {{d}} is already in lowest terms. Nothing to cancel.",
-    "big": "Both numbers divide by {{gcd}}. They are too big to draw as tiles.",
-    "sayText": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by dividing top and bottom by {{gcd}}",
-    "say": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by cancelling {{list}}",
-    "and": "and",
+    "lowest": "{{n}} supra {{d}} este deja în forma ireductibilă. Nu e nimic de simplificat.",
+    "big": "Ambele numere se împart la {{gcd}}. Sunt prea mari ca să fie desenate ca plăci.",
+    "sayText": "{{a}} supra {{b}} se simplifică la {{c}} supra {{d}} prin împărțirea numărătorului și numitorului la {{gcd}}",
+    "say": "{{a}} supra {{b}} se simplifică la {{c}} supra {{d}} prin tăierea lui {{list}}",
+    "and": "și",
     "hint": {
-      "step": "Double tap to show the next pair. Touch and hold to play it through.",
-      "auto": "Double tap to skip to the answer, or to play it again at the end. Touch and hold to play it through."
+      "step": "Atinge de două ori ca să arăți perechea următoare. Ține apăsat ca să o redai până la capăt.",
+      "auto": "Atinge de două ori ca să sari la răspuns sau ca să o redai din nou la final. Ține apăsat ca să o redai până la capăt."
     },
     "cap": {
-      "factor": "Split each number into prime tiles. Equal numbers share a colour and a shape.",
-      "pair": "A {{v}} on top matches a {{v}} below. Cross them out.",
-      "pairAll": "Equal tiles above and below the line are joined.",
-      "cut": "Cross out each joined pair.",
-      "close": "What is left is the answer."
+      "factor": "Împarte fiecare număr în plăci prime. Numerele egale au aceeași culoare și formă.",
+      "pair": "{{v}} de sus se potrivește cu {{v}} de jos. Taie-le.",
+      "pairAll": "Plăcile egale de deasupra și de sub linie sunt unite.",
+      "cut": "Taie fiecare pereche unită.",
+      "close": "Ce rămâne este răspunsul."
     },
-    "back": "Back",
-    "next": "Next",
-    "nextPair": "Next pair",
-    "closeUp": "Close up",
-    "skip": "Skip to answer",
-    "replay": "Replay",
-    "panelOf": "Step {{i}} of {{n}}"
+    "back": "Înapoi",
+    "next": "Înainte",
+    "nextPair": "Perechea următoare",
+    "closeUp": "Strânge",
+    "skip": "Sari la răspuns",
+    "replay": "Redă din nou",
+    "panelOf": "Pasul {{i}} din {{n}}"
   },
   "loans": {
     "note": {

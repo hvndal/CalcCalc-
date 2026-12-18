@@ -65,14 +65,14 @@
     "space": {
       "everyday": "日常",
       "study": "学习",
-      "kitchen": "kitchen",
-      "build": "build"
+      "kitchen": "厨房",
+      "build": "动手做"
     },
     "spaceHint": {
       "everyday": "烹饪、账单、动手做和快速算数",
       "study": "课程内容，附带过程",
-      "kitchen": "scaling recipes and cups to grams",
-      "build": "feet, inches and sixteenths"
+      "kitchen": "食谱按比例缩放，杯换算成克",
+      "build": "英尺、英寸和十六分之一"
     },
     "about": {
       "everyday": "快捷工具，只给结果。",
@@ -81,15 +81,15 @@
       "all": "全部都在这里。"
     },
     "wordmark": "calcCalc",
-    "yourTools": "your tools",
-    "count": "{{shown}} of {{total}}",
-    "calmTitle": "Calm mode",
-    "calmOn": "On: bigger numbers, no bounce.",
-    "calmOff": "Off: the usual look and motion.",
+    "yourTools": "你的工具",
+    "count": "{{total}} 个中的 {{shown}} 个",
+    "calmTitle": "安静视图",
+    "calmOn": "开：数字更大，没有弹跳。",
+    "calmOff": "关：保持平时的外观和动效。",
     "plus": "calcCalc Plus",
-    "plusCta": "see plans",
-    "plusCtaTrial": "start free trial",
-    "plusTrialGeneric": "free trial"
+    "plusCta": "查看方案",
+    "plusCtaTrial": "开始免费试用",
+    "plusTrialGeneric": "免费试用"
   },
   "onboarding": {
     "s1": {
@@ -143,7 +143,7 @@
     "assist": {
       "title": "我觉得数字很难",
       "body": "更安静的界面：一次少看一点，用简单的话，不计时。可以和上面的任何选择一起用。",
-      "switch": "calm"
+      "switch": "安静"
     },
     "setup": {
       "title": "你的设置",
@@ -158,33 +158,33 @@
       "later": "这些以后都可以在设置里修改",
       "edit": "编辑"
     },
-    "chooseFirst": "choose one to go on",
-    "counter": "{{n}} of {{total}}",
-    "later": "later",
-    "startCalc": "start calculating",
-    "selected": "selected",
+    "chooseFirst": "选一个再继续",
+    "counter": "{{n}} / {{total}}",
+    "later": "以后再说",
+    "startCalc": "开始计算",
+    "selected": "已选择",
     "proTag": "pro",
     "slide1": {
-      "title": "Maths that shows its work",
-      "body": "Type it, press =, and see the working. Fractions stay exact until you ask for a decimal.",
-      "hint": "press ="
+      "title": "会展示过程的数学",
+      "body": "输入算式，按 =，就能看到过程。分数会一直保持精确，直到你要求换成小数。",
+      "hint": "按 ="
     },
     "slide2": {
-      "title": "Pick your ink",
-      "body": "Six colourways. Zine is free; five more come with calcCalc Pro. Everything re-prints in your ink."
+      "title": "挑选你的墨色",
+      "body": "共有六种配色。“杂志”免费，另外五种随 calcCalc Pro 一起提供。所有内容都会用你选的墨色重新印刷。"
     },
     "slide3": {
-      "title": "Calm when you want it",
-      "body": "Calm mode keeps things quiet: no bounce, plain words under the keys, one step at a time. Your phone's Reduce Motion setting is respected either way."
+      "title": "想安静时，就安静",
+      "body": "安静视图让一切更平静：没有弹跳，按键下方是简单的话，一次只看一步。无论开不开，都会遵循你手机的“减弱动态效果”设置。"
     },
     "calmChip": {
-      "bounce": "no bounce",
-      "words": "plain words",
-      "steps": "one step at a time"
+      "bounce": "无弹跳",
+      "words": "简单的话",
+      "steps": "一次一步"
     },
     "make": {
-      "title": "make it yours",
-      "body": "three quick answers choose what Home leads with. skip any: you can change them later in Settings."
+      "title": "打造你的专属",
+      "body": "回答三个简单的问题，决定首页先显示什么。可以跳过任何一个，之后可在设置中修改。"
     }
   },
   "settings": {
@@ -231,26 +231,26 @@
     "haptics": "点按反馈",
     "feelBody": "轻轻的点击声，指尖也能感觉到震动。手机静音时没有声音。",
     "appIcon": "App 图标",
-    "restored": "your purchases are back",
-    "reading": "reading support",
-    "readingNote": "choices, not treatments. try them and keep what feels easier. all start off.",
-    "readingSteps": "one step at a time",
-    "readingStepsBody": "show the working one step at a time, with a count.",
-    "roomy": "roomier text",
-    "roomyBody": "more space between lines, letters and words. numbers are never respaced.",
-    "tint": "paper tint",
-    "tintNone": "none",
-    "tintCream": "cream",
-    "tintBlue": "blue",
-    "tintGreen": "green",
-    "tintNight": "the tint is not drawn in the night theme.",
-    "previewStep1": "look for a part that is on the top and on the bottom.",
-    "previewStep2": "cross out that part on both.",
-    "previewStep3": "what is left is the answer.",
-    "previewStepCount": "step {{n}} of {{total}}",
-    "previewNext": "next step",
-    "previewRoomy": "this is how a few lines of plain words read with your spacing.",
-    "previewTint": "this is how the page looks behind the words with your tint."
+    "restored": "已恢复你的购买",
+    "reading": "阅读辅助",
+    "readingNote": "这些只是选项，不是治疗。试一试，留下让你觉得更轻松的。默认全部关闭。",
+    "readingSteps": "一次一步",
+    "readingStepsBody": "一次显示一步过程，并标明步数。",
+    "roomy": "更宽松的文字",
+    "roomyBody": "拉开行、字和词之间的间距。数字的间距不会改变。",
+    "tint": "纸张底色",
+    "tintNone": "无",
+    "tintCream": "奶油色",
+    "tintBlue": "蓝色",
+    "tintGreen": "绿色",
+    "tintNight": "夜间外观下不显示底色。",
+    "previewStep1": "找出上面和下面都有的部分。",
+    "previewStep2": "把两边的这部分都划掉。",
+    "previewStep3": "剩下的就是结果。",
+    "previewStepCount": "第 {{n}} 步，共 {{total}} 步",
+    "previewNext": "下一步",
+    "previewRoomy": "用你选的间距，几行简单的话读起来就是这样。",
+    "previewTint": "用你选的底色，文字后面的页面就是这个样子。"
   },
   "calc": {
     "clear": "AC",
@@ -265,28 +265,28 @@
     "repeating": "{{value}} 循环",
     "repeatingPart": "{{value}}，然后 {{digits}} 循环",
     "answer": "结果",
-    "typing": "keep typing",
-    "delete": "delete",
-    "mixedForm": "show as mixed number",
-    "travelHint": "answer travels ↓",
-    "exactAnswer": "Exact answer",
-    "decimalAnswer": "Decimal answer",
-    "flipHint": "tap to flip · exact first",
-    "viewExact": "show exact answer",
-    "viewDecimal": "show decimal answer",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "save": "Save",
-    "saved": "Saved",
-    "negate": "plus or minus",
-    "historyTitle": "History",
-    "historyOpen": "open history",
-    "historyEmpty": "Nothing here yet. Each answer you get with = is kept here, and Save pins one.",
-    "historyUse": "use {{line}}",
-    "historyClear": "clear history",
-    "historyRemove": "remove {{line}}",
-    "historySaved": "saved"
+    "typing": "继续输入",
+    "delete": "删除",
+    "mixedForm": "显示为带分数",
+    "travelHint": "结果会移到下面 ↓",
+    "exactAnswer": "精确结果",
+    "decimalAnswer": "小数结果",
+    "flipHint": "点按切换 · 先显示精确结果",
+    "viewExact": "显示精确结果",
+    "viewDecimal": "显示小数结果",
+    "copy": "复制",
+    "copied": "已复制",
+    "share": "分享",
+    "save": "保存",
+    "saved": "已保存",
+    "negate": "正负",
+    "historyTitle": "历史记录",
+    "historyOpen": "打开历史记录",
+    "historyEmpty": "这里还没有内容。用 = 得到的每个结果都会保留在这里，点“保存”可以固定一条。",
+    "historyUse": "使用 {{line}}",
+    "historyClear": "清除历史记录",
+    "historyRemove": "删除 {{line}}",
+    "historySaved": "已保存"
   },
   "cooking": {
     "title": "烹饪",
@@ -300,11 +300,11 @@
     "factor": "{{to}} ÷ {{from}} = {{times}}。每个用量 × {{times}}。",
     "sayFactor": "这份食谱是 {{from}}。你想要 {{to}}。所以每个用量都是原来的 {{times}} 倍。",
     "was": "原来是 {{was}}",
-    "empty": "no recipe yet. paste one above, or start from an example.",
-    "tryExample": "try an example recipe",
-    "tagAsWritten": "as written",
-    "densityOf": "typical: {{g}} g per cup",
-    "share": "scaled recipe"
+    "empty": "还没有食谱。在上方粘贴一份，或从示例开始。",
+    "tryExample": "试试示例食谱",
+    "tagAsWritten": "照原样",
+    "densityOf": "通常：每杯 {{g}} g",
+    "share": "已缩放的食谱"
   },
   "build": {
     "title": "动手做",
@@ -330,11 +330,11 @@
     "placeholderB": "2' 4 1/2\"",
     "operator": "运算",
     "zero": "0 英寸",
-    "roundedTo": "rounded to 1/{{den}}",
-    "cursor": "length cursor",
-    "cursorHint": "swipe up or down to change the length by one 1/{{den}}",
-    "footMark": "foot mark",
-    "inchMark": "inch mark"
+    "roundedTo": "舍入到 1/{{den}}",
+    "cursor": "长度游标",
+    "cursorHint": "上下滑动，每次改变 1/{{den}} 的长度",
+    "footMark": "英尺标记",
+    "inchMark": "英寸标记"
   },
   "money": {
     "title": "账单",
@@ -372,8 +372,8 @@
       "after": "所以要付 {{after}}。",
       "tax": "再加 {{pct}}% 的税，是 {{final}}。"
     },
-    "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "reason": "{{field}}：请输入数字，例如 {{example}}",
+    "reasonCalm": "{{field}}：这还不是数字。试试 {{example}}",
     "percent": "百分比",
     "tax": "税",
     "pct": {
@@ -521,13 +521,13 @@
     "badMatrix": "每个格子都要填上数字",
     "mode": "模式",
     "kind": "类别",
-    "graph": "graph of the polynomial and its {{what}}",
-    "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
-    "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
-    "sieveKey": "prime (grid shows 1 to {{max}})",
-    "replay": "replay",
-    "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example"
+    "graph": "多项式及其{{what}}的图像",
+    "sieveAlt": "1 到 {{max}} 的数字表，倍数已被划掉。质数有：{{primes}}",
+    "sieveWhy": "对每个还没被划掉的数，划掉它所有的倍数。剩下的就是质数。",
+    "sieveKey": "质数（表中为 1 到 {{max}}）",
+    "replay": "重播",
+    "check": "验证：矩阵乘以它的逆矩阵，得到单位矩阵",
+    "freeExample": "免费示例"
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -552,29 +552,29 @@
     "save": "比按月付费省 {{pct}}%",
     "f3": "逻辑：检查推理，真值表",
     "f4": "另外五款 App 图标",
-    "buy": "get {{plan}}: {{price}} {{period}}",
-    "buyOnce": "get {{plan}}: {{price}}, pay once",
-    "buying": "talking to the store...",
-    "restoring": "checking your purchases...",
-    "previewing": "previewing {{name}}",
-    "previewBody": "this is only a preview. you choose your colors in settings after you unlock them.",
-    "thanks": "you're in. thank you!",
-    "tapToContinue": "tap anywhere to continue",
-    "done": "continue",
-    "sub": "five more colourways, the lab and logic.",
-    "best": "best",
-    "unlocked": "all five colourways are unlocked.",
-    "startUsing": "start using Pro",
-    "manage": "manage or cancel in your Apple Account settings. restore on any device.",
-    "trial": "start your trial, then {{price}} {{period}}",
-    "trialFor": "start {{trial}}, then {{price}} {{period}}",
+    "buy": "购买 {{plan}}：{{price}} {{period}}",
+    "buyOnce": "购买 {{plan}}：{{price}}，只付一次",
+    "buying": "正在连接商店...",
+    "restoring": "正在检查你的购买...",
+    "previewing": "正在预览 {{name}}",
+    "previewBody": "这只是预览。解锁后，你可以在设置里选择配色。",
+    "thanks": "已开通，谢谢你！",
+    "tapToContinue": "点按任意位置继续",
+    "done": "继续",
+    "sub": "另外五种配色，加上实验室和逻辑。",
+    "best": "最划算",
+    "unlocked": "五种配色已全部解锁。",
+    "startUsing": "开始使用 Pro",
+    "manage": "可在你的 Apple 账户设置中管理或取消。可在任何设备上恢复购买。",
+    "trial": "开始试用，之后 {{price}} {{period}}",
+    "trialFor": "开始 {{trial}}，之后 {{price}} {{period}}",
     "receipt": {
-      "plan": "plan",
-      "paid": "paid",
-      "renews": "renews",
-      "restored": "restored",
-      "renewsYes": "until you cancel",
-      "renewsNo": "never, pay once"
+      "plan": "方案",
+      "paid": "已支付",
+      "renews": "续订",
+      "restored": "已恢复",
+      "renewsYes": "直到你取消",
+      "renewsNo": "不续订，只付一次"
     }
   },
   "modules": {
@@ -599,9 +599,9 @@
     },
     "cooking": {
       "how": "粘贴食谱并选好份数，每个用量都会按比例变化。打开克，就可以称重，不用量杯。",
-      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
-      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
-      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "ex1": "1 1/2 cups 面粉\n1 cup 牛奶\n2 tbsp 白糖",
+      "ex2": "250 g 黄油\n3/4 cup 红糖\n1 tsp 小苏打",
+      "ex3": "2-3 tbsp 橄榄油\n1/2 cup 大米\n盐 一小撮",
       "keywords": "厨房, 烘焙, 食谱, 杯, 克"
     },
     "build": {
@@ -908,8 +908,8 @@
       "brackets": "括号",
       "equals": "等于",
       "clear": "清除",
-      "delete": "delete",
-      "negate": "plus or minus"
+      "delete": "删除",
+      "negate": "正负"
     },
     "why": {
       "title": "这个为什么在这里？",
@@ -1072,81 +1072,81 @@
       "title": "这个例子是免费的",
       "body": "解锁逻辑，就能写你自己的。",
       "cta": "解锁",
-      "try": "tap the picture below the verdict to step through it."
+      "try": "点按判定结果下方的图，一步步看下去。"
     },
     "waiting": "把这几行写完，就能看到能不能推出。",
     "result": "结果",
     "flow": {
-      "title": "see why",
-      "next": "next step",
-      "replay": "play again",
-      "try": "try an example",
-      "change": "change one thing",
-      "changeHint": "turn a letter over and watch whether the last line still holds.",
-      "flip": "set {{name}} to {{value}}",
+      "title": "看看为什么",
+      "next": "下一步",
+      "replay": "再播一次",
+      "try": "试试示例",
+      "change": "改动一处",
+      "changeHint": "翻转一个字母，看看结论是否还成立。",
+      "flip": "把“{{name}}”设为{{value}}",
       "status": {
-        "holds": "every starting line is true here, and so is the last line.",
-        "breaks": "this case breaks it: every starting line is true, and the last line is false.",
-        "idle": "a starting line is false here, so this case cannot break anything."
+        "holds": "这里所有前提都为真，结论也为真。",
+        "breaks": "这种情况会推翻它：所有前提为真，结论为假。",
+        "idle": "这里有一条前提为假，所以这种情况推翻不了什么。"
       },
-      "fork": "the last line is not forced",
-      "notForced": "not forced",
-      "notShown": "not shown yet",
-      "breaks": "this case breaks it",
-      "nearest": "closest rule that does follow: {{name}}",
-      "tableValid": "in each lit row the last line is true.",
-      "tableBreak": "the coral row has every starting line true and the last line false.",
+      "fork": "结论不是必然的",
+      "notForced": "不一定成立",
+      "notShown": "尚未显示",
+      "breaks": "这种情况会推翻它",
+      "nearest": "最接近的、确实成立的规则：{{name}}",
+      "tableValid": "亮着的每一行里，结论都为真。",
+      "tableBreak": "珊瑚色的那一行：所有前提为真，结论为假。",
       "modus-ponens": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is so. so {{b}} is so."
+        "caption": "如果 {{a}}，那么 {{b}}。{{a}}。所以 {{b}}。"
       },
       "modus-tollens": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is not so. so {{a}} cannot be so."
+        "caption": "如果 {{a}}，那么 {{b}}。并非 {{b}}。所以并非 {{a}}。"
       },
       "hypothetical-syllogism": {
-        "caption": "if {{a}}, then {{b}}. if {{b}}, then {{c}}. so if {{a}}, then {{c}}."
+        "caption": "如果 {{a}}，那么 {{b}}。如果 {{b}}，那么 {{c}}。所以如果 {{a}}，那么 {{c}}。"
       },
       "disjunctive-syllogism": {
-        "caption": "{{a}} or {{b}}. {{a}} is not so. so {{b}} is so."
+        "caption": "{{a}} 或者 {{b}}。并非 {{a}}。所以 {{b}}。"
       },
       "contraposition": {
-        "caption": "if {{a}}, then {{b}}. so if {{b}} is not so, then {{a}} is not so."
+        "caption": "如果 {{a}}，那么 {{b}}。所以如果并非 {{b}}，那么并非 {{a}}。"
       },
       "affirming-the-consequent": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is so. but {{a}} is not forced: something else could make {{b}} so."
+        "caption": "如果 {{a}}，那么 {{b}}。{{b}}。但不能保证 {{a}}：别的原因也可能让 {{b}} 成立。"
       },
       "denying-the-antecedent": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is not so. but {{b}} can still be so for another reason."
+        "caption": "如果 {{a}}，那么 {{b}}。并非 {{a}}。但 {{b}} 仍可能因为别的原因成立。"
       },
       "generic": {
-        "valid": "in every case where all the starting lines are true, the last line is true too.",
-        "invalid": "there is a case where all the starting lines are true and the last line is not."
+        "valid": "只要所有前提都为真，结论就一定为真。",
+        "invalid": "有一种情况：所有前提都为真，但结论不为真。"
       }
     }
   },
   "cancel": {
-    "lowest": "{{n}} over {{d}} is already in lowest terms. Nothing to cancel.",
-    "big": "Both numbers divide by {{gcd}}. They are too big to draw as tiles.",
-    "sayText": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by dividing top and bottom by {{gcd}}",
-    "say": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by cancelling {{list}}",
-    "and": "and",
+    "lowest": "{{d}} 分之 {{n}} 已经是最简形式，没有可约的。",
+    "big": "两个数都能被 {{gcd}} 整除。数太大，画不成方块。",
+    "sayText": "{{b}} 分之 {{a}}，分子分母同时除以 {{gcd}}，约分成 {{d}} 分之 {{c}}",
+    "say": "{{b}} 分之 {{a}}，约去 {{list}}，得到 {{d}} 分之 {{c}}",
+    "and": "和",
     "hint": {
-      "step": "Double tap to show the next pair. Touch and hold to play it through.",
-      "auto": "Double tap to skip to the answer, or to play it again at the end. Touch and hold to play it through."
+      "step": "轻点两下显示下一对。长按可从头到尾播放。",
+      "auto": "轻点两下可跳到结果，播放结束后再轻点两下可重播。长按可从头到尾播放。"
     },
     "cap": {
-      "factor": "Split each number into prime tiles. Equal numbers share a colour and a shape.",
-      "pair": "A {{v}} on top matches a {{v}} below. Cross them out.",
-      "pairAll": "Equal tiles above and below the line are joined.",
-      "cut": "Cross out each joined pair.",
-      "close": "What is left is the answer."
+      "factor": "把每个数拆成质数方块。相同的数颜色和形状都一样。",
+      "pair": "上面的 {{v}} 和下面的 {{v}} 配成一对。把它们划掉。",
+      "pairAll": "分数线上下相同的方块连在一起。",
+      "cut": "把每一对连起来的都划掉。",
+      "close": "剩下的就是结果。"
     },
-    "back": "Back",
-    "next": "Next",
-    "nextPair": "Next pair",
-    "closeUp": "Close up",
-    "skip": "Skip to answer",
-    "replay": "Replay",
-    "panelOf": "Step {{i}} of {{n}}"
+    "back": "返回",
+    "next": "下一步",
+    "nextPair": "下一对",
+    "closeUp": "合拢",
+    "skip": "跳到结果",
+    "replay": "重播",
+    "panelOf": "第 {{i}} 步，共 {{n}} 步"
   },
   "loans": {
     "note": {
@@ -1422,7 +1422,7 @@
     "resetScale": "重置对照表",
     "level": {
       "regular": "普通",
-      "honors": "荣誉",
+      "honors": "荣誉课程",
       "ap": "AP"
     },
     "say": {

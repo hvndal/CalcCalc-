@@ -65,14 +65,14 @@
     "space": {
       "everyday": "sehari-hari",
       "study": "belajar",
-      "kitchen": "kitchen",
-      "build": "build"
+      "kitchen": "dapur",
+      "build": "pertukangan"
     },
     "spaceHint": {
       "everyday": "memasak, uang, DIY, dan hitungan cepat",
       "study": "pelajaran, dengan langkah-langkahnya",
-      "kitchen": "scaling recipes and cups to grams",
-      "build": "feet, inches and sixteenths"
+      "kitchen": "skala resep, cup ke gram",
+      "build": "kaki, inci, dan seperenam belas"
     },
     "about": {
       "everyday": "alat cepat. hanya jawabannya.",
@@ -81,15 +81,15 @@
       "all": "semuanya, di satu tempat."
     },
     "wordmark": "calcCalc",
-    "yourTools": "your tools",
-    "count": "{{shown}} of {{total}}",
-    "calmTitle": "Calm mode",
-    "calmOn": "On: bigger numbers, no bounce.",
-    "calmOff": "Off: the usual look and motion.",
+    "yourTools": "alatmu",
+    "count": "{{shown}} dari {{total}}",
+    "calmTitle": "mode tenang",
+    "calmOn": "nyala: angka lebih besar, tanpa pantulan.",
+    "calmOff": "mati: tampilan dan gerak seperti biasa.",
     "plus": "calcCalc Plus",
-    "plusCta": "see plans",
-    "plusCtaTrial": "start free trial",
-    "plusTrialGeneric": "free trial"
+    "plusCta": "lihat paket",
+    "plusCtaTrial": "mulai uji coba gratis",
+    "plusTrialGeneric": "uji coba gratis"
   },
   "onboarding": {
     "s1": {
@@ -143,7 +143,7 @@
     "assist": {
       "title": "angka itu sulit buat saya",
       "body": "layar yang lebih tenang: lebih sedikit hal sekaligus, kata-kata sederhana, tanpa waktu. bisa dipakai bersama pilihan di atas.",
-      "switch": "calm"
+      "switch": "tenang"
     },
     "setup": {
       "title": "pengaturanmu",
@@ -158,33 +158,33 @@
       "later": "ubah semua ini nanti di pengaturan",
       "edit": "ubah"
     },
-    "chooseFirst": "choose one to go on",
-    "counter": "{{n}} of {{total}}",
-    "later": "later",
-    "startCalc": "start calculating",
-    "selected": "selected",
+    "chooseFirst": "pilih satu untuk lanjut",
+    "counter": "{{n}} dari {{total}}",
+    "later": "nanti",
+    "startCalc": "mulai menghitung",
+    "selected": "dipilih",
     "proTag": "pro",
     "slide1": {
-      "title": "Maths that shows its work",
-      "body": "Type it, press =, and see the working. Fractions stay exact until you ask for a decimal.",
-      "hint": "press ="
+      "title": "matematika yang menunjukkan langkahnya",
+      "body": "Ketik, tekan =, lalu lihat langkahnya. Pecahan tetap pasti sampai kamu minta desimal.",
+      "hint": "tekan ="
     },
     "slide2": {
-      "title": "Pick your ink",
-      "body": "Six colourways. Zine is free; five more come with calcCalc Pro. Everything re-prints in your ink."
+      "title": "pilih tintamu",
+      "body": "Enam pilihan warna. Zine gratis, lima lainnya hadir bersama calcCalc Pro. Semuanya dicetak ulang dengan tintamu."
     },
     "slide3": {
-      "title": "Calm when you want it",
-      "body": "Calm mode keeps things quiet: no bounce, plain words under the keys, one step at a time. Your phone's Reduce Motion setting is respected either way."
+      "title": "tenang saat kamu mau",
+      "body": "Mode tenang membuat semuanya lebih sepi: tanpa pantulan, kata-kata sederhana di bawah tombol, satu langkah satu waktu. Pengaturan Kurangi Gerakan di ponselmu tetap dihormati."
     },
     "calmChip": {
-      "bounce": "no bounce",
-      "words": "plain words",
-      "steps": "one step at a time"
+      "bounce": "tanpa pantulan",
+      "words": "kata-kata sederhana",
+      "steps": "satu langkah satu waktu"
     },
     "make": {
-      "title": "make it yours",
-      "body": "three quick answers choose what Home leads with. skip any: you can change them later in Settings."
+      "title": "jadikan milikmu",
+      "body": "tiga jawaban singkat menentukan apa yang tampil pertama di beranda. lewati yang mana saja: kamu bisa mengubahnya nanti di pengaturan."
     }
   },
   "settings": {
@@ -231,26 +231,26 @@
     "haptics": "ketukan yang terasa",
     "feelBody": "klik kecil dan ketukan di bawah jarimu. suara tetap mati saat ponsel dalam mode senyap.",
     "appIcon": "ikon aplikasi",
-    "restored": "your purchases are back",
-    "reading": "reading support",
-    "readingNote": "choices, not treatments. try them and keep what feels easier. all start off.",
-    "readingSteps": "one step at a time",
-    "readingStepsBody": "show the working one step at a time, with a count.",
-    "roomy": "roomier text",
-    "roomyBody": "more space between lines, letters and words. numbers are never respaced.",
-    "tint": "paper tint",
-    "tintNone": "none",
-    "tintCream": "cream",
-    "tintBlue": "blue",
-    "tintGreen": "green",
-    "tintNight": "the tint is not drawn in the night theme.",
-    "previewStep1": "look for a part that is on the top and on the bottom.",
-    "previewStep2": "cross out that part on both.",
-    "previewStep3": "what is left is the answer.",
-    "previewStepCount": "step {{n}} of {{total}}",
-    "previewNext": "next step",
-    "previewRoomy": "this is how a few lines of plain words read with your spacing.",
-    "previewTint": "this is how the page looks behind the words with your tint."
+    "restored": "pembelianmu sudah dipulihkan",
+    "reading": "bantuan membaca",
+    "readingNote": "pilihan, bukan terapi. cobalah dan simpan yang terasa lebih mudah. semuanya mulai dalam keadaan mati.",
+    "readingSteps": "satu langkah satu waktu",
+    "readingStepsBody": "tampilkan langkah satu per satu, dengan hitungan.",
+    "roomy": "teks lebih lega",
+    "roomyBody": "lebih banyak ruang antar baris, huruf, dan kata. angka tidak pernah diubah jaraknya.",
+    "tint": "rona kertas",
+    "tintNone": "tidak ada",
+    "tintCream": "krem",
+    "tintBlue": "biru",
+    "tintGreen": "hijau",
+    "tintNight": "rona tidak ditampilkan di tema malam.",
+    "previewStep1": "cari bagian yang ada di atas dan di bawah.",
+    "previewStep2": "coret bagian itu di keduanya.",
+    "previewStep3": "yang tersisa adalah jawabannya.",
+    "previewStepCount": "langkah {{n}} dari {{total}}",
+    "previewNext": "langkah berikutnya",
+    "previewRoomy": "begini tampilan beberapa baris kata sederhana dengan jarakmu.",
+    "previewTint": "begini tampilan halaman di balik kata-kata dengan ronamu."
   },
   "calc": {
     "clear": "AC",
@@ -265,28 +265,28 @@
     "repeating": "{{value}} berulang",
     "repeatingPart": "{{value}}, lalu {{digits}} berulang",
     "answer": "jawaban",
-    "typing": "keep typing",
-    "delete": "delete",
-    "mixedForm": "show as mixed number",
-    "travelHint": "answer travels ↓",
-    "exactAnswer": "Exact answer",
-    "decimalAnswer": "Decimal answer",
-    "flipHint": "tap to flip · exact first",
-    "viewExact": "show exact answer",
-    "viewDecimal": "show decimal answer",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "save": "Save",
-    "saved": "Saved",
-    "negate": "plus or minus",
-    "historyTitle": "History",
-    "historyOpen": "open history",
-    "historyEmpty": "Nothing here yet. Each answer you get with = is kept here, and Save pins one.",
-    "historyUse": "use {{line}}",
-    "historyClear": "clear history",
-    "historyRemove": "remove {{line}}",
-    "historySaved": "saved"
+    "typing": "lanjutkan mengetik",
+    "delete": "hapus",
+    "mixedForm": "tampilkan sebagai bilangan campuran",
+    "travelHint": "jawaban turun ↓",
+    "exactAnswer": "jawaban pasti",
+    "decimalAnswer": "jawaban desimal",
+    "flipHint": "ketuk untuk membalik · pasti dulu",
+    "viewExact": "tampilkan jawaban pasti",
+    "viewDecimal": "tampilkan jawaban desimal",
+    "copy": "salin",
+    "copied": "tersalin",
+    "share": "bagikan",
+    "save": "simpan",
+    "saved": "tersimpan",
+    "negate": "tambah atau kurang",
+    "historyTitle": "riwayat",
+    "historyOpen": "buka riwayat",
+    "historyEmpty": "Belum ada apa-apa di sini. Setiap jawaban yang kamu dapat dengan = disimpan di sini, dan “simpan” menyematkan salah satunya.",
+    "historyUse": "pakai {{line}}",
+    "historyClear": "hapus riwayat",
+    "historyRemove": "hapus {{line}}",
+    "historySaved": "tersimpan"
   },
   "cooking": {
     "title": "memasak",
@@ -300,11 +300,11 @@
     "factor": "{{to}} ÷ {{from}} = {{times}}. setiap takaran × {{times}}.",
     "sayFactor": "resepnya untuk {{from}}. kamu mau {{to}}. jadi setiap takaran menjadi {{times}} kali lipat.",
     "was": "tadinya {{was}}",
-    "empty": "no recipe yet. paste one above, or start from an example.",
-    "tryExample": "try an example recipe",
-    "tagAsWritten": "as written",
-    "densityOf": "typical: {{g}} g per cup",
-    "share": "scaled recipe"
+    "empty": "belum ada resep. tempel satu di atas, atau mulai dari contoh.",
+    "tryExample": "coba contoh resep",
+    "tagAsWritten": "seperti tertulis",
+    "densityOf": "umumnya: {{g}} g per cup",
+    "share": "resep yang diskalakan"
   },
   "build": {
     "title": "pertukangan",
@@ -330,11 +330,11 @@
     "placeholderB": "2' 4 1/2\"",
     "operator": "operator",
     "zero": "0 in",
-    "roundedTo": "rounded to 1/{{den}}",
-    "cursor": "length cursor",
-    "cursorHint": "swipe up or down to change the length by one 1/{{den}}",
-    "footMark": "foot mark",
-    "inchMark": "inch mark"
+    "roundedTo": "dibulatkan ke 1/{{den}}",
+    "cursor": "kursor panjang",
+    "cursorHint": "geser ke atas atau bawah untuk mengubah panjang sebesar 1/{{den}}",
+    "footMark": "tanda kaki",
+    "inchMark": "tanda inci"
   },
   "money": {
     "title": "uang",
@@ -372,8 +372,8 @@
       "after": "jadi harganya {{after}}.",
       "tax": "pajak {{pct}}% di atasnya jadi {{final}}."
     },
-    "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "reason": "{{field}}: ketik angka, misalnya {{example}}",
+    "reasonCalm": "{{field}}: ini belum berupa angka. coba {{example}}",
     "percent": "persen",
     "tax": "pajak",
     "pct": {
@@ -521,13 +521,13 @@
     "badMatrix": "isi setiap sel dengan angka",
     "mode": "mode",
     "kind": "bagian",
-    "graph": "graph of the polynomial and its {{what}}",
-    "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
-    "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
-    "sieveKey": "prime (grid shows 1 to {{max}})",
-    "replay": "replay",
-    "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example"
+    "graph": "grafik: polinomial dan {{what}}",
+    "sieveAlt": "kisi angka 1 sampai {{max}} dengan kelipatannya dicoret. bilangan primanya: {{primes}}",
+    "sieveWhy": "coret setiap kelipatan dari tiap angka yang masih tersisa. yang tersisa adalah bilangan prima.",
+    "sieveKey": "prima (kisi menampilkan 1 sampai {{max}})",
+    "replay": "putar ulang",
+    "check": "cek: matriks dikali inversnya adalah matriks identitas",
+    "freeExample": "contoh gratis"
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -552,29 +552,29 @@
     "save": "hemat {{pct}}% dibanding bulanan",
     "f3": "logika: cek argumen apa saja, tabel kebenaran",
     "f4": "lima ikon aplikasi tambahan",
-    "buy": "get {{plan}}: {{price}} {{period}}",
-    "buyOnce": "get {{plan}}: {{price}}, pay once",
-    "buying": "talking to the store...",
-    "restoring": "checking your purchases...",
-    "previewing": "previewing {{name}}",
-    "previewBody": "this is only a preview. you choose your colors in settings after you unlock them.",
-    "thanks": "you're in. thank you!",
-    "tapToContinue": "tap anywhere to continue",
-    "done": "continue",
-    "sub": "five more colourways, the lab and logic.",
-    "best": "best",
-    "unlocked": "all five colourways are unlocked.",
-    "startUsing": "start using Pro",
-    "manage": "manage or cancel in your Apple Account settings. restore on any device.",
-    "trial": "start your trial, then {{price}} {{period}}",
-    "trialFor": "start {{trial}}, then {{price}} {{period}}",
+    "buy": "dapatkan {{plan}}: {{price}} {{period}}",
+    "buyOnce": "dapatkan {{plan}}: {{price}}, bayar sekali",
+    "buying": "menghubungi toko...",
+    "restoring": "memeriksa pembelianmu...",
+    "previewing": "pratinjau {{name}}",
+    "previewBody": "ini hanya pratinjau. kamu memilih warna di pengaturan setelah membukanya.",
+    "thanks": "kamu sudah masuk. terima kasih!",
+    "tapToContinue": "ketuk di mana saja untuk lanjut",
+    "done": "lanjutkan",
+    "sub": "lima pilihan warna lagi, lab, dan logika.",
+    "best": "terbaik",
+    "unlocked": "kelima pilihan warna sudah terbuka.",
+    "startUsing": "mulai pakai Pro",
+    "manage": "kelola atau batalkan di pengaturan Akun Apple-mu. pulihkan di perangkat mana saja.",
+    "trial": "mulai uji cobamu, lalu {{price}} {{period}}",
+    "trialFor": "mulai {{trial}}, lalu {{price}} {{period}}",
     "receipt": {
-      "plan": "plan",
-      "paid": "paid",
-      "renews": "renews",
-      "restored": "restored",
-      "renewsYes": "until you cancel",
-      "renewsNo": "never, pay once"
+      "plan": "paket",
+      "paid": "dibayar",
+      "renews": "diperpanjang",
+      "restored": "dipulihkan",
+      "renewsYes": "sampai kamu batalkan",
+      "renewsNo": "tidak pernah, bayar sekali"
     }
   },
   "modules": {
@@ -599,9 +599,9 @@
     },
     "cooking": {
       "how": "Tempel resep dan pilih jumlah porsi: semua takaran disesuaikan. Nyalakan gram untuk menimbang, bukan menakar.",
-      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
-      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
-      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "ex1": "1 1/2 cups tepung\n1 cup susu\n2 tbsp gula",
+      "ex2": "250 g mentega\n3/4 cup gula merah\n1 tsp soda kue",
+      "ex3": "2-3 tbsp minyak zaitun\n1/2 cup beras\nsejumput garam",
       "keywords": "dapur, kue, resep, cup, gram"
     },
     "build": {
@@ -908,8 +908,8 @@
       "brackets": "kurung",
       "equals": "sama dengan",
       "clear": "hapus",
-      "delete": "delete",
-      "negate": "plus or minus"
+      "delete": "hapus",
+      "negate": "tambah atau kurang"
     },
     "why": {
       "title": "kenapa ini ada di sini?",
@@ -1072,81 +1072,81 @@
       "title": "contoh ini gratis",
       "body": "buka logika untuk menulis sendiri.",
       "cta": "buka",
-      "try": "tap the picture below the verdict to step through it."
+      "try": "ketuk gambar di bawah hasilnya untuk menelusurinya langkah demi langkah."
     },
     "waiting": "selesaikan barisnya untuk melihat apakah kesimpulannya mengikuti.",
     "result": "hasil",
     "flow": {
-      "title": "see why",
-      "next": "next step",
-      "replay": "play again",
-      "try": "try an example",
-      "change": "change one thing",
-      "changeHint": "turn a letter over and watch whether the last line still holds.",
-      "flip": "set {{name}} to {{value}}",
+      "title": "lihat alasannya",
+      "next": "langkah berikutnya",
+      "replay": "putar lagi",
+      "try": "coba contoh",
+      "change": "ubah satu hal",
+      "changeHint": "balik satu huruf dan lihat apakah baris terakhir masih berlaku.",
+      "flip": "atur {{name}} ke {{value}}",
       "status": {
-        "holds": "every starting line is true here, and so is the last line.",
-        "breaks": "this case breaks it: every starting line is true, and the last line is false.",
-        "idle": "a starting line is false here, so this case cannot break anything."
+        "holds": "semua baris awal benar di sini, begitu juga baris terakhir.",
+        "breaks": "kasus ini mematahkannya: semua baris awal benar, dan baris terakhir salah.",
+        "idle": "ada baris awal yang salah di sini, jadi kasus ini tidak bisa mematahkan apa pun."
       },
-      "fork": "the last line is not forced",
-      "notForced": "not forced",
-      "notShown": "not shown yet",
-      "breaks": "this case breaks it",
-      "nearest": "closest rule that does follow: {{name}}",
-      "tableValid": "in each lit row the last line is true.",
-      "tableBreak": "the coral row has every starting line true and the last line false.",
+      "fork": "baris terakhir belum tentu benar",
+      "notForced": "belum tentu",
+      "notShown": "belum ditampilkan",
+      "breaks": "kasus ini mematahkannya",
+      "nearest": "aturan terdekat yang memang berlaku: {{name}}",
+      "tableValid": "di setiap baris yang disorot, baris terakhir benar.",
+      "tableBreak": "baris warna koral punya semua baris awal benar dan baris terakhir salah.",
       "modus-ponens": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is so. so {{b}} is so."
+        "caption": "jika {{a}}, maka {{b}}. {{a}} benar. jadi {{b}} benar."
       },
       "modus-tollens": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is not so. so {{a}} cannot be so."
+        "caption": "jika {{a}}, maka {{b}}. {{b}} tidak benar. jadi {{a}} tidak mungkin benar."
       },
       "hypothetical-syllogism": {
-        "caption": "if {{a}}, then {{b}}. if {{b}}, then {{c}}. so if {{a}}, then {{c}}."
+        "caption": "jika {{a}}, maka {{b}}. jika {{b}}, maka {{c}}. jadi jika {{a}}, maka {{c}}."
       },
       "disjunctive-syllogism": {
-        "caption": "{{a}} or {{b}}. {{a}} is not so. so {{b}} is so."
+        "caption": "{{a}} atau {{b}}. {{a}} tidak benar. jadi {{b}} benar."
       },
       "contraposition": {
-        "caption": "if {{a}}, then {{b}}. so if {{b}} is not so, then {{a}} is not so."
+        "caption": "jika {{a}}, maka {{b}}. jadi jika {{b}} tidak benar, maka {{a}} tidak benar."
       },
       "affirming-the-consequent": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is so. but {{a}} is not forced: something else could make {{b}} so."
+        "caption": "jika {{a}}, maka {{b}}. {{b}} benar. tetapi {{a}} belum tentu: hal lain bisa membuat {{b}} benar."
       },
       "denying-the-antecedent": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is not so. but {{b}} can still be so for another reason."
+        "caption": "jika {{a}}, maka {{b}}. {{a}} tidak benar. tetapi {{b}} masih bisa benar karena alasan lain."
       },
       "generic": {
-        "valid": "in every case where all the starting lines are true, the last line is true too.",
-        "invalid": "there is a case where all the starting lines are true and the last line is not."
+        "valid": "di setiap kasus ketika semua baris awal benar, baris terakhir juga benar.",
+        "invalid": "ada kasus ketika semua baris awal benar dan baris terakhir tidak."
       }
     }
   },
   "cancel": {
-    "lowest": "{{n}} over {{d}} is already in lowest terms. Nothing to cancel.",
-    "big": "Both numbers divide by {{gcd}}. They are too big to draw as tiles.",
-    "sayText": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by dividing top and bottom by {{gcd}}",
-    "say": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by cancelling {{list}}",
-    "and": "and",
+    "lowest": "{{n}} per {{d}} sudah dalam bentuk paling sederhana. Tidak ada yang bisa dicoret.",
+    "big": "Kedua angka habis dibagi {{gcd}}. Terlalu besar untuk digambar sebagai kotak.",
+    "sayText": "{{a}} per {{b}} disederhanakan menjadi {{c}} per {{d}} dengan membagi pembilang dan penyebut dengan {{gcd}}",
+    "say": "{{a}} per {{b}} disederhanakan menjadi {{c}} per {{d}} dengan mencoret {{list}}",
+    "and": "dan",
     "hint": {
-      "step": "Double tap to show the next pair. Touch and hold to play it through.",
-      "auto": "Double tap to skip to the answer, or to play it again at the end. Touch and hold to play it through."
+      "step": "Ketuk dua kali untuk menampilkan pasangan berikutnya. Sentuh dan tahan untuk memutarnya sampai selesai.",
+      "auto": "Ketuk dua kali untuk langsung ke jawaban, atau untuk memutar ulang di akhir. Sentuh dan tahan untuk memutarnya sampai selesai."
     },
     "cap": {
-      "factor": "Split each number into prime tiles. Equal numbers share a colour and a shape.",
-      "pair": "A {{v}} on top matches a {{v}} below. Cross them out.",
-      "pairAll": "Equal tiles above and below the line are joined.",
-      "cut": "Cross out each joined pair.",
-      "close": "What is left is the answer."
+      "factor": "Pecah setiap angka menjadi kotak bilangan prima. Angka yang sama berbagi warna dan bentuk.",
+      "pair": "{{v}} di atas cocok dengan {{v}} di bawah. Coret keduanya.",
+      "pairAll": "Kotak yang sama di atas dan di bawah garis dihubungkan.",
+      "cut": "Coret setiap pasangan yang terhubung.",
+      "close": "Yang tersisa adalah jawabannya."
     },
-    "back": "Back",
-    "next": "Next",
-    "nextPair": "Next pair",
-    "closeUp": "Close up",
-    "skip": "Skip to answer",
-    "replay": "Replay",
-    "panelOf": "Step {{i}} of {{n}}"
+    "back": "kembali",
+    "next": "lanjut",
+    "nextPair": "pasangan berikutnya",
+    "closeUp": "rapatkan",
+    "skip": "lewati ke jawaban",
+    "replay": "putar ulang",
+    "panelOf": "langkah {{i}} dari {{n}}"
   },
   "loans": {
     "note": {

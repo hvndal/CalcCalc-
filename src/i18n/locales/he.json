@@ -65,14 +65,14 @@
     "space": {
       "everyday": "יומיומי",
       "study": "לימודים",
-      "kitchen": "kitchen",
-      "build": "build"
+      "kitchen": "מטבח",
+      "build": "בנייה"
     },
     "spaceHint": {
       "everyday": "בישול, כסף, עבודות בית וחישובים מהירים",
       "study": "קורסים, עם הצגת הדרך",
-      "kitchen": "scaling recipes and cups to grams",
-      "build": "feet, inches and sixteenths"
+      "kitchen": "שינוי כמויות במתכון, כוסות לגרמים",
+      "build": "פיט, אינצ'ים ו-1/16"
     },
     "about": {
       "everyday": "כלים מהירים. רק התשובה.",
@@ -81,15 +81,15 @@
       "all": "הכול, במקום אחד."
     },
     "wordmark": "calcCalc",
-    "yourTools": "your tools",
-    "count": "{{shown}} of {{total}}",
-    "calmTitle": "Calm mode",
-    "calmOn": "On: bigger numbers, no bounce.",
-    "calmOff": "Off: the usual look and motion.",
+    "yourTools": "הכלים שלכם",
+    "count": "{{shown}} מתוך {{total}}",
+    "calmTitle": "מצב רגוע",
+    "calmOn": "פעיל: מספרים גדולים יותר, בלי קפיצות.",
+    "calmOff": "כבוי: המראה והתנועה הרגילים.",
     "plus": "calcCalc Plus",
-    "plusCta": "see plans",
-    "plusCtaTrial": "start free trial",
-    "plusTrialGeneric": "free trial"
+    "plusCta": "ראו תוכניות",
+    "plusCtaTrial": "התחלת ניסיון חינם",
+    "plusTrialGeneric": "ניסיון חינם"
   },
   "onboarding": {
     "s1": {
@@ -143,7 +143,7 @@
     "assist": {
       "title": "מספרים קשים לי",
       "body": "מסכים רגועים יותר: פחות דברים בבת אחת, מילים פשוטות, בלי טיימר. עובד עם כל מה שלמעלה.",
-      "switch": "calm"
+      "switch": "רגוע"
     },
     "setup": {
       "title": "ההגדרות שלכם",
@@ -158,33 +158,33 @@
       "later": "אפשר לשנות כל זאת בהמשך, בהגדרות",
       "edit": "עריכה"
     },
-    "chooseFirst": "choose one to go on",
-    "counter": "{{n}} of {{total}}",
-    "later": "later",
-    "startCalc": "start calculating",
-    "selected": "selected",
+    "chooseFirst": "בחרו אחד כדי להמשיך",
+    "counter": "{{n}} מתוך {{total}}",
+    "later": "אחר כך",
+    "startCalc": "מתחילים לחשב",
+    "selected": "נבחר",
     "proTag": "pro",
     "slide1": {
-      "title": "Maths that shows its work",
-      "body": "Type it, press =, and see the working. Fractions stay exact until you ask for a decimal.",
-      "hint": "press ="
+      "title": "חשבון שמראה את הדרך",
+      "body": "הקלידו, לחצו על =, וראו את הדרך. שברים נשארים מדויקים עד שמבקשים עשרוני.",
+      "hint": "לחצו על ="
     },
     "slide2": {
-      "title": "Pick your ink",
-      "body": "Six colourways. Zine is free; five more come with calcCalc Pro. Everything re-prints in your ink."
+      "title": "בחרו את הדיו שלכם",
+      "body": "שש ערכות צבע. Zine בחינם, וחמש נוספות מגיעות עם calcCalc Pro. הכול מודפס מחדש בדיו שלכם."
     },
     "slide3": {
-      "title": "Calm when you want it",
-      "body": "Calm mode keeps things quiet: no bounce, plain words under the keys, one step at a time. Your phone's Reduce Motion setting is respected either way."
+      "title": "רגוע כשרוצים",
+      "body": "מצב רגוע משאיר הכול שקט: בלי קפיצות, מילים פשוטות מתחת למקשים, שלב אחד בכל פעם. הגדרת הפחתת תנועה בטלפון שלכם מכובדת בכל מקרה."
     },
     "calmChip": {
-      "bounce": "no bounce",
-      "words": "plain words",
-      "steps": "one step at a time"
+      "bounce": "בלי קפיצות",
+      "words": "מילים פשוטות",
+      "steps": "שלב אחד בכל פעם"
     },
     "make": {
-      "title": "make it yours",
-      "body": "three quick answers choose what Home leads with. skip any: you can change them later in Settings."
+      "title": "הפכו את זה לשלכם",
+      "body": "שלוש תשובות קצרות קובעות במה מסך הבית נפתח. אפשר לדלג על כל אחת: אפשר לשנות אותן אחר כך בהגדרות."
     }
   },
   "settings": {
@@ -231,26 +231,26 @@
     "haptics": "נקישות שאפשר להרגיש",
     "feelBody": "נקישות קטנות ורטט מתחת לאצבע. הצלילים כבויים כשהטלפון על שקט.",
     "appIcon": "אייקון האפליקציה",
-    "restored": "your purchases are back",
-    "reading": "reading support",
-    "readingNote": "choices, not treatments. try them and keep what feels easier. all start off.",
-    "readingSteps": "one step at a time",
-    "readingStepsBody": "show the working one step at a time, with a count.",
-    "roomy": "roomier text",
-    "roomyBody": "more space between lines, letters and words. numbers are never respaced.",
-    "tint": "paper tint",
-    "tintNone": "none",
-    "tintCream": "cream",
-    "tintBlue": "blue",
-    "tintGreen": "green",
-    "tintNight": "the tint is not drawn in the night theme.",
-    "previewStep1": "look for a part that is on the top and on the bottom.",
-    "previewStep2": "cross out that part on both.",
-    "previewStep3": "what is left is the answer.",
-    "previewStepCount": "step {{n}} of {{total}}",
-    "previewNext": "next step",
-    "previewRoomy": "this is how a few lines of plain words read with your spacing.",
-    "previewTint": "this is how the page looks behind the words with your tint."
+    "restored": "הרכישות שלכם חזרו",
+    "reading": "תמיכה בקריאה",
+    "readingNote": "אפשרויות, לא טיפולים. נסו אותן ושמרו מה שנוח יותר. הכול מתחיל כבוי.",
+    "readingSteps": "שלב אחד בכל פעם",
+    "readingStepsBody": "הצגת הדרך שלב אחד בכל פעם, עם מונה.",
+    "roomy": "טקסט מרווח יותר",
+    "roomyBody": "יותר רווח בין שורות, אותיות ומילים. מספרים לעולם לא מורווחים מחדש.",
+    "tint": "גוון הנייר",
+    "tintNone": "ללא",
+    "tintCream": "קרם",
+    "tintBlue": "כחול",
+    "tintGreen": "ירוק",
+    "tintNight": "הגוון לא מוצג בעיצוב הלילה.",
+    "previewStep1": "חפשו חלק שנמצא למעלה וגם למטה.",
+    "previewStep2": "מחקו את החלק הזה משני הצדדים.",
+    "previewStep3": "מה שנשאר הוא התשובה.",
+    "previewStepCount": "שלב {{n}} מתוך {{total}}",
+    "previewNext": "השלב הבא",
+    "previewRoomy": "כך נראות כמה שורות של מילים פשוטות עם הריווח שלכם.",
+    "previewTint": "כך נראה הדף מאחורי המילים עם הגוון שלכם."
   },
   "calc": {
     "clear": "AC",
@@ -265,28 +265,28 @@
     "repeating": "{{value}} מחזורי",
     "repeatingPart": "{{value}}, ואז {{digits}} חוזר",
     "answer": "תשובה",
-    "typing": "keep typing",
-    "delete": "delete",
-    "mixedForm": "show as mixed number",
-    "travelHint": "answer travels ↓",
-    "exactAnswer": "Exact answer",
-    "decimalAnswer": "Decimal answer",
-    "flipHint": "tap to flip · exact first",
-    "viewExact": "show exact answer",
-    "viewDecimal": "show decimal answer",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "save": "Save",
-    "saved": "Saved",
-    "negate": "plus or minus",
-    "historyTitle": "History",
-    "historyOpen": "open history",
-    "historyEmpty": "Nothing here yet. Each answer you get with = is kept here, and Save pins one.",
-    "historyUse": "use {{line}}",
-    "historyClear": "clear history",
-    "historyRemove": "remove {{line}}",
-    "historySaved": "saved"
+    "typing": "המשיכו להקליד",
+    "delete": "מחיקה",
+    "mixedForm": "הצגה כמספר מעורב",
+    "travelHint": "התשובה יורדת ↓",
+    "exactAnswer": "תשובה מדויקת",
+    "decimalAnswer": "תשובה עשרונית",
+    "flipHint": "הקישו כדי להפוך · מדויק קודם",
+    "viewExact": "הצגת תשובה מדויקת",
+    "viewDecimal": "הצגת תשובה עשרונית",
+    "copy": "העתקה",
+    "copied": "הועתק",
+    "share": "שיתוף",
+    "save": "שמירה",
+    "saved": "נשמר",
+    "negate": "פלוס או מינוס",
+    "historyTitle": "היסטוריה",
+    "historyOpen": "פתיחת היסטוריה",
+    "historyEmpty": "עוד אין כאן כלום. כל תשובה שמקבלים עם = נשמרת כאן, ו״שמירה״ מצמידה אחת מהן.",
+    "historyUse": "שימוש ב-{{line}}",
+    "historyClear": "ניקוי היסטוריה",
+    "historyRemove": "הסרת {{line}}",
+    "historySaved": "נשמר"
   },
   "cooking": {
     "title": "בישול",
@@ -300,11 +300,11 @@
     "factor": "{{to}} ÷ {{from}} = {{times}}. כל כמות × {{times}}.",
     "sayFactor": "המתכון מכין {{from}}. אתם רוצים {{to}}. אז כל כמות גדולה פי {{times}}.",
     "was": "היה {{was}}",
-    "empty": "no recipe yet. paste one above, or start from an example.",
-    "tryExample": "try an example recipe",
-    "tagAsWritten": "as written",
-    "densityOf": "typical: {{g}} g per cup",
-    "share": "scaled recipe"
+    "empty": "אין עדיין מתכון. הדביקו אחד למעלה, או התחילו מדוגמה.",
+    "tryExample": "נסו מתכון לדוגמה",
+    "tagAsWritten": "כפי שנכתב",
+    "densityOf": "אופייני: {{g}} גרם לכוס",
+    "share": "מתכון מותאם"
   },
   "build": {
     "title": "בנייה",
@@ -330,11 +330,11 @@
     "placeholderB": "2' 4 1/2\"",
     "operator": "פעולה",
     "zero": "0 in",
-    "roundedTo": "rounded to 1/{{den}}",
-    "cursor": "length cursor",
-    "cursorHint": "swipe up or down to change the length by one 1/{{den}}",
-    "footMark": "foot mark",
-    "inchMark": "inch mark"
+    "roundedTo": "מעוגל ל-1/{{den}}",
+    "cursor": "סמן אורך",
+    "cursorHint": "החליקו למעלה או למטה כדי לשנות את האורך ב-1/{{den}}",
+    "footMark": "סימן פיט",
+    "inchMark": "סימן אינץ'"
   },
   "money": {
     "title": "כסף",
@@ -373,8 +373,8 @@
       "tax": "{{pct}}% מס מעל המחיר מביא ל-{{final}}.",
       "each_two": "בחלוקה בין {{count}}, זה {{each}} לכל אחד."
     },
-    "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "reason": "{{field}}: הקלידו מספר, כמו {{example}}",
+    "reasonCalm": "{{field}}: זה עוד לא מספר. נסו {{example}}",
     "percent": "אחוז",
     "tax": "מס",
     "pct": {
@@ -523,13 +523,13 @@
     "badMatrix": "מלאו כל תא במספר",
     "mode": "מצב",
     "kind": "קטע",
-    "graph": "graph of the polynomial and its {{what}}",
-    "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
-    "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
-    "sieveKey": "prime (grid shows 1 to {{max}})",
-    "replay": "replay",
-    "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example",
+    "graph": "גרף של הפולינום ושל {{what}}",
+    "sieveAlt": "רשת של המספרים 1 עד {{max}} עם הכפולות מחוקות. הראשוניים הם: {{primes}}",
+    "sieveWhy": "מוחקים כל כפולה של כל מספר שעדיין נשאר. מה שנשאר הוא ראשוני.",
+    "sieveKey": "ראשוני (הרשת מציגה 1 עד {{max}})",
+    "replay": "הפעלה חוזרת",
+    "check": "בדיקה: מטריצה כפול ההופכית שלה היא מטריצת היחידה",
+    "freeExample": "דוגמה חינם",
     "digitsCount_two": "שתי ספרות"
   },
   "paywall": {
@@ -555,29 +555,29 @@
     "save": "חיסכון של {{pct}}% לעומת חודשי",
     "f3": "לוגיקה: בדיקת כל טיעון, טבלאות אמת",
     "f4": "חמישה אייקונים נוספים לאפליקציה",
-    "buy": "get {{plan}}: {{price}} {{period}}",
-    "buyOnce": "get {{plan}}: {{price}}, pay once",
-    "buying": "talking to the store...",
-    "restoring": "checking your purchases...",
-    "previewing": "previewing {{name}}",
-    "previewBody": "this is only a preview. you choose your colors in settings after you unlock them.",
-    "thanks": "you're in. thank you!",
-    "tapToContinue": "tap anywhere to continue",
-    "done": "continue",
-    "sub": "five more colourways, the lab and logic.",
-    "best": "best",
-    "unlocked": "all five colourways are unlocked.",
-    "startUsing": "start using Pro",
-    "manage": "manage or cancel in your Apple Account settings. restore on any device.",
-    "trial": "start your trial, then {{price}} {{period}}",
-    "trialFor": "start {{trial}}, then {{price}} {{period}}",
+    "buy": "רכישת {{plan}}: {{price}} {{period}}",
+    "buyOnce": "רכישת {{plan}}: {{price}}, תשלום חד-פעמי",
+    "buying": "מתחברים לחנות...",
+    "restoring": "בודקים את הרכישות שלכם...",
+    "previewing": "תצוגה מקדימה של {{name}}",
+    "previewBody": "זו רק תצוגה מקדימה. אחרי הפתיחה בוחרים צבעים בהגדרות.",
+    "thanks": "אתם בפנים. תודה!",
+    "tapToContinue": "לחצו בכל מקום כדי להמשיך",
+    "done": "המשך",
+    "sub": "עוד חמש ערכות צבע, המעבדה והלוגיקה.",
+    "best": "הכי טוב",
+    "unlocked": "כל חמש ערכות הצבע פתוחות.",
+    "startUsing": "מתחילים להשתמש ב-Pro",
+    "manage": "אפשר לנהל או לבטל בהגדרות חשבון Apple שלכם. שחזור בכל מכשיר.",
+    "trial": "התחילו את הניסיון, ואז {{price}} {{period}}",
+    "trialFor": "התחילו {{trial}}, ואז {{price}} {{period}}",
     "receipt": {
-      "plan": "plan",
-      "paid": "paid",
-      "renews": "renews",
-      "restored": "restored",
-      "renewsYes": "until you cancel",
-      "renewsNo": "never, pay once"
+      "plan": "תוכנית",
+      "paid": "שולם",
+      "renews": "מתחדש",
+      "restored": "שוחזר",
+      "renewsYes": "עד שתבטלו",
+      "renewsNo": "אף פעם, תשלום חד-פעמי"
     }
   },
   "modules": {
@@ -602,9 +602,9 @@
     },
     "cooking": {
       "how": "הדביקו מתכון ובחרו מנות: כל כמות משתנה בהתאם. הפעילו גרמים כדי לשקול במקום למדוד בכוסות.",
-      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
-      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
-      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "ex1": "1 1/2 cups קמח\n1 cup חלב\n2 tbsp סוכר",
+      "ex2": "250 g חמאה\n3/4 cup סוכר חום\n1 tsp סודה לשתייה",
+      "ex3": "2-3 tbsp שמן זית\n1/2 cup אורז\nקורטוב מלח",
       "keywords": "מטבח, אפייה, מתכון, כוסות, גרמים"
     },
     "build": {
@@ -912,8 +912,8 @@
       "brackets": "סוגריים",
       "equals": "שווה",
       "clear": "ניקוי",
-      "delete": "delete",
-      "negate": "plus or minus"
+      "delete": "מחיקה",
+      "negate": "פלוס או מינוס"
     },
     "why": {
       "title": "למה זה כאן?",
@@ -1076,81 +1076,81 @@
       "title": "הדוגמה הזו חינם",
       "body": "פתחו את הלוגיקה כדי לכתוב משלכם.",
       "cta": "פתיחה",
-      "try": "tap the picture below the verdict to step through it."
+      "try": "הקישו על התמונה מתחת לתוצאה כדי לעבור עליה שלב אחר שלב."
     },
     "waiting": "השלימו את השורות כדי לראות אם זה נובע.",
     "result": "תוצאה",
     "flow": {
-      "title": "see why",
-      "next": "next step",
-      "replay": "play again",
-      "try": "try an example",
-      "change": "change one thing",
-      "changeHint": "turn a letter over and watch whether the last line still holds.",
-      "flip": "set {{name}} to {{value}}",
+      "title": "ראו למה",
+      "next": "השלב הבא",
+      "replay": "הפעלה חוזרת",
+      "try": "נסו דוגמה",
+      "change": "שנו דבר אחד",
+      "changeHint": "הפכו אות וראו אם השורה האחרונה עדיין מתקיימת.",
+      "flip": "הגדרת {{name}} ל-{{value}}",
       "status": {
-        "holds": "every starting line is true here, and so is the last line.",
-        "breaks": "this case breaks it: every starting line is true, and the last line is false.",
-        "idle": "a starting line is false here, so this case cannot break anything."
+        "holds": "כל שורות הפתיחה אמת כאן, וגם השורה האחרונה אמת.",
+        "breaks": "המקרה הזה שובר את זה: כל שורות הפתיחה אמת, והשורה האחרונה שקר.",
+        "idle": "שורת פתיחה אחת שקר כאן, אז המקרה הזה לא יכול לשבור כלום."
       },
-      "fork": "the last line is not forced",
-      "notForced": "not forced",
-      "notShown": "not shown yet",
-      "breaks": "this case breaks it",
-      "nearest": "closest rule that does follow: {{name}}",
-      "tableValid": "in each lit row the last line is true.",
-      "tableBreak": "the coral row has every starting line true and the last line false.",
+      "fork": "השורה האחרונה לא הכרחית",
+      "notForced": "לא הכרחי",
+      "notShown": "עוד לא מוצג",
+      "breaks": "המקרה הזה שובר את זה",
+      "nearest": "הכלל הקרוב ביותר שכן נובע: {{name}}",
+      "tableValid": "בכל שורה מסומנת השורה האחרונה אמת.",
+      "tableBreak": "בשורה בצבע אלמוג כל שורות הפתיחה אמת והשורה האחרונה שקר.",
       "modus-ponens": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is so. so {{b}} is so."
+        "caption": "אם {{a}}, אז {{b}}. {{a}} נכון. לכן {{b}} נכון."
       },
       "modus-tollens": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is not so. so {{a}} cannot be so."
+        "caption": "אם {{a}}, אז {{b}}. {{b}} לא נכון. לכן {{a}} לא יכול להיות נכון."
       },
       "hypothetical-syllogism": {
-        "caption": "if {{a}}, then {{b}}. if {{b}}, then {{c}}. so if {{a}}, then {{c}}."
+        "caption": "אם {{a}}, אז {{b}}. אם {{b}}, אז {{c}}. לכן אם {{a}}, אז {{c}}."
       },
       "disjunctive-syllogism": {
-        "caption": "{{a}} or {{b}}. {{a}} is not so. so {{b}} is so."
+        "caption": "{{a}} או {{b}}. {{a}} לא נכון. לכן {{b}} נכון."
       },
       "contraposition": {
-        "caption": "if {{a}}, then {{b}}. so if {{b}} is not so, then {{a}} is not so."
+        "caption": "אם {{a}}, אז {{b}}. לכן אם {{b}} לא נכון, אז {{a}} לא נכון."
       },
       "affirming-the-consequent": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is so. but {{a}} is not forced: something else could make {{b}} so."
+        "caption": "אם {{a}}, אז {{b}}. {{b}} נכון. אבל {{a}} לא הכרחי: משהו אחר יכול לגרום ל-{{b}} להיות נכון."
       },
       "denying-the-antecedent": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is not so. but {{b}} can still be so for another reason."
+        "caption": "אם {{a}}, אז {{b}}. {{a}} לא נכון. אבל {{b}} עדיין יכול להיות נכון מסיבה אחרת."
       },
       "generic": {
-        "valid": "in every case where all the starting lines are true, the last line is true too.",
-        "invalid": "there is a case where all the starting lines are true and the last line is not."
+        "valid": "בכל מקרה שבו כל שורות הפתיחה אמת, גם השורה האחרונה אמת.",
+        "invalid": "יש מקרה שבו כל שורות הפתיחה אמת והשורה האחרונה לא."
       }
     }
   },
   "cancel": {
-    "lowest": "{{n}} over {{d}} is already in lowest terms. Nothing to cancel.",
-    "big": "Both numbers divide by {{gcd}}. They are too big to draw as tiles.",
-    "sayText": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by dividing top and bottom by {{gcd}}",
-    "say": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by cancelling {{list}}",
-    "and": "and",
+    "lowest": "{{n}} חלקי {{d}} כבר בצורה הפשוטה ביותר. אין מה לצמצם.",
+    "big": "שני המספרים מתחלקים ב-{{gcd}}. הם גדולים מכדי לצייר אותם כאריחים.",
+    "sayText": "{{a}} חלקי {{b}} מצטמצם ל-{{c}} חלקי {{d}} על ידי חלוקת המונה והמכנה ב-{{gcd}}",
+    "say": "{{a}} חלקי {{b}} מצטמצם ל-{{c}} חלקי {{d}} על ידי צמצום {{list}}",
+    "and": "ו",
     "hint": {
-      "step": "Double tap to show the next pair. Touch and hold to play it through.",
-      "auto": "Double tap to skip to the answer, or to play it again at the end. Touch and hold to play it through."
+      "step": "הקישו פעמיים כדי להציג את הזוג הבא. לחצו והחזיקו כדי להפעיל עד הסוף.",
+      "auto": "הקישו פעמיים כדי לדלג לתשובה, או כדי להפעיל שוב בסוף. לחצו והחזיקו כדי להפעיל עד הסוף."
     },
     "cap": {
-      "factor": "Split each number into prime tiles. Equal numbers share a colour and a shape.",
-      "pair": "A {{v}} on top matches a {{v}} below. Cross them out.",
-      "pairAll": "Equal tiles above and below the line are joined.",
-      "cut": "Cross out each joined pair.",
-      "close": "What is left is the answer."
+      "factor": "פרקו כל מספר לאריחי ראשוניים. מספרים שווים חולקים צבע וצורה.",
+      "pair": "{{v}} למעלה תואם {{v}} למטה. מחקו אותם.",
+      "pairAll": "אריחים שווים מעל ומתחת לקו מחוברים.",
+      "cut": "מחקו כל זוג מחובר.",
+      "close": "מה שנשאר הוא התשובה."
     },
-    "back": "Back",
-    "next": "Next",
-    "nextPair": "Next pair",
-    "closeUp": "Close up",
-    "skip": "Skip to answer",
-    "replay": "Replay",
-    "panelOf": "Step {{i}} of {{n}}"
+    "back": "חזרה",
+    "next": "הבא",
+    "nextPair": "הזוג הבא",
+    "closeUp": "סגירת פערים",
+    "skip": "דילוג לתשובה",
+    "replay": "הפעלה חוזרת",
+    "panelOf": "שלב {{i}} מתוך {{n}}"
   },
   "loans": {
     "note": {

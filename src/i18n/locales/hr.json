@@ -65,14 +65,14 @@
     "space": {
       "everyday": "svakodnevno",
       "study": "učenje",
-      "kitchen": "kitchen",
-      "build": "build"
+      "kitchen": "kuhinja",
+      "build": "gradnja"
     },
     "spaceHint": {
       "everyday": "kuhanje, novac, uradi sam i brzo računanje",
       "study": "tečajevi, s prikazanim postupkom",
-      "kitchen": "scaling recipes and cups to grams",
-      "build": "feet, inches and sixteenths"
+      "kitchen": "prilagodi recepte, šalice u grame",
+      "build": "stope, inči i šesnaestine"
     },
     "about": {
       "everyday": "brzi alati. samo odgovor.",
@@ -81,15 +81,15 @@
       "all": "sve na jednom mjestu."
     },
     "wordmark": "calcCalc",
-    "yourTools": "your tools",
-    "count": "{{shown}} of {{total}}",
-    "calmTitle": "Calm mode",
-    "calmOn": "On: bigger numbers, no bounce.",
-    "calmOff": "Off: the usual look and motion.",
+    "yourTools": "tvoji alati",
+    "count": "{{shown}} od {{total}}",
+    "calmTitle": "smireni način",
+    "calmOn": "uključeno: veći brojevi, bez poskakivanja.",
+    "calmOff": "isključeno: uobičajen izgled i kretanje.",
     "plus": "calcCalc Plus",
-    "plusCta": "see plans",
-    "plusCtaTrial": "start free trial",
-    "plusTrialGeneric": "free trial"
+    "plusCta": "pogledaj planove",
+    "plusCtaTrial": "isprobaj besplatno",
+    "plusTrialGeneric": "besplatna proba"
   },
   "onboarding": {
     "s1": {
@@ -143,7 +143,7 @@
     "assist": {
       "title": "brojevi su mi teški",
       "body": "smirenije stranice: manje stvari odjednom, jednostavne riječi, ništa na vrijeme. radi uz sve gore.",
-      "switch": "calm"
+      "switch": "smireno"
     },
     "setup": {
       "title": "tvoje postavke",
@@ -158,33 +158,33 @@
       "later": "sve ovo možeš kasnije promijeniti u postavkama",
       "edit": "uredi"
     },
-    "chooseFirst": "choose one to go on",
-    "counter": "{{n}} of {{total}}",
-    "later": "later",
-    "startCalc": "start calculating",
-    "selected": "selected",
+    "chooseFirst": "odaberi jedno za nastavak",
+    "counter": "{{n}} od {{total}}",
+    "later": "kasnije",
+    "startCalc": "počni računati",
+    "selected": "odabrano",
     "proTag": "pro",
     "slide1": {
-      "title": "Maths that shows its work",
-      "body": "Type it, press =, and see the working. Fractions stay exact until you ask for a decimal.",
-      "hint": "press ="
+      "title": "matematika koja pokazuje postupak",
+      "body": "Upiši, pritisni = i vidi postupak. Razlomci ostaju točni dok ne zatražiš decimalni zapis.",
+      "hint": "pritisni ="
     },
     "slide2": {
-      "title": "Pick your ink",
-      "body": "Six colourways. Zine is free; five more come with calcCalc Pro. Everything re-prints in your ink."
+      "title": "odaberi svoju tintu",
+      "body": "Šest boja. Zine je besplatna, pet drugih dolazi uz calcCalc Pro. Sve se ponovno ispisuje tvojom tintom."
     },
     "slide3": {
-      "title": "Calm when you want it",
-      "body": "Calm mode keeps things quiet: no bounce, plain words under the keys, one step at a time. Your phone's Reduce Motion setting is respected either way."
+      "title": "smireno kad želiš",
+      "body": "Smireni način drži sve tiho: bez poskakivanja, jednostavne riječi ispod tipki, jedan korak odjednom. Postavka Smanji pokret na tvom telefonu poštuje se u svakom slučaju."
     },
     "calmChip": {
-      "bounce": "no bounce",
-      "words": "plain words",
-      "steps": "one step at a time"
+      "bounce": "bez poskakivanja",
+      "words": "jednostavne riječi",
+      "steps": "jedan korak odjednom"
     },
     "make": {
-      "title": "make it yours",
-      "body": "three quick answers choose what Home leads with. skip any: you can change them later in Settings."
+      "title": "prilagodi po svom",
+      "body": "tri brza odgovora biraju čime počinje početna. preskoči koji god: možeš ih promijeniti kasnije u postavkama."
     }
   },
   "settings": {
@@ -231,26 +231,26 @@
     "haptics": "dodiri koje osjetiš",
     "feelBody": "mali klikovi i kucanje pod prstom. zvukovi su isključeni kad je telefon na tihom.",
     "appIcon": "ikona aplikacije",
-    "restored": "your purchases are back",
-    "reading": "reading support",
-    "readingNote": "choices, not treatments. try them and keep what feels easier. all start off.",
-    "readingSteps": "one step at a time",
-    "readingStepsBody": "show the working one step at a time, with a count.",
-    "roomy": "roomier text",
-    "roomyBody": "more space between lines, letters and words. numbers are never respaced.",
-    "tint": "paper tint",
-    "tintNone": "none",
-    "tintCream": "cream",
-    "tintBlue": "blue",
-    "tintGreen": "green",
-    "tintNight": "the tint is not drawn in the night theme.",
-    "previewStep1": "look for a part that is on the top and on the bottom.",
-    "previewStep2": "cross out that part on both.",
-    "previewStep3": "what is left is the answer.",
-    "previewStepCount": "step {{n}} of {{total}}",
-    "previewNext": "next step",
-    "previewRoomy": "this is how a few lines of plain words read with your spacing.",
-    "previewTint": "this is how the page looks behind the words with your tint."
+    "restored": "tvoje kupnje su vraćene",
+    "reading": "podrška za čitanje",
+    "readingNote": "mogućnosti, ne terapije. isprobaj ih i zadrži što ti je lakše. sve je na početku isključeno.",
+    "readingSteps": "jedan korak odjednom",
+    "readingStepsBody": "prikaži postupak korak po korak, s brojačem.",
+    "roomy": "prozračniji tekst",
+    "roomyBody": "više prostora između redaka, slova i riječi. brojevi se nikad ne razmiču.",
+    "tint": "nijansa papira",
+    "tintNone": "nema",
+    "tintCream": "krem",
+    "tintBlue": "plava",
+    "tintGreen": "zelena",
+    "tintNight": "nijansa se ne prikazuje u noćnoj temi.",
+    "previewStep1": "potraži dio koji je i gore i dolje.",
+    "previewStep2": "prekriži taj dio na oba mjesta.",
+    "previewStep3": "ono što ostane je odgovor.",
+    "previewStepCount": "korak {{n}} od {{total}}",
+    "previewNext": "sljedeći korak",
+    "previewRoomy": "ovako se čita nekoliko redaka jednostavnih riječi s tvojim razmakom.",
+    "previewTint": "ovako izgleda stranica iza riječi s tvojom nijansom."
   },
   "calc": {
     "clear": "AC",
@@ -265,28 +265,28 @@
     "repeating": "{{value}} se ponavlja",
     "repeatingPart": "{{value}}, zatim se ponavlja {{digits}}",
     "answer": "odgovor",
-    "typing": "keep typing",
-    "delete": "delete",
-    "mixedForm": "show as mixed number",
-    "travelHint": "answer travels ↓",
-    "exactAnswer": "Exact answer",
-    "decimalAnswer": "Decimal answer",
-    "flipHint": "tap to flip · exact first",
-    "viewExact": "show exact answer",
-    "viewDecimal": "show decimal answer",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "save": "Save",
-    "saved": "Saved",
-    "negate": "plus or minus",
-    "historyTitle": "History",
-    "historyOpen": "open history",
-    "historyEmpty": "Nothing here yet. Each answer you get with = is kept here, and Save pins one.",
-    "historyUse": "use {{line}}",
-    "historyClear": "clear history",
-    "historyRemove": "remove {{line}}",
-    "historySaved": "saved"
+    "typing": "nastavi tipkati",
+    "delete": "obriši",
+    "mixedForm": "prikaži kao mješoviti broj",
+    "travelHint": "odgovor ide dolje ↓",
+    "exactAnswer": "točan odgovor",
+    "decimalAnswer": "decimalni odgovor",
+    "flipHint": "dodirni za promjenu · prvo točno",
+    "viewExact": "prikaži točan odgovor",
+    "viewDecimal": "prikaži decimalni odgovor",
+    "copy": "kopiraj",
+    "copied": "kopirano",
+    "share": "podijeli",
+    "save": "spremi",
+    "saved": "spremljeno",
+    "negate": "plus ili minus",
+    "historyTitle": "povijest",
+    "historyOpen": "otvori povijest",
+    "historyEmpty": "Ovdje još nema ničega. Svaki odgovor koji dobiješ pomoću = ostaje ovdje, a „spremi“ jedan od njih pripne.",
+    "historyUse": "upotrijebi {{line}}",
+    "historyClear": "obriši povijest",
+    "historyRemove": "ukloni {{line}}",
+    "historySaved": "spremljeno"
   },
   "cooking": {
     "title": "kuhanje",
@@ -300,11 +300,11 @@
     "factor": "{{to}} ÷ {{from}} = {{times}}. svaka količina × {{times}}.",
     "sayFactor": "recept je za {{from}}. ti želiš {{to}}. zato svaku količinu pomnoži s {{times}}.",
     "was": "bilo je {{was}}",
-    "empty": "no recipe yet. paste one above, or start from an example.",
-    "tryExample": "try an example recipe",
-    "tagAsWritten": "as written",
-    "densityOf": "typical: {{g}} g per cup",
-    "share": "scaled recipe"
+    "empty": "još nema recepta. zalijepi jedan gore ili kreni od primjera.",
+    "tryExample": "probaj primjer recepta",
+    "tagAsWritten": "kako je napisano",
+    "densityOf": "uobičajeno: {{g}} g po šalici",
+    "share": "prilagođeni recept"
   },
   "build": {
     "title": "gradnja",
@@ -330,11 +330,11 @@
     "placeholderB": "2' 4 1/2\"",
     "operator": "operacija",
     "zero": "0 in",
-    "roundedTo": "rounded to 1/{{den}}",
-    "cursor": "length cursor",
-    "cursorHint": "swipe up or down to change the length by one 1/{{den}}",
-    "footMark": "foot mark",
-    "inchMark": "inch mark"
+    "roundedTo": "zaokruženo na 1/{{den}}",
+    "cursor": "pokazivač duljine",
+    "cursorHint": "povuci gore ili dolje da promijeniš duljinu za 1/{{den}}",
+    "footMark": "oznaka stope",
+    "inchMark": "oznaka inča"
   },
   "money": {
     "title": "novac",
@@ -373,8 +373,8 @@
       "tax": "porez od {{pct}}% povrh toga daje {{final}}.",
       "each_few": "podijeljeno na {{count}} je {{each}} po osobi."
     },
-    "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "reason": "{{field}}: upiši broj, npr. {{example}}",
+    "reasonCalm": "{{field}}: ovo još nije broj. probaj {{example}}",
     "percent": "postotak",
     "tax": "porez",
     "pct": {
@@ -523,13 +523,13 @@
     "badMatrix": "u svako polje upiši broj",
     "mode": "način",
     "kind": "odjeljak",
-    "graph": "graph of the polynomial and its {{what}}",
-    "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
-    "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
-    "sieveKey": "prime (grid shows 1 to {{max}})",
-    "replay": "replay",
-    "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example",
+    "graph": "graf: polinom i {{what}}",
+    "sieveAlt": "mreža brojeva od 1 do {{max}} s precrtanim višekratnicima. prosti brojevi su: {{primes}}",
+    "sieveWhy": "precrtaj svaki višekratnik svakog broja koji je ostao. što ostane, prosto je.",
+    "sieveKey": "prost broj (mreža prikazuje 1 do {{max}})",
+    "replay": "ponovi",
+    "check": "provjera: matrica puta njezin inverz je jedinična matrica",
+    "freeExample": "besplatan primjer",
     "digitsCount_few": "{{count}} znamenke"
   },
   "paywall": {
@@ -555,29 +555,29 @@
     "save": "uštedi {{pct}}% u odnosu na mjesečno",
     "f3": "logika: provjeri bilo koje zaključivanje, tablice istinitosti",
     "f4": "pet dodatnih ikona aplikacije",
-    "buy": "get {{plan}}: {{price}} {{period}}",
-    "buyOnce": "get {{plan}}: {{price}}, pay once",
-    "buying": "talking to the store...",
-    "restoring": "checking your purchases...",
-    "previewing": "previewing {{name}}",
-    "previewBody": "this is only a preview. you choose your colors in settings after you unlock them.",
-    "thanks": "you're in. thank you!",
-    "tapToContinue": "tap anywhere to continue",
-    "done": "continue",
-    "sub": "five more colourways, the lab and logic.",
-    "best": "best",
-    "unlocked": "all five colourways are unlocked.",
-    "startUsing": "start using Pro",
-    "manage": "manage or cancel in your Apple Account settings. restore on any device.",
-    "trial": "start your trial, then {{price}} {{period}}",
-    "trialFor": "start {{trial}}, then {{price}} {{period}}",
+    "buy": "nabavi {{plan}}: {{price}} {{period}}",
+    "buyOnce": "nabavi {{plan}}: {{price}}, plaćaš jednom",
+    "buying": "razgovaram s trgovinom...",
+    "restoring": "provjeravam tvoje kupnje...",
+    "previewing": "pregled: {{name}}",
+    "previewBody": "ovo je samo pregled. boje biraš u postavkama kad ih otključaš.",
+    "thanks": "ušao si. hvala ti!",
+    "tapToContinue": "dodirni bilo gdje za nastavak",
+    "done": "nastavi",
+    "sub": "još pet boja, laboratorij i logika.",
+    "best": "najbolje",
+    "unlocked": "svih pet boja je otključano.",
+    "startUsing": "počni koristiti Pro",
+    "manage": "upravljaj ili otkaži u postavkama svojeg Apple računa. vrati kupnje na bilo kojem uređaju.",
+    "trial": "započni probno razdoblje, zatim {{price}} {{period}}",
+    "trialFor": "započni {{trial}}, zatim {{price}} {{period}}",
     "receipt": {
       "plan": "plan",
-      "paid": "paid",
-      "renews": "renews",
-      "restored": "restored",
-      "renewsYes": "until you cancel",
-      "renewsNo": "never, pay once"
+      "paid": "plaćeno",
+      "renews": "obnavlja se",
+      "restored": "vraćeno",
+      "renewsYes": "dok ne otkažeš",
+      "renewsNo": "nikad, plaćaš jednom"
     }
   },
   "modules": {
@@ -602,9 +602,9 @@
     },
     "cooking": {
       "how": "Zalijepi recept i odaberi porcije: svaka se količina preračuna. Uključi grame ako želiš vagati umjesto mjeriti šalicom.",
-      "ex1": "1 1/2 cups flour\n1 cup milk\n2 tbsp sugar",
-      "ex2": "250 g butter\n3/4 cup brown sugar\n1 tsp baking soda",
-      "ex3": "2-3 tbsp olive oil\n1/2 cup rice\na pinch of salt",
+      "ex1": "1 1/2 cups brašna\n1 cup mlijeka\n2 tbsp šećera",
+      "ex2": "250 g maslaca\n3/4 cup smeđeg šećera\n1 tsp sode bikarbone",
+      "ex3": "2-3 tbsp maslinovog ulja\n1/2 cup riže\nprstohvat soli",
       "keywords": "kuhinja, pečenje, recept, šalice, grami"
     },
     "build": {
@@ -912,8 +912,8 @@
       "brackets": "zagrade",
       "equals": "jednako",
       "clear": "obriši",
-      "delete": "delete",
-      "negate": "plus or minus"
+      "delete": "obriši",
+      "negate": "plus ili minus"
     },
     "why": {
       "title": "zašto je ovo tu?",
@@ -1076,81 +1076,81 @@
       "title": "ovaj primjer je besplatan",
       "body": "otključaj logiku da pišeš svoje.",
       "cta": "otključaj",
-      "try": "tap the picture below the verdict to step through it."
+      "try": "dodirni sliku ispod rezultata da prođeš kroz nju korak po korak."
     },
     "waiting": "dovrši retke da vidiš slijedi li.",
     "result": "rezultat",
     "flow": {
-      "title": "see why",
-      "next": "next step",
-      "replay": "play again",
-      "try": "try an example",
-      "change": "change one thing",
-      "changeHint": "turn a letter over and watch whether the last line still holds.",
-      "flip": "set {{name}} to {{value}}",
+      "title": "vidi zašto",
+      "next": "sljedeći korak",
+      "replay": "pokreni ponovno",
+      "try": "probaj primjer",
+      "change": "promijeni jednu stvar",
+      "changeHint": "okreni slovo i gledaj vrijedi li zaključak i dalje.",
+      "flip": "postavi {{name}} na {{value}}",
       "status": {
-        "holds": "every starting line is true here, and so is the last line.",
-        "breaks": "this case breaks it: every starting line is true, and the last line is false.",
-        "idle": "a starting line is false here, so this case cannot break anything."
+        "holds": "sve premise su ovdje istinite, a istinit je i zaključak.",
+        "breaks": "ovaj slučaj to ruši: sve premise su istinite, a zaključak je lažan.",
+        "idle": "jedna premisa je ovdje lažna, pa ovaj slučaj ne može ništa srušiti."
       },
-      "fork": "the last line is not forced",
-      "notForced": "not forced",
-      "notShown": "not shown yet",
-      "breaks": "this case breaks it",
-      "nearest": "closest rule that does follow: {{name}}",
-      "tableValid": "in each lit row the last line is true.",
-      "tableBreak": "the coral row has every starting line true and the last line false.",
+      "fork": "zaključak nije nužan",
+      "notForced": "nije nužno",
+      "notShown": "još nije prikazano",
+      "breaks": "ovaj slučaj to ruši",
+      "nearest": "najbliže pravilo koje vrijedi: {{name}}",
+      "tableValid": "u svakom označenom retku zaključak je istinit.",
+      "tableBreak": "u koraljnom retku sve su premise istinite, a zaključak je lažan.",
       "modus-ponens": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is so. so {{b}} is so."
+        "caption": "ako {{a}}, onda {{b}}. {{a}} vrijedi. dakle {{b}} vrijedi."
       },
       "modus-tollens": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is not so. so {{a}} cannot be so."
+        "caption": "ako {{a}}, onda {{b}}. {{b}} ne vrijedi. dakle {{a}} ne može vrijediti."
       },
       "hypothetical-syllogism": {
-        "caption": "if {{a}}, then {{b}}. if {{b}}, then {{c}}. so if {{a}}, then {{c}}."
+        "caption": "ako {{a}}, onda {{b}}. ako {{b}}, onda {{c}}. dakle ako {{a}}, onda {{c}}."
       },
       "disjunctive-syllogism": {
-        "caption": "{{a}} or {{b}}. {{a}} is not so. so {{b}} is so."
+        "caption": "{{a}} ili {{b}}. {{a}} ne vrijedi. dakle {{b}} vrijedi."
       },
       "contraposition": {
-        "caption": "if {{a}}, then {{b}}. so if {{b}} is not so, then {{a}} is not so."
+        "caption": "ako {{a}}, onda {{b}}. dakle ako {{b}} ne vrijedi, onda ne vrijedi ni {{a}}."
       },
       "affirming-the-consequent": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is so. but {{a}} is not forced: something else could make {{b}} so."
+        "caption": "ako {{a}}, onda {{b}}. {{b}} vrijedi. ali {{a}} nije nužno: nešto drugo može učiniti da {{b}} vrijedi."
       },
       "denying-the-antecedent": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is not so. but {{b}} can still be so for another reason."
+        "caption": "ako {{a}}, onda {{b}}. {{a}} ne vrijedi. ali {{b}} i dalje može vrijediti iz drugog razloga."
       },
       "generic": {
-        "valid": "in every case where all the starting lines are true, the last line is true too.",
-        "invalid": "there is a case where all the starting lines are true and the last line is not."
+        "valid": "u svakom slučaju u kojem su sve premise istinite, istinit je i zaključak.",
+        "invalid": "postoji slučaj u kojem su sve premise istinite, a zaključak nije."
       }
     }
   },
   "cancel": {
-    "lowest": "{{n}} over {{d}} is already in lowest terms. Nothing to cancel.",
-    "big": "Both numbers divide by {{gcd}}. They are too big to draw as tiles.",
-    "sayText": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by dividing top and bottom by {{gcd}}",
-    "say": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by cancelling {{list}}",
-    "and": "and",
+    "lowest": "{{n}} kroz {{d}} već je u najjednostavnijem obliku. Nema što kratiti.",
+    "big": "Oba broja djeljiva su s {{gcd}}. Preveliki su da bi se nacrtali kao pločice.",
+    "sayText": "{{a}} kroz {{b}} pojednostavljuje se u {{c}} kroz {{d}} dijeljenjem brojnika i nazivnika s {{gcd}}",
+    "say": "{{a}} kroz {{b}} pojednostavljuje se u {{c}} kroz {{d}} kraćenjem {{list}}",
+    "and": "i",
     "hint": {
-      "step": "Double tap to show the next pair. Touch and hold to play it through.",
-      "auto": "Double tap to skip to the answer, or to play it again at the end. Touch and hold to play it through."
+      "step": "Dvaput dodirni za sljedeći par. Dodirni i drži za reprodukciju do kraja.",
+      "auto": "Dvaput dodirni da preskočiš na odgovor ili da ga ponovno pokreneš na kraju. Dodirni i drži za reprodukciju do kraja."
     },
     "cap": {
-      "factor": "Split each number into prime tiles. Equal numbers share a colour and a shape.",
-      "pair": "A {{v}} on top matches a {{v}} below. Cross them out.",
-      "pairAll": "Equal tiles above and below the line are joined.",
-      "cut": "Cross out each joined pair.",
-      "close": "What is left is the answer."
+      "factor": "Rastavi svaki broj na proste pločice. Jednaki brojevi dijele boju i oblik.",
+      "pair": "{{v}} gore odgovara {{v}} dolje. Prekriži ih.",
+      "pairAll": "Jednake pločice iznad i ispod crte spojene su.",
+      "cut": "Prekriži svaki spojeni par.",
+      "close": "Ono što ostane je odgovor."
     },
-    "back": "Back",
-    "next": "Next",
-    "nextPair": "Next pair",
-    "closeUp": "Close up",
-    "skip": "Skip to answer",
-    "replay": "Replay",
-    "panelOf": "Step {{i}} of {{n}}"
+    "back": "natrag",
+    "next": "dalje",
+    "nextPair": "sljedeći par",
+    "closeUp": "zatvori praznine",
+    "skip": "preskoči na odgovor",
+    "replay": "ponovi",
+    "panelOf": "korak {{i}} od {{n}}"
   },
   "loans": {
     "note": {

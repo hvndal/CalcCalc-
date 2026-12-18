@@ -65,14 +65,14 @@
     "space": {
       "everyday": "dia a dia",
       "study": "estudo",
-      "kitchen": "kitchen",
-      "build": "build"
+      "kitchen": "cozinha",
+      "build": "obras"
     },
     "spaceHint": {
       "everyday": "cozinha, dinheiro, obras e contas rápidas",
       "study": "cursos, com o passo a passo",
-      "kitchen": "scaling recipes and cups to grams",
-      "build": "feet, inches and sixteenths"
+      "kitchen": "ajustar receitas, chávenas em gramas",
+      "build": "pés, polegadas e dezasseis avos"
     },
     "about": {
       "everyday": "ferramentas rápidas. só a resposta.",
@@ -81,15 +81,15 @@
       "all": "tudo, num só sítio."
     },
     "wordmark": "calcCalc",
-    "yourTools": "your tools",
-    "count": "{{shown}} of {{total}}",
-    "calmTitle": "Calm mode",
-    "calmOn": "On: bigger numbers, no bounce.",
-    "calmOff": "Off: the usual look and motion.",
+    "yourTools": "as suas ferramentas",
+    "count": "{{shown}} de {{total}}",
+    "calmTitle": "Modo calmo",
+    "calmOn": "Ligado: números maiores, sem saltos.",
+    "calmOff": "Desligado: o aspeto e o movimento habituais.",
     "plus": "calcCalc Plus",
-    "plusCta": "see plans",
-    "plusCtaTrial": "start free trial",
-    "plusTrialGeneric": "free trial"
+    "plusCta": "ver planos",
+    "plusCtaTrial": "começar teste gratuito",
+    "plusTrialGeneric": "teste gratuito"
   },
   "onboarding": {
     "s1": {
@@ -143,7 +143,7 @@
     "assist": {
       "title": "os números são difíceis para mim",
       "body": "ecrãs mais calmos: menos coisas de cada vez, palavras simples, nada com tempo. serve para tudo o que está acima.",
-      "switch": "calm"
+      "switch": "calmo"
     },
     "setup": {
       "title": "a sua configuração",
@@ -158,33 +158,33 @@
       "later": "pode mudar tudo isto mais tarde, nas definições",
       "edit": "editar"
     },
-    "chooseFirst": "choose one to go on",
-    "counter": "{{n}} of {{total}}",
-    "later": "later",
-    "startCalc": "start calculating",
-    "selected": "selected",
+    "chooseFirst": "escolha um para continuar",
+    "counter": "{{n}} de {{total}}",
+    "later": "mais tarde",
+    "startCalc": "começar a calcular",
+    "selected": "selecionado",
     "proTag": "pro",
     "slide1": {
-      "title": "Maths that shows its work",
-      "body": "Type it, press =, and see the working. Fractions stay exact until you ask for a decimal.",
-      "hint": "press ="
+      "title": "Matemática que mostra os passos",
+      "body": "Escreva, prima = e veja os passos. As frações ficam exatas até pedir um decimal.",
+      "hint": "prima ="
     },
     "slide2": {
-      "title": "Pick your ink",
-      "body": "Six colourways. Zine is free; five more come with calcCalc Pro. Everything re-prints in your ink."
+      "title": "Escolha a sua tinta",
+      "body": "Seis cores. Zine é gratuita; mais cinco vêm com o calcCalc Pro. Tudo é reimpresso na sua tinta."
     },
     "slide3": {
-      "title": "Calm when you want it",
-      "body": "Calm mode keeps things quiet: no bounce, plain words under the keys, one step at a time. Your phone's Reduce Motion setting is respected either way."
+      "title": "Calmo quando quiser",
+      "body": "O modo calmo mantém tudo sossegado: sem saltos, palavras simples por baixo das teclas, um passo de cada vez. A definição Reduzir movimento do telemóvel é sempre respeitada."
     },
     "calmChip": {
-      "bounce": "no bounce",
-      "words": "plain words",
-      "steps": "one step at a time"
+      "bounce": "sem saltos",
+      "words": "palavras simples",
+      "steps": "um passo de cada vez"
     },
     "make": {
-      "title": "make it yours",
-      "body": "three quick answers choose what Home leads with. skip any: you can change them later in Settings."
+      "title": "torne-o seu",
+      "body": "três respostas rápidas escolhem o que o ecrã inicial mostra primeiro. salte qualquer uma: pode mudar depois nas definições."
     }
   },
   "settings": {
@@ -231,26 +231,26 @@
     "haptics": "toques que se sentem",
     "feelBody": "pequenos cliques e uma pancadinha sob o dedo. os sons ficam desligados quando o telemóvel está em silêncio.",
     "appIcon": "ícone da app",
-    "restored": "your purchases are back",
-    "reading": "reading support",
-    "readingNote": "choices, not treatments. try them and keep what feels easier. all start off.",
-    "readingSteps": "one step at a time",
-    "readingStepsBody": "show the working one step at a time, with a count.",
-    "roomy": "roomier text",
-    "roomyBody": "more space between lines, letters and words. numbers are never respaced.",
-    "tint": "paper tint",
-    "tintNone": "none",
-    "tintCream": "cream",
-    "tintBlue": "blue",
-    "tintGreen": "green",
-    "tintNight": "the tint is not drawn in the night theme.",
-    "previewStep1": "look for a part that is on the top and on the bottom.",
-    "previewStep2": "cross out that part on both.",
-    "previewStep3": "what is left is the answer.",
-    "previewStepCount": "step {{n}} of {{total}}",
-    "previewNext": "next step",
-    "previewRoomy": "this is how a few lines of plain words read with your spacing.",
-    "previewTint": "this is how the page looks behind the words with your tint."
+    "restored": "as suas compras voltaram",
+    "reading": "apoio à leitura",
+    "readingNote": "escolhas, não tratamentos. experimente e fique com o que for mais fácil. tudo começa desligado.",
+    "readingSteps": "um passo de cada vez",
+    "readingStepsBody": "mostrar os passos um de cada vez, com contagem.",
+    "roomy": "texto mais espaçado",
+    "roomyBody": "mais espaço entre linhas, letras e palavras. os números nunca mudam de espaçamento.",
+    "tint": "tom do papel",
+    "tintNone": "nenhum",
+    "tintCream": "creme",
+    "tintBlue": "azul",
+    "tintGreen": "verde",
+    "tintNight": "o tom não aparece no tema noite.",
+    "previewStep1": "procure uma parte que esteja em cima e em baixo.",
+    "previewStep2": "risque essa parte nos dois sítios.",
+    "previewStep3": "o que sobra é a resposta.",
+    "previewStepCount": "passo {{n}} de {{total}}",
+    "previewNext": "próximo passo",
+    "previewRoomy": "assim ficam algumas linhas de palavras simples com o seu espaçamento.",
+    "previewTint": "assim fica a página por trás das palavras com o seu tom."
   },
   "calc": {
     "clear": "AC",
@@ -265,28 +265,28 @@
     "repeating": "{{value}} a repetir",
     "repeatingPart": "{{value}}, depois {{digits}} a repetir",
     "answer": "resposta",
-    "typing": "keep typing",
-    "delete": "delete",
-    "mixedForm": "show as mixed number",
-    "travelHint": "answer travels ↓",
-    "exactAnswer": "Exact answer",
-    "decimalAnswer": "Decimal answer",
-    "flipHint": "tap to flip · exact first",
-    "viewExact": "show exact answer",
-    "viewDecimal": "show decimal answer",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "save": "Save",
-    "saved": "Saved",
-    "negate": "plus or minus",
-    "historyTitle": "History",
-    "historyOpen": "open history",
-    "historyEmpty": "Nothing here yet. Each answer you get with = is kept here, and Save pins one.",
-    "historyUse": "use {{line}}",
-    "historyClear": "clear history",
-    "historyRemove": "remove {{line}}",
-    "historySaved": "saved"
+    "typing": "continue a escrever",
+    "delete": "apagar",
+    "mixedForm": "mostrar como número misto",
+    "travelHint": "a resposta desce ↓",
+    "exactAnswer": "Resposta exata",
+    "decimalAnswer": "Resposta decimal",
+    "flipHint": "toque para alternar · exato primeiro",
+    "viewExact": "mostrar resposta exata",
+    "viewDecimal": "mostrar resposta decimal",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "share": "Partilhar",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "negate": "mais ou menos",
+    "historyTitle": "Histórico",
+    "historyOpen": "abrir histórico",
+    "historyEmpty": "Ainda nada aqui. Cada resposta obtida com = fica registada aqui, e Guardar fixa uma.",
+    "historyUse": "usar {{line}}",
+    "historyClear": "limpar histórico",
+    "historyRemove": "remover {{line}}",
+    "historySaved": "guardado"
   },
   "cooking": {
     "title": "cozinha",
@@ -300,11 +300,11 @@
     "factor": "{{to}} ÷ {{from}} = {{times}}. cada quantidade × {{times}}.",
     "sayFactor": "a receita dá {{from}}. quer {{to}}. por isso cada quantidade fica {{times}} vezes maior.",
     "was": "era {{was}}",
-    "empty": "no recipe yet. paste one above, or start from an example.",
-    "tryExample": "try an example recipe",
-    "tagAsWritten": "as written",
-    "densityOf": "typical: {{g}} g per cup",
-    "share": "scaled recipe"
+    "empty": "ainda sem receita. cole uma acima ou comece por um exemplo.",
+    "tryExample": "experimente uma receita de exemplo",
+    "tagAsWritten": "como escrito",
+    "densityOf": "típico: {{g}} g por chávena",
+    "share": "receita ajustada"
   },
   "build": {
     "title": "obras",
@@ -330,11 +330,11 @@
     "placeholderB": "2' 4 1/2\"",
     "operator": "operação",
     "zero": "0 in",
-    "roundedTo": "rounded to 1/{{den}}",
-    "cursor": "length cursor",
-    "cursorHint": "swipe up or down to change the length by one 1/{{den}}",
-    "footMark": "foot mark",
-    "inchMark": "inch mark"
+    "roundedTo": "arredondado para 1/{{den}}",
+    "cursor": "cursor de comprimento",
+    "cursorHint": "deslize para cima ou para baixo para mudar o comprimento em 1/{{den}}",
+    "footMark": "marca de pé",
+    "inchMark": "marca de polegada"
   },
   "money": {
     "title": "dinheiro",
@@ -373,8 +373,8 @@
       "tax": "{{pct}}% de IVA por cima dá {{final}}.",
       "each_many": "dividido por {{count}}, dá {{each}} a cada um."
     },
-    "reason": "{{field}}: type a number, like {{example}}",
-    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}",
+    "reason": "{{field}}: escreva um número, como {{example}}",
+    "reasonCalm": "{{field}}: isto ainda não é um número. experimente {{example}}",
     "percent": "percentagem",
     "tax": "IVA",
     "pct": {
@@ -523,13 +523,13 @@
     "badMatrix": "preencher todas as células com um número",
     "mode": "modo",
     "kind": "secção",
-    "graph": "graph of the polynomial and its {{what}}",
-    "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
-    "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
-    "sieveKey": "prime (grid shows 1 to {{max}})",
-    "replay": "replay",
-    "check": "check: matrix times its inverse is the identity",
-    "freeExample": "free example",
+    "graph": "gráfico do polinómio com {{what}}",
+    "sieveAlt": "grelha com os números de 1 a {{max}} com os múltiplos riscados. os primos são: {{primes}}",
+    "sieveWhy": "risque todos os múltiplos de cada número que continua de pé. o que sobrar é primo.",
+    "sieveKey": "primo (a grelha mostra de 1 a {{max}})",
+    "replay": "repetir",
+    "check": "verificação: matriz vezes a sua inversa é a matriz identidade",
+    "freeExample": "exemplo gratuito",
     "digitsCount_many": "{{count}} algarismos"
   },
   "paywall": {
@@ -555,29 +555,29 @@
     "save": "poupe {{pct}}% em relação ao mensal",
     "f3": "lógica: confira qualquer argumento, tabelas de verdade",
     "f4": "mais cinco ícones da app",
-    "buy": "get {{plan}}: {{price}} {{period}}",
-    "buyOnce": "get {{plan}}: {{price}}, pay once",
-    "buying": "talking to the store...",
-    "restoring": "checking your purchases...",
-    "previewing": "previewing {{name}}",
-    "previewBody": "this is only a preview. you choose your colors in settings after you unlock them.",
-    "thanks": "you're in. thank you!",
-    "tapToContinue": "tap anywhere to continue",
-    "done": "continue",
-    "sub": "five more colourways, the lab and logic.",
-    "best": "best",
-    "unlocked": "all five colourways are unlocked.",
-    "startUsing": "start using Pro",
-    "manage": "manage or cancel in your Apple Account settings. restore on any device.",
-    "trial": "start your trial, then {{price}} {{period}}",
-    "trialFor": "start {{trial}}, then {{price}} {{period}}",
+    "buy": "escolher {{plan}}: {{price}} {{period}}",
+    "buyOnce": "escolher {{plan}}: {{price}}, pagar uma vez",
+    "buying": "a contactar a loja...",
+    "restoring": "a verificar as suas compras...",
+    "previewing": "a pré-visualizar {{name}}",
+    "previewBody": "isto é só uma pré-visualização. pode escolher as cores nas definições depois de as desbloquear.",
+    "thanks": "está tudo pronto. obrigado!",
+    "tapToContinue": "toque em qualquer ponto para continuar",
+    "done": "continuar",
+    "sub": "mais cinco cores, o laboratório e a lógica.",
+    "best": "melhor",
+    "unlocked": "todas as cinco cores estão desbloqueadas.",
+    "startUsing": "começar a usar o Pro",
+    "manage": "gira ou cancele nas definições da sua Conta Apple. restaure em qualquer dispositivo.",
+    "trial": "começar o teste, depois {{price}} {{period}}",
+    "trialFor": "começar {{trial}}, depois {{price}} {{period}}",
     "receipt": {
-      "plan": "plan",
-      "paid": "paid",
-      "renews": "renews",
-      "restored": "restored",
-      "renewsYes": "until you cancel",
-      "renewsNo": "never, pay once"
+      "plan": "plano",
+      "paid": "pago",
+      "renews": "renova",
+      "restored": "restaurado",
+      "renewsYes": "até cancelar",
+      "renewsNo": "nunca, pagamento único"
     }
   },
   "modules": {
@@ -912,8 +912,8 @@
       "brackets": "parênteses",
       "equals": "igual",
       "clear": "limpar",
-      "delete": "delete",
-      "negate": "plus or minus"
+      "delete": "apagar",
+      "negate": "mais ou menos"
     },
     "why": {
       "title": "porque está isto aqui?",
@@ -1076,81 +1076,81 @@
       "title": "este exemplo é grátis",
       "body": "desbloqueie a lógica para escrever os seus.",
       "cta": "desbloquear",
-      "try": "tap the picture below the verdict to step through it."
+      "try": "toque na imagem abaixo do resultado para ver passo a passo."
     },
     "waiting": "terminar as linhas para ver se a conclusão se segue.",
     "result": "resultado",
     "flow": {
-      "title": "see why",
-      "next": "next step",
-      "replay": "play again",
-      "try": "try an example",
-      "change": "change one thing",
-      "changeHint": "turn a letter over and watch whether the last line still holds.",
-      "flip": "set {{name}} to {{value}}",
+      "title": "ver porquê",
+      "next": "próximo passo",
+      "replay": "repetir",
+      "try": "experimentar um exemplo",
+      "change": "mudar uma coisa",
+      "changeHint": "vire uma letra e veja se a última linha continua a valer.",
+      "flip": "definir {{name}} como {{value}}",
       "status": {
-        "holds": "every starting line is true here, and so is the last line.",
-        "breaks": "this case breaks it: every starting line is true, and the last line is false.",
-        "idle": "a starting line is false here, so this case cannot break anything."
+        "holds": "todas as linhas de partida são verdadeiras aqui, e a última linha também.",
+        "breaks": "este caso quebra isso: todas as linhas de partida são verdadeiras e a última é falsa.",
+        "idle": "uma linha de partida é falsa aqui, por isso este caso não pode quebrar nada."
       },
-      "fork": "the last line is not forced",
-      "notForced": "not forced",
-      "notShown": "not shown yet",
-      "breaks": "this case breaks it",
-      "nearest": "closest rule that does follow: {{name}}",
-      "tableValid": "in each lit row the last line is true.",
-      "tableBreak": "the coral row has every starting line true and the last line false.",
+      "fork": "a última linha não se segue necessariamente",
+      "notForced": "não se segue",
+      "notShown": "ainda não mostrado",
+      "breaks": "este caso quebra isso",
+      "nearest": "regra válida mais próxima: {{name}}",
+      "tableValid": "em cada linha acesa, a última linha é verdadeira.",
+      "tableBreak": "a linha coral tem todas as linhas de partida verdadeiras e a última falsa.",
       "modus-ponens": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is so. so {{b}} is so."
+        "caption": "se {{a}}, então {{b}}. {{a}} é verdade. logo {{b}} é verdade."
       },
       "modus-tollens": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is not so. so {{a}} cannot be so."
+        "caption": "se {{a}}, então {{b}}. {{b}} não é verdade. logo {{a}} não pode ser verdade."
       },
       "hypothetical-syllogism": {
-        "caption": "if {{a}}, then {{b}}. if {{b}}, then {{c}}. so if {{a}}, then {{c}}."
+        "caption": "se {{a}}, então {{b}}. se {{b}}, então {{c}}. logo, se {{a}}, então {{c}}."
       },
       "disjunctive-syllogism": {
-        "caption": "{{a}} or {{b}}. {{a}} is not so. so {{b}} is so."
+        "caption": "{{a}} ou {{b}}. {{a}} não é verdade. logo {{b}} é verdade."
       },
       "contraposition": {
-        "caption": "if {{a}}, then {{b}}. so if {{b}} is not so, then {{a}} is not so."
+        "caption": "se {{a}}, então {{b}}. logo, se {{b}} não é verdade, então {{a}} não é verdade."
       },
       "affirming-the-consequent": {
-        "caption": "if {{a}}, then {{b}}. {{b}} is so. but {{a}} is not forced: something else could make {{b}} so."
+        "caption": "se {{a}}, então {{b}}. {{b}} é verdade. mas {{a}} não se segue necessariamente: outra coisa pode tornar {{b}} verdade."
       },
       "denying-the-antecedent": {
-        "caption": "if {{a}}, then {{b}}. {{a}} is not so. but {{b}} can still be so for another reason."
+        "caption": "se {{a}}, então {{b}}. {{a}} não é verdade. mas {{b}} ainda pode ser verdade por outro motivo."
       },
       "generic": {
-        "valid": "in every case where all the starting lines are true, the last line is true too.",
-        "invalid": "there is a case where all the starting lines are true and the last line is not."
+        "valid": "em todos os casos em que todas as linhas de partida são verdadeiras, a última linha também é verdadeira.",
+        "invalid": "há um caso em que todas as linhas de partida são verdadeiras e a última linha não é."
       }
     }
   },
   "cancel": {
-    "lowest": "{{n}} over {{d}} is already in lowest terms. Nothing to cancel.",
-    "big": "Both numbers divide by {{gcd}}. They are too big to draw as tiles.",
-    "sayText": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by dividing top and bottom by {{gcd}}",
-    "say": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by cancelling {{list}}",
-    "and": "and",
+    "lowest": "{{n}} sobre {{d}} já está na forma mais simples. Nada para cortar.",
+    "big": "Os dois números são divisíveis por {{gcd}}. São demasiado grandes para desenhar como ladrilhos.",
+    "sayText": "{{a}} sobre {{b}} simplifica para {{c}} sobre {{d}} dividindo em cima e em baixo por {{gcd}}",
+    "say": "{{a}} sobre {{b}} simplifica para {{c}} sobre {{d}} cortando {{list}}",
+    "and": "e",
     "hint": {
-      "step": "Double tap to show the next pair. Touch and hold to play it through.",
-      "auto": "Double tap to skip to the answer, or to play it again at the end. Touch and hold to play it through."
+      "step": "Toque duas vezes para mostrar o par seguinte. Toque sem soltar para reproduzir tudo.",
+      "auto": "Toque duas vezes para saltar para a resposta ou para repetir no fim. Toque sem soltar para reproduzir tudo."
     },
     "cap": {
-      "factor": "Split each number into prime tiles. Equal numbers share a colour and a shape.",
-      "pair": "A {{v}} on top matches a {{v}} below. Cross them out.",
-      "pairAll": "Equal tiles above and below the line are joined.",
-      "cut": "Cross out each joined pair.",
-      "close": "What is left is the answer."
+      "factor": "Divida cada número em ladrilhos primos. Números iguais têm a mesma cor e a mesma forma.",
+      "pair": "Um {{v}} em cima combina com um {{v}} em baixo. Risque os dois.",
+      "pairAll": "Ladrilhos iguais acima e abaixo da linha estão ligados.",
+      "cut": "Risque cada par ligado.",
+      "close": "O que sobra é a resposta."
     },
-    "back": "Back",
-    "next": "Next",
-    "nextPair": "Next pair",
-    "closeUp": "Close up",
-    "skip": "Skip to answer",
-    "replay": "Replay",
-    "panelOf": "Step {{i}} of {{n}}"
+    "back": "Voltar",
+    "next": "Seguinte",
+    "nextPair": "Par seguinte",
+    "closeUp": "Juntar",
+    "skip": "Ir para a resposta",
+    "replay": "Repetir",
+    "panelOf": "Passo {{i}} de {{n}}"
   },
   "loans": {
     "note": {
