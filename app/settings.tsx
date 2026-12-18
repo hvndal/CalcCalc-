@@ -344,7 +344,7 @@ export default function Settings() {
     setRestoreMsg(null);
     try {
       const outcome = await runRestore({
-        reachable: async () => { try { return (await purchases.getOffers()).length > 0; } catch { return false; } },
+        reachable: () => purchases.isReachable(),
         restore: () => purchases.restore(),
       });
       if (outcome === 'restored') {

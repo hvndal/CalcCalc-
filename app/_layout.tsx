@@ -5,7 +5,7 @@ import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { I18nextProvider } from 'react-i18next';
+import { I18nextProvider, useTranslation } from 'react-i18next';
 import { useSettings } from '../src/state/settings';
 import { usePro } from '../src/state/pro';
 import { purchases } from '../src/entitlements/purchases';
@@ -36,9 +36,9 @@ function Shell() {
   const sound = useSettings((s) => s.sound);
   const haptics = useSettings((s) => s.haptics);
   useEffect(() => { setSoundOn(sound); setHapticsOn(haptics); }, [sound, haptics]);
-  const lang = i18n.language;
+  const { i18n: live } = useTranslation(); // re-renders on a language change, so the direction follows it at once
   return (
-    <View style={{ flex: 1, backgroundColor: t.bg }} {...({ dir: isRtl(lang) ? 'rtl' : 'ltr' } as object)}>
+    <View style={{ flex: 1, backgroundColor: t.bg }} {...({ dir: isRtl(live.language) ? 'rtl' : 'ltr' } as object)}>
       <StatusBar style={themeId === 'carbon' ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }} />
     </View>

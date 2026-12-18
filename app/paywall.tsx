@@ -239,7 +239,7 @@ export default function Paywall() {
     AccessibilityInfo.announceForAccessibility(t('paywall.restoring'));
     try {
       // no offers means the store never answered: do not report 'nothing to restore' for it
-      const outcome = await runRestore({ reachable: offers.length > 0, restore: () => purchases.restore() });
+      const outcome = await runRestore({ reachable: () => purchases.isReachable(), restore: () => purchases.restore() });
       if (outcome === 'restored') finished({ kind: 'restored' });
       else { setMsg(t(RESTORE_MESSAGE[outcome])); AccessibilityInfo.announceForAccessibility(t(RESTORE_MESSAGE[outcome])); }
     } finally {

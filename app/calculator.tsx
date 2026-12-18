@@ -219,6 +219,8 @@ function Calculator() {
 
   // where the answer starts its flight: on the expression line. Measured, so it follows the layout on every phone
   const [lineBox, setLineBox] = useState({ y: 0, h: 40 });
+  // the expression scrolls to its newest characters whenever it grows (the start would be off-screen)
+  const exprRef = useRef<React.ElementRef<typeof ScrollView>>(null);
   const [cardY, setCardY] = useState(0);
   const fromY = flightOffset({ lineY: lineBox.y, lineH: lineBox.h, cardY, cardPad: CARD_PAD, labelH: LABEL_H, childH: resultH });
   const progress = useSharedValue<number>(TRAVEL.rest); // the answer's flight, also read by the card's growing shadow
@@ -328,7 +330,7 @@ function Calculator() {
           {line.length <= 11 ? (
             <Text variant="script" tone="accent" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ marginEnd: 12 }}>{t('calc.travelHint')}</Text>
           ) : null}
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
+          <ScrollView ref={exprRef} horizontal showsHorizontalScrollIndicator={false} style={{ flex: 1 }} onContentSizeChange={() => exprRef.current?.scrollToEnd({ animated: false })} contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
             <Text variant="digits" style={exprFont} accessibilityLabel={line}>{committed ? `${line} =` : line || '0'}</Text>
           </ScrollView>
         </View>
@@ -392,7 +394,6 @@ function Calculator() {
                   </Arrive>
                 ) : null}
                 {rough ? <Text variant="small" tone="soft">{t('assist.about', { n: rough })}</Text> : null}
-                <StepsLink steps={steps} answer={committed ? expr : shown?.plain ?? ''} mode={mode} />
               </View>
               {/* floating layer: glass on iOS 26, flat paper chips elsewhere */}
               {shown && expr.trim() ? (
@@ -405,6 +406,7 @@ function Calculator() {
                 />
               ) : null}
             </View>
+            <StepsLink steps={steps} answer={committed ? expr : shown?.plain ?? ''} mode={mode} />
           </ResultCard>
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 2 }}>

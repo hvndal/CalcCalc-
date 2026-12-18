@@ -99,14 +99,14 @@ describe('number syntax: formatValue exact forms', () => {
     expect(formatValue({ kind: 'approx', x: 1234.5 }).exact).toEqual({ type: 'approx', text: '1,234.5' });
     expect(formatValue({ kind: 'approx', x: 1234.5 }).plain).toBe('1234.5');
     expect(formatValue({ kind: 'approx', x: 1234.5 }, de).plain).toBe('1234,5');
-    expect(formatValue({ kind: 'approx', x: 1e25 }).plain).toBe('1e+25');
-    expect(formatValue({ kind: 'approx', x: -1.5e-9 }).plain).toBe('-1.5e-9');
+    expect(formatValue({ kind: 'approx', x: 1e25 }).plain).toBe('1×10^25');
+    expect(formatValue({ kind: 'approx', x: -1.5e-9 }).plain).toBe('-1.5×10^-9');
     expect(formatValue({ kind: 'approx', x: 0.000001234 }).plain).toBe('0.000001234');
     expect(formatValue({ kind: 'approx', x: 0 }).plain).toBe('0');
     expect(formatValue({ kind: 'approx', x: 123456789012345680000 }).plain).toBe('123456789012346000000'); // 15 significant digits
     expect(formatValue({ kind: 'approx', x: 1234.5678 }, EN, { maxDecimals: 2 }).plain).toBe('1234.57');
     expect(formatValue({ kind: 'approx', x: 0.000123456 }, EN, { maxDecimals: 3 }).plain).toBe('0.000123'); // |x| < 1 keeps maxDecimals significant digits
-    expect(formatValue({ kind: 'approx', x: 9.999e30 }, EN, { maxDecimals: 1 }).plain).toBe('1e+31');
+    expect(formatValue({ kind: 'approx', x: 9.999e30 }, EN, { maxDecimals: 1 }).plain).toBe('1×10^31');
     expect(formatValue({ kind: 'approx', x: 0.1 + 0.2 }).plain).toBe('0.3');
   });
 });

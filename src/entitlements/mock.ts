@@ -10,6 +10,9 @@ export const mockAdapter: PurchasesAdapter = {
   async isPro() {
     return pro;
   },
+  async isReachable() {
+    return true;
+  },
   async getOffers(): Promise<PlanOffer[]> {
     return [
       { id: 'yearly', priceString: '$24.99', price: 24.99, trialEligible: false },
@@ -33,6 +36,9 @@ export const mockAdapter: PurchasesAdapter = {
 export const unavailableAdapter: PurchasesAdapter = {
   async configure() {},
   async isPro() {
+    return false;
+  },
+  async isReachable() {
     return false;
   },
   async getOffers(): Promise<PlanOffer[]> {

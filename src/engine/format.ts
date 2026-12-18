@@ -201,7 +201,8 @@ function approxParts(x: number, maxDecimals: number): ApproxParts {
 }
 function approxText(p: ApproxParts, syn: NumberSyntax, grouped: boolean): string {
   const body = (grouped ? mapDigits(groupDigits(p.int, syn), syn) : mapDigits(p.int, syn)) + (p.frac ? syn.decimal + mapDigits(p.frac, syn) : '');
-  const exp = p.exp === null ? '' : `e${p.exp < 0 ? '-' : '+'}${mapDigits(String(Math.abs(p.exp)), syn)}`;
+  // ×10^n (not e+n): the parser reads it back as the same number; "e+21" or "e-9" would be read as Euler's e plus a number
+  const exp = p.exp === null ? '' : `×10^${p.exp < 0 ? '-' : ''}${mapDigits(String(Math.abs(p.exp)), syn)}`;
   return (p.neg ? '-' : '') + body + exp;
 }
 

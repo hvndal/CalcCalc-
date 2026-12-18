@@ -7,6 +7,7 @@
  * available yet is hidden, so nothing here can promise a screen that does not exist.
  */
 import { MODULES, type ModuleDef, type ModuleId } from './registry';
+import type { MoneyTarget } from './pending';
 
 export interface TaskDef {
   id: string;
@@ -45,6 +46,15 @@ const task = (
   ...(freeExample ? { freeExample } : {}),
   ...(pro ? { pro } : {}),
 });
+
+/** Money tasks whose tool is a Money mode, not one of the module's three examples: the mode and percentage kind to open. */
+export const MONEY_TARGET: Readonly<Record<string, MoneyTarget>> = {
+  'percent-of': { mode: 'percent', pct: 'of' },
+  'what-percent': { mode: 'percent', pct: 'what' },
+  'percent-change': { mode: 'percent', pct: 'change' },
+  'add-percent': { mode: 'percent', pct: 'adjust' },
+  'two-discounts': { mode: 'save' },
+};
 
 export const TASKS: readonly TaskDef[] = [
   // calculator

@@ -10,8 +10,9 @@ import { purchases } from '../src/entitlements/purchases';
 import type { PlanOffer } from '../src/entitlements/types';
 import { geometry, motion, palette } from '../src/design/tokens';
 import { availableByGroup, availableModules, getModule, type ModuleDef, type ModuleId } from '../src/modules/registry';
-import { canOpenTask, openTasks, search, type TaskDef } from '../src/modules/tasks';
-import { exampleIndexOf, setPendingExample } from '../src/modules/pending';
+import { canOpenTask, MONEY_TARGET, openTasks, search, type TaskDef } from '../src/modules/tasks';
+import { exampleIndexOf, setPendingExample, setPendingMoneyTarget } from '../src/modules/pending';
+import { isRtl } from '../src/i18n/fontPolicy';
 import { calmTasks, homeTools, spaceOf } from '../src/features/profile';
 import { HOME_TABS, glyphNeedsSymbolFace, glyphOf, indicatorAt, indicatorTargets, isSpaceTab, plusTrial, tabTools, toolCount, type HomeTab, type TabFrame } from '../src/features/homeTabs';
 import { shotStr } from '../src/shot/params';
@@ -46,11 +47,11 @@ function PillShape({ face, style }: { face: React.ReactNode; style?: object }) {
 }
 
 /** One space tab. It owns its touched state so a touch re-renders the tab, not the whole Home screen. */
-function SpaceTab({ s, on, own, onPick, onFrame }: { s: HomeTab; on: boolean; own: boolean; onPick: () => void; onFrame: (f: TabFrame) => void }) {
+function SpaceTab({ s, on, own, onPick }: { s: HomeTab; on: boolean; own: boolean; onPick: () => void }) {
   const { t } = useTranslation();
   const [touched, setTouched] = useState(false);
   return (
-    <View onLayout={(e) => onFrame({ x: e.nativeEvent.layout.x, w: e.nativeEvent.layout.width })} style={{ minHeight: geometry.hit }}>
+    <View style={{ minHeight: geometry.hit }}>
       {/* before the tabs are measured the chosen tab paints its own pill, so there is no blank frame */}
       {own ? <PillShape face={null} style={{ backgroundColor: TAB_FILL[s] }} /> : null}
       <Press
@@ -111,8 +112,8 @@ function SpaceTabs({ tab, onPick }: { tab: HomeTab; onPick: (t: HomeTab) => void
         ) : null}
         <View style={{ flexDirection: 'row' }}>
           {HOME_TABS.map((s, i) => (
-            <View key={s} style={{ marginEnd: 8 }}>
-              <SpaceTab s={s} on={s === tab} own={!ready && s === tab} onPick={() => onPick(s)} onFrame={setFrame(i)} />
+            <View key={s} onLayout={(e) => setFrame(i)({ x: e.nativeEvent.layout.x, w: e.nativeEvent.layout.width })} style={{ marginEnd: 8 }}>
+              <SpaceTab s={s} on={s === tab} own={!ready && s === tab} onPick={() => onPick(s)} />
             </View>
           ))}
         </View>
@@ -153,6 +154,7 @@ interface RowProps {
 /** One tool, one row: 62 pt, a gradient glyph tile, name and one line, a chevron. The same row serves every list on Home. */
 function ToolRow({ id, title, sub, fill, onPress, big, tag, strip, label }: RowProps) {
   const { t: th } = useTheme();
+  const { i18n: rowI18n } = useTranslation();
   return (
     <Press sink accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={{ marginBottom: 4 }}>
       <Card style={{ minHeight: big ? 76 : 62, paddingHorizontal: 12, paddingVertical: big ? 12 : 8, flexDirection: 'row', alignItems: 'center' }}>
@@ -171,7 +173,7 @@ function ToolRow({ id, title, sub, fill, onPress, big, tag, strip, label }: RowP
           ) : null}
         </View>
         {tag ? <Text variant="micro" tone="soft" style={{ marginStart: 8 }}>{tag}</Text> : null}
-        <Text variant="h3" tone="soft" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ marginStart: 8 }}>›</Text>
+        <Text variant="h3" tone="soft" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ marginStart: 8, transform: [{ scaleX: isRtl(rowI18n.language) ? -1 : 1 }] }}>›</Text>
       </Card>
     </Press>
   );
@@ -215,6 +217,8 @@ export default function Home() {
   /** A locked tool: say which one on the paywall (it reads `module` and `name`), instead of opening a bare locked screen. */
   const openLocked = (m: ModuleDef) => router.push({ pathname: '/paywall', params: { module: m.id, name: t(m.titleKey) } } as never);
   const openTask = (task: TaskDef) => {
+    const money = MONEY_TARGET[task.id];
+    if (money) setPendingMoneyTarget(money);
     const index = exampleIndexOf(task.exampleKey);
     if (index !== null) setPendingExample(task.module, index);
     openModule(getModule(task.module));

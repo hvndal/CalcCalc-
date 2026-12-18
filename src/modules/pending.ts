@@ -20,6 +20,23 @@ export function takePendingExample(module: ModuleId): ExampleIndex | null {
   return index;
 }
 
+/** A task that opens a mode of Money (percent, savings) rather than one of the module's examples. */
+export interface MoneyTarget {
+  mode: 'split' | 'discount' | 'percent' | 'save';
+  pct?: 'of' | 'what' | 'change' | 'adjust';
+}
+let moneyTarget: MoneyTarget | null = null;
+export function setPendingMoneyTarget(t: MoneyTarget): void {
+  moneyTarget = t;
+}
+/** Read by Money on mount (without clearing: the first render of Money reads it). */
+export function peekPendingMoneyTarget(): MoneyTarget | null {
+  return moneyTarget;
+}
+export function clearPendingMoneyTarget(): void {
+  moneyTarget = null;
+}
+
 /** "modules.cooking.ex2" -> 1. null for a key that is not one of a module's three examples. */
 export function exampleIndexOf(exampleKey: string): ExampleIndex | null {
   const m = /\.ex([123])$/.exec(exampleKey);

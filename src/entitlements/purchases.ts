@@ -45,6 +45,15 @@ const real: PurchasesAdapter = {
     const info = await Purchases.getCustomerInfo();
     return !!info.entitlements.active[ENTITLEMENT];
   },
+  async isReachable() {
+    try {
+      await ensureConfigured();
+      await Purchases.getCustomerInfo();
+      return true;
+    } catch {
+      return false;
+    }
+  },
   async getOffers() {
     await ensureConfigured();
     const offerings = await Purchases.getOfferings();

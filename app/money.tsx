@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Rat } from '../src/engine/rat';
@@ -11,6 +11,7 @@ import { useSettings } from '../src/state/settings';
 import { useMode } from '../src/features/mode';
 import { i18n } from '../src/i18n';
 import { shotEnum, shotNum, shotStr } from '../src/shot/params';
+import { clearPendingMoneyTarget, peekPendingMoneyTarget } from '../src/modules/pending';
 import type { ModuleExample } from '../src/modules/examples';
 import { Card, Enter, Field, Pill, ResultLand, Row, Rule, Screen, ShareLink, Stepper, Text, useTheme, withTool } from '../src/ui';
 import { CoinSlot, Receipt, useSettled } from '../src/ui/Receipt';
@@ -415,7 +416,7 @@ function AdjustPercent() {
 
 function Percent() {
   const { t } = useTranslation();
-  const [kind, setKind] = useState<PctKind>(shotEnum('pct', PCT_KINDS, 'of'));
+  const [kind, setKind] = useState<PctKind>(() => peekPendingMoneyTarget()?.pct ?? shotEnum('pct', PCT_KINDS, 'of'));
   return (
     <>
       <Row style={{ marginBottom: 8 }}>
@@ -516,7 +517,9 @@ function Save() {
 
 function Money() {
   const { t } = useTranslation();
-  const [mode, setMode] = useState<'split' | 'discount' | 'percent' | 'save'>(shotEnum('mode', ['split', 'discount', 'percent', 'save'] as const, 'split'));
+  // a task from Home can name the mode (and the percentage kind) to open; it is read once, then cleared
+  const [mode, setMode] = useState<'split' | 'discount' | 'percent' | 'save'>(() => peekPendingMoneyTarget()?.mode ?? shotEnum('mode', ['split', 'discount', 'percent', 'save'] as const, 'split'));
+  useEffect(() => { clearPendingMoneyTarget(); }, []);
   // a tapped example remounts the form (new key) with that example's numbers
   const [seed, setSeed] = useState<{ n: number; ex: SplitSeed | DiscountSeed } | null>(null);
   const applyExample = (e: ModuleExample) => {
