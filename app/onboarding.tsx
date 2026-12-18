@@ -1,16 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { Image, ScrollView, View } from 'react-native';
+import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { Press } from '../src/ui/Press';
 import { router, useLocalSearchParams } from 'expo-router';
+import { ScreenBackground } from '../src/ui/Gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useSettings } from '../src/state/settings';
-import { geometry, palette } from '../src/design/tokens';
+import { geometry, motion, palette } from '../src/design/tokens';
 import { languageLabel } from '../src/i18n/languageNames';
 import { availableModules, getModule } from '../src/modules/registry';
 import { defaultSpace, homeTools, LEVELS, PURPOSES, WHO, type Level, type Purpose, type Who } from '../src/features/profile';
 import { shotNum } from '../src/shot/params';
-import { Art, ArtChip, Card, Key, Text, useTheme } from '../src/ui';
+import { Art, ArtChip, Card, Key, Text, useMotionMode, useTheme } from '../src/ui';
+import { CalmSwitch } from '../src/ui/CalmSwitch';
+import { canAdvance, dotWidth } from '../src/ui/glassPlan';
 
 /** How long the logo stays on the very first launch. Tapping skips it. */
 export const LOGO_HOLD_MS = 3000;
@@ -29,6 +33,7 @@ function Option({ label, sub, on, multi, art, onPress }: { label: string; sub?: 
   const { accent } = useTheme();
   return (
     <Press
+      kind="select"
       onPress={onPress}
       accessibilityRole={multi ? 'checkbox' : 'radio'}
       accessibilityState={multi ? { checked: on } : { selected: on }}
@@ -54,9 +59,31 @@ function Option({ label, sub, on, multi, art, onPress }: { label: string; sub?: 
   );
 }
 
+/**
+ * One progress dot. The lit one is wider and taller as well as filled with the accent, so the state never rides on
+ * colour alone, and it grows into place with one settle spring (tier 2). With motion off it simply changes.
+ */
+function Dot({ active }: { active: boolean }) {
+  const { t: th, accent } = useTheme();
+  const mode = useMotionMode();
+  const v = useSharedValue(active ? 1 : 0);
+  useEffect(() => {
+    const to = active ? 1 : 0;
+    v.set(mode === 'full' ? withSpring(to, { mass: motion.settle.mass, stiffness: motion.settle.stiffness, damping: motion.settle.damping }) : to);
+  }, [active, mode, v]);
+  const a = useAnimatedStyle(() => {
+    const k = Math.min(1, Math.max(0, v.get()));
+    return {
+      width: dotWidth(false) + (dotWidth(true) - dotWidth(false)) * k,
+      height: 6 + 4 * k,
+      backgroundColor: interpolateColor(k, [0, 1], [th.surface, accent]),
+    };
+  });
+  return <Animated.View style={[{ marginEnd: 7, borderWidth: geometry.borderThin, borderColor: th.border }, a]} />;
+}
+
 export default function Onboarding() {
   const { t, i18n } = useTranslation();
-  const { t: th, accent } = useTheme();
   // 0 logo, 1 who, 2 level, 3 purpose + switch, 4 setup
   // opened again from Settings ("change my answers"): no logo, straight to the first question
   const { edit } = useLocalSearchParams<{ edit?: string }>();
@@ -95,6 +122,8 @@ export default function Onboarding() {
     );
   }
 
+  // the who and level steps need an answer before Next; Skip is still there for anyone who wants the defaults
+  const ready = canAdvance(step, { who, level });
   const togglePurpose = (p: Purpose) => set({ purposes: purposes.includes(p) ? purposes.filter((x) => x !== p) : [...purposes, p] });
   const language = languageLabel(i18n.language);
   const top = (
@@ -110,10 +139,8 @@ export default function Onboarding() {
     </View>
   );
   const dots = step < 4 ? (
-    <View style={{ flexDirection: 'row', marginBottom: 12 }} accessible accessibilityRole="progressbar" accessibilityValue={{ min: 1, max: 3, now: step, text: `${step} / 3` }}>
-      {[1, 2, 3].map((d) => (
-        <View key={d} style={{ width: 26, height: 6, marginEnd: 7, borderWidth: geometry.borderThin, borderColor: th.border, backgroundColor: d === step ? accent : th.surface }} />
-      ))}
+    <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 10, marginBottom: 12 }} accessible accessibilityRole="progressbar" accessibilityValue={{ min: 1, max: 3, now: step, text: `${step} / 3` }}>
+      {[1, 2, 3].map((d) => <Dot key={d} active={d === step} />)}
     </View>
   ) : null;
 
@@ -144,17 +171,16 @@ export default function Onboarding() {
         {PURPOSES.map((p) => (
           <Option key={p} multi art={p} label={t(`onboarding.purpose.${p}`)} sub={SUB[p] ? t(SUB[p]!) : undefined} on={purposes.includes(p)} onPress={() => togglePurpose(p)} />
         ))}
-        <Press onPress={() => set({ assist: !assist })} accessibilityRole="switch" accessibilityState={{ checked: assist }} accessibilityLabel={t('onboarding.assist.title')} accessibilityHint={t('onboarding.assist.body')} style={{ marginTop: 4 }}>
-          <Card fill={palette.mint} style={{ padding: 12 }}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-              <Text variant="bodyBold" style={{ flexShrink: 1, color: palette.ink }}>{t('onboarding.assist.title')}</Text>
-              <View style={{ width: 46, height: 26, borderRadius: 13, borderWidth: geometry.border, borderColor: palette.ink, backgroundColor: assist ? accent : palette.paperLift, justifyContent: 'center' }}>
-                <View style={{ width: 16, height: 16, borderRadius: 8, marginStart: assist ? 23 : 3, backgroundColor: assist ? palette.paper : palette.ink }} />
-              </View>
+        <Card fill={palette.mint} style={{ padding: 12, marginTop: 4 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <View style={{ flex: 1, marginEnd: 12 }}>
+              <Text variant="bodyBold" style={{ color: palette.ink, marginBottom: 4 }}>{t('onboarding.assist.title')}</Text>
+              <Text variant="small" style={{ color: palette.ink }}>{t('onboarding.assist.body')}</Text>
             </View>
-            <Text variant="small" style={{ color: palette.ink }}>{t('onboarding.assist.body')}</Text>
-          </Card>
-        </Press>
+            {/* the same switch as on Home, with the same word: "calm" */}
+            <CalmSwitch on={assist} onChange={(v) => set({ assist: v })} hint={t('onboarding.assist.body')} />
+          </View>
+        </Card>
       </>
     );
   } else {
@@ -202,6 +228,7 @@ export default function Onboarding() {
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
+      <ScreenBackground />
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 12, flexGrow: 1 }}>
         {top}
         {dots}
@@ -209,10 +236,11 @@ export default function Onboarding() {
       </ScrollView>
       <View style={{ paddingHorizontal: 20, paddingBottom: 20 }}>
         {step === 1 ? <Text variant="micro" tone="soft" style={{ textAlign: 'center', marginBottom: 10 }}>{t('onboarding.private')}</Text> : null}
+        {!ready ? <Text variant="micro" tone="soft" style={{ textAlign: 'center', marginBottom: 10 }}>{t('onboarding.chooseFirst')}</Text> : null}
         <View style={{ minHeight: 60, flexDirection: 'row' }}>
           {/* ghost 0.75 : primary 1 gives the Back label a box of about 106pt (fi 'takaisin' 96pt) and the primary label about 144pt (widest Latin label 137pt, Pixelify Bold) */}
           {step > 1 ? <Key kind="ghost" label={t('onboarding.back')} onPress={() => setStep(step - 1)} style={{ flex: 0.75 }} /> : null}
-          <Key kind="primary" label={t(step === 4 ? 'onboarding.start' : 'onboarding.next')} onPress={() => (step === 4 ? finish() : setStep(step + 1))} />
+          <Key kind="primary" disabled={!ready} accessibilityLabel={!ready ? `${t('onboarding.next')}. ${t('onboarding.chooseFirst')}` : undefined} label={t(step === 4 ? 'onboarding.start' : 'onboarding.next')} onPress={() => (step === 4 ? finish() : setStep(step + 1))} />
         </View>
       </View>
     </SafeAreaView>

@@ -58,8 +58,18 @@ Rules:
 ## 5. Components (React Native, built in Phase 2 on top of tokens)
 `Strip` (checker) · `Pill` · `Card` (hard shadow) · `Key` (press = translate into its shadow) · `Display` (digits + `Fraction` + `Radical`) · `Tape` · `TileGrid` · `ScriptHint` (Caveat + hand-drawn arrow) · `Dots` (page dots, active = signature blue) · `Sheet` · `PaywallCard`.
 
-## 6. Motion & haptics (haptics-only feedback in v1)
-Key press: 70 ms translate into its shadow + `Haptics.impactAsync(Light)`. Result commit: `notificationAsync(Success)`. Carousel snap: `selectionAsync`. Pro purchase: pixel-square confetti (36 squares, blue/cream/mint) + `notificationAsync(Success)`. **Reduce Motion** → no springs, no confetti; **system haptics off** → silent.
+## 6. Motion, haptics & sound
+Motion has three tiers (values live in `motion` in `src/design/tokens.ts`; the decisions are pure functions in `src/ui/motionPlan.ts`):
+- **Tier 1, keys** (digits, operators, delete, `=`): a press state only. The face drops 3 pt into its hard shadow in **50 ms** (`motion.tier1`) and comes back in 50 ms. No spring, no bounce, no scale.
+- **Tier 2, state changes** (pills, other pressables, card lift): one settle spring (`motion.settle`, bounce at most 0.15, about 200 ms). The hard shadow opens and closes (key 3 to 0, card 5 to 8 when lifted) and is never blurred.
+- **Tier 3, results and sheets** (`ResultLand`, `Sheet`): the tell spring (`motion.tell`, bounce up to 0.3, about 360 ms). Skippable by touch; never blocks input.
+The spring numbers are set by hand as a starting point. They are not derived from Apple's duration-and-bounce scale and have not been tuned on a device yet.
+
+**Reduce Motion** (the phone's setting), the calm setting and screenshot builds: no springs and no travel. Keys still show the pressed state at once; sheets and results cross-fade only under Reduce Motion, and simply appear in calm mode and in screenshots. Every motion has a correct end state with motion off.
+
+**Haptics** (one per visible event; Settings has a Haptics switch, on by default): key = light impact on touch-down, choices = selection, going somewhere = medium impact, `=` = heavy impact, success = notification success, error = notification error. **Sounds** are a separate Settings switch, **off by default** until the clips are auditioned on a device; they never play with the phone's silent switch on. Both switches are read in `src/feel/feel.ts`.
+
+**Pro purchase confetti** (36 pixel squares, `motion.confettiPixels`) is designed but **not built yet**: only the count exists in code today.
 
 ## 7. Voice & copy
 Lowercase-friendly, short, a little cheeky, never salesy. Script hints are *instructions*, not ads ("swipe →", "tap & hold a number", "try the cup →"). Brand line: **"fractions stay fractions."** Secondary: "the calculator that shows its work."

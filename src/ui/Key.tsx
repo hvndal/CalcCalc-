@@ -2,9 +2,12 @@ import React from 'react';
 import Animated from 'react-native-reanimated';
 import { Pressable, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { geometry, motion } from '../design/tokens';
+import type { Feel } from '../feel/feel';
 import { useTheme } from './theme';
 import { usePressMotion, useSinkStyle } from './Press';
 import { OnFill, Text } from './Text';
+import { GradientFill, topBand } from './Gradient';
+import { KEY_HIGHLIGHT_HEIGHT, equals, keyHighlight, opKey } from './gradientPlan';
 
 interface Props {
   label: string;
@@ -20,17 +23,29 @@ interface Props {
   labelStyle?: StyleProp<TextStyle>;
   /** A key that must not fire (for example while a purchase is in flight). It dims and ignores taps. */
   disabled?: boolean;
+  /**
+   * The key's own touch-down haptic and click. On by default. Turn it off when the screen answers the touch with its
+   * own single haptic (the calculator's "=" fires one success or error buzz instead of a tap plus a second one).
+   */
+  feelOnDown?: boolean;
+  /** Overrides what touch-down feels like (default: 'equals' for the primary key, 'key' otherwise). */
+  feelKind?: Feel;
 }
 
-/** A keycap: presses into its own hard shadow with a light haptic. */
-export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, digits, sub, onLongPress, labelStyle, disabled }: Props) {
-  const { t, fill, accent } = useTheme();
+/**
+ * A keycap: presses into its own hard shadow with a light haptic. Tier 1 motion: the offset closes 3 pt to 0 in 50 ms
+ * and opens again in 50 ms. No spring, no bounce, no scale, on every kind of key.
+ */
+export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, digits, sub, onLongPress, labelStyle, disabled, feelOnDown = true, feelKind }: Props) {
+  const { t, fill, accent, themeId, colorwayId } = useTheme();
   const sh = geometry.shadow.key;
   const bg = kind === 'primary' ? accent : kind === 'op' ? fill : kind === 'ghost' ? t.bg : t.surface;
   const fg = kind === 'primary' ? 'onAccent' : 'ink';
   // the blue key asks for the answer, so it lands harder than the rest
-  const m = usePressMotion(kind === 'primary' ? 'equals' : 'key');
-  const sink = useSinkStyle(m.v, motion.press.translate);
+  // soft light: operator keys are the fill lifted a little, the = key a single-hue blue, digits flat paper; all but the ghost keys get the 4 pt highlight band
+  const face = kind === 'primary' ? equals(colorwayId, themeId) : kind === 'op' ? opKey(fill) : null;
+  const m = usePressMotion(feelKind ?? (kind === 'primary' ? 'equals' : 'key'), feelOnDown, 1);
+  const sink = useSinkStyle(m.v, motion.tier1.translate);
   return (
     <Pressable
       accessibilityRole="button"
@@ -55,6 +70,8 @@ export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, d
             justifyContent: 'center',
           }, sink]}
         >
+          {face ? <GradientFill spec={face} /> : null}
+          {kind !== 'ghost' ? <GradientFill spec={keyHighlight(themeId)} style={topBand(KEY_HIGHLIGHT_HEIGHT)} /> : null}
           {/* operator keys sit on a pastel fill: keep the dark ink there in the Night theme too */}
           <OnFill.Provider value={kind === 'op'}>
             <Text variant="key" tone={fg as 'ink' | 'onAccent'} style={[digits ? { fontFamily: 'CourierPrime_700Bold' } : undefined, labelStyle]}>

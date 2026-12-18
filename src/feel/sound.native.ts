@@ -1,16 +1,17 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 
-export type SoundName = 'key' | 'equals' | 'toggle' | 'correct';
+export type SoundName = 'key' | 'equals' | 'toggle' | 'correct' | 'error';
 
 const FILES: Record<SoundName, number> = {
   key: require('../../assets/sounds/key.mp3'),
   equals: require('../../assets/sounds/equals.mp3'),
   toggle: require('../../assets/sounds/toggle.mp3'),
   correct: require('../../assets/sounds/correct.mp3'),
+  error: require('../../assets/sounds/error.mp3'),
 };
 
 // Quiet on purpose: these sit under the touch, they are not the point of it.
-const VOLUME: Record<SoundName, number> = { key: 0.35, equals: 0.5, toggle: 0.35, correct: 0.5 };
+const VOLUME: Record<SoundName, number> = { key: 0.35, equals: 0.5, toggle: 0.35, correct: 0.5, error: 0.4 };
 
 let on = true;
 let ready = false;

@@ -12,10 +12,12 @@ import { geometry, palette } from '../src/design/tokens';
 import { useMode, type Mode } from '../src/features/mode';
 import type { ShareCard } from '../src/features/share';
 import type { ModuleExample } from '../src/modules/examples';
+import { canOpenTask, TASKS } from '../src/modules/tasks';
 import { getModule } from '../src/modules/registry';
 import { usePro } from '../src/state/pro';
 import { shotEnum, shotNum } from '../src/shot/params';
 import { Card, Key, OnFill, Pill, Row, Screen, ShareLink, Text, useTheme, withTool } from '../src/ui';
+import { Flow, LitRow } from '../src/ui/Flow';
 
 const SYM = { fontFamily: 'JetBrainsMono_700Bold' } as const;
 const MONO = { fontFamily: 'CourierPrime_400Regular' } as const;
@@ -102,7 +104,8 @@ function Table({ head, rows, lit, mode }: { head: string[]; rows: boolean[][]; l
         {shown.map(({ r, i }, n) => {
           const on = lit.has(i);
           return (
-            <View key={i} accessibilityLabel={head.map((h, j) => `${h} ${cell(r[j])}`).join(', ')} style={{ flexDirection: 'row', backgroundColor: on ? palette.blueFill : undefined, borderTopWidth: n ? B : 0, borderColor: th.border }}>
+            // the light comes up with one settle spring (see LitRow); with motion off it is simply on or off
+            <LitRow key={i} on={on} color={palette.blueFill} style={{ flexDirection: 'row', borderTopWidth: n ? B : 0, borderColor: th.border }} accessibilityLabel={head.map((h, j) => `${h} ${cell(r[j])}`).join(', ')}>
               <OnFill.Provider value={on}>
                 {r.map((v, j) => (
                   <View key={j} style={{ flex: 1, paddingVertical: 5, alignItems: 'center', borderStartWidth: j ? B : 0, borderColor: th.border }}>
@@ -110,7 +113,7 @@ function Table({ head, rows, lit, mode }: { head: string[]; rows: boolean[][]; l
                   </View>
                 ))}
               </OnFill.Provider>
-            </View>
+            </LitRow>
           );
         })}
       </View>
@@ -139,13 +142,24 @@ function SymbolStrip({ onKey, onErase }: { onKey: (s: string) => void; onErase: 
   );
 }
 
-/** Shown right under the verdict when logic is not unlocked: what this is, and the one way to get more. */
+/**
+ * Shown right under the verdict when logic is not unlocked. It shows the free example that canOpenTask allows (the
+ * "check an argument" task), says it is free to step through, and offers the one way to write your own.
+ */
 function Locked() {
   const { t } = useTranslation();
-  const { fill } = useTheme();
+  const { fill, t: th } = useTheme();
+  const freeTask = TASKS.find((x) => x.id === 'check-argument');
+  const example = freeTask && canOpenTask(freeTask, false) ? t(freeTask.exampleKey) : null;
   return (
     <Card fill={fill} style={{ paddingHorizontal: 12, paddingVertical: 10, marginBottom: 12 }}>
       <Text variant="bodyBold">{t('logic.locked.title')}</Text>
+      {example ? (
+        <View accessibilityLabel={example} style={{ borderWidth: geometry.borderThin, borderStyle: 'dashed', borderColor: th.border, paddingHorizontal: 10, paddingVertical: 6, marginVertical: 6 }}>
+          <Text style={[SYM, { fontSize: 18, color: th.ink }]}>{example}</Text>
+        </View>
+      ) : null}
+      <Text variant="small" tone="soft">{t('logic.locked.try')}</Text>
       <Text variant="small" tone="soft">{t('logic.locked.body')}</Text>
       {/* full width, so the label has room in every language */}
       <View style={{ height: 48, marginTop: 8 }}>
@@ -165,6 +179,8 @@ function Argument({ seed, locked }: { seed: Seed; locked: boolean }) {
   const [names, setNames] = useState<Record<string, string>>(() => ({ p: t('logic.sample.p'), q: t('logic.sample.q'), r: t('logic.sample.r') }));
   // which line the symbol keys write into: 0..n-1 the starting lines, n the last line
   const [focus, setFocus] = useState(premises.length);
+  // bumped when an example is chosen, so the flow plays again from the start
+  const [playKey, setPlayKey] = useState(0);
 
   const parsedP = premises.map(read);
   const parsedC = read(conclusion);
@@ -179,6 +195,14 @@ function Argument({ seed, locked }: { seed: Seed; locked: boolean }) {
   const current = focus === premises.length ? conclusion : premises[focus] ?? '';
   const typeKey = (s: string) => edit(focus, appendSymbol(current, s));
   const erase = () => edit(focus, eraseSymbol(current));
+  const loadExample = (text: string) => {
+    const split = splitArgument(text);
+    if (split.conclusion === null) return;
+    setPremises(split.premises);
+    setConclusion(split.conclusion);
+    setFocus(split.premises.length);
+    setPlayKey((k) => k + 1);
+  };
 
   const verdict = result ? t(result.valid ? 'logic.follows' : 'logic.notFollows') : '';
   const formName = result?.form ? t(`logic.form.${result.form}.name`) : null;
@@ -278,6 +302,15 @@ function Argument({ seed, locked }: { seed: Seed; locked: boolean }) {
             )}
           </Card>
           <View style={{ alignItems: 'flex-end' }}><ShareLink card={share} /></View>
+          <Flow
+            check={result}
+            premises={parsedP.map((r) => (r as { formula: Formula }).formula)}
+            conclusion={(parsedC as { formula: Formula }).formula}
+            nameOf={nameOf}
+            say={(f) => sayFormula(f, nameOf, words)}
+            playKey={playKey}
+            onExample={locked ? undefined : loadExample}
+          />
           <Table
             head={[...result.letters, ...premises.map((_, i) => t('logic.line', { n: i + 1 })), t('logic.so')]}
             rows={result.rows.map((r) => [...result.letters.map((l) => r.env[l]), ...r.premises, r.conclusion])}

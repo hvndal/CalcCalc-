@@ -4,15 +4,25 @@ import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, w
 import { motion } from '../design/tokens';
 import { useSettings } from '../state/settings';
 import { shotStr } from '../shot/params';
+import { motionMode, type MotionMode } from './motionPlan';
 
 // Screenshot builds hold still, so a picture is never caught half-way through an entrance. `?motion=1` turns it back on for recordings.
-const SHOT_STILL = process.env.EXPO_PUBLIC_SHOT === '1' && shotStr('motion', '0') !== '1';
+export const SHOT_STILL = process.env.EXPO_PUBLIC_SHOT === '1' && shotStr('motion', '0') !== '1';
+
+/**
+ * How much this screen may move right now: the phone's Reduce Motion, the calm setting and screenshot builds all
+ * count. See `motionMode` in ./motionPlan for the meaning of each mode. New motion reads this (or `useQuiet`).
+ */
+export function useMotionMode(): MotionMode {
+  const reduced = useReducedMotion();
+  const calm = useSettings((s) => s.assist);
+  return motionMode({ reduced, calm, shot: SHOT_STILL });
+}
 
 /** Motion is cut to nothing when the phone asks for less of it, and to the bare minimum when calm is on. */
-function useQuiet(): 'off' | 'calm' | 'full' {
-  const still = useReducedMotion();
-  const calm = useSettings((s) => s.assist);
-  return still || SHOT_STILL ? 'off' : calm ? 'calm' : 'full';
+export function useQuiet(): 'off' | 'calm' | 'full' {
+  const mode = useMotionMode();
+  return mode === 'full' ? 'full' : mode === 'calm' ? 'calm' : 'off';
 }
 
 /** Something arriving on a screen: it steps up into place. `index` staggers a list, top to bottom. */

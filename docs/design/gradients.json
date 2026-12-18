@@ -1,0 +1,3306 @@
+{
+  "version": 2,
+  "generated": "2026-12-18",
+  "source": "Figma file um46YqnSXxqSW1I8xKUtgD (CalcCalc design system v2), paint styles under CalcCalc/, read back from the file by the review pass",
+  "conventions": {
+    "angleDeg": "CSS convention: 180 = top to bottom, 135 = top-left to bottom-right, 90 = left to right",
+    "stops": "hex, alpha 0..1, pos 0..1",
+    "contrastRule": "text on a gradient is checked against the WORST stop under it: >= 4.5:1 normal, >= 3:1 large (>= 24px regular or >= 18.66px bold) and graphics. Ratios computed with the WCAG 2.x relative luminance formula (script in review session), not eyeballed.",
+    "svg": "x1,y1,x2,y2 in objectBoundingBox units for react-native-svg <LinearGradient>",
+    "implementation": "package.json has react-native-svg and expo-glass-effect but NOT expo-linear-gradient or @shopify/react-native-skia. Gradients can be drawn with react-native-svg today; adding expo-linear-gradient is a dependency decision for the owner.",
+    "overlays": {
+      "grain": {
+        "opacity": 0.06,
+        "note": "ink at <= 6% only darkens paper stops (ink-on-rose 11.18 -> 10.04); never over paper-on-blue gradients",
+        "source": "Figma shader 'CalcCalc paper grain' fc32996c-7564-4a7d-b61b-40b979e8df5c"
+      },
+      "halftone": {
+        "note": "two-ink riso screen at 15 and 75 degrees; illustration only, never under text",
+        "source": "Figma shader 'CalcCalc riso halftone' e0507dc6-d51f-49b9-aeac-38c1dfe63d5c"
+      }
+    },
+    "inlineNote": "Entries named inline/* are raw gradient fills collected read-only from Figma pages 7:2, 7:3 and 15:2 (not bound to paint styles). Transforms were read as handle matrices; angleDeg is approximate. 'angleDeg' for the ruler (matrix 0,1/-1,0) is 180 top to bottom, tiles and mint key faces (0.75,0.66) are about 139 (listed 135). Ruler and tile angles verify visually only.",
+    "missingDigitStyles": "Blueprint, strawberry, butter and slate digit keys have no key-digit paint style. Spec formula for implementation: linear 135 from #FFFEFB (paperLift) to the colourway base fill (cw.fill). Ink on each end is above 7:1; see ink-on-riso entries.",
+    "digitKeyInk": {
+      "blueprint": 11.45,
+      "strawberry": 11.18,
+      "butter": 15.29,
+      "slate": 12.71
+    }
+  },
+  "gradients": [
+    {
+      "name": "riso/zine/linear",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#ECC7D1",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#BEAADC",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Two-ink riso fill for keys (operators), tool chips, selected pills and cards in the zine colourway. Base fill to base fill mixed 30% with accent.",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#ECC7D1",
+            "#BEAADC"
+          ],
+          "worstStop": "#BEAADC",
+          "worstRatio": 8.17,
+          "required": 7,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 1,
+        "y2": 1
+      },
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/op-key and pill-selected",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "riso/zine/radial",
+      "type": "radial",
+      "center": {
+        "x": 0.3,
+        "y": 0.25
+      },
+      "radius": 0.9,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#ECC7D1",
+          "alpha": 1,
+          "pos": 0.55
+        },
+        {
+          "hex": "#CBB1D9",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Large soft surfaces only (cards, tiles >= 120pt). NOT for keys: the hot spot reads as 2008 gloss at key size (review decision).",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#FFFEFB",
+            "#ECC7D1",
+            "#CBB1D9"
+          ],
+          "worstStop": "#CBB1D9",
+          "worstRatio": 8.87,
+          "required": 7,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/op-key and pill-selected",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "riso/blueprint/linear",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#C9D1FA",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#A6B1F9",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Two-ink riso fill for keys (operators), tool chips, selected pills and cards in the blueprint colourway. Base fill to base fill mixed 30% with accent.",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#C9D1FA",
+            "#A6B1F9"
+          ],
+          "worstStop": "#A6B1F9",
+          "worstRatio": 8.42,
+          "required": 7,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 1,
+        "y2": 1
+      },
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/op-key and pill-selected",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "riso/blueprint/radial",
+      "type": "radial",
+      "center": {
+        "x": 0.3,
+        "y": 0.25
+      },
+      "radius": 0.9,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#C9D1FA",
+          "alpha": 1,
+          "pos": 0.55
+        },
+        {
+          "hex": "#AFB9F9",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Large soft surfaces only (cards, tiles >= 120pt). NOT for keys: the hot spot reads as 2008 gloss at key size (review decision).",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#FFFEFB",
+            "#C9D1FA",
+            "#AFB9F9"
+          ],
+          "worstStop": "#AFB9F9",
+          "worstRatio": 9.12,
+          "required": 7,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/op-key and pill-selected",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "riso/strawberry/linear",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#ECC7D1",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#E6A5B7",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Two-ink riso fill for keys (operators), tool chips, selected pills and cards in the strawberry colourway. Base fill to base fill mixed 30% with accent.",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#ECC7D1",
+            "#E6A5B7"
+          ],
+          "worstStop": "#E6A5B7",
+          "worstRatio": 8.54,
+          "required": 7,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 1,
+        "y2": 1
+      },
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/op-key and pill-selected",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "riso/strawberry/radial",
+      "type": "radial",
+      "center": {
+        "x": 0.3,
+        "y": 0.25
+      },
+      "radius": 0.9,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#ECC7D1",
+          "alpha": 1,
+          "pos": 0.55
+        },
+        {
+          "hex": "#E8AEBE",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Large soft surfaces only (cards, tiles >= 120pt). NOT for keys: the hot spot reads as 2008 gloss at key size (review decision).",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#FFFEFB",
+            "#ECC7D1",
+            "#E8AEBE"
+          ],
+          "worstStop": "#E8AEBE",
+          "worstRatio": 9.2,
+          "required": 7,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/op-key and pill-selected",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "riso/mint/linear",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#D4E7D9",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#A7D0B8",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Two-ink riso fill for keys (operators), tool chips, selected pills and cards in the mint colourway. Base fill to base fill mixed 30% with accent.",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#D4E7D9",
+            "#A7D0B8"
+          ],
+          "worstStop": "#A7D0B8",
+          "worstRatio": 10.12,
+          "required": 7,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 1,
+        "y2": 1
+      },
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/op-key and pill-selected",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "riso/mint/radial",
+      "type": "radial",
+      "center": {
+        "x": 0.3,
+        "y": 0.25
+      },
+      "radius": 0.9,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#D4E7D9",
+          "alpha": 1,
+          "pos": 0.55
+        },
+        {
+          "hex": "#B3D6C1",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Large soft surfaces only (cards, tiles >= 120pt). NOT for keys: the hot spot reads as 2008 gloss at key size (review decision).",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#FFFEFB",
+            "#D4E7D9",
+            "#B3D6C1"
+          ],
+          "worstStop": "#B3D6C1",
+          "worstRatio": 10.9,
+          "required": 7,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/op-key and pill-selected",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "riso/butter/linear",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#F9F2D3",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#F3D994",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Two-ink riso fill for keys (operators), tool chips, selected pills and cards in the butter colourway. Base fill to base fill mixed 30% with accent.",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#F9F2D3",
+            "#F3D994"
+          ],
+          "worstStop": "#F3D994",
+          "worstRatio": 12.42,
+          "required": 7,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 1,
+        "y2": 1
+      },
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/op-key and pill-selected",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "riso/butter/radial",
+      "type": "radial",
+      "center": {
+        "x": 0.3,
+        "y": 0.25
+      },
+      "radius": 0.9,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#F9F2D3",
+          "alpha": 1,
+          "pos": 0.55
+        },
+        {
+          "hex": "#F5E0A5",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Large soft surfaces only (cards, tiles >= 120pt). NOT for keys: the hot spot reads as 2008 gloss at key size (review decision).",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#FFFEFB",
+            "#F9F2D3",
+            "#F5E0A5"
+          ],
+          "worstStop": "#F5E0A5",
+          "worstRatio": 13.18,
+          "required": 7,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/op-key and pill-selected",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "riso/slate/linear",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#D9DEE4",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#B3BBC6",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Two-ink riso fill for keys (operators), tool chips, selected pills and cards in the slate colourway. Base fill to base fill mixed 30% with accent.",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#D9DEE4",
+            "#B3BBC6"
+          ],
+          "worstStop": "#B3BBC6",
+          "worstRatio": 8.88,
+          "required": 7,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 1,
+        "y2": 1
+      },
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/op-key and pill-selected",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "riso/slate/radial",
+      "type": "radial",
+      "center": {
+        "x": 0.3,
+        "y": 0.25
+      },
+      "radius": 0.9,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#D9DEE4",
+          "alpha": 1,
+          "pos": 0.55
+        },
+        {
+          "hex": "#BDC5CE",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Large soft surfaces only (cards, tiles >= 120pt). NOT for keys: the hot spot reads as 2008 gloss at key size (review decision).",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#FFFEFB",
+            "#D9DEE4",
+            "#BDC5CE"
+          ],
+          "worstStop": "#BDC5CE",
+          "worstRatio": 9.86,
+          "required": 7,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/op-key and pill-selected",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "riso/zine/key-digit",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#ECC7D1",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Digit key face (zine). Added in design review; replaces riso/zine/radial on keys. Lighter than operator keys so digits and operators separate by value.",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#FFFEFB",
+            "#ECC7D1"
+          ],
+          "worstStop": "#ECC7D1",
+          "worstRatio": 11.18,
+          "required": 7,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 1,
+        "y2": 1
+      },
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/op-key and pill-selected",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "riso/mint/key-digit",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#D4E7D9",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Digit key face (mint). Added in design review.",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#FFFEFB",
+            "#D4E7D9"
+          ],
+          "worstStop": "#D4E7D9",
+          "worstRatio": 13.29,
+          "required": 7,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 1,
+        "y2": 1
+      },
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/op-key and pill-selected",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "aurora/zine",
+      "type": "mesh-approximation (4 radial blobs over a solid)",
+      "base": "#F9F8F4",
+      "blobs": [
+        {
+          "hex": "#ECC7D1",
+          "cx": 0.15,
+          "cy": 0.2,
+          "r": 0.65
+        },
+        {
+          "hex": "#C9D1FA",
+          "cx": 0.85,
+          "cy": 0.3,
+          "r": 0.65
+        },
+        {
+          "hex": "#D4E7D9",
+          "cx": 0.3,
+          "cy": 0.9,
+          "r": 0.65
+        },
+        {
+          "hex": "#F9F2D3",
+          "cx": 0.9,
+          "cy": 0.85,
+          "r": 0.65
+        }
+      ],
+      "blobAlpha": "1 at centre to 0 at edge",
+      "use": "Screen background behind calculator, home, onboarding, tools. Real animated mesh is the Figma 'CalcCalc soft aurora' shader; ship as static SVG radial blobs (react-native-svg) with optional slow drift under Reduce Motion = off.",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#F9F8F4",
+            "#ECC7D1",
+            "#C9D1FA",
+            "#D4E7D9",
+            "#F9F2D3"
+          ],
+          "worstStop": "#ECC7D1",
+          "worstRatio": 11.18,
+          "required": 7,
+          "pass": true
+        },
+        {
+          "on": "inkSoft text",
+          "text": "#55524C",
+          "backdropStops": [
+            "#F9F8F4",
+            "#ECC7D1",
+            "#C9D1FA",
+            "#D4E7D9",
+            "#F9F2D3"
+          ],
+          "worstStop": "#ECC7D1",
+          "worstRatio": 5.06,
+          "required": 4.5,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/page-glow, page-vignette, page-whisper",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "aurora/night",
+      "type": "mesh-approximation",
+      "base": "#141413",
+      "blobs": [
+        {
+          "hex": "#2B37B8",
+          "cx": 0.2,
+          "cy": 0.2,
+          "r": 0.7
+        },
+        {
+          "hex": "#5A2A3A",
+          "cx": 0.85,
+          "cy": 0.85,
+          "r": 0.7
+        }
+      ],
+      "use": "Carbon (night) theme background.",
+      "contrast": [
+        {
+          "on": "carbon ink #F2EFE9",
+          "text": "#F2EFE9",
+          "backdropStops": [
+            "#141413",
+            "#2B37B8",
+            "#5A2A3A"
+          ],
+          "worstStop": "#2B37B8",
+          "worstRatio": 7.82,
+          "required": 4.5,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/page-glow, page-vignette, page-whisper",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "result-card/sheen",
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        {
+          "hex": "#ECC7D1",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#F8E7EB",
+          "alpha": 1,
+          "pos": 0.42
+        },
+        {
+          "hex": "#C9D1FA",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Result card fill. Light band in the middle, ink on top.",
+      "contrast": [
+        {
+          "on": "ink text",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#ECC7D1",
+            "#F8E7EB",
+            "#C9D1FA"
+          ],
+          "worstStop": "#ECC7D1",
+          "worstRatio": 11.18,
+          "required": 7,
+          "pass": true
+        },
+        {
+          "on": "inkSoft text",
+          "text": "#55524C",
+          "backdropStops": [
+            "#ECC7D1",
+            "#F8E7EB",
+            "#C9D1FA"
+          ],
+          "worstStop": "#ECC7D1",
+          "worstRatio": 5.06,
+          "required": 4.5,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 0.439,
+        "y2": 1.205,
+        "note": "Figma handle in bounding-box units; equals CSS 160deg"
+      },
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/result-sheen",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "key/highlight",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.55,
+          "pos": 0
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0,
+          "pos": 1
+        }
+      ],
+      "use": "Top highlight overlay on keys: 4pt band at the top edge of the face, static, no label sits under it. Draw as a 4pt tall rect, not full height.",
+      "contrast": [
+        {
+          "on": "n/a",
+          "note": "overlay with no label under it; keys' own labels are measured on the face gradient",
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 0,
+        "y2": 1
+      }
+    },
+    {
+      "name": "key/equals",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#3F4FE0",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#2B37B8",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Equals key and primary CTA (zine). Blue #5465F6 itself is NOT used under paper text (4.32:1).",
+      "contrast": [
+        {
+          "on": "paper text",
+          "text": "#F9F8F4",
+          "backdropStops": [
+            "#3F4FE0",
+            "#2B37B8"
+          ],
+          "worstStop": "#3F4FE0",
+          "worstRatio": 5.8,
+          "required": 4.5,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 0,
+        "y2": 1
+      },
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/equals",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "paywall/hero",
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        {
+          "hex": "#3F4FE0",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#3441C9",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#2B37B8",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Pro card and paywall hero fill. Halftone shader may sit on illustration only, never under text.",
+      "contrast": [
+        {
+          "on": "paper text",
+          "text": "#F9F8F4",
+          "backdropStops": [
+            "#3F4FE0",
+            "#3441C9",
+            "#2B37B8"
+          ],
+          "worstStop": "#3F4FE0",
+          "worstRatio": 5.8,
+          "required": 4.5,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 0.439,
+        "y2": 1.205,
+        "note": "Figma handle in bounding-box units; equals CSS 160deg"
+      },
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/paywall-hero",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "hero-number/text",
+      "type": "linear",
+      "angleDeg": 90,
+      "stops": [
+        {
+          "hex": "#2B37B8",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#3F4FE0",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#9A2A4B",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Gradient FILL OF TEXT for hero result numbers and onboarding titles (>= 32px display only, never body).",
+      "contrast": [
+        {
+          "on": "stop #3F4FE0 on paper bg (worst of its stops)",
+          "text": "#3F4FE0",
+          "backdropStops": [
+            "#F9F8F4"
+          ],
+          "worstStop": "#F9F8F4",
+          "worstRatio": 5.8,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "on": "stop #2B37B8 on paper bg",
+          "text": "#2B37B8",
+          "backdropStops": [
+            "#F9F8F4"
+          ],
+          "worstStop": "#F9F8F4",
+          "worstRatio": 8.44,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "on": "stop #9A2A4B on paper bg",
+          "text": "#9A2A4B",
+          "backdropStops": [
+            "#F9F8F4"
+          ],
+          "worstStop": "#F9F8F4",
+          "worstRatio": 7.04,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "on": "stop #3F4FE0 on result-card/sheen",
+          "text": "#3F4FE0",
+          "backdropStops": [
+            "#ECC7D1",
+            "#F8E7EB",
+            "#C9D1FA"
+          ],
+          "worstStop": "#ECC7D1",
+          "worstRatio": 4.01,
+          "required": 3,
+          "pass": true,
+          "note": "worst real usage: large display text, 3:1 threshold. Fails 4.5 so never use at <24px."
+        },
+        {
+          "on": "stop #9A2A4B on result-card/sheen",
+          "text": "#9A2A4B",
+          "backdropStops": [
+            "#ECC7D1",
+            "#F8E7EB",
+            "#C9D1FA"
+          ],
+          "worstStop": "#ECC7D1",
+          "worstRatio": 4.87,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "on": "stop #2B37B8 on result-card/sheen",
+          "text": "#2B37B8",
+          "backdropStops": [
+            "#ECC7D1",
+            "#F8E7EB",
+            "#C9D1FA"
+          ],
+          "worstStop": "#ECC7D1",
+          "worstRatio": 5.83,
+          "required": 3,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 1,
+        "y2": 0
+      },
+      "svgNote": "Text gradient in RN: react-native-svg <Text fill=url(#g)> or MaskedView; keep a solid #2B37B8 fallback"
+    },
+    {
+      "name": "hairline/zine",
+      "type": "linear",
+      "angleDeg": 90,
+      "stops": [
+        {
+          "hex": "#3F4FE0",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#9A2A4B",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#3F4FE0",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "2pt gradient border on cards and the focus ring. Replaced an earlier #E46F93 stop that measured 2.83:1.",
+      "contrast": [
+        {
+          "on": "stroke vs paper (graphic 3:1)",
+          "text": "#3F4FE0",
+          "backdropStops": [
+            "#F9F8F4"
+          ],
+          "worstStop": "#F9F8F4",
+          "worstRatio": 5.8,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "on": "stroke stop #9A2A4B vs paper",
+          "text": "#9A2A4B",
+          "backdropStops": [
+            "#F9F8F4"
+          ],
+          "worstStop": "#F9F8F4",
+          "worstRatio": 7.04,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "on": "stroke vs result-card #ECC7D1",
+          "text": "#3F4FE0",
+          "backdropStops": [
+            "#ECC7D1"
+          ],
+          "worstStop": "#ECC7D1",
+          "worstRatio": 4.01,
+          "required": 3,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 1,
+        "y2": 0
+      },
+      "superseded": true,
+      "supersededBy": "soft/<colourway>/hairline",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "glass/tint",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 0.55,
+          "pos": 0
+        },
+        {
+          "hex": "#FFFEFB",
+          "alpha": 0.7,
+          "pos": 1
+        }
+      ],
+      "use": "Liquid Glass tint on the floating layer only (header chip, result action bar, sheet toolbar, paywall chooser). Native build: expo-glass-effect GlassView; this lift is the tint/fallback over background blur 20. Worst case is a near-black backdrop, which the app does not put under glass in light theme.",
+      "contrast": [
+        {
+          "on": "ink text over 55% paperLift lift, per backdrop",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#2B37B8",
+            "#3F4FE0",
+            "#5465F6",
+            "#9A2A4B",
+            "#1C1B1A",
+            "#ECC7D1",
+            "#C9D1FA",
+            "#D4E7D9",
+            "#F9F2D3"
+          ],
+          "worstStop": "#1C1B1A",
+          "worstRatio": 5.97,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "on": "ink text over 70% paperLift lift, per backdrop",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#2B37B8",
+            "#3F4FE0",
+            "#5465F6",
+            "#9A2A4B",
+            "#1C1B1A",
+            "#ECC7D1",
+            "#C9D1FA",
+            "#D4E7D9",
+            "#F9F2D3"
+          ],
+          "worstStop": "#1C1B1A",
+          "worstRatio": 8.87,
+          "required": 4.5,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": true,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 0,
+        "y2": 1
+      }
+    },
+    {
+      "name": "mint/key-equals (inline, not a Figma style)",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#1F6B45",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#0F3D28",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Equals key, CTA and Pro card in the mint colourway. Derived by the screens pass; promote to a style before building.",
+      "contrast": [
+        {
+          "on": "paper text",
+          "text": "#F9F8F4",
+          "backdropStops": [
+            "#1F6B45",
+            "#0F3D28"
+          ],
+          "worstStop": "#1F6B45",
+          "worstRatio": 6.09,
+          "required": 4.5,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": false,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 0,
+        "y2": 1
+      },
+      "superseded": true,
+      "supersededBy": "soft/mint/equals",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "mint/hero-number (inline, not a Figma style)",
+      "type": "linear",
+      "angleDeg": 90,
+      "stops": [
+        {
+          "hex": "#0F3D28",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#1F6B45",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#9A2A4B",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Hero number gradient text in mint colourway.",
+      "contrast": [
+        {
+          "on": "on mint result card",
+          "text": "#1F6B45",
+          "backdropStops": [
+            "#D4E7D9",
+            "#EEF7F1",
+            "#BFE8DF"
+          ],
+          "worstStop": "#BFE8DF",
+          "worstRatio": 4.87,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "on": "stop #9A2A4B on mint card",
+          "text": "#9A2A4B",
+          "backdropStops": [
+            "#D4E7D9",
+            "#EEF7F1",
+            "#BFE8DF"
+          ],
+          "worstStop": "#BFE8DF",
+          "worstRatio": 5.64,
+          "required": 3,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": false,
+      "svg": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 1,
+        "y2": 0
+      }
+    },
+    {
+      "name": "inline/ruler-body",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#FBEFB0",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#F7E08A",
+          "alpha": 1,
+          "pos": 0.35
+        },
+        {
+          "hex": "#D9B65C",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Ruler body fill (Signature page, 6 instances of Ruler / 10 cm). Gradient runs across the short axis, boxwood look. Ink tick labels sit on it.",
+      "contrast": [
+        {
+          "on": "ink tick labels",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#FBEFB0",
+            "#F7E08A",
+            "#D9B65C"
+          ],
+          "worstStop": "#D9B65C",
+          "worstRatio": 8.84,
+          "required": 4.5,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": false,
+      "exampleNodeId": "9:2"
+    },
+    {
+      "name": "inline/mint/key-face-dark",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#1F6B45",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#0F3D28",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Dark-green key face (Core screens, mint colourway, operator keys). Paper text on it.",
+      "contrast": [
+        {
+          "on": "paper key label",
+          "text": "#F9F8F4",
+          "backdropStops": [
+            "#1F6B45",
+            "#0F3D28"
+          ],
+          "worstStop": "#1F6B45",
+          "worstRatio": 6.09,
+          "required": 4.5,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": false,
+      "exampleNodeId": "I10:1325;8:11",
+      "superseded": true,
+      "supersededBy": "soft/mint/equals",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "inline/mint/pro-card",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#1F6B45",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#17573A",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#0F3D28",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Pro card fill in mint colourway. Paper text on it.",
+      "contrast": [
+        {
+          "on": "paper text",
+          "text": "#F9F8F4",
+          "backdropStops": [
+            "#1F6B45",
+            "#17573A",
+            "#0F3D28"
+          ],
+          "worstStop": "#1F6B45",
+          "worstRatio": 6.09,
+          "required": 4.5,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": false,
+      "exampleNodeId": "10:141",
+      "superseded": true,
+      "supersededBy": "soft/mint/paywall-hero",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "inline/mint/result-card-sheen",
+      "type": "linear",
+      "angleDeg": 150,
+      "stops": [
+        {
+          "hex": "#D4E7D9",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#EEF7F1",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#BFE8DF",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Mint result card sheen. Ink and the mint hero number sit on it. See mint/hero-number for the text gradient.",
+      "contrast": [
+        {
+          "on": "ink",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#D4E7D9",
+            "#EEF7F1",
+            "#BFE8DF"
+          ],
+          "worstStop": "#BFE8DF",
+          "worstRatio": 12.96,
+          "required": 4.5,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": false,
+      "exampleNodeId": "10:1231",
+      "superseded": true,
+      "supersededBy": "soft/mint/result-sheen",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "inline/mint/hero-number-text",
+      "type": "linear",
+      "angleDeg": 90,
+      "stops": [
+        {
+          "hex": "#0F3D28",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#1F6B45",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#9A2A4B",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Gradient-filled hero number text (11.61) on the mint result card. Large text only.",
+      "contrast": [
+        {
+          "on": "every text stop vs every sheen stop",
+          "text": "#1F6B45",
+          "backdropStops": [
+            "#D4E7D9",
+            "#EEF7F1",
+            "#BFE8DF"
+          ],
+          "worstStop": "#BFE8DF",
+          "worstRatio": 4.87,
+          "required": 3.0,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": false,
+      "exampleNodeId": "I10:1231;6:41"
+    },
+    {
+      "name": "inline/mint/calm-switch-stroke",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#1F6B45",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#9A2A4B",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#1F6B45",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Stroke-only gradient on the Calm switch card. Decorative; no text on it.",
+      "contrast": [],
+      "figmaPaintStyle": false,
+      "exampleNodeId": "10:96",
+      "superseded": true,
+      "supersededBy": "soft/mint/hairline",
+      "supersededNote": "v1 crossed two hues (pink into blue) or used saturated mesh blobs; owner feedback 2026-12-18 asked for calm, one-hue, mostly-white soft light."
+    },
+    {
+      "name": "inline/tile/peach",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#FDEEE1",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#FAD4B4",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Tool tile fill on Tools page. Ink label and glyph sit on it.",
+      "contrast": [
+        {
+          "on": "ink label",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#FDEEE1",
+            "#FAD4B4"
+          ],
+          "worstStop": "#FAD4B4",
+          "worstRatio": 12.4,
+          "required": 7.0,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": false,
+      "exampleNodeId": "10:39"
+    },
+    {
+      "name": "inline/tile/sky",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#E8F4FB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#C5E3F6",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Tool tile fill on Tools page. Ink label and glyph sit on it.",
+      "contrast": [
+        {
+          "on": "ink label",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#E8F4FB",
+            "#C5E3F6"
+          ],
+          "worstStop": "#C5E3F6",
+          "worstRatio": 12.85,
+          "required": 7.0,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": false,
+      "exampleNodeId": "10:46"
+    },
+    {
+      "name": "inline/tile/sage",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#ECF4E1",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#CFE3B4",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Tool tile fill on Tools page. Ink label and glyph sit on it.",
+      "contrast": [
+        {
+          "on": "ink label",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#ECF4E1",
+            "#CFE3B4"
+          ],
+          "worstStop": "#CFE3B4",
+          "worstRatio": 12.53,
+          "required": 7.0,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": false,
+      "exampleNodeId": "10:53"
+    },
+    {
+      "name": "inline/tile/butter",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#FCF3D0",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#F7E08A",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Tool tile fill on Tools page. Ink label and glyph sit on it.",
+      "contrast": [
+        {
+          "on": "ink label",
+          "text": "#1C1B1A",
+          "backdropStops": [
+            "#FCF3D0",
+            "#F7E08A"
+          ],
+          "worstStop": "#F7E08A",
+          "worstRatio": 13.09,
+          "required": 7.0,
+          "pass": true
+        }
+      ],
+      "figmaPaintStyle": false,
+      "exampleNodeId": "10:60"
+    },
+    {
+      "name": "inline/halftone-blob/zine",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#ECC7D1",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#5465F6",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#1C1B1A",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Decorative riso halftone blob ellipse (shader stand-in). No text. Do not reuse as a surface.",
+      "contrast": [],
+      "figmaPaintStyle": false,
+      "exampleNodeId": "11:1078"
+    },
+    {
+      "name": "inline/halftone-blob/mint",
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        {
+          "hex": "#D4E7D9",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#3E9A6B",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#1C1B1A",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Decorative riso halftone blob ellipse (shader stand-in). No text. Do not reuse as a surface.",
+      "contrast": [],
+      "figmaPaintStyle": false,
+      "exampleNodeId": "11:1112"
+    },
+    {
+      "name": "inline/aurora-fade/to-paper",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#F9F8F4",
+          "alpha": 0,
+          "pos": 0
+        },
+        {
+          "hex": "#F9F8F4",
+          "alpha": 1,
+          "pos": 1
+        }
+      ],
+      "use": "Transparent-to-paper fade so aurora blobs dissolve into the page (9 uses on Tools page). Alpha ramp only.",
+      "contrast": [],
+      "figmaPaintStyle": false,
+      "exampleNodeId": "16:9"
+    },
+    {
+      "name": "inline/bottom-mesh-fade",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#F9F8F4",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#F9F8F4",
+          "alpha": 0,
+          "pos": 1
+        }
+      ],
+      "use": "Paper-to-transparent fade at the bottom mesh (4 uses). Alpha ramp only.",
+      "contrast": [],
+      "figmaPaintStyle": false,
+      "exampleNodeId": "17:19"
+    }
+  ],
+  "softLight": {
+    "rules": [
+      "one hue per gradient, never pink into blue",
+      "at least three stops so nothing steps (the 4 pt key highlight band is the one 2-stop spec, kept from v1)",
+      "backgrounds mostly paper #F9F8F4: white glow 60% fading from the top, oat vignette toward the bottom edge, one whisper of the colourway fill at 10% in the top-right corner",
+      "result card: near-white to barely warmer paper with 20-30% of the fill hue",
+      "keys: flat paper / fill with the 4 pt white highlight band and the hard ink shadow; = key: accent to accent ink only; selected pill: fill to a lighter fill",
+      "grain: not shipped (needs an image asset)"
+    ],
+    "generatedBy": "src/design/gradients.ts softSpecs(); src/design/__tests__/gradients.test.ts fails if this file drifts from the code"
+  },
+  "soft": [
+    {
+      "name": "soft/zine/op-key",
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        {
+          "hex": "#F4DDE3",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#EFD1D9",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#ECC7D1",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/zine/pill-selected",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#ECC7D1",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#EFCFD7",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#F1D7DE",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/zine/tile",
+      "type": "linear",
+      "angleDeg": 150,
+      "stops": [
+        {
+          "hex": "#F6E3E6",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#F0D3DA",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#ECC7D1",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/zine/equals",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#4F60F1",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#4758E9",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#3F4FE0",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/zine/equals-night",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#7684F8",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#6E7CF7",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#6574F7",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/zine/result-sheen",
+      "type": "linear",
+      "angleDeg": 170,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#FDF9F7",
+          "alpha": 1,
+          "pos": 0.35
+        },
+        {
+          "hex": "#F6EEED",
+          "alpha": 1,
+          "pos": 0.7
+        },
+        {
+          "hex": "#F5E9EA",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/zine/paywall-hero",
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#E7E9FA",
+          "alpha": 1,
+          "pos": 0.4
+        },
+        {
+          "hex": "#CCD0FA",
+          "alpha": 1,
+          "pos": 0.75
+        },
+        {
+          "hex": "#BBC1F9",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/zine/hairline",
+      "type": "linear",
+      "angleDeg": 90,
+      "stops": [
+        {
+          "hex": "#5563E2",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#4A59E1",
+          "alpha": 1,
+          "pos": 0.25
+        },
+        {
+          "hex": "#3F4FE0",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#4A59E1",
+          "alpha": 1,
+          "pos": 0.75
+        },
+        {
+          "hex": "#5563E2",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/zine/page-glow",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.6,
+          "pos": 0
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.3,
+          "pos": 0.35
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.12,
+          "pos": 0.7
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/zine/page-vignette",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0,
+          "pos": 0
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.068,
+          "pos": 0.3
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.17,
+          "pos": 0.65
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.34,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/blueprint/op-key",
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        {
+          "hex": "#DFE3FC",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#D3D9FB",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#C9D1FA",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/blueprint/pill-selected",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#C9D1FA",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#D1D7FB",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#D8DEFB",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/blueprint/tile",
+      "type": "linear",
+      "angleDeg": 150,
+      "stops": [
+        {
+          "hex": "#E4E8FB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#D5DBFA",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#C9D1FA",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/blueprint/equals",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#4F60F1",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#4758E9",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#3F4FE0",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/blueprint/equals-night",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#7684F8",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#6E7CF7",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#6574F7",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/blueprint/result-sheen",
+      "type": "linear",
+      "angleDeg": 170,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#FAFAFB",
+          "alpha": 1,
+          "pos": 0.35
+        },
+        {
+          "hex": "#EFF0F5",
+          "alpha": 1,
+          "pos": 0.7
+        },
+        {
+          "hex": "#EBECF6",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/blueprint/paywall-hero",
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#E7E9FA",
+          "alpha": 1,
+          "pos": 0.4
+        },
+        {
+          "hex": "#CCD0FA",
+          "alpha": 1,
+          "pos": 0.75
+        },
+        {
+          "hex": "#BBC1F9",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/blueprint/hairline",
+      "type": "linear",
+      "angleDeg": 90,
+      "stops": [
+        {
+          "hex": "#5563E2",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#4A59E1",
+          "alpha": 1,
+          "pos": 0.25
+        },
+        {
+          "hex": "#3F4FE0",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#4A59E1",
+          "alpha": 1,
+          "pos": 0.75
+        },
+        {
+          "hex": "#5563E2",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/blueprint/page-glow",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.6,
+          "pos": 0
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.3,
+          "pos": 0.35
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.12,
+          "pos": 0.7
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/blueprint/page-vignette",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0,
+          "pos": 0
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.068,
+          "pos": 0.3
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.17,
+          "pos": 0.65
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.34,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/strawberry/op-key",
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        {
+          "hex": "#F4DDE3",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#EFD1D9",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#ECC7D1",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/strawberry/pill-selected",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#ECC7D1",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#EFCFD7",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#F1D7DE",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/strawberry/tile",
+      "type": "linear",
+      "angleDeg": 150,
+      "stops": [
+        {
+          "hex": "#F6E3E6",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#F0D3DA",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#ECC7D1",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/strawberry/equals",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#C34267",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#BB3B61",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#B3335A",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/strawberry/equals-night",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#DD6887",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#DB5F81",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#D9577A",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/strawberry/result-sheen",
+      "type": "linear",
+      "angleDeg": 170,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#FDF9F7",
+          "alpha": 1,
+          "pos": 0.35
+        },
+        {
+          "hex": "#F6EEED",
+          "alpha": 1,
+          "pos": 0.7
+        },
+        {
+          "hex": "#F5E9EA",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/strawberry/paywall-hero",
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#FAE7E9",
+          "alpha": 1,
+          "pos": 0.4
+        },
+        {
+          "hex": "#F4CCD4",
+          "alpha": 1,
+          "pos": 0.75
+        },
+        {
+          "hex": "#F0BBC7",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/strawberry/hairline",
+      "type": "linear",
+      "angleDeg": 90,
+      "stops": [
+        {
+          "hex": "#BB4B6C",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#B73F63",
+          "alpha": 1,
+          "pos": 0.25
+        },
+        {
+          "hex": "#B3335A",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#B73F63",
+          "alpha": 1,
+          "pos": 0.75
+        },
+        {
+          "hex": "#BB4B6C",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/strawberry/page-glow",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.6,
+          "pos": 0
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.3,
+          "pos": 0.35
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.12,
+          "pos": 0.7
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/strawberry/page-vignette",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0,
+          "pos": 0
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.068,
+          "pos": 0.3
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.17,
+          "pos": 0.65
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.34,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/mint/op-key",
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        {
+          "hex": "#E5F1E8",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#DCEBE0",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#D4E7D9",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/mint/pill-selected",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#D4E7D9",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#DAEADE",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#E0EEE4",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/mint/tile",
+      "type": "linear",
+      "angleDeg": 150,
+      "stops": [
+        {
+          "hex": "#EAF3EA",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#DDECE0",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#D4E7D9",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/mint/equals",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#2C7F55",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#26754D",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#1F6B45",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/mint/equals-night",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#51A47A",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#489F72",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#3E9A6B",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/mint/result-sheen",
+      "type": "linear",
+      "angleDeg": 170,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#FBFCF8",
+          "alpha": 1,
+          "pos": 0.35
+        },
+        {
+          "hex": "#F2F5EF",
+          "alpha": 1,
+          "pos": 0.7
+        },
+        {
+          "hex": "#EEF3EC",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/mint/paywall-hero",
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#E4F0E7",
+          "alpha": 1,
+          "pos": 0.4
+        },
+        {
+          "hex": "#C5E0D0",
+          "alpha": 1,
+          "pos": 0.75
+        },
+        {
+          "hex": "#B2D6C1",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/mint/hairline",
+      "type": "linear",
+      "angleDeg": 90,
+      "stops": [
+        {
+          "hex": "#397C5A",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#2C7450",
+          "alpha": 1,
+          "pos": 0.25
+        },
+        {
+          "hex": "#1F6B45",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#2C7450",
+          "alpha": 1,
+          "pos": 0.75
+        },
+        {
+          "hex": "#397C5A",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/mint/page-glow",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.6,
+          "pos": 0
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.3,
+          "pos": 0.35
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.12,
+          "pos": 0.7
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/mint/page-vignette",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0,
+          "pos": 0
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.068,
+          "pos": 0.3
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.17,
+          "pos": 0.65
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.34,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/butter/op-key",
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        {
+          "hex": "#FBF7E5",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#FAF4DB",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#F9F2D3",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/butter/pill-selected",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#F9F2D3",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#FAF4D9",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#FBF6DF",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/butter/tile",
+      "type": "linear",
+      "angleDeg": 150,
+      "stops": [
+        {
+          "hex": "#FCF8E7",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#FAF5DC",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#F9F2D3",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/butter/equals",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#9F6200",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#955900",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#8B5000",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/butter/equals-night",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#E8AA1A",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#E6A50D",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#E5A000",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/butter/result-sheen",
+      "type": "linear",
+      "angleDeg": 170,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#FEFDF7",
+          "alpha": 1,
+          "pos": 0.35
+        },
+        {
+          "hex": "#F9F7ED",
+          "alpha": 1,
+          "pos": 0.7
+        },
+        {
+          "hex": "#F9F6EA",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/butter/paywall-hero",
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#FBF1D8",
+          "alpha": 1,
+          "pos": 0.4
+        },
+        {
+          "hex": "#F7E2B0",
+          "alpha": 1,
+          "pos": 0.75
+        },
+        {
+          "hex": "#F5D897",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/butter/hairline",
+      "type": "linear",
+      "angleDeg": 90,
+      "stops": [
+        {
+          "hex": "#98641D",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#925A0F",
+          "alpha": 1,
+          "pos": 0.25
+        },
+        {
+          "hex": "#8B5000",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#925A0F",
+          "alpha": 1,
+          "pos": 0.75
+        },
+        {
+          "hex": "#98641D",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/butter/page-glow",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.6,
+          "pos": 0
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.3,
+          "pos": 0.35
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.12,
+          "pos": 0.7
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/butter/page-vignette",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0,
+          "pos": 0
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.068,
+          "pos": 0.3
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.17,
+          "pos": 0.65
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.34,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/slate/op-key",
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        {
+          "hex": "#E8EBEF",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#E0E4E9",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#D9DEE4",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/slate/pill-selected",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#D9DEE4",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#DEE3E8",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#E4E7EC",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/slate/tile",
+      "type": "linear",
+      "angleDeg": 150,
+      "stops": [
+        {
+          "hex": "#ECEEF0",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#E1E5E9",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#D9DEE4",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/slate/equals",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#5B6B7F",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#4B5B6E",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#3B4A5C",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/slate/equals-night",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#8691A0",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#7D8A9A",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#758393",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/slate/result-sheen",
+      "type": "linear",
+      "angleDeg": 170,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#FBFBF9",
+          "alpha": 1,
+          "pos": 0.35
+        },
+        {
+          "hex": "#F3F3F1",
+          "alpha": 1,
+          "pos": 0.7
+        },
+        {
+          "hex": "#EFF0EF",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/slate/paywall-hero",
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        {
+          "hex": "#FFFEFB",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#E8E9EA",
+          "alpha": 1,
+          "pos": 0.4
+        },
+        {
+          "hex": "#CED2D6",
+          "alpha": 1,
+          "pos": 0.75
+        },
+        {
+          "hex": "#BDC3C9",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/slate/hairline",
+      "type": "linear",
+      "angleDeg": 90,
+      "stops": [
+        {
+          "hex": "#525F6E",
+          "alpha": 1,
+          "pos": 0
+        },
+        {
+          "hex": "#475565",
+          "alpha": 1,
+          "pos": 0.25
+        },
+        {
+          "hex": "#3B4A5C",
+          "alpha": 1,
+          "pos": 0.5
+        },
+        {
+          "hex": "#475565",
+          "alpha": 1,
+          "pos": 0.75
+        },
+        {
+          "hex": "#525F6E",
+          "alpha": 1,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/slate/page-glow",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.6,
+          "pos": 0
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.3,
+          "pos": 0.35
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0.12,
+          "pos": 0.7
+        },
+        {
+          "hex": "#FFFFFF",
+          "alpha": 0,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/slate/page-vignette",
+      "type": "linear",
+      "angleDeg": 180,
+      "stops": [
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0,
+          "pos": 0
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.068,
+          "pos": 0.3
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.17,
+          "pos": 0.65
+        },
+        {
+          "hex": "#E9E1CE",
+          "alpha": 0.34,
+          "pos": 1
+        }
+      ]
+    },
+    {
+      "name": "soft/zine/page-whisper",
+      "type": "radial",
+      "hex": "#ECC7D1",
+      "cx": 0.95,
+      "cy": 0,
+      "r": 0.95,
+      "alpha": 0.1
+    },
+    {
+      "name": "soft/blueprint/page-whisper",
+      "type": "radial",
+      "hex": "#C9D1FA",
+      "cx": 0.95,
+      "cy": 0,
+      "r": 0.95,
+      "alpha": 0.1
+    },
+    {
+      "name": "soft/strawberry/page-whisper",
+      "type": "radial",
+      "hex": "#ECC7D1",
+      "cx": 0.95,
+      "cy": 0,
+      "r": 0.95,
+      "alpha": 0.1
+    },
+    {
+      "name": "soft/mint/page-whisper",
+      "type": "radial",
+      "hex": "#D4E7D9",
+      "cx": 0.95,
+      "cy": 0,
+      "r": 0.95,
+      "alpha": 0.1
+    },
+    {
+      "name": "soft/butter/page-whisper",
+      "type": "radial",
+      "hex": "#F9F2D3",
+      "cx": 0.95,
+      "cy": 0,
+      "r": 0.95,
+      "alpha": 0.1
+    },
+    {
+      "name": "soft/slate/page-whisper",
+      "type": "radial",
+      "hex": "#D9DEE4",
+      "cx": 0.95,
+      "cy": 0,
+      "r": 0.95,
+      "alpha": 0.1
+    }
+  ]
+}

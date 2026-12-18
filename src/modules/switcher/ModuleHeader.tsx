@@ -1,10 +1,9 @@
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
-import { Press } from '../../ui/Press';
+import { GlassChip } from '../../ui/Glass';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { isRtl } from '../../i18n/fontPolicy';
-import { geometry } from '../../design/tokens';
 import { Text } from '../../ui/Text';
 import type { ModuleExample } from '../examples';
 import { getModule, type ModuleId } from '../registry';
@@ -38,14 +37,14 @@ export function ModuleHeader({ moduleId, onExample }: Props) {
   }, []);
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-      <Press
+      {/* a floating chip: glass on iOS 26, a flat paper chip with an ink outline everywhere else */}
+      <GlassChip
         onPress={back}
-        accessibilityRole="button"
         accessibilityLabel={t('home.title')}
-        style={{ minHeight: geometry.hit, justifyContent: 'center', marginEnd: 8 }}
+        style={{ marginEnd: 8 }}
       >
         <Text variant="small" tone="accent">{arrow} {t('home.title')}</Text>
-      </Press>
+      </GlassChip>
       {moduleId ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', flexShrink: 1 }}>
           <ModuleSwitcher moduleId={moduleId} />

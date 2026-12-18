@@ -1,10 +1,12 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import { useColorScheme } from 'react-native';
-import { colorways, geometry, themes, toolFills, type Theme, type ThemeId } from '../design/tokens';
+import { colorways, geometry, themes, toolFills, type ColorwayId, type Theme, type ThemeId } from '../design/tokens';
 import { useSettings } from '../state/settings';
 
 export interface ResolvedTheme {
   themeId: ThemeId;
+  /** The saved colourway. `fill` can be a tool's colour; gradients that follow the colourway read this. */
+  colorwayId: ColorwayId;
   t: Theme;
   fill: string;
   accent: string;
@@ -20,7 +22,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<ResolvedTheme>(() => {
     const themeId: ThemeId = theme === 'system' ? (scheme === 'dark' ? 'carbon' : 'paper') : theme;
     const cw = colorways[colorway] ?? colorways.zine;
-    return { themeId, t: themes[themeId], fill: cw.fill, accent: cw.accent, accentInk: cw.accentInk };
+    return { themeId, colorwayId: colorway in colorways ? colorway : 'zine', t: themes[themeId], fill: cw.fill, accent: cw.accent, accentInk: cw.accentInk };
   }, [theme, colorway, scheme]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

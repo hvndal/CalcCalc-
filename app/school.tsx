@@ -8,7 +8,9 @@ import { parseWhole } from '../src/features/school';
 import { geometry } from '../src/design/tokens';
 import { shotEnum, shotFraction } from '../src/shot/params';
 import { parseBinaryExample, parseFractionText, type ModuleExample } from '../src/modules/examples';
-import { Card, DecimalView, Pill, Row, Screen, Text, useTheme, withTool } from '../src/ui';
+import type { ShareCard } from '../src/features/share';
+import { Card, DecimalView, Pill, ResultLand, Row, Screen, ShareLink, Text, useTheme, withTool } from '../src/ui';
+import { Cancel } from '../src/ui/Cancel';
 import { ExactView, FracStack } from '../src/ui/Fraction';
 
 const DIG = { fontFamily: 'CourierPrime_700Bold' } as const;
@@ -74,7 +76,8 @@ function StepRow({ i, step }: { i: number; step: FracStep }) {
       break;
     case 'simplify':
       text = t('school.step.simplify', { gcd: String(step.gcd) });
-      body = <View style={row}>{fr(step.from)}{sym('=')}{fr(step.to)}</View>;
+      // the engine decided this reduces; the picture only shows it (factor, pair, cross out, close up)
+      body = <Cancel from={step.from} gcd={step.gcd} to={step.to} />;
       break;
     case 'mixed':
       text = t('school.step.mixed');
@@ -117,6 +120,18 @@ function School() {
   const shown = out.r ? formatValue({ kind: 'rat', r: out.r.result }) : null;
   const mixed = out.r ? formatValue({ kind: 'rat', r: out.r.result }, undefined, { mixed: true }) : null;
   const res: Rat | null = out.r ? out.r.result : null;
+  const hasSimplify = !!out.r && out.r.steps.some((s) => s.kind === 'simplify');
+  // when nothing reduced, say so once, under the working (gcd 1: nothing to cancel)
+  const lowest = out.r && !hasSimplify && out.r.result.d !== 1n ? out.r.steps.find((s): s is Extract<FracStep, { kind: 'combine' }> => s.kind === 'combine') : undefined;
+  const share: ShareCard | null = shown ? {
+    tool: 'school',
+    title: t('school.title'),
+    lines: [
+      { value: `${an.trim()}/${ad.trim()} ${op === '-' ? '−' : op} ${bn.trim()}/${bd.trim()}` },
+      { value: shown.plain, big: true },
+    ],
+    note: mixed && mixed.exact.type === 'mixed' ? `${t('school.mixed')}: ${mixed.plain}` : undefined,
+  } : null;
 
   // "3/4 + 5/6" from the "?" sheet fills the two fractions and the operator
   const applyExample = (ex: ModuleExample) => {
@@ -146,7 +161,12 @@ function School() {
         <>
           <Card fill={fill} style={{ padding: 16, marginBottom: 12 }}>
             <Text variant="small" tone="soft">{t('school.answer')}</Text>
-            {shown ? <View style={{ marginTop: 4 }}><ExactView form={shown.exact} /></View> : null}
+            {shown ? (
+              // the answer lands in a fixed box (tier 3), so the card does not jump as the result changes
+              <ResultLand resultKey={shown.plain} minHeight={84} style={{ marginTop: 4, alignItems: 'flex-start' }}>
+                <ExactView form={shown.exact} />
+              </ResultLand>
+            ) : null}
             {mixed && mixed.exact.type === 'mixed' ? (
               <View style={{ marginTop: 8 }}>
                 <Text variant="micro" tone="soft">{t('school.mixed')}</Text>
@@ -156,10 +176,12 @@ function School() {
             {shown && res && !res.isInt() ? (
               <DecimalView decimal={shown.decimal} label={t('school.decimal')} style={{ marginTop: 8 }} />
             ) : null}
+            {share ? <View style={{ alignItems: 'flex-end', marginTop: 4 }}><ShareLink card={share} hero={shown ? <ExactView form={shown.exact} size={36} /> : undefined} /></View> : null}
           </Card>
           <Card style={{ padding: 16, borderColor: th.border }}>
             <Text variant="h3" style={{ marginBottom: 10 }}>{t('school.steps')}</Text>
             {out.r.steps.map((s, i) => <StepRow key={i} i={i} step={s} />)}
+            {lowest ? <Cancel from={lowest.result} gcd={1n} to={lowest.result} /> : null}
           </Card>
         </>
       )}

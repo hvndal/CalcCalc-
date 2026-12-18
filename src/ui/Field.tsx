@@ -1,9 +1,12 @@
 import React from 'react';
-import { AccessibilityInfo, Platform, TextInput, View, type TextInputProps } from 'react-native';
+import { AccessibilityInfo, Platform, TextInput, View, type KeyboardTypeOptions, type TextInputProps } from 'react-native';
 import { geometry } from '../design/tokens';
 import { Key } from './Key';
 import { Text } from './Text';
 import { useTheme } from './theme';
+
+/** What a ref to a Field's text input holds. */
+export type FieldInput = React.ComponentRef<typeof TextInput>;
 
 interface FieldProps extends Omit<TextInputProps, 'style'> {
   label: string;
@@ -11,10 +14,17 @@ interface FieldProps extends Omit<TextInputProps, 'style'> {
   digits?: boolean;
   invalid?: boolean;
   flex?: number;
+  /**
+   * Which keyboard opens. Left out, the field opens the default keyboard, as it always did. The build tool asks for
+   * 'numbers-and-punctuation' so feet, inches and fractions are a thumb away (iOS only; other systems ignore it).
+   */
+  keyboardType?: KeyboardTypeOptions;
+  /** The text input itself, for a screen that needs to put focus back (after a quick-insert key). */
+  inputRef?: React.Ref<FieldInput>;
 }
 
 /** Labelled ink-bordered text field (same box as the cooking recipe field). */
-export function Field({ label, digits, invalid, flex, multiline, ...rest }: FieldProps) {
+export function Field({ label, digits, invalid, flex, multiline, keyboardType, inputRef, ...rest }: FieldProps) {
   const { t: th } = useTheme();
   // An empty box shows its hint in the lighter weight, so a hint never reads as something already typed.
   const bold = digits && !!rest.value;
@@ -23,6 +33,8 @@ export function Field({ label, digits, invalid, flex, multiline, ...rest }: Fiel
       <Text variant="small" tone="soft" style={{ marginBottom: 4 }}>{label}</Text>
       <TextInput
         {...rest}
+        ref={inputRef}
+        keyboardType={keyboardType}
         multiline={multiline}
         autoCorrect={false}
         autoCapitalize="none"

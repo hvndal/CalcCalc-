@@ -175,8 +175,28 @@ export const motion = {
   enter: { rise: 10, durationMs: 160, staggerMs: 45, maxStagger: 8 }, // things arriving on a screen
   land: { scale: 1.08, durationMs: 180 }, // an answer arriving
   wobble: { degrees: 3, everyMs: 2600 }, // drawings shift like a two-frame flipbook
-  spring: { damping: 14, stiffness: 220, mass: 0.8 },
+  spring: { damping: 14, stiffness: 220, mass: 0.8 }, // legacy; nothing new should use it, use `settle` or `tell`
   confettiPixels: 36,
+
+  // ---- Three tiers of motion (docs/design/calcCalc-design-brief.md section 5) ----
+  /** Tier 1, instant: digit / operator / delete keys. A press state only, 3 pt in 50 ms, no spring, no bounce. */
+  tier1: { translate: 3, durationMs: 50 },
+  /**
+   * Tier 2, settle: state changes (pills, tabs, knobs, swatches, steppers): one spring, bounce at most 0.15, about 200 ms.
+   * The spring numbers (Reanimated mass / stiffness / damping) are set BY HAND as a starting point. They are NOT derived
+   * from Apple's duration-and-bounce scale (no verified conversion exists) and are NOT yet tuned on a device.
+   */
+  settle: { mass: 1, stiffness: 400, damping: 34, bounce: 0.15, approxMs: 200 },
+  /**
+   * Tier 3, tell: results, sheets, teaching moments: bounce up to 0.3, 250 to 450 ms, may travel, always skippable.
+   * Same note as `settle`: set by hand, not derived, not yet tuned on a device.
+   */
+  tell: { mass: 1, stiffness: 250, damping: 22, bounce: 0.3, approxMs: 360 },
+  /**
+   * The hard shadow offset (pt). It never blurs. A key rests at 3 and drops to 0 when pressed; a card rests at 5 and
+   * lifts to 8 when picked up; the face moves so the shadow stays anchored to the table.
+   */
+  shadow: { rest: { card: 5, key: 3, pill: 2 }, lift: { card: 8, key: 5 } },
 } as const;
 
 /** Pairs the app actually uses — scripts/contrast.mjs asserts these (WCAG AA). */

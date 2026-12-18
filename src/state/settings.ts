@@ -5,6 +5,8 @@ import type { Level, Purpose, Space, Who } from '../features/profile';
 import { guardedStorage } from './storage';
 
 export type ThemeChoice = ThemeId | 'system';
+/** A faint tint behind the page for readers who find white glare hard (reading support). */
+export type PaperTint = 'none' | 'cream' | 'blue' | 'green';
 
 export interface SettingsState {
   /** BCP-47-ish UI language, e.g. 'en', 'pt-BR'. null = follow device. */
@@ -25,49 +27,109 @@ export interface SettingsState {
   space: Space | null;
   /** "numbers are hard for me": the calm view (Numeracy Assist). Off unless the user turns it on. */
   assist: boolean;
-  /** Small sounds under the touch. On unless turned off; the phone's silent switch always wins. */
+  /** The small buzz under the touch. On by default. */
+  hapticsOn: boolean;
+  /** Small sounds under the touch. Off by default until the clips have been auditioned; the phone's silent switch always wins. */
+  soundsOn: boolean;
+  /** Reading support (all off by default): show the working one step at a time. */
+  readingSteps: boolean;
+  /** Reading support: larger text with more space between lines and letters. */
+  roomyText: boolean;
+  /** Reading support: a faint tint behind the page. */
+  paperTint: PaperTint;
+  /**
+   * @deprecated aliases of `soundsOn` / `hapticsOn`, kept in step by `set` so screens written against the first names
+   * keep working. Use `soundsOn` and `hapticsOn`; remove these once nothing reads them.
+   */
   sound: boolean;
-  /** The small buzz under the touch. */
   haptics: boolean;
   hydrated: boolean;
   set: (patch: Partial<Omit<SettingsState, 'set' | 'hydrated'>>) => void;
 }
 
+type Patch = Partial<Omit<SettingsState, 'set' | 'hydrated'>>;
+
+/** Keeps the deprecated `sound` / `haptics` aliases and the real `soundsOn` / `hapticsOn` equal. The new names win. */
+export function normalizePatch(patch: Patch): Patch {
+  const out: Patch = { ...patch };
+  if (out.hapticsOn !== undefined) out.haptics = out.hapticsOn;
+  else if (out.haptics !== undefined) out.hapticsOn = out.haptics;
+  if (out.soundsOn !== undefined) out.sound = out.soundsOn;
+  else if (out.sound !== undefined) out.soundsOn = out.sound;
+  return out;
+}
+
+/**
+ * What was saved by an earlier version, read into today's names. The old `sound` switch defaulted to ON without the
+ * person choosing it, so it is not carried over: sounds start off. The old `haptics` choice is kept.
+ */
+export function migratePersisted(saved: unknown): Patch {
+  const p = (saved && typeof saved === 'object' ? { ...(saved as Record<string, unknown>) } : {}) as Record<string, unknown>;
+  if (p.hapticsOn === undefined && typeof p.haptics === 'boolean') p.hapticsOn = p.haptics;
+  delete p.haptics;
+  delete p.sound;
+  const hapticsOn = typeof p.hapticsOn === 'boolean' ? p.hapticsOn : undefined;
+  const soundsOn = typeof p.soundsOn === 'boolean' ? p.soundsOn : undefined;
+  const out = { ...p } as Patch;
+  if (hapticsOn === undefined) delete out.hapticsOn;
+  if (soundsOn === undefined) delete out.soundsOn;
+  return normalizePatch(out);
+}
+
+/** The values before anything is saved or read. */
+export const DEFAULT_SETTINGS = {
+  language: null,
+  region: null,
+  theme: 'system',
+  colorway: 'zine',
+  onboarded: false,
+  who: null,
+  level: null,
+  purposes: [],
+  space: null,
+  assist: false,
+  hapticsOn: true,
+  soundsOn: true,
+  readingSteps: false,
+  roomyText: false,
+  paperTint: 'none',
+  sound: true,
+  haptics: true,
+} satisfies Patch;
+
+/** The part of the state that is written to storage. */
+export function partializeSettings(s: SettingsState) {
+  return {
+    language: s.language,
+    region: s.region,
+    theme: s.theme,
+    colorway: s.colorway,
+    onboarded: s.onboarded,
+    who: s.who,
+    level: s.level,
+    purposes: s.purposes,
+    space: s.space,
+    assist: s.assist,
+    hapticsOn: s.hapticsOn,
+    soundsOn: s.soundsOn,
+    readingSteps: s.readingSteps,
+    roomyText: s.roomyText,
+    paperTint: s.paperTint,
+  };
+}
+
 export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
-      language: null,
-      region: null,
-      theme: 'system',
-      colorway: 'zine',
-      onboarded: false,
-      who: null,
-      level: null,
-      purposes: [],
-      space: null,
-      assist: false,
-      sound: true,
-      haptics: true,
+      ...DEFAULT_SETTINGS,
       hydrated: false,
-      set: (patch) => set(patch),
+      set: (patch) => set(normalizePatch(patch)),
     }),
     {
       name: 'calccalc.settings.v1',
       storage: createJSONStorage(() => guardedStorage),
-      partialize: (s) => ({
-        language: s.language,
-        region: s.region,
-        theme: s.theme,
-        colorway: s.colorway,
-        onboarded: s.onboarded,
-        who: s.who,
-        level: s.level,
-        purposes: s.purposes,
-        space: s.space,
-        assist: s.assist,
-        sound: s.sound,
-        haptics: s.haptics,
-      }),
+      partialize: partializeSettings,
+      merge: (saved, current) => ({ ...current, ...migratePersisted(saved) }),
       // A failed read still ends hydration (the app opens with defaults) but blocks writes (see guardedStorage).
       onRehydrateStorage: () => (_state, error) => {
         if (error) console.warn('settings read failed', error);

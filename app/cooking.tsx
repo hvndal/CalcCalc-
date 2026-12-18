@@ -4,17 +4,37 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Rat } from '../src/engine/rat';
 import { resolveNumberSyntax } from '../src/engine/numberSyntax';
-import { parseIngredientLine, scaleLine, toKitchenFraction } from '../src/engine/cooking';
+import { DENSITIES, parseIngredientLine, scaleLine, toKitchenFraction } from '../src/engine/cooking';
 import { formatKitchen } from '../src/ui/kitchenFormat';
 import { gramsForLine, kitchenProfile } from '../src/features/cooking';
 import { ModuleHeader } from '../src/modules/switcher/ModuleHeader';
 import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
-import { Card, Key, Pill, Text, useTheme, withTool, ToolTitle } from '../src/ui';
+import { Card, Key, Pill, ResultLand, ShareLink, Stepper, Text, useTheme, withTool, ToolTitle } from '../src/ui';
+import { CupRow } from '../src/ui/Cup';
+import { useSettled } from '../src/ui/Receipt';
+import { getModule } from '../src/modules/registry';
+import type { ModuleExample } from '../src/modules/examples';
 import { geometry } from '../src/design/tokens';
 import { shotEnum, shotNum, shotStr } from '../src/shot/params';
 import { useMode } from '../src/features/mode';
+import type { ShareCard } from '../src/features/share';
 
+
+/** A small pill that says something about a line (where its grams come from, or that it stays as written). Not a button. */
+function Tag({ label }: { label: string }) {
+  const { t: th } = useTheme();
+  return (
+    <View
+      accessible
+      accessibilityRole="text"
+      accessibilityLabel={label}
+      style={{ alignSelf: 'flex-start', marginTop: 3, paddingHorizontal: 8, paddingVertical: 1, borderRadius: geometry.radius.pill, borderWidth: geometry.borderThin, borderColor: th.border }}
+    >
+      <Text variant="micro" tone="soft">{label}</Text>
+    </View>
+  );
+}
 
 function Cooking() {
   const { t } = useTranslation();
@@ -41,21 +61,33 @@ function Cooking() {
   const weights = useMemo(() => (grams ? lines.map((l) => gramsForLine(l, profile)) : null), [grams, lines, profile]);
   const anyUnknown = weights?.some((w) => w.kind === 'unknown') ?? false;
 
-  const stepper = (label: string, v: number, set: (n: number) => void) => (
-    <View style={{ flex: 1 }}>
-      <Text variant="small" tone="soft">{label}</Text>
-      <View style={{ flexDirection: 'row', alignItems: 'center', height: 56 }}>
-        <Key label="−" onPress={() => set(Math.max(1, v - 1))} accessibilityLabel={`${label} −`} />
-        <Text variant="h2" style={{ minWidth: 40, textAlign: 'center', fontFamily: 'CourierPrime_700Bold' }}>{v}</Text>
-        <Key label="+" onPress={() => set(Math.min(99, v + 1))} accessibilityLabel={`${label} +`} />
-      </View>
-    </View>
-  );
+  // an example (from the "?" sheet, a task on Home, or the empty state below) fills the recipe the same way
+  const applyExample = (ex: ModuleExample) => setText(ex.text);
+  const firstExample = (): ModuleExample => {
+    const key = getModule('cooking').examples[0];
+    return { index: 0, key, text: t(key) };
+  };
+  // the result lands when the scale, the grams switch or the (paused) recipe changes, not on every keystroke
+  const settledText = useSettled(text, 450);
+  const landKey = `${from}|${to}|${grams}|${settledText}`;
+
+  // what a share carries: each scaled line as it is shown
+  const shareLines = lines.map((l, i) => {
+    const w = weights?.[i];
+    const amount = `${l.qty ? formatKitchen(toKitchenFraction(l.qty)) : ''}${l.qtyMax ? `–${formatKitchen(toKitchenFraction(l.qtyMax))}` : ''}`;
+    const value = w?.kind === 'grams'
+      ? `≈ ${String(w.g)}${w.gMax !== null && w.gMax !== w.g ? `–${String(w.gMax)}` : ''} g ${l.name}`
+      : `${amount} ${l.unit ?? ''} ${l.name}`.replace(/\s+/g, ' ').trim();
+    return { value };
+  });
+  const share: ShareCard | null = lines.length
+    ? { tool: 'cooking', title: t('cooking.share'), lines: shareLines, note: from !== to ? t('cooking.factor', { from, to, times }) : undefined }
+    : null;
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
-        <ModuleHeader moduleId="cooking" onExample={(ex) => setText(ex.text)} />
+        <ModuleHeader moduleId="cooking" onExample={applyExample} />
         <ToolTitle title={t('cooking.title')} moduleId="cooking" />
         <Text variant="small" tone="soft" style={{ marginBottom: 6 }}>{t('cooking.paste')}</Text>
         <TextInput
@@ -77,8 +109,8 @@ function Cooking() {
           }}
         />
         <View style={{ flexDirection: 'row', marginTop: 16 }}>
-          {stepper(t('cooking.from'), from, setFrom)}
-          {stepper(t('cooking.servings'), to, setTo)}
+          <Stepper label={t('cooking.from')} value={from} onChange={setFrom} />
+          <Stepper label={t('cooking.servings')} value={to} onChange={setTo} />
         </View>
         <View style={{ flexDirection: 'row', justifyContent: 'flex-end', marginTop: 8 }}>
           <Pill label={t('cooking.grams')} selected={grams} onPress={() => setGrams((g) => !g)} />
@@ -88,42 +120,65 @@ function Cooking() {
             {calm ? t('cooking.sayFactor', { from, to, times }) : t('cooking.factor', { from, to, times })}
           </Text>
         ) : null}
-        <Card fill={fill} style={{ padding: 16, marginTop: 4 }}>
-          {lines.map((l, i) => {
-            const was = showFrom && written[i].qty ? kitchen(written[i].qty!) : null;
-            const w = weights?.[i];
-            const amount = `${l.qty ? formatKitchen(toKitchenFraction(l.qty)) : ''}${l.qtyMax ? `–${formatKitchen(toKitchenFraction(l.qtyMax))}` : ''}`;
-            return (
-              <View key={i} style={{ flexDirection: 'row', paddingVertical: 4 }}>
-                {w?.kind === 'grams' ? (
-                  <>
-                    {/* densities are typical values, so a weight is always "about" */}
-                    <Text variant="bodyBold" style={{ minWidth: 72, marginEnd: 8 }}>
-                      ≈ {String(w.g)}{w.gMax !== null && w.gMax !== w.g ? `–${String(w.gMax)}` : ''} g
-                    </Text>
-                    <Text variant="body" style={{ flex: 1 }}>
-                      {l.name}
-                      <Text variant="small" tone="soft">  {amount} {l.unit}</Text>
-                    </Text>
-                  </>
-                ) : (
-                  <>
-                    <Text variant="bodyBold" style={{ minWidth: 72, marginEnd: weights ? 8 : 0 }}>{amount}</Text>
-                    <Text variant="body" style={{ flex: 1 }}>
-                      {l.unit ? `${l.unit} ` : ''}
-                      {l.name}
-                      {w?.kind === 'unknown' ? ' *' : ''}
-                      {was ? <Text variant="small" tone="soft">{'  '}{calm ? t('cooking.was', { was }) : `${was} × ${times}`}</Text> : null}
-                    </Text>
-                  </>
-                )}
-              </View>
-            );
-          })}
-        </Card>
-        {anyUnknown ? (
-          <Text variant="small" tone="soft" style={{ marginTop: 10 }}>* {t('cooking.noDensity')}</Text>
-        ) : null}
+        {lines.length === 0 ? (
+          <Card fill={fill} style={{ padding: 16, marginTop: 4 }}>
+            <Text variant="body" tone="soft" style={{ marginBottom: 12 }}>{t('cooking.empty')}</Text>
+            <View style={{ height: 56, flexDirection: 'row' }}>
+              <Key kind="primary" feelKind="select" label={t('cooking.tryExample')} onPress={() => applyExample(firstExample())} />
+            </View>
+          </Card>
+        ) : (
+          <>
+            <ResultLand resultKey={landKey} skipOn={`${from}|${to}|${grams}|${text}`} minHeight={72}>
+              <Card fill={fill} style={{ padding: 16, marginTop: 4 }}>
+                {lines.map((l, i) => {
+                  const was = showFrom && written[i].qty ? kitchen(written[i].qty!) : null;
+                  const w = weights?.[i];
+                  const amount = `${l.qty ? formatKitchen(toKitchenFraction(l.qty)) : ''}${l.qtyMax ? `–${formatKitchen(toKitchenFraction(l.qtyMax))}` : ''}`;
+                  const gPerCup = w?.kind === 'grams' ? DENSITIES[w.density]?.gPerCup : undefined;
+                  return (
+                    <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 4 }}>
+                      {w?.kind === 'grams' ? (
+                        <>
+                          {/* densities are typical values, so a weight is always "about" */}
+                          <Text variant="bodyBold" style={{ minWidth: 72, marginEnd: 8 }}>
+                            ≈ {String(w.g)}{w.gMax !== null && w.gMax !== w.g ? `–${String(w.gMax)}` : ''} g
+                          </Text>
+                          <View style={{ flex: 1 }}>
+                            <Text variant="body">
+                              {l.name}
+                              <Text variant="small" tone="soft">  {amount} {l.unit}</Text>
+                            </Text>
+                            {gPerCup ? <Tag label={t('cooking.densityOf', { g: String(gPerCup.round()) })} /> : null}
+                          </View>
+                        </>
+                      ) : (
+                        <>
+                          <Text variant="bodyBold" style={{ minWidth: 72, marginEnd: weights ? 8 : 0 }}>{amount}</Text>
+                          <View style={{ flex: 1 }}>
+                            <Text variant="body">
+                              {l.unit ? `${l.unit} ` : ''}
+                              {l.name}
+                              {was ? <Text variant="small" tone="soft">{'  '}{calm ? t('cooking.was', { was }) : `${was} × ${times}`}</Text> : null}
+                            </Text>
+                            {w?.kind === 'unknown' ? <Tag label={t('cooking.tagAsWritten')} /> : null}
+                          </View>
+                        </>
+                      )}
+                      <CupRow qty={l.qty ? l.qty.toNumber() : null} unit={l.unit} />
+                    </View>
+                  );
+                })}
+              </Card>
+            </ResultLand>
+            <View style={{ alignItems: 'flex-end', marginTop: 4 }}>
+              <ShareLink card={share} />
+            </View>
+            {anyUnknown ? (
+              <Text variant="small" tone="soft" style={{ marginTop: 6 }}>{t('cooking.noDensity')}</Text>
+            ) : null}
+          </>
+        )}
       </ScrollView>
     </SafeAreaView>
   );

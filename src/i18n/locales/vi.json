@@ -126,7 +126,8 @@
       "language": "ngôn ngữ",
       "later": "đổi bất cứ lúc nào trong cài đặt",
       "edit": "sửa"
-    }
+    },
+    "chooseFirst": "choose one to go on"
   },
   "settings": {
     "title": "cài đặt",
@@ -171,7 +172,27 @@
     "sound": "âm thanh",
     "haptics": "rung khi chạm",
     "feelBody": "tiếng tách nhỏ và một cú rung dưới ngón tay. âm thanh vẫn tắt khi điện thoại ở chế độ im lặng.",
-    "appIcon": "biểu tượng ứng dụng"
+    "appIcon": "biểu tượng ứng dụng",
+    "restored": "your purchases are back",
+    "reading": "reading support",
+    "readingNote": "choices, not treatments. try them and keep what feels easier. all start off.",
+    "readingSteps": "one step at a time",
+    "readingStepsBody": "show the working one step at a time, with a count.",
+    "roomy": "roomier text",
+    "roomyBody": "more space between lines, letters and words. numbers are never respaced.",
+    "tint": "paper tint",
+    "tintNone": "none",
+    "tintCream": "cream",
+    "tintBlue": "blue",
+    "tintGreen": "green",
+    "tintNight": "the tint is not drawn in the night theme.",
+    "previewStep1": "look for a part that is on the top and on the bottom.",
+    "previewStep2": "cross out that part on both.",
+    "previewStep3": "what is left is the answer.",
+    "previewStepCount": "step {{n}} of {{total}}",
+    "previewNext": "next step",
+    "previewRoomy": "this is how a few lines of plain words read with your spacing.",
+    "previewTint": "this is how the page looks behind the words with your tint."
   },
   "calc": {
     "clear": "AC",
@@ -185,7 +206,10 @@
     },
     "repeating": "{{value}} lặp lại",
     "repeatingPart": "{{value}}, rồi {{digits}} lặp lại",
-    "answer": "đáp án"
+    "answer": "đáp án",
+    "typing": "keep typing",
+    "delete": "delete",
+    "mixedForm": "show as mixed number"
   },
   "cooking": {
     "title": "nấu ăn",
@@ -198,7 +222,12 @@
     "noDensity": "không có khối lượng riêng cho thứ này, nên giữ nguyên như đã viết",
     "factor": "{{to}} ÷ {{from}} = {{times}}. mỗi lượng × {{times}}.",
     "sayFactor": "công thức này cho {{from}}. bạn muốn {{to}}. nên mỗi lượng to gấp {{times}} lần.",
-    "was": "trước là {{was}}"
+    "was": "trước là {{was}}",
+    "empty": "no recipe yet. paste one above, or start from an example.",
+    "tryExample": "try an example recipe",
+    "tagAsWritten": "as written",
+    "densityOf": "typical: {{g}} g per cup",
+    "share": "scaled recipe"
   },
   "build": {
     "title": "tự làm",
@@ -223,7 +252,12 @@
     "placeholderA": "5' 3 1/2\"",
     "placeholderB": "2' 4 1/2\"",
     "operator": "phép tính",
-    "zero": "0 in"
+    "zero": "0 in",
+    "roundedTo": "rounded to 1/{{den}}",
+    "cursor": "length cursor",
+    "cursorHint": "swipe up or down to change the length by one 1/{{den}}",
+    "footMark": "foot mark",
+    "inchMark": "inch mark"
   },
   "money": {
     "title": "tiền bạc",
@@ -260,7 +294,9 @@
       "off": "giảm {{pct}}% bớt đi {{saved}}.",
       "after": "nên giá còn {{after}}.",
       "tax": "thuế {{pct}}% cộng thêm thành {{final}}."
-    }
+    },
+    "reason": "{{field}}: type a number, like {{example}}",
+    "reasonCalm": "{{field}}: this is not a number yet. try {{example}}"
   },
   "school": {
     "title": "học tập",
@@ -330,7 +366,14 @@
     "singular": "không có nghịch đảo: định thức bằng 0",
     "badMatrix": "điền số vào mọi ô",
     "mode": "chế độ",
-    "kind": "phần"
+    "kind": "phần",
+    "graph": "graph of the polynomial and its {{what}}",
+    "sieveAlt": "grid of the numbers 1 to {{max}} with the multiples crossed out. the primes are: {{primes}}",
+    "sieveWhy": "cross out every multiple of each number still standing. what is left is prime.",
+    "sieveKey": "prime (grid shows 1 to {{max}})",
+    "replay": "replay",
+    "check": "check: matrix times its inverse is the identity",
+    "freeExample": "free example"
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -354,7 +397,16 @@
     "nothingToRestore": "không có gì để khôi phục",
     "save": "tiết kiệm {{pct}}% so với gói tháng",
     "f3": "logic: kiểm tra mọi lập luận, bảng chân trị",
-    "f4": "thêm năm biểu tượng ứng dụng"
+    "f4": "thêm năm biểu tượng ứng dụng",
+    "buy": "get {{plan}}: {{price}} {{period}}",
+    "buyOnce": "get {{plan}}: {{price}}, pay once",
+    "buying": "talking to the store...",
+    "restoring": "checking your purchases...",
+    "previewing": "previewing {{name}}",
+    "previewBody": "this is only a preview. you choose your colors in settings after you unlock them.",
+    "thanks": "you're in. thank you!",
+    "tapToContinue": "tap anywhere to continue",
+    "done": "continue"
   },
   "modules": {
     "group": {
@@ -565,7 +617,8 @@
       "percent": "phần trăm",
       "brackets": "ngoặc",
       "equals": "bằng",
-      "clear": "xóa"
+      "clear": "xóa",
+      "delete": "delete"
     },
     "why": {
       "title": "vì sao có cái này?",
@@ -727,9 +780,81 @@
     "locked": {
       "title": "ví dụ này miễn phí",
       "body": "mở khóa logic để tự viết.",
-      "cta": "mở khóa"
+      "cta": "mở khóa",
+      "try": "tap the picture below the verdict to step through it."
     },
     "waiting": "hoàn thành các dòng để xem có suy ra được không.",
-    "result": "kết quả"
+    "result": "kết quả",
+    "flow": {
+      "title": "see why",
+      "next": "next step",
+      "replay": "play again",
+      "try": "try an example",
+      "change": "change one thing",
+      "changeHint": "turn a letter over and watch whether the last line still holds.",
+      "flip": "set {{name}} to {{value}}",
+      "status": {
+        "holds": "every starting line is true here, and so is the last line.",
+        "breaks": "this case breaks it: every starting line is true, and the last line is false.",
+        "idle": "a starting line is false here, so this case cannot break anything."
+      },
+      "fork": "the last line is not forced",
+      "notForced": "not forced",
+      "notShown": "not shown yet",
+      "breaks": "this case breaks it",
+      "nearest": "closest rule that does follow: {{name}}",
+      "tableValid": "in each lit row the last line is true.",
+      "tableBreak": "the coral row has every starting line true and the last line false.",
+      "modus-ponens": {
+        "caption": "if {{a}}, then {{b}}. {{a}} is so. so {{b}} is so."
+      },
+      "modus-tollens": {
+        "caption": "if {{a}}, then {{b}}. {{b}} is not so. so {{a}} cannot be so."
+      },
+      "hypothetical-syllogism": {
+        "caption": "if {{a}}, then {{b}}. if {{b}}, then {{c}}. so if {{a}}, then {{c}}."
+      },
+      "disjunctive-syllogism": {
+        "caption": "{{a}} or {{b}}. {{a}} is not so. so {{b}} is so."
+      },
+      "contraposition": {
+        "caption": "if {{a}}, then {{b}}. so if {{b}} is not so, then {{a}} is not so."
+      },
+      "affirming-the-consequent": {
+        "caption": "if {{a}}, then {{b}}. {{b}} is so. but {{a}} is not forced: something else could make {{b}} so."
+      },
+      "denying-the-antecedent": {
+        "caption": "if {{a}}, then {{b}}. {{a}} is not so. but {{b}} can still be so for another reason."
+      },
+      "generic": {
+        "valid": "in every case where all the starting lines are true, the last line is true too.",
+        "invalid": "there is a case where all the starting lines are true and the last line is not."
+      }
+    }
+  },
+  "cancel": {
+    "lowest": "{{n}} over {{d}} is already in lowest terms. Nothing to cancel.",
+    "big": "Both numbers divide by {{gcd}}. They are too big to draw as tiles.",
+    "sayText": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by dividing top and bottom by {{gcd}}",
+    "say": "{{a}} over {{b}} simplifies to {{c}} over {{d}} by cancelling {{list}}",
+    "and": "and",
+    "hint": {
+      "step": "Double tap to show the next pair. Touch and hold to play it through.",
+      "auto": "Double tap to skip to the answer, or to play it again at the end. Touch and hold to play it through."
+    },
+    "cap": {
+      "factor": "Split each number into prime tiles. Equal numbers share a colour and a shape.",
+      "pair": "A {{v}} on top matches a {{v}} below. Cross them out.",
+      "pairAll": "Equal tiles above and below the line are joined.",
+      "cut": "Cross out each joined pair.",
+      "close": "What is left is the answer."
+    },
+    "back": "Back",
+    "next": "Next",
+    "nextPair": "Next pair",
+    "closeUp": "Close up",
+    "skip": "Skip to answer",
+    "replay": "Replay",
+    "panelOf": "Step {{i}} of {{n}}"
   }
 }

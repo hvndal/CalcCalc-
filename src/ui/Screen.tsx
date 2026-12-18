@@ -7,6 +7,7 @@ import type { ModuleId } from '../modules/registry';
 import { ModuleHeader } from '../modules/switcher/ModuleHeader';
 import { ArtChip } from './Art';
 import { OnFill, Text } from './Text';
+import { ScreenBackground } from './Gradient';
 
 import { useTheme } from './theme';
 
@@ -23,6 +24,7 @@ interface ScreenProps {
 export function Screen({ title, children, moduleId, onExample }: ScreenProps) {
   return (
     <SafeAreaView style={{ flex: 1 }}>
+      <ScreenBackground />
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
         <ModuleHeader moduleId={moduleId} onExample={onExample} />
         <ToolTitle title={title} moduleId={moduleId} />
