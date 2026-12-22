@@ -28,6 +28,21 @@ export function Field({ label, digits, invalid, flex, multiline, keyboardType, i
   const { t: th } = useTheme();
   // An empty box shows its hint in the lighter weight, so a hint never reads as something already typed.
   const bold = digits && !!rest.value;
+  // a field that will not type (the free example) is drawn as something to read: a dashed box, not a dead input
+  if (rest.editable === false) {
+    return (
+      <View style={{ marginBottom: 12, flex }}>
+        <Text variant="small" tone="soft" style={{ marginBottom: 4 }}>{label}</Text>
+        <View
+          accessible
+          accessibilityLabel={`${label}: ${rest.value ?? ''}`}
+          style={{ minHeight: geometry.hit, justifyContent: 'center', borderWidth: geometry.borderThin, borderStyle: 'dashed', borderColor: th.border, paddingHorizontal: 12, paddingVertical: 8 }}
+        >
+          <Text variant="body" style={{ fontFamily: bold ? 'CourierPrime_700Bold' : 'CourierPrime_400Regular', fontSize: 18 }}>{rest.value ?? ''}</Text>
+        </View>
+      </View>
+    );
+  }
   return (
     <View style={{ marginBottom: 12, flex }}>
       <Text variant="small" tone="soft" style={{ marginBottom: 4 }}>{label}</Text>

@@ -5,6 +5,7 @@ import {
   evalSets, formatSet, formatSetExpr, identityLaw, inclusionExclusion, parseSetExpr, parseSetLiteral, powerSetSize, prettifySetExpr,
   sameRegions, setsOf, vennRegions,
 } from '../../engine/sets';
+import Svg, { ClipPath, Circle, Defs, G, Mask, Rect } from 'react-native-svg';
 import { palette } from '../../design/tokens';
 import { Field, Pill, Row, Text, useTheme } from '../../ui';
 import { Lines } from '../lab/kit';
@@ -21,27 +22,42 @@ function Row2({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** Two or three overlapping circles, the regions of the expression filled in. Masks have the first set as the high bit. */
+/**
+ * Two or three overlapping circles with the chosen regions filled solid. Each region is the circles it is inside (nested
+ * clips = their intersection) minus the circles it is outside (a mask). Masks have the first set as the high bit.
+ */
 function Venn({ sets, inside }: { sets: readonly string[]; inside: ReadonlySet<number> }) {
   const { t: th } = useTheme();
   const three = sets.length === 3;
   const W = 190, H = three ? 170 : 120, R = three ? 52 : 48;
   const centres = three ? [[70, 60], [120, 60], [95, 105]] : [[72, 60], [118, 60]];
-  // fill each pixel-free region as a coarse grid of dots: cheap, exact enough, no SVG dependency
-  const dots: { x: number; y: number; on: boolean }[] = [];
-  for (let y = 4; y < H; y += 6) for (let x = 4; x < W; x += 6) {
-    let mask = 0;
-    centres.forEach(([cx, cy], i) => { if ((x - cx) ** 2 + (y - cy) ** 2 <= R * R) mask |= 1 << (centres.length - 1 - i); });
-    dots.push({ x, y, on: inside.has(mask) });
-  }
+  const n = centres.length;
+  const labelAt = three ? [[50, 48], [140, 48], [95, 128]] : [[50, 60], [140, 60]];
+  const fill = palette.blueFill;
+  const masks = Array.from({ length: 1 << n }, (_, m) => m).filter((m) => inside.has(m));
   return (
-    <View style={{ width: W, height: H, marginVertical: 8, direction: 'ltr', borderWidth: 1, borderColor: th.border }} accessibilityLabel={sets.join(', ')} accessible>
-      {dots.map((d, i) => <View key={i} style={{ position: 'absolute', left: d.x - 2, top: d.y - 2, width: 5, height: 5, backgroundColor: d.on ? palette.blueFill : th.border, opacity: d.on ? 1 : 0.35 }} />)}
-      {centres.map(([cx, cy], i) => (
-        <View key={i} style={{ position: 'absolute', left: cx - R, top: cy - R, width: R * 2, height: R * 2, borderRadius: R, borderWidth: 2, borderColor: th.ink }}>
-          <Text variant="bodyBold" style={{ position: 'absolute', left: i === 0 ? 14 : i === 1 ? R * 2 - 28 : R - 6, top: i === 2 ? R * 2 - 30 : 6 }}>{sets[i]}</Text>
-        </View>
-      ))}
+    <View style={{ width: W, height: H, marginVertical: 8, direction: 'ltr' }} accessible accessibilityLabel={sets.join(', ')}>
+      <Svg width={W} height={H}>
+        <Defs>
+          {centres.map(([cx, cy], i) => <ClipPath key={`c${i}`} id={`vc${i}`}><Circle cx={cx} cy={cy} r={R} /></ClipPath>)}
+          {masks.map((m) => (
+            <Mask key={`m${m}`} id={`vm${m}`} x="0" y="0" width={W} height={H}>
+              <Rect width={W} height={H} fill="#fff" />
+              {centres.map(([cx, cy], i) => ((m >> (n - 1 - i)) & 1 ? null : <Circle key={i} cx={cx} cy={cy} r={R} fill="#000" />))}
+            </Mask>
+          ))}
+        </Defs>
+        <Rect width={W} height={H} fill={th.surface} stroke={th.border} strokeWidth={1} />
+        {masks.map((m) => {
+          const included = centres.map((_, i) => i).filter((i) => (m >> (n - 1 - i)) & 1);
+          // nest the clips: each <G> clips to one circle, so the innermost shape is clipped to all of them
+          const rect = <Rect width={W} height={H} fill={fill} />;
+          const clipped = included.reduceRight<React.ReactNode>((inner, i) => <G clipPath={`url(#vc${i})`}>{inner}</G>, rect);
+          return <G key={m} mask={`url(#vm${m})`}>{clipped}</G>;
+        })}
+        {centres.map(([cx, cy], i) => <Circle key={i} cx={cx} cy={cy} r={R} fill="none" stroke={th.ink} strokeWidth={2} />)}
+      </Svg>
+      {labelAt.map(([x, y], i) => <Text key={i} variant="bodyBold" style={{ position: 'absolute', left: x - 8, top: y - 10 }}>{sets[i]}</Text>)}
     </View>
   );
 }

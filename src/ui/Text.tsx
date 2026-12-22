@@ -26,6 +26,7 @@ export function Text({ variant = 'body', tone = 'ink', style, ...rest }: Props) 
     onFill && tone === 'soft' ? palette.inkSoft : onFill && tone === 'ink' ? palette.ink : tone === 'soft' ? t.inkSoft : tone === 'accent' ? accentInk : tone === 'danger' ? t.dangerInk : tone === 'onAccent' ? t.onAccent : t.ink;
   return (
     <RNText
+      maxFontSizeMultiplier={1.6}
       {...rest}
       style={[
         {

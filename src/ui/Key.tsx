@@ -108,10 +108,10 @@ export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, d
           {invite && kind === 'primary' ? <Shine width={w} /> : null}
           {/* operator keys sit on a pastel fill: keep the dark ink there in the Night theme too */}
           <OnFill.Provider value={kind === 'op'}>
-            <Text variant="key" tone={fg as 'ink' | 'onAccent'} style={[digits ? { fontFamily: 'CourierPrime_700Bold' } : undefined, labelStyle]}>
+            <Text variant="key" maxFontSizeMultiplier={1.15} tone={fg as 'ink' | 'onAccent'} style={[digits ? { fontFamily: 'CourierPrime_700Bold' } : undefined, labelStyle]}>
               {label}
             </Text>
-            {sub ? <Text variant="micro" tone={fg as 'ink' | 'onAccent'} numberOfLines={2} style={{ marginTop: -2 }}>{sub}</Text> : null}
+            {sub ? <Text variant="micro" maxFontSizeMultiplier={1.15} tone={fg as 'ink' | 'onAccent'} numberOfLines={2} style={{ marginTop: -2 }}>{sub}</Text> : null}
           </OnFill.Provider>
         </Animated.View>
       </View>
