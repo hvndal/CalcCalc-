@@ -9,7 +9,7 @@
  * Pure data and maths: no React / React Native imports, so the tests and the scripts can load it under plain Node.
  * Hard shadows and 2 pt ink borders are NOT gradients and are never touched here.
  */
-import raw from '../../docs/design/gradients.json';
+import raw from './gradients.json';
 import { contrast } from '../ui/paywallPlan';
 import { colorways, palette, themes, toolFills, type ColorwayId, type ThemeId } from './tokens';
 

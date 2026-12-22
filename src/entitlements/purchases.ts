@@ -1,7 +1,7 @@
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { Platform } from 'react-native';
 import Purchases, {
-  DEVICE_IDENTIFIER_COLLECTION_MODE, INTRO_ELIGIBILITY_STATUS, LOG_LEVEL, STOREKIT_VERSION,
+  INTRO_ELIGIBILITY_STATUS, LOG_LEVEL, STOREKIT_VERSION,
 } from 'react-native-purchases';
 import type { PurchasesPackage } from 'react-native-purchases';
 import { mockAdapter, unavailableAdapter } from './mock';
@@ -21,10 +21,8 @@ function ensureConfigured(): Promise<void> {
   if (!configuring) {
     configuring = (async () => {
       Purchases.setLogLevel(LOG_LEVEL.WARN);
-      // MANUAL_ONLY: do not collect the IDFA/IDFV; we don't track.
       Purchases.configure({
         apiKey: IOS_KEY, storeKitVersion: STOREKIT_VERSION.STOREKIT_2,
-        deviceIdentifierCollectionMode: DEVICE_IDENTIFIER_COLLECTION_MODE.MANUAL_ONLY,
       });
     })();
   }
