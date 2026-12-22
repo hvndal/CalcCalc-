@@ -416,7 +416,8 @@ function Calculator() {
           {sideKeys.map((k) => renderKey(k, { flexGrow: 0, flexShrink: 0, flexBasis: 'auto', width: 56, height: 48, minHeight: geometry.hit, margin: 2 }))}
         </View>
         {mode.calm ? <Text variant="micro" tone="soft" style={{ textAlign: 'center' }}>{t('assist.why.hold')}</Text> : null}
-        <View style={{ flex: 1, marginTop: mode.calm ? 2 : 6 }}>
+        {/* the digit grid keeps its left-to-right layout in every language, as every phone keypad does */}
+        <View style={{ flex: 1, marginTop: mode.calm ? 2 : 6, direction: 'ltr' }}>
           {rows.map((r, i) => (
             <View key={i} style={{ flex: 1, flexDirection: 'row' }}>
               {r.map((k) => renderKey(k))}

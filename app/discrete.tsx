@@ -133,7 +133,7 @@ function SymbolStrip({ onKey, onErase }: { onKey: (s: string) => void; onErase: 
   return (
     <View style={{ marginBottom: 12 }}>
       {[STRIP.slice(0, 5), STRIP.slice(5)].map((keys, i) => (
-        <View key={i} style={{ flexDirection: 'row', height: 52, marginHorizontal: -4 }}>
+        <View key={i} style={{ flexDirection: 'row', height: 52, marginHorizontal: -4, direction: 'ltr' }}>
           {keys.map((k) => (
             <Key key={k} label={k} kind={/[a-z]/.test(k) ? 'num' : 'op'} onPress={() => onKey(k)} accessibilityLabel={k} labelStyle={SYM} />
           ))}

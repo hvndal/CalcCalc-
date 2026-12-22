@@ -1,1 +1,1 @@
-Prima versiune: calculator cu fracții exacte, gătit, fracții de inci pentru bricolaj, bani, pași pentru școală, laboratorul, credite, IMC, date și note.
+Nou în laborator: calcul diferențial și integral cu pași rezolvați (derivate, integrale, limite, serii, maxime și minime), teoria numerelor (cmmdc/cmmmc, divizori, modulo, baze, cifre romane), puteri și logaritmi, plus combinatorică și probabilități. Logica simplifică expresii booleene cu hărți Karnaugh și diagrame de mulțimi. În plus: tasta = colorată și cursoare pe care le tragi.

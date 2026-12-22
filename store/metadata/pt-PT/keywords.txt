@@ -1,1 +1,1 @@
-percentagem,gorjeta,desconto,polegadas,receita,chávenas,gramas,cozinha,conversor,prestação,idade
+percentagem,gorjeta,desconto,polegadas,receita,conversor,derivada,integral,lógica,matriz,mdc,mmc

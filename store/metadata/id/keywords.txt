@@ -1,1 +1,1 @@
-konversi,konverter,persentase,patungan,split,bill,tagihan,tip,takaran,gram,inci,desimal,matematika
+konversi,persentase,patungan,tagihan,matematika,turunan,integral,limit,probabilitas,logika,matriks

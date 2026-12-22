@@ -1,1 +1,1 @@
-První verze: kalkulačka s přesnými zlomky, vaření, zlomky palců pro kutily, peníze, postupy pro školu, laboratoř, úvěry, BMI, počítání s daty a známky.
+Novinky v laboratoři: matematická analýza s postupem (derivace, integrály, limity, řady, extrémy), teorie čísel (NSD/NSN, dělitelé, modulo, soustavy, římské číslice), mocniny a logaritmy a kombinatorika s pravděpodobností. Logika nově zjednodušuje booleovské výrazy pomocí Karnaughových map a zobrazuje množinové diagramy. Také barevná klávesa = a posuvníky, které lze tahat. Laboratoř a Logika jsou součástí calcCalc Pro.

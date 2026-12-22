@@ -1,1 +1,1 @@
-Første utgivelse: kalkulator med eksakte brøker, matlaging, tommebrøker for gjør-det-selv, penger, skoletrinn, laboratoriet, lån, BMI, datoer og karakterer.
+Nytt i laboratoriet: derivasjon, integrasjon, grenser, rekker og vendepunkter med utregning steg for steg, tallteori (gcd/lcm, divisorer, modulo, tallsystemer, romertall), eksponenter og logaritmer, samt kombinatorikk og sannsynlighet. Logikk kan nå forenkle boolsk algebra med Karnaugh-diagrammer og mengdediagrammer. I tillegg: en fargerik =-tast og skyvere du kan dra i.

@@ -1,1 +1,1 @@
-Zlomky zostávajú zlomkami: 1 ÷ 3 je 1/3, nie 0,33. Prepočítajte recepty, sčítavajte palce, rozdeľte účet a pozrite si postup úloh.
+Laboratórium teraz rieši derivácie a integrály s postupom, teóriu čísel aj logiku s Karnaughovými mapami. Zlomky zostávajú zlomkami: 1 ÷ 3 je 1/3, nie 0,33.

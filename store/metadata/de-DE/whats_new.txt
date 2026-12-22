@@ -1,1 +1,1 @@
-Erste Version: Rechner mit exakten Brüchen, Kochen, Zollbrüche fürs Heimwerken, Geld, Rechenwege für die Schule, das Labor, Kredite, BMI, Datum und Noten.
+Neu im Labor: Analysis mit Rechenweg (Ableitungen, Integrale, Grenzwerte, Reihen, Extrempunkte), Zahlentheorie (ggT/kgV, Teiler, Modulo, Zahlensysteme, römische Zahlen), Potenzen und Logarithmen sowie Kombinatorik und Wahrscheinlichkeit. Logik vereinfacht jetzt boolesche Ausdrücke mit KV-Diagrammen und zeigt Mengendiagramme. Außerdem: eine bunte =-Taste und ziehbare Schieberegler. Labor und Logik gehören zu calcCalc Pro.

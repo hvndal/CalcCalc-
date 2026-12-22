@@ -1,1 +1,1 @@
-vay,thế chấp,tuổi,ngày,điểm,gpa,bmi,giảm giá,quy đổi,cốc,gam,inch,thuê nhà
+vay,thế chấp,tuổi,ngày,điểm,bmi,giảm giá,đạo hàm,xác suất,logic,ma trận,gcd

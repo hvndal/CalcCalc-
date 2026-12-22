@@ -35,7 +35,7 @@ function Venn({ sets, inside }: { sets: readonly string[]; inside: ReadonlySet<n
     dots.push({ x, y, on: inside.has(mask) });
   }
   return (
-    <View style={{ width: W, height: H, marginVertical: 8, borderWidth: 1, borderColor: th.border }} accessibilityLabel={sets.join(', ')} accessible>
+    <View style={{ width: W, height: H, marginVertical: 8, direction: 'ltr', borderWidth: 1, borderColor: th.border }} accessibilityLabel={sets.join(', ')} accessible>
       {dots.map((d, i) => <View key={i} style={{ position: 'absolute', left: d.x - 2, top: d.y - 2, width: 5, height: 5, backgroundColor: d.on ? palette.blueFill : th.border, opacity: d.on ? 1 : 0.35 }} />)}
       {centres.map(([cx, cy], i) => (
         <View key={i} style={{ position: 'absolute', left: cx - R, top: cy - R, width: R * 2, height: R * 2, borderRadius: R, borderWidth: 2, borderColor: th.ink }}>
@@ -44,6 +44,12 @@ function Venn({ sets, inside }: { sets: readonly string[]; inside: ReadonlySet<n
       ))}
     </View>
   );
+}
+
+/** A region as set algebra, the same in every language: mask bit set means inside that set. */
+function regionText(mask: number, sets: readonly string[]): string {
+  const parts = sets.map((n, i) => ((mask >> (sets.length - 1 - i)) & 1 ? n : `${n}′`));
+  return mask === 0 ? `(${sets.join('∪')})′` : parts.join('∩');
 }
 
 export function SetsTab({ locked }: { locked?: boolean }) {
@@ -65,10 +71,10 @@ export function SetsTab({ locked }: { locked?: boolean }) {
   return (
     <>
       <Field label={t('logic.set.expr')} value={text} onChangeText={(x) => setText(prettifySetExpr(x))} digits editable={!locked} invalid={!expr && !!text.trim()} />
-      {locked ? null : <Row style={{ marginBottom: 8 }}>{OPS.map((o) => <Pill key={o} label={o} onPress={() => setText((c) => `${c}${o === '∪' || o === '∩' || o === '−' || o === 'Δ' ? ` ${o} ` : o}`)} />)}</Row>}
+      {locked ? null : <Row style={{ marginBottom: 8, direction: 'ltr' }}>{OPS.map((o) => <Pill key={o} label={o} onPress={() => setText((c) => `${c}${o === '∪' || o === '∩' || o === '−' || o === 'Δ' ? ` ${o} ` : o}`)} />)}</Row>}
       {expr ? <Row2 label={t('logic.set.read')} value={formatSetExpr(expr)} /> : <Text variant="small" tone="soft">{t('logic.unfinished')}</Text>}
       {venn ? <Venn sets={venn.sets} inside={new Set(venn.insideMasks)} /> : null}
-      {venn ? <Row2 label={t('logic.set.regions')} value={venn.regions.filter((r) => r.inside).map((r) => r.label).join(' · ') || '∅'} /> : null}
+      {venn ? <Row2 label={t('logic.set.regions')} value={venn.regions.filter((r) => r.inside).map((r) => regionText(r.mask, venn.sets)).join(' · ') || '∅'} /> : null}
       {locked ? null : (
         <>
           <View style={{ flexDirection: 'row', columnGap: 12 }}>
@@ -83,7 +89,7 @@ export function SetsTab({ locked }: { locked?: boolean }) {
             <Field label={t('logic.set.compare')} value={other} onChangeText={(x) => setOther(prettifySetExpr(x))} digits invalid={!exprOther && !!other.trim()} />
             {same ? (
               <Text variant="body" style={MONO}>
-                {same.same ? `${t('logic.s.equivalent')}${law ? ` · ${law}` : ''}` : t('logic.set.differ', { where: same.witness?.label ?? '' })}
+                {same.same ? `${t('logic.s.equivalent')}${law ? ` · ${law}` : ''}` : t('logic.set.differ', { where: same.witness ? regionText(same.witness.mask, same.sets) : '' })}
               </Text>
             ) : null}
           </View>

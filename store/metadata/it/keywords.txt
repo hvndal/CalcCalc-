@@ -1,1 +1,1 @@
-prestito,rata,interesse,BMI,età,data,giorni,voti,media,sconto,mancia,ricetta,affitto
+prestito,interesse,sconto,mancia,ricetta,derivata,integrale,probabilità,logica,mcd,matrice,algebra

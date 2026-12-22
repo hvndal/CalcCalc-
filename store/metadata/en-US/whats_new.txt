@@ -1,1 +1,1 @@
-First release: calculator with exact fractions, cooking, DIY inch fractions, money, school steps, the lab, loans, BMI, dates and grades.
+New in the Lab: calculus with worked steps (derivatives, integrals, limits, series, turning points), number theory (GCD/LCM, divisors, modular arithmetic, bases, Roman numerals), exponents and logs, and counting and probability. Logic now simplifies Boolean expressions with Karnaugh maps and set diagrams. The = key is now colorful, and sliders can be dragged. The Lab and Logic are part of calcCalc Pro.

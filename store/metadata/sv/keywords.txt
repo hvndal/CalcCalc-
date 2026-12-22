@@ -1,1 +1,1 @@
-dricks,rabatt,recept,bolån,hyra,ålder,datum,betyg,koppar,tum,omvandlare,ränta,amortering
+dricks,rabatt,recept,bolån,betyg,omvandlare,ränta,derivata,integral,logik,matris,sannolikhet,gcd

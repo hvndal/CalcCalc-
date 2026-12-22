@@ -1,1 +1,1 @@
-pourboire,rabais,tps,tvq,prêt,imc,fraction,recette,pouces,pieds,tasse,gramme,partage,âge,date
+pourboire,rabais,tvq,prêt,fraction,recette,dérivée,intégrale,probabilité,logique,pgcd,matrice

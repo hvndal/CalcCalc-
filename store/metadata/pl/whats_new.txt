@@ -1,1 +1,1 @@
-Pierwsze wydanie: kalkulator z dokładnymi ułamkami, kuchnia, ułamki cala w DIY, pieniądze, kroki w szkole, laboratorium, kredyty, BMI, daty i oceny.
+Nowość w laboratorium: rachunek różniczkowy i całkowy z krokami rozwiązania (pochodne, całki, granice, szeregi, punkty zwrotne), teoria liczb (NWD/NWW, dzielniki, modulo, systemy liczbowe, liczby rzymskie), potęgi i logarytmy oraz kombinatoryka i prawdopodobieństwo. Logika upraszcza wyrażenia boolowskie z mapami Karnaugha i diagramami zbiorów. Dodatkowo: kolorowy klawisz = i suwaki do przeciągania.

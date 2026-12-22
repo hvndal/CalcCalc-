@@ -1,1 +1,1 @@
-borravaló,kedvezmény,recept,jelzálog,életkor,dátum,átlag,csésze,hüvelyk,átváltó,kamat
+borravaló,kedvezmény,recept,jelzálog,derivált,integrál,valószínűség,logika,mátrix,algebra

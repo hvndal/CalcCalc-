@@ -1,1 +1,6 @@
-Első kiadás: számológép pontos törtekkel, főzés, hüvelyktörtek barkácsoláshoz, pénz, iskolai számítási lépések, labor, hitelek, BMI, dátumok és jegyek.
+Újdonságok:
+• A labor mostantól kalkulust is számol lépésekkel: deriváltak, integrálok, határértékek, sorok és szélsőértékek.
+• Számelmélet: lnko és lkkt, osztók, moduláris számolás, számrendszerek és római számok.
+• Hatványok és logaritmusok, kombinatorika és valószínűség.
+• Logika: logikai kifejezések egyszerűsítése Karnaugh-táblával, halmazábrák.
+• Színes = gomb és húzható csúszkák.

@@ -1,1 +1,1 @@
-bahşiş,indirim,tarif,bardak,inç,vki,kira,yaş,tarih,ortalama,faiz,taksit,dönüştürücü,gram
+bahşiş,indirim,tarif,tarih,ortalama,faiz,taksit,dönüştürücü,türev,integral,mantık,matris

@@ -1,1 +1,1 @@
-Eerste release: rekenmachine met exacte breuken, koken, klusbreuken in inches, geld, schoolstappen, het lab, leningen, BMI, data en cijfers.
+Nieuw in het lab: calculus met uitgewerkte stappen (afgeleiden, integralen, limieten, reeksen, keerpunten), getaltheorie (ggd/kgv, delers, modulo, talstelsels, Romeinse cijfers), machten en logaritmen, en combinatoriek en kansrekening. Logica kan nu booleaanse uitdrukkingen vereenvoudigen met Karnaugh-kaarten en verzamelingsdiagrammen. Ook nieuw: een kleurrijke =-toets en versleepbare schuifregelaars.

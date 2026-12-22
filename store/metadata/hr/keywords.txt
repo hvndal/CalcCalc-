@@ -1,1 +1,1 @@
-postotak,popust,napojnica,recept,šalica,gram,inč,hipoteka,kamata,rata,najam,kupnja,bmi,datum,dob
+postotak,popust,napojnica,recept,hipoteka,kamata,derivacija,integral,vjerojatnost,logika,matrica

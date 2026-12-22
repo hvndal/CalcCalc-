@@ -18,7 +18,7 @@ export function FormulaInput({ label, value, onChange, locked }: { label: string
     <View style={{ marginBottom: 4 }}>
       <Field label={label} value={value} onChangeText={(x) => onChange(prettify(x))} digits editable={!locked} invalid={!!value.trim() && !parseFormula(value).ok} />
       {locked ? null : (
-        <Row style={{ marginBottom: 8 }}>
+        <Row style={{ marginBottom: 8, direction: 'ltr' }}>
           {KEYS.map((k) => <Pill key={k} label={k} onPress={() => onChange(appendSymbol(value, k))} />)}
           <Pill label="⌫" onPress={() => onChange(eraseSymbol(value))} accessibilityLabel={t('logic.erase')} />
         </Row>
@@ -44,7 +44,7 @@ function KMap({ f }: { f: Parameters<typeof kmap>[0] }) {
   const inGroup = (r: number, c: number) => m.groups.findIndex((g) => g.cells.some(([gr, gc]) => gr === r && gc === c));
   const cell = { width: 44, height: 40, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: th.border } as const;
   return (
-    <View style={{ marginTop: 8, alignSelf: 'flex-start' }} accessible accessibilityLabel={m.groups.map((g) => g.text).join(', ')}>
+    <View style={{ marginTop: 8, alignSelf: 'flex-start', direction: 'ltr' }} accessible accessibilityLabel={m.groups.map((g) => g.text).join(', ')}>
       <View style={{ flexDirection: 'row' }}>
         <View style={cell}><Text variant="micro" tone="soft">{m.rowLetters.join('')}\{m.colLetters.join('')}</Text></View>
         {m.colLabels.map((l) => <View key={l} style={cell}><Text variant="micro" tone="soft" style={MONO}>{l}</Text></View>)}

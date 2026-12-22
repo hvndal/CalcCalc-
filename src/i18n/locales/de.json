@@ -528,16 +528,16 @@
     "replay": "nochmal abspielen",
     "check": "Probe: Matrix mal ihre Inverse ergibt die Einheitsmatrix",
     "freeExample": "gratis Beispiel",
-    "numbers": "Zahlen",
-    "powers": "Potenzen",
-    "counting": "Zählen",
+    "numbers": "zahlen",
+    "powers": "potenzen",
+    "counting": "zählen",
     "working": "der Rechenweg",
     "badNumber2": "Zahl nicht lesbar",
     "n": {
       "gcd": "ggT & kgV",
-      "divisors": "Teiler",
-      "congruence": "Kongruenzen",
-      "base": "Zahlsysteme",
+      "divisors": "teiler",
+      "congruence": "kongruenzen",
+      "base": "zahlsysteme",
       "roman": "römisch",
       "curious": "kuriose",
       "first": "erste",
@@ -574,12 +574,12 @@
       "digitRoot": "digitale Wurzel"
     },
     "p": {
-      "laws": "Gesetze",
-      "power": "Potenzen",
-      "log": "Logarithmen",
+      "laws": "gesetze",
+      "power": "potenzen",
+      "log": "logarithmen",
       "sci": "wissenschaftlich",
-      "compound": "Wachstum",
-      "halflife": "Halbwertszeit",
+      "compound": "wachstum",
+      "halflife": "halbwertszeit",
       "expr": "Ausdruck",
       "simplified": "vereinfacht",
       "badExpr": "probiere x^3 * x^-5 oder (2a^2)^3",
@@ -624,11 +624,11 @@
     },
     "c": {
       "arrange": "anordnen",
-      "chance": "Wahrscheinlichkeit",
-      "birthday": "Geburtstag",
+      "chance": "wahrscheinlichkeit",
+      "birthday": "geburtstag",
       "arithmetic": "arithmetisch",
       "geometric": "geometrisch",
-      "pattern": "Muster",
+      "pattern": "muster",
       "expand": "ausmultiplizieren",
       "n": "n (Auswahl aus)",
       "r": "r (Auswahl)",
@@ -663,7 +663,7 @@
       "power": "Potenz",
       "expanded": "ausmultipliziert"
     },
-    "functions": "Funktionen",
+    "functions": "funktionen",
     "f": {
       "fn": "Funktion von x",
       "bad": "Funktion nicht lesbar (probiere x^2 sin(x), e^x, ln(x))",
@@ -676,9 +676,9 @@
         "left": "von links",
         "right": "von rechts"
       },
-      "limit": "Grenzwert",
-      "series": "Reihe",
-      "partial": "Partialsummen",
+      "limit": "grenzwert",
+      "series": "reihe",
+      "partial": "partialsummen",
       "maclaurin": "Maclaurin-Reihe",
       "taylor": "Taylor-Reihe",
       "center": "um x =",
@@ -706,9 +706,9 @@
         "trig-power": "trigonometrische Potenz",
         "rewrite": "umschreiben"
       },
-      "extrema": "Extrempunkte",
-      "roots": "Nullstellen",
-      "riemann": "Flächensummen",
+      "extrema": "extrempunkte",
+      "roots": "nullstellen",
+      "riemann": "flächensummen",
       "fnZero": "f(x) gleich 0 setzen",
       "points": "Punkte",
       "none": "keine in diesem Bereich",
@@ -722,9 +722,9 @@
       "sum": {
         "left": "links",
         "right": "rechts",
-        "mid": "Mittelpunkt",
-        "trap": "Trapez",
-        "simpson": "Simpson"
+        "mid": "mittelpunkt",
+        "trap": "trapez",
+        "simpson": "simpson"
       }
     }
   },
@@ -1179,9 +1179,9 @@
     "unfinished": "noch nicht fertig. tippe weiter."
   },
   "logic": {
-    "title": "Logik",
+    "title": "logik",
     "argument": "ein Argument prüfen",
-    "table": "Wahrheitstabelle",
+    "table": "wahrheitstabelle",
     "letters": "benenne deine Buchstaben",
     "letterHint": "wofür {{letter}} steht",
     "premises": "Startzeilen",
@@ -1322,10 +1322,10 @@
       }
     },
     "simplify": "vereinfachen",
-    "sets": "Mengen",
+    "sets": "mengen",
     "s": {
-      "sop": "Summe",
-      "pos": "Produkt",
+      "sop": "summe",
+      "pos": "produkt",
       "sopLong": "kleinste Summe von Produkten",
       "posLong": "kleinstes Produkt von Summen",
       "minterms": "wahre Zeilen",

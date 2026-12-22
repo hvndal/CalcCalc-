@@ -1,1 +1,6 @@
-Rilis pertama: kalkulator dengan pecahan eksak, memasak, pecahan inci untuk DIY, uang, langkah pengerjaan untuk sekolah, lab, pinjaman, BMI, tanggal, dan nilai.
+Baru:
+• Lab kini bisa kalkulus dengan langkah pengerjaan: turunan, integral, limit, deret, dan titik balik.
+• Teori bilangan: FPB dan KPK, pembagi, modulo, basis bilangan, dan angka Romawi.
+• Eksponen dan logaritma, kombinatorika dan peluang.
+• Logika: penyederhanaan boolean dengan peta Karnaugh dan diagram himpunan.
+• Tombol = berwarna dan penggeser yang bisa diseret.

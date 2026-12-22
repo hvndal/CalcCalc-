@@ -1,1 +1,1 @@
-Primeira versão: calculadora com frações exatas, cozinha, frações de polegada para reforma, dinheiro, passo a passo escolar, o laboratório, empréstimos, IMC, datas e notas.
+Novidades no laboratório: cálculo com passo a passo (derivadas, integrais, limites, séries, máximos e mínimos), teoria dos números (MDC/MMC, divisores, módulo, bases, números romanos), potências e logaritmos, além de contagem e probabilidade. A lógica ganhou simplificação booleana com mapas de Karnaugh e diagramas de conjuntos. Também: tecla = colorida e controles deslizantes que você arrasta.

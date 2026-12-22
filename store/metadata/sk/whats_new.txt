@@ -1,1 +1,1 @@
-Prvé vydanie: kalkulačka s presnými zlomkami, varenie, zlomky palcov pre kutilov, peniaze, postupy pre školu, laboratórium, úvery, BMI, dátumy a známky.
+Novinky v laboratóriu: matematická analýza s postupom riešenia (derivácie, integrály, limity, rady, extrémy), teória čísel (NSD/NSN, deliteľy, modulo, číselné sústavy, rímske číslice), mocniny a logaritmy a kombinatorika s pravdepodobnosťou. Logika vie zjednodušovať booleovské výrazy s Karnaughovými mapami a množinovými diagramami. Pribudlo aj farebné tlačidlo = a posuvníky, ktoré môžete ťahať.

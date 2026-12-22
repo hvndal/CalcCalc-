@@ -1,1 +1,1 @@
-Bản phát hành đầu tiên: máy tính với phân số chính xác, nấu ăn, phân số inch cho DIY, tiền bạc, lời giải từng bước, phòng thí nghiệm, khoản vay, BMI, ngày tháng và điểm số.
+Mới trong Phòng thí nghiệm: giải tích có lời giải từng bước (đạo hàm, tích phân, giới hạn, chuỗi, cực đại và cực tiểu), lý thuyết số (ƯCLN/BCNN, ước số, đồng dư, hệ cơ số, số La Mã), lũy thừa và logarit, cùng tổ hợp và xác suất. Phần Logic có thể rút gọn biểu thức Boolean với bản đồ Karnaugh và sơ đồ tập hợp. Ngoài ra: phím = nhiều màu và thanh trượt kéo được.

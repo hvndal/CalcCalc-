@@ -1,1 +1,1 @@
-Prva izdaja: kalkulator s točnimi ulomki, kuhanje, ulomki palca za naredi sam, denar, šolski postopki, laboratorij, posojila, ITM, datumi in ocene.
+Novo v laboratoriju: analiza z razlago korakov (odvodi, integrali, limite, vrste, ekstremi), teorija števil (NSD/NSV, delitelji, modulo, številski sistemi, rimske številke), potence in logaritmi ter kombinatorika in verjetnost. Logika zdaj poenostavlja logične izraze s Karnaughovimi diagrami in množicami. Poleg tega: barvita tipka = in drsniki, ki jih povlečete.

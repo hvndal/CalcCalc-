@@ -1,1 +1,1 @@
-İlk sürüm: tam kesirli hesap makinesi, yemek, tamirat için inç kesirleri, para, okul adımları, laboratuvar, krediler, BMI, tarihler ve notlar.
+Laboratuvarda yeni: adım adım çözümlü analiz (türev, integral, limit, seri, dönüm noktaları), sayı teorisi (EBOB/EKOK, bölenler, mod, taban dönüşümü, Romen rakamları), üs ve logaritma ile kombinatorik ve olasılık. Mantık bölümü artık Karnaugh haritaları ve küme diyagramlarıyla Boole sadeleştirmesi yapıyor. Ayrıca renkli = tuşu ve sürüklenebilir kaydırıcılar.

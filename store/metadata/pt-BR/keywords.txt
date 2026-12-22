@@ -1,1 +1,1 @@
-polegadas,receita,xícaras,gramas,cozinha,conversor,unidades,dividir,conta,decimal,matemática
+polegadas,receita,conversor,decimal,matemática,derivada,integral,lógica,matriz,álgebra,mdc,mmc

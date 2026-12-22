@@ -1,1 +1,6 @@
-Prvo izdanje: kalkulator s točnim razlomcima, kuhanje, razlomci inča za uradi sam, novac, koraci za školu, laboratorij, krediti, BMI, datumi i ocjene.
+Novo:
+• Laboratorij sada računa diferencijalni i integralni račun s koracima: derivacije, integrale, limese, redove i točke ekstrema.
+• Teorija brojeva: NZD i NZV, djelitelji, modularni račun, brojevni sustavi i rimski brojevi.
+• Potencije i logaritmi te kombinatorika i vjerojatnost.
+• Logika: pojednostavljenje booleovih izraza Karnaughovim tablicama i dijagrami skupova.
+• Šarena tipka = i klizači koje možeš povlačiti.

@@ -1,1 +1,1 @@
-mortgage,discount,age,date,gpa,converter,recipe,split,bill,inch,cup,tax,prime,rent,decimal,feet
+mortgage,bill,converter,cup,decimal,discount,feet,prime,split,calculus,integral,logic,matrix,gcd

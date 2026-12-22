@@ -1,1 +1,1 @@
-kalkulator,rabat,opskrift,enhedsomregner,drikkepenge,tommer,kopper,gram,decimal,matematik,primtal
+kalkulator,rabat,opskrift,enhedsomregner,matematik,primtal,sandsynlighed,integral,logik,matrix,limit

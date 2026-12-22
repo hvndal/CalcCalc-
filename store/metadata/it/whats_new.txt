@@ -1,1 +1,6 @@
-Prima versione: calcolatrice con frazioni esatte, cucina, frazioni di pollice per il fai da te, denaro, passaggi per la scuola, laboratorio, prestiti, BMI, date e voti.
+Novità:
+• Il Lab ora fa analisi con i passaggi: derivate, integrali, limiti, serie e punti stazionari.
+• Teoria dei numeri: MCD e mcm, divisori, aritmetica modulare, basi e numeri romani.
+• Potenze e logaritmi, calcolo combinatorio e probabilità.
+• Logica: semplificazione booleana con mappe di Karnaugh e diagrammi degli insiemi.
+• Tasto = colorato e cursori da trascinare.

@@ -1,1 +1,1 @@
-Första versionen: miniräknare med exakta bråk, matlagning, tumbråk för pyssel, pengar, skolsteg, labb, lån, BMI, datum och betyg.
+Nytt i labbet: analys med stegvisa lösningar (derivator, integraler, gränsvärden, serier, vändpunkter), talteori (SGD/MGM, delare, modulo, talbaser, romerska siffror), potenser och logaritmer samt kombinatorik och sannolikhet. Logik kan nu förenkla booleska uttryck med Karnaughdiagram och mängddiagram. Dessutom: en färgglad =-knapp och reglage du kan dra.

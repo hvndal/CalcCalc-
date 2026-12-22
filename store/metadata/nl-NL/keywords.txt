@@ -1,1 +1,1 @@
-calculator,korting,recept,kopjes,gram,inch,eenheden,omrekenen,decimaal,wiskunde,rekening,delen,maten
+calculator,korting,recept,eenheden,omrekenen,decimaal,wiskunde,afgeleide,integraal,logica,matrix

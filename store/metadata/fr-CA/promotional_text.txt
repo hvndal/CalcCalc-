@@ -1,1 +1,1 @@
-Les fractions restent des fractions : 1 ÷ 3 donne 1/3, pas 0,33. Adaptez les recettes, additionnez des pouces, partagez l’addition.
+Nouveau au laboratoire : dérivées, intégrales et limites détaillées, théorie des nombres et logique. 1 ÷ 3 donne 1/3, pas 0,33.

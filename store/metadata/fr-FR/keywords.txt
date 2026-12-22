@@ -1,1 +1,1 @@
-crédit,remise,pourboire,fraction,recette,âge,date,partage,frais,convertisseur,pouce,gramme,tasse
+crédit,remise,pourboire,fraction,recette,dérivée,intégrale,probabilité,logique,pgcd,matrice

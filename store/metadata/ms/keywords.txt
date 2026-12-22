@@ -1,1 +1,1 @@
-pinjaman,gadai janji,umur,tarikh,gred,gpa,bmi,diskaun,tukar,cawan,gram,sewa,perpuluhan,bil,loan
+pinjaman,gadai janji,umur,tarikh,gred,gpa,bmi,diskaun,perpuluhan,kalkulus,kamiran,logik,matriks,gcd

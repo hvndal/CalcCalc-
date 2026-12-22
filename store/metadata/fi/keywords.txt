@@ -1,1 +1,1 @@
-tippi,prosentti,asuntolaina,päivämäärä,ikälaskuri,keskiarvo,arvosana,resepti,alennus,tuuma
+tippi,prosentti,asuntolaina,resepti,alennus,derivaatta,integraali,matriisi,todennäköisyys,logiikka

@@ -1,1 +1,1 @@
-recept,varenie,kutilstvo,hrnčeky,gramy,palce,sprepitné,zľava,desatiny,splátka,hypotéka,vek
+recept,palce,sprepitné,zľava,desatiny,hypotéka,derivácia,integrál,logika,matica,algebra,nsd

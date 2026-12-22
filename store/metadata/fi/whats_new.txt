@@ -1,1 +1,6 @@
-Ensimmäinen julkaisu: laskin tarkoilla murtoluvuilla, ruoanlaitto, tuumamurtoja tee-se-itse-töihin, raha, koulun laskuvaiheet, laboratorio, lainat, BMI, päivämäärät ja arvosanat.
+Uutta:
+• Lab laskee nyt differentiaali- ja integraalilaskentaa vaiheittain: derivaatat, integraalit, raja-arvot, sarjat ja käännepisteet.
+• Lukuteoria: syt ja pyj, tekijät, jäännösluokat, lukujärjestelmät ja roomalaiset numerot.
+• Potenssit ja logaritmit sekä kombinatoriikka ja todennäköisyys.
+• Logiikka: loogisten lausekkeiden sievennys Karnaugh'n kartoilla ja joukkokaaviot.
+• Värikäs =-näppäin ja vedettävät liukusäätimet.

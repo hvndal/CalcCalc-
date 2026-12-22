@@ -1,1 +1,6 @@
-Première version : calculatrice à fractions exactes, cuisine, fractions de pouce pour le bricolage, argent, étapes pour l’école, laboratoire, prêts, IMC, dates et notes.
+Nouveautés :
+• Le laboratoire fait maintenant du calcul différentiel et intégral avec les étapes : dérivées, intégrales, limites, séries et extremums.
+• Théorie des nombres : PGCD et PPCM, diviseurs, modulo, bases et chiffres romains.
+• Exposants et logarithmes, dénombrement et probabilités.
+• Logique : simplification booléenne avec tables de Karnaugh et diagrammes d’ensembles.
+• Touche = en couleurs et curseurs à faire glisser.

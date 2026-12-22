@@ -1,1 +1,1 @@
-Keluaran pertama: kalkulator dengan pecahan tepat, masakan, pecahan inci DIY, wang, langkah sekolah, makmal, pinjaman, BMI, tarikh dan gred.
+Baharu dalam Makmal: kalkulus dengan langkah kerja (terbitan, kamiran, had, siri, titik pusingan), teori nombor (GCD/LCM, pembahagi, modulo, asas, angka Rom), eksponen dan log, serta pengiraan dan kebarangkalian. Logik kini ada pemudahan boolean dengan peta Karnaugh dan gambar rajah set. Juga: kekunci = berwarna-warni dan peluncur yang boleh diseret.
