@@ -1,7 +1,7 @@
 /**
  * CalcCalc gradients, as typed specs.
  *
- * Source: docs/design/gradients.json (the Figma paint styles read back by the design review). The JSON covers the
+ * Source: docs/design/gradients.json, bundled as ./gradients.json (a test keeps the two identical) (the Figma paint styles read back by the design review). The JSON covers the
  * zine colourway fully and the other five only in part, so every colourway-dependent spec here is a small PURE
  * function of the colourway's colours, and the tests check each function against the JSON entries that exist
  * (zine for all of them, the six `riso/<colourway>/linear` entries, the mint inline entries).

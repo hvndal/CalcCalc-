@@ -196,3 +196,9 @@ describe('every text-on-gradient pairing the app draws passes against its worst 
     expect(tile('#FAD4B4').stops[2].hex).toBe('#FAD4B4');
   });
 });
+
+describe('the bundled copy of gradients.json', () => {
+  it('is identical to the documented one (the app imports src/design, the design docs live in docs/design)', () => {
+    expect(require('../gradients.json')).toEqual(require('../../../docs/design/gradients.json'));
+  });
+});
