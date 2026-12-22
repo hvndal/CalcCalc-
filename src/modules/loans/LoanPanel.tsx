@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Rat } from '../../engine/rat';
 import { amortize, LOAN_NOTE_KEYS } from '../../engine/loans';
 import { shotStr } from '../../shot/params';
-import { Card, Pill, ResultLand, Row, Rule, ShareLink, useTheme } from '../../ui';
+import { Card, DragBar, Pill, ResultLand, Row, Rule, ShareLink, useTheme } from '../../ui';
 import { useSettled } from '../../ui/Receipt';
 import { Schedule } from './Schedule';
 import { WhatIf } from './WhatIf';
@@ -68,6 +68,7 @@ export function LoanPanel({ seed }: { seed?: LoanSeed }) {
         <Fld example="6.5" flex={1} label={t('loans.rate')} value={rate} onChangeText={setRate} keyboardType="decimal-pad" digits invalid={!!rate.trim() && !r} />
         <Fld example="5" flex={1} label={t('loans.term')} value={term} onChangeText={setTerm} keyboardType="decimal-pad" digits invalid={!!term.trim() && n === null} />
       </View>
+      <DragBar label={t('loans.rate')} value={Math.min(20, Math.max(0, r ? r.toNumber() : 0))} min={0} max={20} step={0.25} tickEvery={5} format={(v) => `${v}%`} onChange={(v) => setRate(String(v))} />
       <Row style={{ marginBottom: 12 }}>
         <Pill label={t('loans.unit.years')} selected={unit === 'years'} onPress={() => setUnit('years')} />
         <Pill label={t('loans.unit.months')} selected={unit === 'months'} onPress={() => setUnit('months')} />

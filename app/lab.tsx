@@ -3,7 +3,6 @@ import { TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { formatValue, parseNumber } from '../src/engine/format';
-import { resolveNumberSyntax } from '../src/engine/numberSyntax';
 import { Rat } from '../src/engine/rat';
 import {
   antiderivative, definiteIntegral, derivative, det, eDigits, formatPoly, inverse, parsePoly, piDigits, primeFactors,
@@ -11,64 +10,25 @@ import {
 } from '../src/engine/lab';
 import { formatFactors, parseFactorable, parseMatrix, parseRadicand } from '../src/features/lab';
 import { geometry } from '../src/design/tokens';
-import { useSettings } from '../src/state/settings';
 import { usePro } from '../src/state/pro';
-import { i18n } from '../src/i18n';
 import { shotEnum, shotNum, shotStr } from '../src/shot/params';
-import { Card, Field, Key, Pill, ResultLand, Row, Screen, ShareLink, Text, useTheme, withTool } from '../src/ui';
+import { Card, Enter, Field, Key, Pill, Row, Screen, Text, useTheme, withTool } from '../src/ui';
+import { CountingTool } from '../src/modules/lab/Counting';
+import { FunctionsTool } from '../src/modules/lab/Functions';
+import { NumbersTool } from '../src/modules/lab/Numbers';
+import { PowersTool } from '../src/modules/lab/Powers';
 import { PenGraph, type PenCurve } from '../src/ui/PenGraph';
 import { Ripple, useSettled } from '../src/ui/Receipt';
 import { Sieve } from '../src/ui/Sieve';
 import { sieveLimit } from '../src/ui/sieveMath';
 import { antiCoeffs, derivCoeffs, tangentCoeffs } from '../src/ui/penPath';
 import type { ShareCard } from '../src/features/share';
+import { DIG, Exact, Out, card, plain, useSyntax } from '../src/modules/lab/kit';
 import { ExactView } from '../src/ui/Fraction';
 
-const DIG = { fontFamily: 'CourierPrime_700Bold' } as const;
-type Section = 'calculus' | 'primes' | 'digits' | 'matrix';
+type Section = 'calculus' | 'primes' | 'digits' | 'matrix' | 'numbers' | 'powers' | 'counting' | 'functions';
+const SECTIONS = ['calculus', 'functions', 'primes', 'digits', 'matrix', 'numbers', 'powers', 'counting'] as const;
 type CalcMode = 'derivative' | 'integral' | 'tangent' | 'definite';
-
-const useSyntax = () => {
-  const lang = useSettings((s) => s.language) ?? i18n.language;
-  return useMemo(() => resolveNumberSyntax(lang), [lang]);
-};
-
-function Exact({ r, size }: { r: Rat; size?: number }) {
-  const f = formatValue({ kind: 'rat', r });
-  return <ExactView form={f.exact} size={size} />;
-}
-
-const plain = (r: Rat) => formatValue({ kind: 'rat', r }).plain;
-
-/**
- * A result card. It lands (the shared ResultLand, tier 3) once the typing pauses, not on every keystroke: `landKey`
- * is what identifies the result, and the card shows live values meanwhile. An error is shown at once, without motion.
- * `share` puts the share link under the card.
- */
-function Out({ children, error, landKey, share }: { children?: React.ReactNode; error?: string; landKey?: string; share?: ShareCard | null }) {
-  const { fill } = useTheme();
-  const settled = useSettled(landKey ?? '', 450);
-  if (error) {
-    return (
-      <Card style={{ padding: 16, marginTop: 4 }}>
-        <Text variant="body" tone="danger">{error}</Text>
-      </Card>
-    );
-  }
-  return (
-    <>
-      <ResultLand resultKey={settled} skipOn={landKey} minHeight={72}>
-        <Card fill={fill} style={{ padding: 16, marginTop: 4 }}>{children}</Card>
-      </ResultLand>
-      {share ? <View style={{ alignItems: 'flex-end', marginTop: 4 }}><ShareLink card={share} /></View> : null}
-    </>
-  );
-}
-
-/** The share card for a lab result: what was typed, then the answer large. */
-function card(title: string, typed: { label: string; value: string }, answer: { label: string; value: string }, extra: { label: string; value: string }[] = []): ShareCard {
-  return { tool: 'lab', title, lines: [typed, ...extra, { ...answer, big: true }] };
-}
 
 function Calculus({ free }: { free?: boolean }) {
   const { t } = useTranslation();
@@ -360,18 +320,21 @@ function Locked() {
 function Lab() {
   const { t } = useTranslation();
   const isPro = usePro((s) => s.isPro);
-  const [section, setSection] = useState<Section>(shotEnum('section', ['calculus', 'primes', 'digits', 'matrix'] as const, 'calculus'));
+  const [section, setSection] = useState<Section>(shotEnum('section', SECTIONS, 'calculus'));
   // Without Pro each section still shows one worked example (fixed, not editable) before the offer to unlock.
   const free = !isPro;
   return (
     <Screen title={t('lab.title')} moduleId="lab">
       <Row style={{ marginBottom: 8 }}>
-        {(['calculus', 'primes', 'digits', 'matrix'] as const).map((s) => (
+        {SECTIONS.map((s) => (
           <Pill key={s} label={t(`lab.${s}`)} selected={section === s} onPress={() => setSection(s)} />
         ))}
       </Row>
       {free ? <Text variant="micro" tone="soft" style={{ marginBottom: 6 }}>{t('lab.freeExample')}</Text> : null}
-      {section === 'calculus' ? <Calculus key={`c${free}`} free={free} /> : section === 'primes' ? <Primes key={`p${free}`} free={free} /> : section === 'digits' ? <Digits key={`d${free}`} free={free} /> : <MatrixTool key={`m${free}`} free={free} />}
+      {/* each section steps in when it is picked */}
+      <Enter key={`${section}${free}`}>
+        {section === 'calculus' ? <Calculus free={free} /> : section === 'functions' ? <FunctionsTool free={free} /> : section === 'primes' ? <Primes free={free} /> : section === 'digits' ? <Digits free={free} /> : section === 'matrix' ? <MatrixTool free={free} /> : section === 'numbers' ? <NumbersTool free={free} /> : section === 'powers' ? <PowersTool free={free} /> : <CountingTool free={free} />}
+      </Enter>
       {free ? <Locked /> : null}
     </Screen>
   );

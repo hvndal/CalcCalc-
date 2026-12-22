@@ -1817,20 +1817,20 @@
     {
       "name": "soft/zine/equals",
       "type": "linear",
-      "angleDeg": 180,
+      "angleDeg": 150,
       "stops": [
         {
-          "hex": "#4F60F1",
+          "hex": "#4269DB",
           "alpha": 1,
           "pos": 0
         },
         {
-          "hex": "#4758E9",
+          "hex": "#5060F0",
           "alpha": 1,
           "pos": 0.5
         },
         {
-          "hex": "#3F4FE0",
+          "hex": "#8A4CE5",
           "alpha": 1,
           "pos": 1
         }
@@ -1839,20 +1839,20 @@
     {
       "name": "soft/zine/equals-night",
       "type": "linear",
-      "angleDeg": 180,
+      "angleDeg": 150,
       "stops": [
         {
-          "hex": "#7684F8",
+          "hex": "#5B94F6",
           "alpha": 1,
           "pos": 0
         },
         {
-          "hex": "#6E7CF7",
+          "hex": "#6C7BF7",
           "alpha": 1,
           "pos": 0.5
         },
         {
-          "hex": "#6574F7",
+          "hex": "#B25BF6",
           "alpha": 1,
           "pos": 1
         }
@@ -2067,20 +2067,20 @@
     {
       "name": "soft/blueprint/equals",
       "type": "linear",
-      "angleDeg": 180,
+      "angleDeg": 150,
       "stops": [
         {
-          "hex": "#4F60F1",
+          "hex": "#4269DB",
           "alpha": 1,
           "pos": 0
         },
         {
-          "hex": "#4758E9",
+          "hex": "#5060F0",
           "alpha": 1,
           "pos": 0.5
         },
         {
-          "hex": "#3F4FE0",
+          "hex": "#8A4CE5",
           "alpha": 1,
           "pos": 1
         }
@@ -2089,20 +2089,20 @@
     {
       "name": "soft/blueprint/equals-night",
       "type": "linear",
-      "angleDeg": 180,
+      "angleDeg": 150,
       "stops": [
         {
-          "hex": "#7684F8",
+          "hex": "#5B94F6",
           "alpha": 1,
           "pos": 0
         },
         {
-          "hex": "#6E7CF7",
+          "hex": "#6C7BF7",
           "alpha": 1,
           "pos": 0.5
         },
         {
-          "hex": "#6574F7",
+          "hex": "#B25BF6",
           "alpha": 1,
           "pos": 1
         }
@@ -2317,20 +2317,20 @@
     {
       "name": "soft/strawberry/equals",
       "type": "linear",
-      "angleDeg": 180,
+      "angleDeg": 150,
       "stops": [
         {
-          "hex": "#C34267",
+          "hex": "#B8477D",
           "alpha": 1,
           "pos": 0
         },
         {
-          "hex": "#BB3B61",
+          "hex": "#BC4969",
           "alpha": 1,
           "pos": 0.5
         },
         {
-          "hex": "#B3335A",
+          "hex": "#A85A4C",
           "alpha": 1,
           "pos": 1
         }
@@ -2339,20 +2339,20 @@
     {
       "name": "soft/strawberry/equals-night",
       "type": "linear",
-      "angleDeg": 180,
+      "angleDeg": 150,
       "stops": [
         {
-          "hex": "#DD6887",
+          "hex": "#DB5EA1",
           "alpha": 1,
           "pos": 0
         },
         {
-          "hex": "#DB5F81",
+          "hex": "#DB5E7F",
           "alpha": 1,
           "pos": 0.5
         },
         {
-          "hex": "#D9577A",
+          "hex": "#DB905E",
           "alpha": 1,
           "pos": 1
         }
@@ -2567,20 +2567,20 @@
     {
       "name": "soft/mint/equals",
       "type": "linear",
-      "angleDeg": 180,
+      "angleDeg": 150,
       "stops": [
         {
-          "hex": "#2C7F55",
+          "hex": "#307E45",
           "alpha": 1,
           "pos": 0
         },
         {
-          "hex": "#26754D",
+          "hex": "#307E57",
           "alpha": 1,
           "pos": 0.5
         },
         {
-          "hex": "#1F6B45",
+          "hex": "#33797F",
           "alpha": 1,
           "pos": 1
         }
@@ -2589,20 +2589,20 @@
     {
       "name": "soft/mint/equals-night",
       "type": "linear",
-      "angleDeg": 180,
+      "angleDeg": 150,
       "stops": [
         {
-          "hex": "#51A47A",
+          "hex": "#469E59",
           "alpha": 1,
           "pos": 0
         },
         {
-          "hex": "#489F72",
+          "hex": "#469E71",
           "alpha": 1,
           "pos": 0.5
         },
         {
-          "hex": "#3E9A6B",
+          "hex": "#46919E",
           "alpha": 1,
           "pos": 1
         }
@@ -2817,20 +2817,20 @@
     {
       "name": "soft/butter/equals",
       "type": "linear",
-      "angleDeg": 180,
+      "angleDeg": 150,
       "stops": [
         {
-          "hex": "#9F6200",
+          "hex": "#B55504",
           "alpha": 1,
           "pos": 0
         },
         {
-          "hex": "#955900",
+          "hex": "#976506",
           "alpha": 1,
           "pos": 0.5
         },
         {
-          "hex": "#8B5000",
+          "hex": "#707507",
           "alpha": 1,
           "pos": 1
         }
@@ -2839,20 +2839,20 @@
     {
       "name": "soft/butter/equals-night",
       "type": "linear",
-      "angleDeg": 180,
+      "angleDeg": 150,
       "stops": [
         {
-          "hex": "#E8AA1A",
+          "hex": "#E6690A",
           "alpha": 1,
           "pos": 0
         },
         {
-          "hex": "#E6A50D",
+          "hex": "#E6A40A",
           "alpha": 1,
           "pos": 0.5
         },
         {
-          "hex": "#E5A000",
+          "hex": "#95E60A",
           "alpha": 1,
           "pos": 1
         }
@@ -3067,20 +3067,20 @@
     {
       "name": "soft/slate/equals",
       "type": "linear",
-      "angleDeg": 180,
+      "angleDeg": 150,
       "stops": [
         {
-          "hex": "#5B6B7F",
+          "hex": "#5B757F",
           "alpha": 1,
           "pos": 0
         },
         {
-          "hex": "#4B5B6E",
+          "hex": "#5B6B7F",
           "alpha": 1,
           "pos": 0.5
         },
         {
-          "hex": "#3B4A5C",
+          "hex": "#635B7F",
           "alpha": 1,
           "pos": 1
         }
@@ -3089,20 +3089,20 @@
     {
       "name": "soft/slate/equals-night",
       "type": "linear",
-      "angleDeg": 180,
+      "angleDeg": 150,
       "stops": [
         {
-          "hex": "#8691A0",
+          "hex": "#728891",
           "alpha": 1,
           "pos": 0
         },
         {
-          "hex": "#7D8A9A",
+          "hex": "#7C8999",
           "alpha": 1,
           "pos": 0.5
         },
         {
-          "hex": "#758393",
+          "hex": "#88829E",
           "alpha": 1,
           "pos": 1
         }

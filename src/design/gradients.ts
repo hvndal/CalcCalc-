@@ -112,8 +112,6 @@ export function toLinearProps(spec: LinearSpec): { colors: [string, string, ...s
   };
 }
 
-const stops2 = (a: string, b: string): GradientStop[] => [{ hex: a, alpha: 1, pos: 0 }, { hex: b, alpha: 1, pos: 1 }];
-const stops3 = (a: string, b: string, c: string): GradientStop[] => [{ hex: a, alpha: 1, pos: 0 }, { hex: b, alpha: 1, pos: 0.5 }, { hex: c, alpha: 1, pos: 1 }];
 
 // ---------------------------------------------------------------------------------------------------------------
 // the colourway-dependent specs (version 2: "soft light")
@@ -140,23 +138,45 @@ export function opKey(fill: string): LinearSpec {
   return { angleDeg: 160, stops: ramp([mix(fill, WHITE, 0.4), mix(fill, WHITE, 0.18), fill]) };
 }
 
+/** Rotate a colour's hue by `deg` degrees (keeps saturation and lightness). */
+function shiftHue(hex: string, deg: number): string {
+  const [r, g, b] = toRgb(hex).map((v) => v / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  if (d === 0) return hex;
+  const s = d / (1 - Math.abs(2 * l - 1));
+  let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = (h * 60 + deg + 360) % 360;
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+  const [r1, g1, b1] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return toHex([(r1 + m) * 255, (g1 + m) * 255, (b1 + m) * 255]);
+}
+
 /**
- * The = key, the buy button. A smooth single-hue ramp from the accent (pulled toward its ink only as far as the paper
- * text needs for 4.5:1) down to the accent ink: zine runs about #4859ED to #3F4FE0, no pink, no second hue.
- * Night: the accent lifted toward white just far enough that the dark text of that theme reads at 4.5:1.
+ * The = key, the buy button: the one key meant to be pressed, so it is the most colourful thing on the page. A
+ * diagonal sweep through three neighbouring hues of the colourway's accent (zine: azure, blue, violet), each pulled
+ * toward the deep ink only as far as the paper text needs for 4.5:1. The hues stay close (about 50 degrees in all):
+ * vivid, but still one family, never pink into blue. Night: the same hues lifted toward white until the dark text of
+ * that theme reads at 4.5:1.
  */
 export function equals(cw: ColorwayId, themeId: ThemeId): LinearSpec {
-  const { accent, accentInk } = colorways[cw];
+  const { accent } = colorways[cw];
   const fg = themes[themeId].onAccent;
+  const hues = [shiftHue(accent, -16), accent, shiftHue(accent, 40)];
   if (themeId === 'carbon') {
-    let t = 0;
-    while (t < 1 && contrast(mix(accent, WHITE, t), fg) < 4.6) t += 0.02;
-    return { angleDeg: 180, stops: ramp([mix(accent, WHITE, Math.min(1, t + 0.1)), mix(accent, WHITE, Math.min(1, t + 0.05)), mix(accent, WHITE, t)]) };
+    const fit = (hex: string) => {
+      let t = 0;
+      while (t < 1 && contrast(mix(hex, WHITE, t), fg) < 4.6) t += 0.02;
+      return mix(hex, WHITE, Math.min(1, t + 0.04));
+    };
+    return { angleDeg: 150, stops: ramp(hues.map(fit)) };
   }
-  let t = 0;
-  while (t < 1 && contrast(mix(accent, accentInk, t), fg) < 4.6) t += 0.02;
-  const top = mix(accent, accentInk, t);
-  return { angleDeg: 180, stops: ramp([top, mix(top, accentInk, 0.5), accentInk]) };
+  const deep = deepInk(cw);
+  const fit = (hex: string) => {
+    let t = 0;
+    while (t < 1 && contrast(mix(hex, deep, t), fg) < 4.6) t += 0.02;
+    return mix(hex, deep, t);
+  };
+  return { angleDeg: 150, stops: ramp(hues.map(fit)) };
 }
 /** The text colour that goes on `equals`. */
 export function equalsText(themeId: ThemeId): string {

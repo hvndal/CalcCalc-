@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Rat } from '../../engine/rat';
 import { MORTGAGE_NOTE_KEYS, amortize, mortgage, type Mortgage, type MortgageInput } from '../../engine/loans';
 import { shotStr } from '../../shot/params';
-import { Card, Pill, ResultLand, Row, Rule, ShareLink, Text, useTheme } from '../../ui';
+import { Card, DragBar, Pill, ResultLand, Row, Rule, ShareLink, Text, useTheme } from '../../ui';
 import { useSettled } from '../../ui/Receipt';
 import { Schedule } from './Schedule';
 import { WhatIf } from './WhatIf';
@@ -81,6 +81,7 @@ export function MortgagePanel({ seed }: { seed?: MortgageSeed }) {
         <Fld example={kind === 'percent' ? '20' : m(8000000n)} flex={1} label={t(kind === 'percent' ? 'loans.m.downPct' : 'loans.m.downAmount')} value={down} onChangeText={setDown} keyboardType="decimal-pad" digits invalid={!!down.trim() && !d} />
         <Fld example="6.5" flex={1} label={t('loans.rate')} value={rate} onChangeText={setRate} keyboardType="decimal-pad" digits invalid={!!rate.trim() && !rt} />
       </View>
+      <DragBar label={t('loans.rate')} value={Math.min(20, Math.max(0, rt ? rt.toNumber() : 0))} min={0} max={20} step={0.25} tickEvery={5} format={(v) => `${v}%`} onChange={(v) => setRate(String(v))} />
       <Row style={{ marginBottom: 12 }}>
         <Pill label={t('loans.m.asPercent')} selected={kind === 'percent'} onPress={() => setKind('percent')} />
         <Pill label={t('loans.m.asAmount')} selected={kind === 'amount'} onPress={() => setKind('amount')} />

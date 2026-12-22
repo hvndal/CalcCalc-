@@ -68,10 +68,12 @@ describe('soft light rules', () => {
       spec.stops.forEach((s, i) => { if (i) expect([name, s.pos > spec.stops[i - 1].pos]).toEqual([name, true]); });
     }
   });
-  it('is one hue per gradient: no two saturated stops more than 30 degrees apart (no pink-to-blue)', () => {
+  it('is one hue per gradient: no two saturated stops more than 30 degrees apart (no pink-to-blue); the = key may sweep 60', () => {
     for (const { name, spec } of all()) {
       const hs = spec.stops.filter((s) => s.alpha > 0).map((s) => hue(s.hex)).filter((x) => x.s > 0.1);
-      for (const a of hs) for (const b of hs) expect([name, hueGap(a.h, b.h) <= 30]).toEqual([name, true]);
+      // the = key is the one colourful gradient: it may sweep through about 55 degrees of neighbouring hues
+      const limit = /\/equals/.test(name) ? 60 : 30;
+      for (const a of hs) for (const b of hs) expect([name, hueGap(a.h, b.h) <= limit]).toEqual([name, true]);
     }
   });
   it('the page is mostly white: the glow is white, the vignette is oat, the whisper is at most 12%', () => {
@@ -91,10 +93,12 @@ describe('soft light rules', () => {
     }
     expect(WHISPER_ALPHA.paper).toBe(0.1);
   });
-  it('the = key is a single-hue blue (zine: blue toward blueInk), never pink', () => {
+  it('the = key is the colourful one: a sweep through neighbouring hues of the accent (zine: azure, blue, violet), never pink', () => {
     const e = equals('zine', 'paper');
-    expect(e.stops[e.stops.length - 1].hex).toBe(palette.blueInk);
-    for (const s of e.stops) expect(hueGap(hue(s.hex).h, hue(palette.blue).h)).toBeLessThan(10);
+    expect(e.stops).toHaveLength(3);
+    const hues = e.stops.map((s) => hue(s.hex).h);
+    expect(hueGap(hues[0], hues[2])).toBeGreaterThan(30);
+    for (const h of hues) expect(hueGap(h, hue(palette.blue).h)).toBeLessThan(60);
   });
   it('the selected pill is the fill into a slightly lighter fill', () => {
     const p = pillFill(colorways.zine.fill);

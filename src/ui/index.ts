@@ -10,6 +10,7 @@ export * from './DecimalView';
 export * from './Art';
 export * from './ShareCard';
 export * from './Press';
+export * from './DragBar';
 export * from './Motion';
 export * from './ResultLand';
 export * from './motionPlan';

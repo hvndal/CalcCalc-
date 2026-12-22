@@ -37,14 +37,14 @@ export function DecimalView({ decimal, label, variant = 'small', style }: Props)
       accessibilityRole="text"
       accessibilityLabel={`${label ? `${label} ` : ''}${decimalSpoken(decimal, (k, v) => t(k, v ?? {}))}`}
       // a bare "= 0.25" is maths and reads left to right everywhere; with a word in front the line follows the page
-      style={[{ flexDirection: 'row', alignItems: 'flex-end', direction: label ? undefined : 'ltr' }, style]}
+      style={[{ flexDirection: 'row', alignItems: 'flex-end', flexShrink: 1, direction: label ? undefined : 'ltr' }, style]}
     >
       <Text variant={variant} tone="soft">{label ? `${label} ${sign}` : sign}</Text>
       {/* a spacer, not a start/end margin: those follow the app's direction, not this row's */}
       <View style={{ width: size * 0.6 }} />
       {/* digits always read left to right, also inside a right-to-left page */}
-      <View style={{ flexDirection: 'row', alignItems: 'flex-end', direction: 'ltr' }}>
-        <Text variant={variant} tone="soft" style={num}>{decimal.lead}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', flexShrink: 1, direction: 'ltr' }}>
+        <Text variant={variant} tone="soft" style={num} numberOfLines={decimal.repeat ? undefined : 1} ellipsizeMode={decimal.ellipsis ? "clip" : "tail"}>{decimal.lead}</Text>
         {decimal.repeat ? (
           <View>
             <Text variant={variant} tone="soft" style={num}>{decimal.repeat}</Text>

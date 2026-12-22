@@ -1,10 +1,11 @@
-import React from 'react';
-import Animated from 'react-native-reanimated';
+import React, { useEffect } from 'react';
+import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { Pressable, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { geometry, motion } from '../design/tokens';
 import type { Feel } from '../feel/feel';
 import { useTheme } from './theme';
 import { usePressMotion, useSinkStyle } from './Press';
+import { useQuiet } from './Motion';
 import { OnFill, Text } from './Text';
 import { GradientFill, topBand } from './Gradient';
 import { KEY_HIGHLIGHT_HEIGHT, equals, keyHighlight, opKey } from './gradientPlan';
@@ -31,13 +32,42 @@ interface Props {
   feelOnDown?: boolean;
   /** Overrides what touch-down feels like (default: 'equals' for the primary key, 'key' otherwise). */
   feelKind?: Feel;
+  /**
+   * The primary key invites a press: a soft band of light sweeps across it every few seconds, in four-frame steps like
+   * the rest of the app's motion. Only while there is something to press it for; never under Reduce Motion or calm.
+   */
+  invite?: boolean;
+}
+
+/** The sweep of light across the = key. Decorative: touch-through and hidden from screen readers. */
+function Shine({ width }: { width: number }) {
+  const quiet = useQuiet();
+  const v = useSharedValue(0);
+  useEffect(() => {
+    if (quiet !== 'full' || width <= 0) { v.set(0); return; }
+    v.set(withRepeat(withSequence(
+      withDelay(2200, withTiming(1, { duration: 700, easing: Easing.steps(7) })),
+      withTiming(0, { duration: 1 }),
+    ), -1));
+    return () => cancelAnimation(v);
+  }, [quiet, width, v]);
+  const a = useAnimatedStyle(() => ({ opacity: v.get() > 0 ? 0.42 : 0, transform: [{ translateX: -30 + v.get() * (width + 60) }, { rotate: '18deg' }] }));
+  return (
+    <Animated.View
+      pointerEvents="none"
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={[{ position: 'absolute', top: -24, bottom: -24, width: 22, backgroundColor: '#FFFFFF' }, a]}
+    />
+  );
 }
 
 /**
  * A keycap: presses into its own hard shadow with a light haptic. Tier 1 motion: the offset closes 3 pt to 0 in 50 ms
  * and opens again in 50 ms. No spring, no bounce, no scale, on every kind of key.
  */
-export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, digits, sub, onLongPress, labelStyle, disabled, feelOnDown = true, feelKind }: Props) {
+export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, digits, sub, onLongPress, labelStyle, disabled, feelOnDown = true, feelKind, invite }: Props) {
+  const [w, setW] = React.useState(0);
   const { t, fill, accent, themeId, colorwayId } = useTheme();
   const sh = geometry.shadow.key;
   const bg = kind === 'primary' ? accent : kind === 'op' ? fill : kind === 'danger' ? t.danger : kind === 'ghost' ? t.bg : t.surface;
@@ -62,8 +92,10 @@ export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, d
       <View style={{ flex: 1, marginRight: sh, marginBottom: sh, opacity: disabled ? 0.5 : 1 }}>
         <View style={{ position: 'absolute', left: sh, top: sh, right: -sh, bottom: -sh, backgroundColor: t.shadow }} />
         <Animated.View
+          onLayout={invite ? (e) => setW(e.nativeEvent.layout.width) : undefined}
           style={[{
             flex: 1,
+            overflow: invite ? 'hidden' : undefined,
             backgroundColor: bg,
             borderWidth: geometry.border,
             borderColor: t.border,
@@ -73,6 +105,7 @@ export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, d
         >
           {face ? <GradientFill spec={face} /> : null}
           {kind !== 'ghost' ? <GradientFill spec={keyHighlight(themeId)} style={topBand(KEY_HIGHLIGHT_HEIGHT)} /> : null}
+          {invite && kind === 'primary' ? <Shine width={w} /> : null}
           {/* operator keys sit on a pastel fill: keep the dark ink there in the Night theme too */}
           <OnFill.Provider value={kind === 'op'}>
             <Text variant="key" tone={fg as 'ink' | 'onAccent'} style={[digits ? { fontFamily: 'CourierPrime_700Bold' } : undefined, labelStyle]}>

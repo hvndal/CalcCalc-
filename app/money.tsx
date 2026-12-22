@@ -13,7 +13,7 @@ import { i18n } from '../src/i18n';
 import { shotEnum, shotNum, shotStr } from '../src/shot/params';
 import { clearPendingMoneyTarget, peekPendingMoneyTarget } from '../src/modules/pending';
 import type { ModuleExample } from '../src/modules/examples';
-import { Card, Enter, Field, Pill, ResultLand, Row, Rule, Screen, ShareLink, Stepper, Text, useTheme, withTool } from '../src/ui';
+import { Card, DragBar, Enter, Field, Pill, ResultLand, Row, Rule, Screen, ShareLink, Stepper, Text, useTheme, withTool } from '../src/ui';
 import { CoinSlot, Receipt, useSettled } from '../src/ui/Receipt';
 import { Notes, Notice } from '../src/modules/everyday/kit';
 import { isExactWithin, shownNumber, shownPercent } from '../src/modules/everyday/format';
@@ -122,6 +122,7 @@ function Split({ seed }: { seed?: SplitSeed }) {
         ))}
         <Pill label={t('money.roundUp')} selected={up} onPress={() => setUp((v) => !v)} />
       </Row>
+      <DragBar label={t('money.tipPct')} value={Math.min(40, Math.max(0, pct ? pct.toNumber() : 0))} min={0} max={40} tickEvery={10} format={(v) => `${v}%`} onChange={(v) => setTipText(String(v))} />
       <View style={{ flexDirection: 'row', marginBottom: 12 }}>
         <Stepper label={t('money.people')} value={people} onChange={setPeople} />
       </View>
@@ -201,6 +202,7 @@ function Discount({ seed }: { seed?: DiscountSeed }) {
         <Fld example="25" flex={1} label={t('money.discountPct')} value={off} onChangeText={setOff} keyboardType="decimal-pad" digits invalid={!!off.trim() && !d} />
         <Fld example="8" flex={1} label={t('money.taxPct')} value={tax} onChangeText={setTax} keyboardType="decimal-pad" digits invalid={!!tax.trim() && !x} />
       </View>
+      <DragBar label={t('money.discountPct')} value={Math.min(90, Math.max(0, d ? d.toNumber() : 0))} min={0} max={90} step={5} tickEvery={25} format={(v) => `${v}%`} onChange={(v) => setOff(String(v))} />
       {out ? (
         <>
           <ResultLand resultKey={landed} skipOn={live} minHeight={130}>
@@ -299,6 +301,7 @@ function PercentOf() {
   return (
     <>
       <Fld example="18" label={t('money.pct.percent')} value={pct} onChangeText={setPct} keyboardType="decimal-pad" digits invalid={!!pct.trim() && !p} />
+      <DragBar label={t('money.pct.percent')} value={Math.min(100, Math.max(0, p ? p.toNumber() : 0))} min={0} max={100} tickEvery={25} format={(v) => `${v}%`} onChange={(v) => setPct(String(v))} />
       <Fld example="240" label={t('money.pct.ofNumber')} value={base} onChangeText={setBase} keyboardType="decimal-pad" digits invalid={!!base.trim() && !x} />
       {res && p && x ? (
         <PctOut

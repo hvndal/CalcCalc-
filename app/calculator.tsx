@@ -293,6 +293,7 @@ function Calculator() {
         sub={word}
         accessibilityLabel={word ?? (k.fn === 'del' ? t('calc.delete') : k.fn === 'neg' ? t('calc.negate') : undefined)}
         feelOnDown={k.fn !== 'eq'}
+        invite={k.fn === 'eq' && !!expr.trim() && !committed}
         style={style}
         onLongPress={card ? () => setWhy({ symbol: k.l, why: card }) : undefined}
         onPress={() => press(k)}

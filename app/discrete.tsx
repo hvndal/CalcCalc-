@@ -1,4 +1,4 @@
-import { Land } from '../src/ui/Motion';
+import { Enter, Land } from '../src/ui/Motion';
 import React, { useMemo, useState } from 'react';
 import { Keyboard, TextInput, View } from 'react-native';
 import { Press } from '../src/ui/Press';
@@ -18,13 +18,15 @@ import { usePro } from '../src/state/pro';
 import { shotEnum, shotNum } from '../src/shot/params';
 import { Card, Key, OnFill, Pill, Row, Screen, ShareLink, Text, useTheme, withTool } from '../src/ui';
 import { Flow, LitRow } from '../src/ui/Flow';
+import { SetsTab } from '../src/modules/logic/Sets';
+import { SimplifyTab } from '../src/modules/logic/Simplify';
 
 const SYM = { fontFamily: 'JetBrainsMono_700Bold' } as const;
 const MONO = { fontFamily: 'CourierPrime_400Regular' } as const;
 /** The symbol keys. Letters first, then the connectives in binding order. */
 const STRIP = ['p', 'q', 'r', '¬', '∧', '∨', '→', '↔', '(', ')'] as const;
 
-type Tab = 'argument' | 'table';
+type Tab = 'argument' | 'table' | 'simplify' | 'sets';
 interface Seed { n: number; tab: Tab; premises: string[]; conclusion: string }
 
 const read = (text: string): ParseResult => parseFormula(text);
@@ -373,7 +375,7 @@ function Discrete() {
       : { n, tab: 'argument', premises: split.premises, conclusion: split.conclusion };
   };
   const [seed, setSeed] = useState<Seed>(() => seedOf(Math.min(2, Math.max(0, shotNum('ex', 0))), 0));
-  const [tab, setTab] = useState<Tab>(() => shotEnum('tab', ['argument', 'table'] as const, seed.tab));
+  const [tab, setTab] = useState<Tab>(() => shotEnum('tab', ['argument', 'table', 'simplify', 'sets'] as const, seed.tab));
   // without Pro the screen stays on its first example, which is fully worked and free to read
   const locked = !isPro;
   // always handed to the header, so a task chosen on Home is used up here and cannot fire on a later visit
@@ -396,13 +398,17 @@ function Discrete() {
         <Row style={{ marginBottom: 8 }}>
           <Pill label={t('logic.argument')} selected={tab === 'argument'} onPress={() => switchTab('argument')} />
           <Pill label={t('logic.table')} selected={tab === 'table'} onPress={() => switchTab('table')} />
+          <Pill label={t('logic.simplify')} selected={tab === 'simplify'} onPress={() => switchTab('simplify')} />
+          <Pill label={t('logic.sets')} selected={tab === 'sets'} onPress={() => switchTab('sets')} />
         </Row>
       )}
       {/* The argument stays mounted while the table is shown, so typed premises and the conclusion survive a tab switch. */}
       <View style={{ display: locked || tab === 'argument' ? 'flex' : 'none' }}>
         <Argument key={`a${forArgument.n}`} seed={locked ? first : forArgument} locked={locked} />
       </View>
-      {locked || tab === 'argument' ? null : <TruthTableTab key={`t${forTable.n}`} seed={forTable} />}
+      {locked || tab !== 'table' ? null : <TruthTableTab key={`t${forTable.n}`} seed={forTable} />}
+      {locked || tab !== 'simplify' ? null : <Enter key="simplify"><SimplifyTab initial="(p ∧ q) ∨ (p ∧ ¬q) ∨ (¬p ∧ q)" /></Enter>}
+      {locked || tab !== 'sets' ? null : <Enter key="sets"><SetsTab /></Enter>}
     </Screen>
   );
 }
