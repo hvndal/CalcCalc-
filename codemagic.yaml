@@ -1,0 +1,202 @@
+workflows:
+  ios-testflight:
+    name: CalcCalc iOS TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: turnfork-admin
+    environment:
+      vars:
+        APPLE_TEAM_ID: UM7HFC7Z5H
+        EXPO_PUBLIC_SUPPORT_EMAIL: harmanify@protonmail.com
+        EXPO_PUBLIC_APP_STORE_ID: "6849864105"
+      node: 22
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install dependencies
+        script: npm ci
+
+      - name: Generate iOS project (Expo prebuild)
+        script: |
+          set -euo pipefail
+          npx expo prebuild --platform ios --clean --non-interactive
+          WORKSPACE="$(ls -d ios/*.xcworkspace | head -n 1)"
+          SCHEME="$(basename "$WORKSPACE" .xcworkspace)"
+          INFO_PLIST="ios/${SCHEME}/Info.plist"
+          # Fail fast if Guideline 2.5.4 background audio mode ever sneaks in
+          if /usr/libexec/PlistBuddy -c "Print :UIBackgroundModes" "$INFO_PLIST" 2>/dev/null | grep -q "audio"; then
+            echo "error: UIBackgroundModes contains 'audio' in ${INFO_PLIST}" >&2
+            exit 1
+          fi
+          echo "Verified: no 'audio' entry in UIBackgroundModes (${INFO_PLIST})."
+
+      - name: Install CocoaPods
+        script: |
+          set -euo pipefail
+          cd ios && pod install
+
+      - name: Archive, sign and upload to TestFlight
+        script: |
+          set -euo pipefail
+          mkdir -p build/logs build/keys
+
+          # Support both Codemagic's app_store_connect integration vars and manual apple_credentials vars
+          ASC_KEY_ID="${APP_STORE_CONNECT_KEY_IDENTIFIER:-${ASC_KEY_ID:-}}"
+          ASC_ISSUER_ID="${APP_STORE_CONNECT_ISSUER_ID:-${ASC_ISSUER_ID:-}}"
+          ASC_KEY_P8="${APP_STORE_CONNECT_PRIVATE_KEY:-${ASC_KEY_P8:-}}"
+
+          missing=0
+          for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do
+            if [ -z "${!v:-}" ]; then
+              echo "error: $v is not set." >&2
+              missing=1
+            fi
+          done
+          [ "$missing" -eq 0 ] || exit 1
+
+          KEY_PATH="$PWD/build/keys/AuthKey_${ASC_KEY_ID}.p8"
+          export KEY_PATH ASC_KEY_P8
+          python3 - <<'PY'
+          import base64, os, re, sys
+
+          key_path = os.environ["KEY_PATH"]
+          raw = os.environ.get("ASC_KEY_P8", "").strip()
+          if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in ("'", '"'):
+              raw = raw[1:-1].strip()
+
+          def fmt_pem(label, body_str):
+              body = re.sub(r"\s+", "", body_str)
+              lines = [body[i:i+64] for i in range(0, len(body), 64)]
+              return f"-----BEGIN {label}-----\n" + "\n".join(lines) + f"\n-----END {label}-----\n"
+
+          def normalize(val):
+              if val.startswith("@file:") and os.path.isfile(val[6:]):
+                  return "at_file", open(val[6:], "r", encoding="utf-8", errors="ignore").read()
+              if val.startswith("@env:"):
+                  inner = os.environ.get(val[5:], "")
+                  return "at_env", inner
+              if "\n" not in val and len(val) < 512 and os.path.isfile(val):
+                  return "file", open(val, "r", encoding="utf-8", errors="ignore").read()
+              return "inline", val
+
+          src_kind, txt = normalize(raw)
+          if src_kind == "at_env":
+              src_kind, txt = normalize(txt)
+          txt = txt.replace("\\r\\n", "\n").replace("\\n", "\n").replace("\r\n", "\n").replace("\r", "\n")
+
+          pem = None
+          mode = None
+          for label in ("PRIVATE KEY", "EC PRIVATE KEY", "RSA PRIVATE KEY"):
+              m = re.search(rf"-----BEGIN {label}-----(.*?)-----END {label}-----", txt, re.S)
+              if m:
+                  pem = fmt_pem(label, m.group(1))
+                  mode = f"{src_kind}:pem:{label}"
+                  break
+
+          if pem is None:
+              compact = re.sub(r"\s+", "", txt)
+              for fn in (base64.b64decode, base64.urlsafe_b64decode):
+                  try:
+                      padded = compact + "=" * (-len(compact) % 4)
+                      dec = fn(padded)
+                  except Exception:
+                      continue
+                  dec_txt = dec.decode("utf-8", errors="ignore")
+                  for label in ("PRIVATE KEY", "EC PRIVATE KEY", "RSA PRIVATE KEY"):
+                      m = re.search(rf"-----BEGIN {label}-----(.*?)-----END {label}-----", dec_txt, re.S)
+                      if m:
+                          pem = fmt_pem(label, m.group(1))
+                          mode = f"{src_kind}:b64_pem:{label}"
+                          break
+                  if pem is not None:
+                      break
+                  if dec.startswith(b"\x30") and len(dec) > 64:
+                      pem = fmt_pem("PRIVATE KEY", base64.b64encode(dec).decode("ascii"))
+                      mode = f"{src_kind}:b64_der"
+                      break
+
+          if pem is None:
+              print(
+                  f"error: could not parse ASC_KEY_P8 (src={src_kind}, len={len(raw)}, "
+                  f"has_at={raw.startswith('@')}, has_begin={'BEGIN' in txt}, "
+                  f"has_dash={'---' in txt}, newlines={raw.count(chr(10))})",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+
+          with open(key_path, "w", encoding="utf-8") as f:
+              f.write(pem)
+          os.chmod(key_path, 0o600)
+          print(f"== Parsed ASC key cleanly (mode={mode}, out_bytes={len(pem)})")
+          PY
+          chmod 600 "$KEY_PATH"
+          trap 'rm -f "$KEY_PATH"' EXIT
+          openssl pkey -in "$KEY_PATH" -noout || { echo "error: parsed .p8 failed openssl validation." >&2; exit 1; }
+
+          # Timestamp build number (> 8, monotonically increasing for App Store Connect)
+          BUILD_NUM="$(date -u +%y%m%d%H%M)"
+          WORKSPACE="$(ls -d ios/*.xcworkspace | head -n 1)"
+          SCHEME="$(basename "$WORKSPACE" .xcworkspace)"
+          INFO_PLIST="ios/${SCHEME}/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${BUILD_NUM}" "$INFO_PLIST"
+          echo "== Archiving ${SCHEME} 1.0.0 (build ${BUILD_NUM}) from ${WORKSPACE}"
+
+          xcodebuild archive \
+            -workspace "$WORKSPACE" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$PWD/build/${SCHEME}.xcarchive" \
+            -derivedDataPath "$PWD/build/DerivedData" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUM" \
+            CODE_SIGNING_ALLOWED=NO \
+            > build/logs/archive.log 2>&1 || {
+              grep -E "error:|\*\* ARCHIVE" build/logs/archive.log | sort -u | head -n 100 || true
+              tail -80 build/logs/archive.log
+              exit 1
+            }
+
+          grep -q "ARCHIVE SUCCEEDED" build/logs/archive.log || {
+            echo "error: ARCHIVE SUCCEEDED not found in archive.log" >&2
+            tail -80 build/logs/archive.log
+            exit 1
+          }
+
+          cat > build/ExportOptions.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          PLIST
+
+          echo "== Exporting and uploading ${SCHEME} 1.0.0 (${BUILD_NUM}) to TestFlight"
+          xcodebuild -exportArchive \
+            -archivePath "$PWD/build/${SCHEME}.xcarchive" \
+            -exportOptionsPlist build/ExportOptions.plist \
+            -exportPath build/export \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            > build/logs/export.log 2>&1 || {
+              tail -80 build/logs/export.log
+              exit 1
+            }
+
+          grep -q "EXPORT SUCCEEDED" build/logs/export.log || {
+            tail -80 build/logs/export.log
+            exit 1
+          }
+          echo "== Uploaded ${SCHEME} 1.0.0 (${BUILD_NUM}) to TestFlight!"
+    artifacts:
+      - build/logs/*
