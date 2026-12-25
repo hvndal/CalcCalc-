@@ -1,0 +1,15 @@
+{
+  "apply": false,
+  "base": { "territory": "USA", "currency": "USD" },
+  "products": {
+    "calccalc.pro.monthly": { "kind": "subscription", "period": "ONE_MONTH", "price": "3.99", "name": "calcCalc Pro Monthly" },
+    "calccalc.pro.yearly": { "kind": "subscription", "period": "ONE_YEAR", "price": "24.99", "name": "calcCalc Pro Yearly" },
+    "calccalc.pro.lifetime": { "kind": "lifetime", "price": "39.99", "name": "calcCalc Pro Lifetime" }
+  },
+  "description": "Colorways, logic, lab and app icons",
+  "group": "calcCalc Pro",
+  "discounts": {
+    "0.60": ["POL", "CZE", "HUN", "ROU", "SVK", "BGR", "HRV", "CHL", "MYS", "THA", "MEX", "COL", "PER"],
+    "0.70": ["BRA", "ARG", "IND", "TUR", "EGY", "PAK", "NGA", "IDN", "PHL", "VNM", "BGD", "KEN", "UKR"]
+  }
+}

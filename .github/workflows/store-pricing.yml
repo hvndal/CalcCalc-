@@ -1,0 +1,41 @@
+name: CalcCalc store pricing
+
+# Runs scripts/asc-pricing.py when the price list changes. It only changes App Store Connect when
+# store/pricing/pricing.json says "apply": true.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/wonderful-lovelace-8o30sh
+    paths:
+      - store/pricing/pricing.json
+      - scripts/asc-pricing.py
+      - .github/workflows/store-pricing.yml
+
+concurrency:
+  group: calccalc-store-pricing
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: pip install --quiet pyjwt==2.* cryptography
+
+      - name: Write the API key file
+        run: python3 scripts/asc-api-key.py "$RUNNER_TEMP/asc-key.json"
+
+      - name: Prices
+        run: python3 scripts/asc-pricing.py "$RUNNER_TEMP/asc-key.json"
+
+      - name: Remove the key file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/asc-key.json"
