@@ -1,1 +1,1 @@
-calcCalc: Fraction Calculator
+calcCalc: Math Swiss Knife

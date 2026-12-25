@@ -1,1 +1,1 @@
-calcCalc: Fraction Calculator
+calcCalc: All-in-One Maths

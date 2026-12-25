@@ -1,1 +1,1 @@
-mortgage,discount,tip,converter,recipe,split,bill,inch,gram,calculus,integral,logic,matrix,gcd,maths
+mortgage,discount,tip,percent,bmi,converter,recipe,split,bill,inch,gram,calculus,logic,matrix,prime

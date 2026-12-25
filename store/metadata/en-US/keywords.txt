@@ -1,1 +1,1 @@
-mortgage,bill,converter,cup,decimal,discount,feet,prime,split,calculus,integral,logic,matrix,gcd
+mortgage,bill,converter,cup,decimal,discount,feet,prime,split,integral,matrix,gcd,tip,bmi,truth
