@@ -4,7 +4,7 @@
   "products": {
     "calccalc.pro.monthly": { "kind": "subscription", "period": "ONE_MONTH", "price": "3.99", "name": "calcCalc Pro Monthly" },
     "calccalc.pro.yearly": { "kind": "subscription", "period": "ONE_YEAR", "price": "24.99", "name": "calcCalc Pro Yearly" },
-    "calccalc.pro.lifetime": { "kind": "lifetime", "price": "9.99", "name": "calcCalc Pro Lifetime" }
+    "calccalc.pro.lifetime": { "kind": "lifetime", "price": "39.99", "name": "calcCalc Pro Lifetime" }
   },
   "description": "Colorways, logic, lab and app icons",
   "group": "calcCalc Pro",
