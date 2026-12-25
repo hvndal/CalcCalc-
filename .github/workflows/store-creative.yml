@@ -82,7 +82,7 @@ jobs:
               search_group = pick_group.call("APP_STORE_SEARCH_RESULTS_ASSET", 3840, 2560)
 
               assets = []
-              Dir.glob("store/creative/*/").sort.each do |dir|
+              Dir.glob(File.expand_path("../store/creative/*/")).sort.each do |dir|
                 locale = File.basename(dir)
                 next if locale == "art"
                 hdr = File.join(dir, "header-21x9.png")
@@ -92,6 +92,7 @@ jobs:
               end
 
               UI.message("Uploading #{assets.length} creative assets across #{assets.map { |a| a[:locale] }.uniq.length} locales")
+              raise "No creative assets found!" if assets.empty?
 
               deliver(
                 api_key: api_key,
@@ -100,6 +101,7 @@ jobs:
                 metadata_path: File.expand_path("#{ENV.fetch('RUNNER_TEMP')}/empty-meta"),
                 screenshots_path: File.expand_path("#{ENV.fetch('RUNNER_TEMP')}/empty-shots"),
                 creative_assets: assets,
+                overwrite_creative_assets: true,
                 skip_binary_upload: true,
                 skip_screenshots: true,
                 skip_metadata: true,
