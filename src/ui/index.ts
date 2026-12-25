@@ -14,3 +14,4 @@ export * from './DragBar';
 export * from './Motion';
 export * from './ResultLand';
 export * from './motionPlan';
+export * from './Icon';

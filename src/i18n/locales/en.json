@@ -1804,5 +1804,8 @@
     "feedback": "Send feedback",
     "feedbackHint": "Opens an email to us. It stays between us and is not posted anywhere.",
     "feedbackSubject": "calcCalc feedback"
+  },
+  "header": {
+    "back": "back"
   }
 }

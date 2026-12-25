@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Platform, ScrollView, useWindowDimensions, View, type TextStyle } from 'react-native';
-import { router } from 'expo-router';
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -11,13 +10,8 @@ import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
 import { shotStr } from '../src/shot/params';
 import { geometry, motion } from '../src/design/tokens';
-import { HowItWorks } from '../src/modules/switcher/HowItWorks';
-import { ModuleSwitcher } from '../src/modules/switcher/ModuleSwitcher';
-import { takePendingExample } from '../src/modules/pending';
-import { getModule } from '../src/modules/registry';
-import { isRtl } from '../src/i18n/fontPolicy';
-import { DecimalView, Key, OnFill, Press, ResultLand, Text, useMotionMode, useTheme, withTool } from '../src/ui';
-import { GlassChip } from '../src/ui/Glass';
+import { ModuleHeader } from '../src/modules/switcher/ModuleHeader';
+import { DecimalView, IconButton, Key, OnFill, Press, ResultLand, Text, useMotionMode, useTheme, withTool } from '../src/ui';
 import { TRAVEL, flightOffset } from '../src/ui/answerTravel';
 import { decimalSpoken } from '../src/ui/decimalText';
 import type { ShareCard } from '../src/features/share';
@@ -32,7 +26,7 @@ import { WhySheet } from '../src/modules/assist/WhySheet';
 import { deleteLast, equalsFeel, equalsPlan, errorKey, SHAKE_STEPS } from '../src/modules/calculator/entry';
 import { decimalHero, negateExpr, percentLine } from '../src/modules/calculator/answerLine';
 import { useCalcHistory } from '../src/modules/calculator/historyStore';
-import { HistoryPill, HistorySheet } from '../src/modules/calculator/HistorySheet';
+import { HistorySheet } from '../src/modules/calculator/HistorySheet';
 import { ResultActions } from '../src/modules/calculator/ResultActions';
 import { ResultCard } from '../src/modules/calculator/ResultCard';
 import { ViewToggle, type AnswerView } from '../src/modules/calculator/ViewToggle';
@@ -140,23 +134,12 @@ function FormSwitch({ mixed, onToggle, label }: { mixed: boolean; onToggle: () =
   );
 }
 
-/** Hands over the example chosen on Home, once, when the screen first shows (what the shared header does for other screens). */
-function PendingExample({ onExample }: { onExample: (text: string) => void }) {
-  const { t } = useTranslation();
-  useEffect(() => {
-    const index = takePendingExample('calculator');
-    if (index !== null) onExample(t(getModule('calculator').examples[index]));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  return null;
-}
-
 /** Layout numbers shared by the card and the flight of the answer (see flightOffset). */
 const CARD_PAD = 16 + 2; // padding and the 2 pt border
 const LABEL_H = 44; // the label row above the answer: the "Exact answer" label and the mixed-number switch
 
 function Calculator() {
-  const { t, i18n: i18nHook } = useTranslation();
+  const { t } = useTranslation();
   const { fill, colorwayId } = useTheme();
   const lang = useSettings((s) => s.language) ?? i18n.language;
   const syntax = useMemo(() => resolveNumberSyntax(lang), [lang]);
@@ -276,9 +259,6 @@ function Calculator() {
   };
 
   const useEntry = (e: HistoryEntry) => { review.cancel(); setExpr(e.expr); setCommitted(false); setErr(null); setHistoryOpen(false); };
-  const arrow = isRtl(i18nHook.language) ? '→' : '←';
-  // a workspace opened by a deep link has nothing to go back to: land on the toolbox instead
-  const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   const renderKey = (k: KeyDef, style?: React.ComponentProps<typeof Key>['style']) => {
     // calm view only adds to a key (a word, a long press); it never moves, removes or changes one
@@ -305,20 +285,12 @@ function Calculator() {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <ScreenBackground />
-      <View style={{ paddingHorizontal: 20, paddingTop: 8 }}>
-        {/* the top row: back, the module pill and "?" (where you are, other workspaces, how it works), and History */}
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <GlassChip onPress={back} accessibilityLabel={t('home.title')} style={{ marginEnd: 8 }}>
-            <Text variant="small" tone="accent">{arrow}</Text>
-          </GlassChip>
-          <View style={{ flexDirection: 'row', alignItems: 'center', flexShrink: 1 }}>
-            <ModuleSwitcher moduleId="calculator" />
-            <HowItWorks moduleId="calculator" onExample={(ex) => loadExample(ex.text)} />
-          </View>
-          <View style={{ flex: 1 }} />
-          <HistoryPill onPress={() => setHistoryOpen(true)} />
-        </View>
-        <PendingExample onExample={loadExample} />
+      <View style={{ paddingHorizontal: 20, paddingTop: 4 }}>
+        <ModuleHeader
+          moduleId="calculator"
+          onExample={(ex) => loadExample(ex.text)}
+          action={<IconButton icon="history" onPress={() => setHistoryOpen(true)} label={t('calc.history')} testID="header-history" />}
+        />
         <WhySheet card={why} onClose={() => setWhy(null)} onTry={loadExample} />
         <HistorySheet visible={historyOpen} onClose={() => setHistoryOpen(false)} entries={history} onUse={useEntry} onRemove={removeHistory} onClear={clearHistory} />
       </View>

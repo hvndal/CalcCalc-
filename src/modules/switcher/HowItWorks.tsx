@@ -4,6 +4,7 @@ import { Press } from '../../ui/Press';
 import { useTranslation } from 'react-i18next';
 import { geometry } from '../../design/tokens';
 import { Card } from '../../ui/Card';
+import { IconButton } from '../../ui/Icon';
 import { Sheet } from '../../ui/Sheet';
 import { Text } from '../../ui/Text';
 import { useTheme } from '../../ui/theme';
@@ -21,12 +22,12 @@ interface Props {
 }
 
 /**
- * The "?" next to the module pill: what this mode does in one line, plus three concrete examples.
+ * The "?" in the header: what this mode does in one line, plus three concrete examples.
  * Fixed text from the registry and the locale file; nothing is generated.
  */
 export function HowItWorks({ moduleId, onExample }: Props) {
   const { t } = useTranslation();
-  const { t: th, fill } = useTheme();
+  const { fill } = useTheme();
   const [open, setOpen] = useState(false);
   const m = getModule(moduleId);
   const name = t(m.titleKey);
@@ -39,27 +40,7 @@ export function HowItWorks({ moduleId, onExample }: Props) {
 
   return (
     <>
-      <Press
-        onPress={() => setOpen(true)}
-        accessibilityRole="button"
-        accessibilityLabel={t('modules.how.title', { name })}
-        style={{ minHeight: geometry.hit, minWidth: geometry.hit, alignItems: 'center', justifyContent: 'center' }}
-      >
-        <View
-          style={{
-            width: 30,
-            height: 30,
-            borderRadius: geometry.radius.pill,
-            borderWidth: geometry.borderThin,
-            borderColor: th.border,
-            backgroundColor: th.surface,
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Text variant="bodyBold" style={[MONO, { lineHeight: 20 }]}>?</Text>
-        </View>
-      </Press>
+      <IconButton icon="help" onPress={() => setOpen(true)} label={t('modules.how.title', { name })} testID="header-help" />
       <Sheet visible={open} onClose={() => setOpen(false)} title={t('modules.how.title', { name })}>
         <Text variant="body" style={{ marginTop: 4 }}>{t(m.howKey)}</Text>
         <Text variant="small" tone="soft" style={{ marginTop: 12, marginBottom: 4 }}>

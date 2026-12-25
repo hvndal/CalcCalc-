@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 import { useSettings } from '../src/state/settings';
+import { HELP_AIDS } from '../src/features/numberHelp';
 import { usePro } from '../src/state/pro';
 import { purchases } from '../src/entitlements/purchases';
 import { ThemeProvider, useTheme } from '../src/ui/theme';
@@ -18,8 +19,7 @@ import { isRtl } from '../src/i18n/fontPolicy';
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 const FONTS = {
-  PixelifySans_500Medium: require('../assets/fonts/PixelifySans_500Medium.ttf'),
-  PixelifySans_700Bold: require('../assets/fonts/PixelifySans_700Bold.ttf'),
+  PixelifySans_400Regular: require('../assets/fonts/PixelifySans_400Regular.ttf'),
   CourierPrime_400Regular: require('../assets/fonts/CourierPrime_400Regular.ttf'),
   CourierPrime_700Bold: require('../assets/fonts/CourierPrime_700Bold.ttf'),
   Caveat_500Medium: require('../assets/fonts/Caveat_500Medium.ttf'),
@@ -69,6 +69,10 @@ export default function RootLayout() {
     patch.level = q.get('level');
     patch.purposes = q.get('purposes') ? q.get('purposes')!.split(',') : [];
     patch.assist = q.get('assist') === '1';
+    // number help: help=1 turns it on, helpOff=words,bands switches single aids off
+    patch.numberHelp = q.get('help') === '1';
+    const helpOff = (q.get('helpOff') ?? '').split(',');
+    patch.helpAids = Object.fromEntries(HELP_AIDS.map((a) => [a, !helpOff.includes(a)]));
     patch.space = q.get('space') === 'study' || q.get('space') === 'everyday' ? q.get('space') : null;
     useSettings.getState().set(patch);
     initI18n(useSettings.getState().language);

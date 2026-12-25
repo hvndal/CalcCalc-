@@ -82,7 +82,7 @@ const server = http.createServer((q, r) => {
 const port = server.address().port;
 
 // ---------- composer page ----------
-const pixelFont = fs.readFileSync(path.join(ROOT, 'assets/fonts/PixelifySans_700Bold.ttf')).toString('base64');
+const pixelFont = fs.readFileSync(path.join(ROOT, 'assets/fonts/PixelifySans_400Regular.ttf')).toString('base64');
 const COMPOSE_HTML = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:'PixelifyBold';src:url(data:font/ttf;base64,${pixelFont}) format('truetype');font-weight:700}
 *{box-sizing:border-box;margin:0;padding:0}

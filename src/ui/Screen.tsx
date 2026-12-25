@@ -5,14 +5,15 @@ import { palette } from '../design/tokens';
 import type { ModuleExample } from '../modules/examples';
 import type { ModuleId } from '../modules/registry';
 import { ModuleHeader } from '../modules/switcher/ModuleHeader';
-import { ArtChip } from './Art';
-import { OnFill, Text } from './Text';
+import { OnFill } from './Text';
 import { ScreenBackground } from './Gradient';
 
 import { useTheme } from './theme';
 
 interface ScreenProps {
   title: string;
+  /** Where back goes when it is not "the screen before". */
+  onBack?: () => void;
   children: React.ReactNode;
   /** The workspace this screen is: adds the module pill and the "?" to the header row. */
   moduleId?: ModuleId;
@@ -20,28 +21,16 @@ interface ScreenProps {
   onExample?: (example: ModuleExample) => void;
 }
 
-/** Standard tool screen: header row (back link, module pill, "?"), pixel title, scrolling body. */
-export function Screen({ title, children, moduleId, onExample }: ScreenProps) {
+/** Standard tool screen: the shared header (back, tool name, "?"), then a scrolling body. */
+export function Screen({ title, children, moduleId, onExample, onBack }: ScreenProps) {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <ScreenBackground />
-      <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
-        <ModuleHeader moduleId={moduleId} onExample={onExample} />
-        <ToolTitle title={title} moduleId={moduleId} />
+      <ScrollView contentContainerStyle={{ padding: 20, paddingTop: 4, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
+        <ModuleHeader moduleId={moduleId} title={title} onExample={onExample} onBack={onBack} />
         {children}
       </ScrollView>
     </SafeAreaView>
-  );
-}
-
-/** A tool screen's title with that tool's drawing beside it, on the tool's colour. */
-export function ToolTitle({ title, moduleId }: { title: string; moduleId?: ModuleId }) {
-  const { fill } = useTheme();
-  return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 4, marginBottom: 12 }}>
-      <Text variant="h1" accessibilityRole="header" style={{ flexShrink: 1, marginEnd: 12 }}>{title}</Text>
-      {moduleId ? <ArtChip kind={moduleId} fill={fill} size={56} /> : null}
-    </View>
   );
 }
 

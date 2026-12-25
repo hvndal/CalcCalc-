@@ -139,7 +139,7 @@ export const geometry = {
   border: 2, // ink outline on cards, keys, pills (pt)
   borderThin: 1.5, // pills / tags
   shadow: { card: 5, key: 3, pill: 2 }, // hard offset, no blur
-  radius: { card: 0, key: 0, pill: 999 }, // squares + pills, nothing in between
+  radius: { card: 0, key: 0, pill: 999, sheet: 28 }, // squares + pills; a sheet's top corners are the one iOS shape
   strip: { cellWidth: 20, height: 16 }, // checkered header strip (ink / pink)
   hit: 44, // minimum touch target
 } as const;
@@ -152,7 +152,9 @@ export const spacing = { 0: 0, 1: 4, 2: 8, 3: 12, 4: 16, 5: 24, 6: 32, 7: 48 } a
  * docs/font-coverage.md); never a proportional face.
  */
 export const fonts = {
-  display: { regular: 'PixelifySans_500Medium', bold: 'PixelifySans_700Bold' },
+  // Regular on purpose, for both names: in the bold weight the opening of C, c and e closes to a hairline and
+  // "calcCalc" reads as "oaloOalo". Never set digits in this face either (its 2 reads as 8).
+  display: { regular: 'PixelifySans_400Regular', bold: 'PixelifySans_400Regular' },
   body: { regular: 'CourierPrime_400Regular', bold: 'CourierPrime_700Bold' },
   script: { regular: 'Caveat_500Medium' },
   mono: { regular: 'CourierPrime_400Regular', bold: 'CourierPrime_700Bold' },

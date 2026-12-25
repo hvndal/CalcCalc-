@@ -3,6 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import type { ColorwayId, ThemeId } from '../design/tokens';
 import type { Level, Purpose, Space, Who } from '../features/profile';
 import { makeGuardedStorage } from './storage';
+import { defaultAids, readAids, type HelpAids } from '../features/numberHelp';
 
 export type ThemeChoice = ThemeId | 'system';
 /** A faint tint behind the page for readers who find white glare hard (reading support). */
@@ -27,6 +28,10 @@ export interface SettingsState {
   space: Space | null;
   /** "numbers are hard for me": the calm view (Numeracy Assist). Off unless the user turns it on. */
   assist: boolean;
+  /** Number help (dyscalculia-friendly aids beside the numbers). Separate from calm: it changes no layout or motion. Off by default. */
+  numberHelp: boolean;
+  /** Which aids are wanted while number help is on. All on by default. */
+  helpAids: HelpAids;
   /** The small buzz under the touch. On by default. */
   hapticsOn: boolean;
   /** Small sounds under the touch. Off by default until the clips have been auditioned; the phone's silent switch always wins. */
@@ -71,6 +76,8 @@ export function migratePersisted(saved: unknown): Patch {
   const hapticsOn = typeof p.hapticsOn === 'boolean' ? p.hapticsOn : undefined;
   const soundsOn = typeof p.soundsOn === 'boolean' ? p.soundsOn : undefined;
   const out = { ...p } as Patch;
+  // an aid added by a later version starts on, and nothing unknown is carried over
+  if (p.helpAids !== undefined) out.helpAids = readAids(p.helpAids);
   if (hapticsOn === undefined) delete out.hapticsOn;
   if (soundsOn === undefined) delete out.soundsOn;
   return normalizePatch(out);
@@ -88,6 +95,8 @@ export const DEFAULT_SETTINGS = {
   purposes: [],
   space: null,
   assist: false,
+  numberHelp: false,
+  helpAids: defaultAids(),
   hapticsOn: true,
   soundsOn: true,
   readingSteps: false,
@@ -110,6 +119,8 @@ export function partializeSettings(s: SettingsState) {
     purposes: s.purposes,
     space: s.space,
     assist: s.assist,
+    numberHelp: s.numberHelp,
+    helpAids: s.helpAids,
     hapticsOn: s.hapticsOn,
     soundsOn: s.soundsOn,
     readingSteps: s.readingSteps,

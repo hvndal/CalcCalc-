@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { isRtl } from '../i18n/fontPolicy';
 import { useReviewBlocker } from '../features/reviewBlock';
 import { geometry, motion } from '../design/tokens';
+import { IconButton } from './Icon';
 import { Text } from './Text';
 import { useTheme } from './theme';
 import { useLatest } from './useLatest';
@@ -109,6 +110,10 @@ export function Sheet({ visible, onClose, title, children }: Props) {
             maxHeight: '85%',
             backgroundColor: th.bg,
             borderTopWidth: geometry.border,
+            borderStartWidth: geometry.border,
+            borderEndWidth: geometry.border,
+            borderTopLeftRadius: geometry.radius.sheet,
+            borderTopRightRadius: geometry.radius.sheet,
             borderColor: th.border,
             paddingBottom: Math.max(insets.bottom, 16),
           }, panel]}
@@ -118,18 +123,13 @@ export function Sheet({ visible, onClose, title, children }: Props) {
             <View
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
-              style={{ alignSelf: 'center', width: 40, height: 5, backgroundColor: th.border, opacity: 0.35, marginBottom: 6 }}
+              style={{ alignSelf: 'center', width: 40, height: 5, borderRadius: geometry.radius.pill, backgroundColor: th.border, opacity: 0.35, marginBottom: 6 }}
             />
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20 }}>
               <Text variant="h2" accessibilityRole="header" style={{ flexShrink: 1 }}>{title}</Text>
-              <Pressable
-                onPress={onClose}
-                accessibilityRole="button"
-                accessibilityLabel={t('modules.close')}
-                style={{ minHeight: geometry.hit, minWidth: geometry.hit, justifyContent: 'center', alignItems: 'flex-end', marginStart: 12 }}
-              >
-                <Text variant="small" tone="accent">{t('modules.close')}</Text>
-              </Pressable>
+              <View style={{ marginStart: 12 }}>
+                <IconButton icon="close" onPress={onClose} label={t('modules.close')} />
+              </View>
             </View>
           </View>
           <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 8 }} keyboardShouldPersistTaps="handled">

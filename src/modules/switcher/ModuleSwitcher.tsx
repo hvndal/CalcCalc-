@@ -3,31 +3,13 @@ import { View } from 'react-native';
 import { Press } from '../../ui/Press';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { geometry, palette } from '../../design/tokens';
+import { geometry } from '../../design/tokens';
+import { Icon } from '../../ui/Icon';
 import { usePro } from '../../state/pro';
 import { Sheet } from '../../ui/Sheet';
-import { OnFill, Text } from '../../ui/Text';
+import { Text } from '../../ui/Text';
 import { useTheme } from '../../ui/theme';
 import { availableByGroup, getModule, type ModuleDef, type ModuleId } from '../registry';
-
-/** Small down-pointing triangle drawn with borders (no font has to carry a caret glyph). */
-function Caret({ color }: { color: string }) {
-  return (
-    <View
-      style={{
-        width: 0,
-        height: 0,
-        marginStart: 6,
-        borderLeftWidth: 4,
-        borderRightWidth: 4,
-        borderTopWidth: 5,
-        borderLeftColor: 'transparent',
-        borderRightColor: 'transparent',
-        borderTopColor: color,
-      }}
-    />
-  );
-}
 
 function ModuleRow({ m, active, onPress }: { m: ModuleDef; active: boolean; onPress: () => void }) {
   const { t } = useTranslation();
@@ -63,13 +45,13 @@ function ModuleRow({ m, active, onPress }: { m: ModuleDef; active: boolean; onPr
 }
 
 /**
- * The module pill in the top bar: shows the workspace you are in; tapping it lists every
+ * The title in the header: shows the workspace you are in (its `children`), with a small chevron; tapping it lists every
  * available workspace in its two groups. Choosing one replaces the current screen, so there is
  * only ever one workspace on screen (and one step back to the toolbox).
  */
-export function ModuleSwitcher({ moduleId }: { moduleId: ModuleId }) {
+export function ModuleSwitcher({ moduleId, children }: { moduleId: ModuleId; children: React.ReactNode }) {
   const { t } = useTranslation();
-  const { t: th, fill } = useTheme();
+  const { t: th } = useTheme();
   const [open, setOpen] = useState(false);
   const name = t(getModule(moduleId).titleKey);
 
@@ -84,25 +66,10 @@ export function ModuleSwitcher({ moduleId }: { moduleId: ModuleId }) {
         onPress={() => setOpen(true)}
         accessibilityRole="button"
         accessibilityLabel={t('modules.current', { name })}
-        style={{ minHeight: geometry.hit, justifyContent: 'center', flexShrink: 1 }}
+        style={{ flex: 1, minHeight: geometry.hit, flexDirection: 'row', alignItems: 'center', gap: 8 }}
       >
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            paddingHorizontal: 12,
-            paddingVertical: 6,
-            borderRadius: geometry.radius.pill,
-            borderWidth: geometry.borderThin,
-            borderColor: th.border,
-            backgroundColor: fill,
-          }}
-        >
-          <OnFill.Provider value>
-            <Text variant="small" numberOfLines={1} style={{ flexShrink: 1 }}>{name}</Text>
-          </OnFill.Provider>
-          <Caret color={palette.ink} />
-        </View>
+        {children}
+        <Icon name="chev-down" size={20} color={th.inkSoft} />
       </Press>
       <Sheet visible={open} onClose={() => setOpen(false)} title={t('modules.switch')}>
         {availableByGroup().map((g) => (

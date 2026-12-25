@@ -1,35 +1,12 @@
 import React from 'react';
 import { View } from 'react-native';
-import { useTranslation } from 'react-i18next';
 import { geometry } from '../../design/tokens';
-import { GradientFill } from '../../ui/Gradient';
-import { pillFill } from '../../ui/gradientPlan';
+import { useTranslation } from 'react-i18next';
 import { Press } from '../../ui/Press';
 import { Sheet } from '../../ui/Sheet';
-import { OnFill, Text } from '../../ui/Text';
+import { Text } from '../../ui/Text';
 import { useTheme } from '../../ui/theme';
 import { entryText, type HistoryEntry } from './history';
-
-const SH = geometry.shadow.pill;
-
-/** The "History" pill in the header (Figma 10:1103): a filled pill with the 2 pt outline and the 2 pt hard shadow. */
-export function HistoryPill({ onPress }: { onPress: () => void }) {
-  const { t } = useTranslation();
-  const { t: th, fill } = useTheme();
-  return (
-    <Press kind="open" onPress={onPress} accessibilityRole="button" accessibilityLabel={t('calc.historyOpen')} style={{ minHeight: geometry.hit, justifyContent: 'center' }}>
-      <View style={{ marginRight: SH, marginBottom: SH }}>
-        <View style={{ position: 'absolute', left: SH, top: SH, right: -SH, bottom: -SH, borderRadius: geometry.radius.pill, backgroundColor: th.shadow }} />
-        <View style={{ minHeight: 36, paddingHorizontal: 16, justifyContent: 'center', borderRadius: geometry.radius.pill, borderWidth: geometry.border, borderColor: th.border, backgroundColor: fill, overflow: 'hidden' }}>
-          <GradientFill spec={pillFill(fill)} />
-          <OnFill.Provider value>
-            <Text variant="small" style={{ fontFamily: 'CourierPrime_700Bold' }}>{t('calc.historyTitle')}</Text>
-          </OnFill.Provider>
-        </View>
-      </View>
-    </Press>
-  );
-}
 
 interface Props {
   visible: boolean;

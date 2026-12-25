@@ -10,7 +10,7 @@ import { gramsForLine, kitchenProfile } from '../src/features/cooking';
 import { ModuleHeader } from '../src/modules/switcher/ModuleHeader';
 import { useSettings } from '../src/state/settings';
 import { i18n } from '../src/i18n';
-import { Card, Key, Pill, ResultLand, ShareLink, Stepper, Text, useTheme, withTool, ToolTitle } from '../src/ui';
+import { Card, Key, Pill, ResultLand, ShareLink, Stepper, Text, useTheme, withTool } from '../src/ui';
 import { CupRow } from '../src/ui/Cup';
 import { useSettled } from '../src/ui/Receipt';
 import { getModule } from '../src/modules/registry';
@@ -87,8 +87,7 @@ function Cooking() {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
-        <ModuleHeader moduleId="cooking" onExample={applyExample} />
-        <ToolTitle title={t('cooking.title')} moduleId="cooking" />
+        <ModuleHeader moduleId="cooking" title={t('cooking.title')} onExample={applyExample} />
         <Text variant="small" tone="soft" style={{ marginBottom: 6 }}>{t('cooking.paste')}</Text>
         <TextInput
           multiline
