@@ -4,7 +4,18 @@
   "products": {
     "calccalc.pro.monthly": { "kind": "subscription", "period": "ONE_MONTH", "price": "3.99", "name": "calcCalc Pro Monthly" },
     "calccalc.pro.yearly": { "kind": "subscription", "period": "ONE_YEAR", "price": "24.99", "name": "calcCalc Pro Yearly" },
-    "calccalc.pro.lifetime": { "kind": "lifetime", "price": "9.99", "name": "calcCalc Pro Lifetime" }
+    "calccalc.pro.lifetime": {
+      "kind": "lifetime",
+      "price": "4.99",
+      "name": "calcCalc Pro Lifetime",
+      "overrides": {
+        "CAN": "4.99",
+        "AUT": "3.99", "BEL": "3.99", "CYP": "3.99", "DEU": "3.99", "ESP": "3.99",
+        "EST": "3.99", "FIN": "3.99", "FRA": "3.99", "GRC": "3.99", "IRL": "3.99",
+        "ITA": "3.99", "LTU": "3.99", "LUX": "3.99", "LVA": "3.99", "MLT": "3.99",
+        "NLD": "3.99", "PRT": "3.99", "SVN": "3.99"
+      }
+    }
   },
   "description": "Colorways, logic, lab and app icons",
   "group": "calcCalc Pro",

@@ -186,6 +186,13 @@ def ensure_lifetime(app, iaps, pid, spec, territories):
         if APPLY:
             call('POST', '/v1/inAppPurchaseAvailabilities', {'data': {'type': 'inAppPurchaseAvailabilities', 'attributes': {'availableInNewTerritories': True}, 'relationships': {'inAppPurchase': rel('inAppPurchases', ident), 'availableTerritories': {'data': [{'type': 'territories', 'id': t} for t in sorted(territories)]}}}})
     base, _, cheaper = plan_prices('lifetime', ident, spec['price'], territories)
+    for code, target in sorted(spec.get('overrides', {}).items()):
+        if code not in territories:
+            print(f'    override {code}: territory not available, skipped')
+            continue
+        chosen = nearest(price_points('lifetime', ident, code), Decimal(target))
+        cheaper[code] = chosen
+        print(f"    override {code}: -> {chosen['attributes']['customerPrice']}")
     if not APPLY:
         return
     chosen = [base] + [cheaper[c] for c in sorted(cheaper)]
