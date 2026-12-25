@@ -4,7 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - main
       - claude/wonderful-lovelace-8o30sh
     paths:
       - .github/workflows/testflight.yml
