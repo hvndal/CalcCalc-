@@ -2,7 +2,7 @@
 
 Real App Store screenshots, rendered from the app's web build (not mock-ups).
 
-- `<asc-locale>/iphone-6.9/<slot-id>.png`: 1320 x 2868, RGB PNG, no alpha. 38 locales. Slots 01-08 for all; 09-15 only for en-US, en-GB, de-DE, fr-FR, es-ES, es-MX, pt-BR, it, ja, ko, zh-Hans, ru. The exact file count and size are printed by `check-store-shots.mjs`.
+- `<asc-locale>/iphone-6.9/<slot-id>.png`: 1320 x 2868, RGB PNG, no alpha. 32 locales. Slots 01-08 for all; 09-15 only for en-US, en-GB, de-DE, fr-FR, es-ES, es-MX, pt-BR, it, ja, ko, zh-Hans. The exact file count and size are printed by `check-store-shots.mjs`.
 - The default frames (01-08) read as one long picture: a number line with hops runs through them and the colours meet in stepped edges. No letter or button crosses a seam.
 - `manifest.json`: one row per placement (asc_locale, in_app_locale, size, slot_id, order, file, width/height, caption, page, sha256).
 - `captions/`: caption JSON per in-app locale + README (MACHINE-TRANSLATED, UNREVIEWED).

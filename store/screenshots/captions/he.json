@@ -1,7 +1,7 @@
 {
   "shot.fractions.caption": "שברים נשארים\nשברים.",
   "shot.tools.caption": "כל הכלים,\nבמסך אחד.",
-  "shot.help.caption": "מספרים\nבמילים פשוטות.",
+  "shot.help.caption": "מספרים גדולים,\nבחלקים ברורים.",
   "shot.lab.caption": "חדו״א,\nעם כל השלבים.",
   "shot.cooking.caption": "משנים כמויות,\nשומרים על שברים.",
   "shot.diy.caption": "שברי אינץ׳,\nבלי עשרוניים.",
@@ -14,7 +14,7 @@
   "shot.moneyDiscount.caption": "כמה ההנחה\nבאמת חוסכת.",
   "shot.labDigits.caption": "שורשים ריבועיים,\nספרה אחר ספרה.",
   "shot.labMatrix.caption": "מטריצות,\nבדיוק מלא.",
-  "shot.fractions.sub": "1 ÷ 3 זה 1/3, לא 0.333",
+  "shot.fractions.sub": "⁦1 ÷ 3⁩ זה 1/3, לא 0.333",
   "shot.tools.sub": "טיפים, מתכונים, הלוואות, חדו״א",
   "shot.help.sub": "עזרה במספרים בהתאמה לדיסקלקוליה",
   "shot.lab.sub": "נגזרות, אינטגרלים, גבולות",

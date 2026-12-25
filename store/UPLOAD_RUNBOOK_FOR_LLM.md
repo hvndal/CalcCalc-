@@ -36,16 +36,14 @@ The eight join into one long picture (a number line runs through them), so uploa
 
 ## 3. Which localizations get which files
 
-Only localizations whose **in-app translation ships in the build** may be added. The 38 below all have it. All other ASC languages (bn-BD, gu-IN, kn-IN, ml-IN, mr-IN, or-IN, pa-IN, ta-IN, te-IN, ur-PK, sl-SI) have no in-app translation and **must not be added**: they automatically fall back to the primary language (en-US) listing and its screenshots. Bulgarian (bg) and Indian English (en-IN) exist in-app but are not App Store Connect languages: skip them.
+Only localizations whose **in-app translation ships in the build** may be added. The 32 below all have it. All other ASC languages (ar-SA, el, hi, ru, th, uk, bn-BD, gu-IN, kn-IN, ml-IN, mr-IN, or-IN, pa-IN, ta-IN, te-IN, ur-PK, sl-SI) have no in-app translation and **must not be added**: they automatically fall back to the primary language (en-US) listing and its screenshots. Bulgarian (bg) and Indian English (en-IN) exist in-app but are not App Store Connect languages: skip them.
 
 | ASC localization | in-app locale | metadata folder | default page (slots 01-08) | extra slots 09-15 (CPP only) |
 |---|---|---|---|---|
-| ar-SA | ar | store/metadata/ar-SA/ | 8 files in store/screenshots/ar-SA/iphone-6.9/ | none |
 | ca | ca | store/metadata/ca/ | 8 files in store/screenshots/ca/iphone-6.9/ | none |
 | cs | cs | store/metadata/cs/ | 8 files in store/screenshots/cs/iphone-6.9/ | none |
 | da | da | store/metadata/da/ | 8 files in store/screenshots/da/iphone-6.9/ | none |
 | de-DE | de | store/metadata/de-DE/ | 8 files in store/screenshots/de-DE/iphone-6.9/ | 7 files (09-15) |
-| el | el | store/metadata/el/ | 8 files in store/screenshots/el/iphone-6.9/ | none |
 | en-AU | en-AU | store/metadata/en-AU/ | 8 files in store/screenshots/en-AU/iphone-6.9/ | none |
 | en-GB | en-GB | store/metadata/en-GB/ | 8 files in store/screenshots/en-GB/iphone-6.9/ | 7 files (09-15) |
 | en-US | en | store/metadata/en-US/ | 8 files in store/screenshots/en-US/iphone-6.9/ | 7 files (09-15) |
@@ -55,7 +53,6 @@ Only localizations whose **in-app translation ships in the build** may be added.
 | fr-CA | fr-CA | store/metadata/fr-CA/ | 8 files in store/screenshots/fr-CA/iphone-6.9/ | none |
 | fr-FR | fr | store/metadata/fr-FR/ | 8 files in store/screenshots/fr-FR/iphone-6.9/ | 7 files (09-15) |
 | he | he | store/metadata/he/ | 8 files in store/screenshots/he/iphone-6.9/ | none |
-| hi | hi | store/metadata/hi/ | 8 files in store/screenshots/hi/iphone-6.9/ | none |
 | hr | hr | store/metadata/hr/ | 8 files in store/screenshots/hr/iphone-6.9/ | none |
 | hu | hu | store/metadata/hu/ | 8 files in store/screenshots/hu/iphone-6.9/ | none |
 | id | id | store/metadata/id/ | 8 files in store/screenshots/id/iphone-6.9/ | none |
@@ -69,12 +66,9 @@ Only localizations whose **in-app translation ships in the build** may be added.
 | pt-BR | pt-BR | store/metadata/pt-BR/ | 8 files in store/screenshots/pt-BR/iphone-6.9/ | 7 files (09-15) |
 | pt-PT | pt-PT | store/metadata/pt-PT/ | 8 files in store/screenshots/pt-PT/iphone-6.9/ | none |
 | ro | ro | store/metadata/ro/ | 8 files in store/screenshots/ro/iphone-6.9/ | none |
-| ru | ru | store/metadata/ru/ | 8 files in store/screenshots/ru/iphone-6.9/ | 7 files (09-15) |
 | sk | sk | store/metadata/sk/ | 8 files in store/screenshots/sk/iphone-6.9/ | none |
 | sv | sv | store/metadata/sv/ | 8 files in store/screenshots/sv/iphone-6.9/ | none |
-| th | th | store/metadata/th/ | 8 files in store/screenshots/th/iphone-6.9/ | none |
 | tr | tr | store/metadata/tr/ | 8 files in store/screenshots/tr/iphone-6.9/ | none |
-| uk | uk | store/metadata/uk/ | 8 files in store/screenshots/uk/iphone-6.9/ | none |
 | vi | vi | store/metadata/vi/ | 8 files in store/screenshots/vi/iphone-6.9/ | none |
 | zh-Hans | zh-Hans | store/metadata/zh-Hans/ | 8 files in store/screenshots/zh-Hans/iphone-6.9/ | 7 files (09-15) |
 | zh-Hant | zh-Hant | store/metadata/zh-Hant/ | 8 files in store/screenshots/zh-Hant/iphone-6.9/ | none |

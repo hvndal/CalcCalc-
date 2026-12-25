@@ -43,9 +43,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 306121,
-  "caption": "nombres en\nparaules senzilles.",
-  "sha256": "d517600ec44467dbada2ea3d5a8eb93ea0045abaadd032526799ff7a5bdec81f"
+  "bytes": 306257,
+  "caption": "nombres grans,\nen parts clares.",
+  "sha256": "48348c8a979e6e979d512d74cb9b672a0f7442d9af9574f907ab065ea1aa67c4"
  },
  {
   "asc_locale": "ca",
@@ -76,9 +76,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 185312,
+  "bytes": 175181,
   "caption": "escala receptes,\nconserva fraccions.",
-  "sha256": "b2bd8fefbc9adc8488281c340cf36785f0a418d4462cc454a4b262e64f8a2c84"
+  "sha256": "5cf229f053e4bbfc3b8af90a8c083715a6b992ab9ff9a76a4c7099d3a3ed5bb5"
  },
  {
   "asc_locale": "ca",
@@ -172,9 +172,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 302032,
-  "caption": "čísla jednoduchými\nslovy.",
-  "sha256": "0d3748763666aa41ddd30e892085e2ccb6ba1e17933c4c194f365d002b8977d7"
+  "bytes": 302425,
+  "caption": "velká čísla\npo jasných částech.",
+  "sha256": "47ebbcd9329fc5919610b24afa67513c5da046670f156ca2edbe2d628df05462"
  },
  {
   "asc_locale": "cs",
@@ -205,9 +205,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 194530,
+  "bytes": 182698,
   "caption": "přepočítej recept,\nzlomky zůstanou.",
-  "sha256": "2d59cd5c95599b682a4faab27f465746f93fb88114ef6dd8f298a858a799e4b8"
+  "sha256": "4a1486985fc4a5775ef00f2e6fe5b5910094cbd587d34d2a7e8940be64bb44a0"
  },
  {
   "asc_locale": "cs",
@@ -301,9 +301,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 297844,
-  "caption": "tal forklaret\nmed almindelige ord.",
-  "sha256": "428199c64ee5d7f8a487095b658242d408eb57aacd7c158ec156d63a38d40e59"
+  "bytes": 297762,
+  "caption": "store tal,\ni klare dele.",
+  "sha256": "196422836465ac729001bcae46899cc087ea1a6cf1774c44ef3ee2c8cf944ee3"
  },
  {
   "asc_locale": "da",
@@ -334,9 +334,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 187000,
+  "bytes": 180231,
   "caption": "skaler opskrifter,\nbehold brøkerne.",
-  "sha256": "81a598c1fd54751de1ed49b13ac0e1ca23ec89ec516c28fe9e35556db61b5592"
+  "sha256": "7bf8b1f9d6caf121ba611c3ec3a3063d766462f56ff7da37e9242ce006d52e31"
  },
  {
   "asc_locale": "da",
@@ -430,9 +430,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 295015,
-  "caption": "Zahlen in\nklaren Worten.",
-  "sha256": "0e76a173a6f4d809025dec9f79bb382cbd540b84679c6ebe9111c83b75f597fc"
+  "bytes": 296058,
+  "caption": "große Zahlen,\nklar aufgeteilt.",
+  "sha256": "72354c33699649a7669269bd454080636f9a0ccf05813f4f3cf3d88bbf914ac9"
  },
  {
   "asc_locale": "de-DE",
@@ -463,9 +463,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 180191,
+  "bytes": 173261,
   "caption": "Rezepte umrechnen,\nBrüche behalten.",
-  "sha256": "ead7facd94e8063eec8b85852323b10f18ef7fc1213d63315979953cdc6a9ad4"
+  "sha256": "4f8a69a04fa9876c2d21bf7facb1b0b72f65a6918b102ed4c012ff131e055bb5"
  },
  {
   "asc_locale": "de-DE",
@@ -527,9 +527,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 180191,
+  "bytes": 173261,
   "caption": "Rezepte umrechnen,\nBrüche behalten.",
-  "sha256": "ead7facd94e8063eec8b85852323b10f18ef7fc1213d63315979953cdc6a9ad4"
+  "sha256": "4f8a69a04fa9876c2d21bf7facb1b0b72f65a6918b102ed4c012ff131e055bb5"
  },
  {
   "asc_locale": "de-DE",
@@ -1915,9 +1915,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 293358,
-  "caption": "los números,\nen palabras claras.",
-  "sha256": "6d7b54c06a0999aba1a084e48546809c9ac79238201cbe44b5e527d3f6cf964c"
+  "bytes": 294199,
+  "caption": "números grandes,\nen partes claras.",
+  "sha256": "d084c82d79a688599b52afd2ea1b20f13b694d3be5d10b22ec3819ee47fc485d"
  },
  {
   "asc_locale": "es-ES",
@@ -1948,9 +1948,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 197963,
+  "bytes": 187484,
   "caption": "escala recetas,\ncon sus fracciones.",
-  "sha256": "5f512ac0f679e92f46a685de13e88fb08b7350e77effc34dc4f407841eba7dee"
+  "sha256": "3a61b92c3ffa810f22691325d1c8e11451a6e5bf84f007a26f406144e78f89b8"
  },
  {
   "asc_locale": "es-ES",
@@ -2012,9 +2012,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 197963,
+  "bytes": 187484,
   "caption": "escala recetas,\ncon sus fracciones.",
-  "sha256": "5f512ac0f679e92f46a685de13e88fb08b7350e77effc34dc4f407841eba7dee"
+  "sha256": "3a61b92c3ffa810f22691325d1c8e11451a6e5bf84f007a26f406144e78f89b8"
  },
  {
   "asc_locale": "es-ES",
@@ -2367,9 +2367,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 296033,
-  "caption": "los números,\nen palabras claras.",
-  "sha256": "aa0e2d5c70149425bf85b39ed41b38a16cb4398dfba3062d161e23e0d312fe3f"
+  "bytes": 296879,
+  "caption": "números grandes,\nen partes claras.",
+  "sha256": "7079f65fdce498e1aec9cbe4bf011dc67617eb58c0eab0facbe636fb1bc51b8b"
  },
  {
   "asc_locale": "es-MX",
@@ -2819,9 +2819,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 301234,
-  "caption": "luvut selkeinä\nsanoina.",
-  "sha256": "72ec349d9a8283ce3299f43489f229ef3975c904d4b19efe3a554320b429ed4d"
+  "bytes": 301448,
+  "caption": "isot luvut\nselkeissä osissa.",
+  "sha256": "194ffa0fd15d3ec9a630bea1922a6d9379235f04a84211bc679fabc6c4d2083b"
  },
  {
   "asc_locale": "fi",
@@ -2852,9 +2852,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 207164,
+  "bytes": 196323,
   "caption": "skaalaa reseptit,\nmurtoluvut säilyvät.",
-  "sha256": "f63e97939449e713918e9e07185c5151af7c5e5b24e3782a2fa07eca01f3647f"
+  "sha256": "7694fb3108d4e550730eef0f2734b7e5586269bcbbe8dca2c1d1a16de3841521"
  },
  {
   "asc_locale": "fi",
@@ -2948,9 +2948,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 300416,
-  "caption": "les nombres en\nmots simples.",
-  "sha256": "e918815128930945434dddefde0f06c60af842e49b72c07563fddb2312f2c1a5"
+  "bytes": 300375,
+  "caption": "les grands nombres,\nen parties claires.",
+  "sha256": "4eb0f8c762ebf1fe370ec0611bd6c25a4bb9f9c5c3b7d0aa562dc5357c55f0ea"
  },
  {
   "asc_locale": "fr-CA",
@@ -3077,9 +3077,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 300647,
-  "caption": "les nombres en\nmots simples.",
-  "sha256": "886e18339cbb975be2838b309da1bb32cdec83714789d6939b485827bbebeb62"
+  "bytes": 300599,
+  "caption": "les grands nombres,\nen parties claires.",
+  "sha256": "cc1f400c473e6fba9591d409e3b4c2df1a0bb79fbbdae461d8bee77b662fd13f"
  },
  {
   "asc_locale": "fr-FR",
@@ -3110,9 +3110,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 187134,
+  "bytes": 175290,
   "caption": "ajuste les recettes,\ngarde les fractions.",
-  "sha256": "38c0d3250ee71da2966913d3c18db1f4c929879567d54d001a03858dd85673eb"
+  "sha256": "53a0b061277357c9d34c79eb576f37d928bff8398371ffbed9409319666aa05c"
  },
  {
   "asc_locale": "fr-FR",
@@ -3174,9 +3174,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 187134,
+  "bytes": 175290,
   "caption": "ajuste les recettes,\ngarde les fractions.",
-  "sha256": "38c0d3250ee71da2966913d3c18db1f4c929879567d54d001a03858dd85673eb"
+  "sha256": "53a0b061277357c9d34c79eb576f37d928bff8398371ffbed9409319666aa05c"
  },
  {
   "asc_locale": "fr-FR",
@@ -3497,9 +3497,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 243225,
+  "bytes": 242572,
   "caption": "שברים נשארים\nשברים.",
-  "sha256": "fd12257e3eed589842e23d5bb9bee6a54bb4cce09948828829e65998a6ca632a"
+  "sha256": "1851e5be8914c1b341db22549a0233374fd11d842329f9a1a5d00520a9e53526"
  },
  {
   "asc_locale": "he",
@@ -3529,9 +3529,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 284628,
-  "caption": "מספרים\nבמילים פשוטות.",
-  "sha256": "198447ef623b8a90be682ac469e9a318b27e87a9c542540273dc27537f20054c"
+  "bytes": 284079,
+  "caption": "מספרים גדולים,\nבחלקים ברורים.",
+  "sha256": "c6d2f8eb405db4aff3ef34e3d1c38f0a0de573d4b10410a7af72017f8583a7c2"
  },
  {
   "asc_locale": "he",
@@ -3658,9 +3658,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 304631,
-  "caption": "brojevi jednostavnim\nriječima.",
-  "sha256": "8d492cfd2376a673f51fdb279e500049d7a764d0367aea5e2986975f9cdfdc99"
+  "bytes": 304575,
+  "caption": "veliki brojevi\nu jasnim dijelovima.",
+  "sha256": "f01ba000f2e34f4cdd524047f483bb5e93bd888c92a2a434fe0511029a8950ce"
  },
  {
   "asc_locale": "hr",
@@ -3691,9 +3691,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 192086,
+  "bytes": 184058,
   "caption": "prilagodi recept,\nrazlomci ostaju.",
-  "sha256": "1dc44d0f0305f73e995e7b6b3fe436422ee54667a262899c127a003a901ddb5f"
+  "sha256": "595b99430b78e3b1b25716225473d80c82e106f7118725675ae8a94dc1ab36df"
  },
  {
   "asc_locale": "hr",
@@ -3787,9 +3787,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 299085,
-  "caption": "számok\negyszerű szavakkal.",
-  "sha256": "4e9f79cd67eec68f5d27ea423b69d20e73bd22e72f981bd130e4624f8bde4845"
+  "bytes": 300461,
+  "caption": "nagy számok,\nérthető részekben.",
+  "sha256": "5b9784f14961c857daf0380c75265a95e4034b7925aa9eecda3db055bf2fb1da"
  },
  {
   "asc_locale": "hu",
@@ -3820,9 +3820,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 198918,
+  "bytes": 183697,
   "caption": "skálázz receptet,\nmaradjon a tört.",
-  "sha256": "77e68c4703a33b8cf6843b0a492ba20693c070dd824184b3cc3fcdec13abb8b1"
+  "sha256": "0bdb571afb0d66371cb371b0f20124f0171e0b2249bc627d032f311388bbbb72"
  },
  {
   "asc_locale": "hu",
@@ -3916,9 +3916,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 295034,
-  "caption": "angka dalam\nkata sederhana.",
-  "sha256": "baf7b39f9795dafe01e7704bd81c99f2fefa0812abe083b6ada863b6709f1b60"
+  "bytes": 296077,
+  "caption": "angka besar,\ndipecah dengan jelas.",
+  "sha256": "836dd88705dd834eb556f728fce08dbb1b94bd63c84e62041a410d9e0421d4d7"
  },
  {
   "asc_locale": "id",
@@ -3949,9 +3949,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 186306,
+  "bytes": 181991,
   "caption": "ubah takaran resep,\npecahan tetap.",
-  "sha256": "425be2938a3fe8372de4c4e8613ed3eb971f1908510e5215fcdf03b19280c54d"
+  "sha256": "9b31049de986e1302e578962a20b3bfd2964724a0fd52118ea21cd88aea91440"
  },
  {
   "asc_locale": "id",
@@ -4045,9 +4045,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 301025,
-  "caption": "i numeri in\nparole semplici.",
-  "sha256": "3712828c305794690595d38b5efc2c4a63a83ec92f4f9ad2d23822df3a03b4e1"
+  "bytes": 301135,
+  "caption": "numeri grandi,\nin parti chiare.",
+  "sha256": "8af549eb66aa108bc8dafb0239d2d26739290012b2c84d8607ae22324e5222d3"
  },
  {
   "asc_locale": "it",
@@ -4078,9 +4078,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 194295,
+  "bytes": 184130,
   "caption": "scala le ricette,\ncon le frazioni.",
-  "sha256": "e5cd3c2ad4905434e30a12cc8eb15b3d1e5198807d3d49409b7f33cd0b888e1d"
+  "sha256": "1d083fa41977379c8b6c8a84b8c66e45241bbb52ce2bcdcee1e870e2a12c63d7"
  },
  {
   "asc_locale": "it",
@@ -4142,9 +4142,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 194295,
+  "bytes": 184130,
   "caption": "scala le ricette,\ncon le frazioni.",
-  "sha256": "e5cd3c2ad4905434e30a12cc8eb15b3d1e5198807d3d49409b7f33cd0b888e1d"
+  "sha256": "1d083fa41977379c8b6c8a84b8c66e45241bbb52ce2bcdcee1e870e2a12c63d7"
  },
  {
   "asc_locale": "it",
@@ -4497,9 +4497,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 332396,
-  "caption": "数を\nやさしい言葉で。",
-  "sha256": "6070b94ffeb115de31b8cb949d296555469cda1acc1a07315f75538834bd2721"
+  "bytes": 342003,
+  "caption": "大きな数を\n区切って表示。",
+  "sha256": "05b0dfc73ec38c1c4f17c2a8cc3478b20795511b9f1f92051932457ea171b03a"
  },
  {
   "asc_locale": "ja",
@@ -4949,9 +4949,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 282713,
-  "caption": "숫자를\n쉬운 말로.",
-  "sha256": "e6ab3da019b8429801be54c718bdff5b76fbbc95221d9b9574bd48f7e4d2869e"
+  "bytes": 285375,
+  "caption": "큰 수를\n나눠서 또렷하게.",
+  "sha256": "1ee39b0aa7c4793aa2614446a7a15cda39f21d306b993b104db098eb17eaaba6"
  },
  {
   "asc_locale": "ko",
@@ -5401,9 +5401,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 297016,
-  "caption": "nombor dalam\nperkataan mudah.",
-  "sha256": "f1256e5ab0e41a24e215a5643f1f2804163a68c27130179b39d1e46040588b32"
+  "bytes": 298109,
+  "caption": "nombor besar,\ndipecah dengan jelas.",
+  "sha256": "4953c05a4218c429f6c3feff9226ea43fca629a5e525670c4e2b6afd4c8b725f"
  },
  {
   "asc_locale": "ms",
@@ -5434,9 +5434,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 192068,
+  "bytes": 184097,
   "caption": "ubah skala resipi,\nkekalkan pecahan.",
-  "sha256": "b6659665c28403d4a86c977e76ba58199d1406bab8439414f4fe906b715a13b3"
+  "sha256": "c6af6424d5835261af2030c3ccffdc1ce6ccb3f104fb1ea71a7e3432b7365f93"
  },
  {
   "asc_locale": "ms",
@@ -5530,9 +5530,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 300578,
-  "caption": "getallen in\ngewone woorden.",
-  "sha256": "cc16676419ca15b0ca45bce6676b5b769023a8c88db58826ae9d1b724ad540ee"
+  "bytes": 300936,
+  "caption": "grote getallen,\nin heldere delen.",
+  "sha256": "1a8d209e3899c0c3cc602472910ae243ffc867ce3c117e5b650dc4a42afbcb7d"
  },
  {
   "asc_locale": "nl-NL",
@@ -5563,9 +5563,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 184953,
+  "bytes": 180936,
   "caption": "recepten omrekenen,\nbreuken houden.",
-  "sha256": "e49826134b604b049072d534a9489dcbfebcc917d6322cc2ee6ab69c5961805b"
+  "sha256": "003c800e657663fe7b64732cb824b8266e730f26ab5e3d16a81c62834e184e08"
  },
  {
   "asc_locale": "nl-NL",
@@ -5659,9 +5659,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 296913,
-  "caption": "tall forklart\nmed vanlige ord.",
-  "sha256": "5b5b0c50abc0e1db9c5b8c5b42d374fc225854a34d5fb54e5455dd7d23a43b99"
+  "bytes": 296743,
+  "caption": "store tall,\ni tydelige deler.",
+  "sha256": "0b7279c890759ec329cf72f7ac2e54d67f1ff4055c1abb296fbce3719f8bf28e"
  },
  {
   "asc_locale": "no",
@@ -5692,9 +5692,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 192110,
+  "bytes": 186615,
   "caption": "skaler oppskrifter,\nbehold brøkene.",
-  "sha256": "74b810334fa65d44474d5be4b599209060375f22b5422e4955fba5c49c893b29"
+  "sha256": "b790bf97e8c588a0df0ad130de692de65b4ed8ec57c70c6da8c9c7701f0796bf"
  },
  {
   "asc_locale": "no",
@@ -5788,9 +5788,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 308318,
-  "caption": "liczby prostymi\nsłowami.",
-  "sha256": "8b7d872527f763d362d9961461ebaef54a02f2d7a1d1bb94f7091f46fef73c46"
+  "bytes": 309340,
+  "caption": "duże liczby\nw czytelnych częściach.",
+  "sha256": "0839a83e0a885b86fcb5c4f81d1314b7570f9a10e4be6c6cb8f1a14105dd4d9a"
  },
  {
   "asc_locale": "pl",
@@ -5821,9 +5821,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 198509,
+  "bytes": 183773,
   "caption": "przeliczaj przepisy,\nzachowaj ułamki.",
-  "sha256": "0b32348943d5f4f384db38facd969bbf8beb61af922360659743fa05ac002c78"
+  "sha256": "0d32d448c208c64e1cbb6b3bcf9710ce315eeedf128b233a7ccfeb6b62a51644"
  },
  {
   "asc_locale": "pl",
@@ -5917,9 +5917,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 302598,
-  "caption": "números em\npalavras simples.",
-  "sha256": "cae641826d7a4e7e0fbb5cce3b2c3877b708170d14c1633e77a688cfc503af99"
+  "bytes": 302737,
+  "caption": "números grandes,\nem partes claras.",
+  "sha256": "da9a9d729b2e7758a2f7b4ce3efd50484456f12c80ced5bfbba8329215f6e743"
  },
  {
   "asc_locale": "pt-BR",
@@ -6369,9 +6369,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 305204,
-  "caption": "números em\npalavras simples.",
-  "sha256": "802d06e25c7576cdbc7364d9d3690d514a37a320556b421570ce0717f4111166"
+  "bytes": 305358,
+  "caption": "números grandes,\nem partes claras.",
+  "sha256": "9777965fe9bd425438837511580ea86cbdf59f3658d19dfceb2826d0b34ee47a"
  },
  {
   "asc_locale": "pt-PT",
@@ -6402,9 +6402,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 203951,
+  "bytes": 189216,
   "caption": "ajuste receitas,\nmantenha frações.",
-  "sha256": "3357cbefaf77a6797d116b4b809c734809f8220333f5532f9fc9e62cdfbe412e"
+  "sha256": "8744798b863641dca050329f7a8e57c0f44ddfa952350dd742bf7465c3bc7ff3"
  },
  {
   "asc_locale": "pt-PT",
@@ -6498,9 +6498,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 298490,
-  "caption": "numerele, în\ncuvinte simple.",
-  "sha256": "a3434bf792db8e7675f920e942c83491cb35055abb4a4dac859baae2085bf4b5"
+  "bytes": 298309,
+  "caption": "numere mari,\nîn părți clare.",
+  "sha256": "2f46086c026bec8a67309102554a86be0e4f57bd00b1e0284eb6a51ef04f42fd"
  },
  {
   "asc_locale": "ro",
@@ -6531,9 +6531,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 187302,
+  "bytes": 180301,
   "caption": "scalează rețete,\npăstrează fracțiile.",
-  "sha256": "ccebe6d1a271d42e3eaf6eac4c692bee9d0360affd53a5bafdc2b9d6525a515e"
+  "sha256": "e682bcce0d1edfab7ffb62e2d9d3a94681d547ba83253b6e31d409636fb6c606"
  },
  {
   "asc_locale": "ro",
@@ -6627,9 +6627,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 307490,
-  "caption": "čísla jednoduchými\nslovami.",
-  "sha256": "23d25b44dd2f801c8f7adf3c51bc24cf4c19bb91393cca27841548be98fbc28c"
+  "bytes": 308269,
+  "caption": "veľké čísla\npo jasných častiach.",
+  "sha256": "6e81359b8e6d352ac9fc87465149a153cd59a5314888f7c142340118d213a5e8"
  },
  {
   "asc_locale": "sk",
@@ -6660,9 +6660,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 196069,
+  "bytes": 183120,
   "caption": "prepočítajte recept,\nzlomky ostanú.",
-  "sha256": "fb726550cf831404187c8e852f14821d58f121714afcf32467c9d68be8712213"
+  "sha256": "0a39d6bb9467e43d1fada45802dc6ce3154f5876d4781571942063ca9143c69a"
  },
  {
   "asc_locale": "sk",
@@ -6756,9 +6756,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 300176,
-  "caption": "tal med\nenkla ord.",
-  "sha256": "e541c501b765d496ae78803f2756eb88a402358a8ad902349838b4333b4fb037"
+  "bytes": 300840,
+  "caption": "stora tal,\ni tydliga delar.",
+  "sha256": "cd67c9ddf8972f071f46ed98daadb5591c575eb1da2dfcfbf255fdd6f85c9da9"
  },
  {
   "asc_locale": "sv",
@@ -6789,9 +6789,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 190519,
+  "bytes": 187941,
   "caption": "skala om recept,\nbehåll bråken.",
-  "sha256": "1b2996c0606df59992a0a8d53e602b94ec73e8b5f1661635a3d9a9d2ef83d0e3"
+  "sha256": "88c5b69bc6d105436dd335e9d8a9a51b0c4e34505d61702a13a5cc1dfe203cfc"
  },
  {
   "asc_locale": "sv",
@@ -6885,9 +6885,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 284569,
-  "caption": "sayılar\nsade sözcüklerle.",
-  "sha256": "f98641bd382446a92f241c74ec6c5044ec2d76c4fa0b9ba5e59fc4a136f8f52f"
+  "bytes": 285416,
+  "caption": "büyük sayılar,\nanlaşılır parçalarla.",
+  "sha256": "2f8d732994787973d7b383e47f09306a0ce23f606aff7def7eccae2279fdc4ad"
  },
  {
   "asc_locale": "tr",
@@ -6918,9 +6918,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 186706,
+  "bytes": 177078,
   "caption": "tarifi ölçekle,\nkesirleri koru.",
-  "sha256": "c5b4242b3500659736596f8d9052a23d9f5448d88534ec2364854c7fa24de311"
+  "sha256": "1cb7bf1cd1f84cc5889f97cad754a1bc30fb947792cac1af82af9f44f950138c"
  },
  {
   "asc_locale": "tr",
@@ -7014,9 +7014,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 325827,
-  "caption": "con số bằng\nlời đơn giản.",
-  "sha256": "12fa89aac2d34d3df3e7ed7a86bba64e5f3b5bffda3143a62a58c7a037e53856"
+  "bytes": 317404,
+  "caption": "số lớn,\nchia phần rõ ràng.",
+  "sha256": "16c91a6bb4a00141b5913ef9e27523fa50795b17f87949fb909c51529e85ff21"
  },
  {
   "asc_locale": "vi",
@@ -7047,9 +7047,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 224302,
+  "bytes": 217581,
   "caption": "chia tỉ lệ món ăn,\ngiữ nguyên phân số.",
-  "sha256": "321fc709fe9e4f99a6b8a3a91c55df5e6085bcbafbecda0c3c0d5b7f5f28548b"
+  "sha256": "45d00b564070d871a27b681fa68f897f730fdc9ebdf9c9dacfaa53f408cea174"
  },
  {
   "asc_locale": "vi",
@@ -7143,9 +7143,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 316984,
-  "caption": "数字，\n用简单的话说。",
-  "sha256": "3a504973a9a07a23976148296f98ad65eedba5654d71b7ec69405f03036ff6b1"
+  "bytes": 324690,
+  "caption": "大数字\n分段看清楚。",
+  "sha256": "266559e4bd186096c21724528f627ef0a7b09eea863b2cb0a5c9f466d795bf38"
  },
  {
   "asc_locale": "zh-Hans",
@@ -7595,9 +7595,9 @@
   "width": 1320,
   "height": 2868,
   "has_alpha": false,
-  "bytes": 322906,
-  "caption": "數字，\n用簡單的話說。",
-  "sha256": "71f5f132f05dc6cf428fe6126c826d9280a9d0c67a20c0e0b67cc082b6d0eb84"
+  "bytes": 330339,
+  "caption": "大數字\n分段看清楚。",
+  "sha256": "88f66ba90ef0ebb8a6ca51c4b9b1f829025ea957623593eeddf1263dce19d5c9"
  },
  {
   "asc_locale": "zh-Hant",

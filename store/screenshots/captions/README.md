@@ -27,5 +27,6 @@ Check with `node scripts/check-captions.mjs`.
 
 - `en` is hand-written for the 2026-12-25 redesign.
 - `en-GB`, `en-AU`, `en-IN` are `en` with British spelling.
-- **All other 36 files: MACHINE-TRANSLATED, UNREVIEWED.** Written by a language model, not a native speaker: ar, bg, ca, cs, da, de, el, es, es-MX, fi, fr, fr-CA, he, hi, hr, hu, id, it, ja, ko, ms, nb, nl, pl, pt-BR, pt-PT, ro, ru, sk, sv, th, tr, uk, vi, zh-Hans, zh-Hant. Have a native speaker read each one before that locale is uploaded; edit the JSON and re-run `npm run shots -- --locales <locale>`.
-- `bg` and `en-IN` have captions but no images: App Store Connect has no Bulgarian or Indian-English localization.
+- **All other 29 files: MACHINE-TRANSLATED, UNREVIEWED.** Written by a language model, not a native speaker: ca, cs, da, de, es, es-MX, fi, fr, fr-CA, he, hr, hu, id, it, ja, ko, ms, nb, nl, pl, pt-BR, pt-PT, ro, sk, sv, tr, vi, zh-Hans, zh-Hant. Have a native speaker read each one before that locale is uploaded; edit the JSON and re-run `npm run shots -- --locales <locale>`.
+- `en-IN` has captions but no images: App Store Connect has no Indian-English localization.
+- Non-English headlines differ on purpose where the screen differs: number words are spelled only in English, so frame 03 does not promise words elsewhere, and frame 05 names cups only where the sample recipe uses them.

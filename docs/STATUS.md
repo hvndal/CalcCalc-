@@ -241,6 +241,9 @@ Type check clean, lint 0 errors, 746 tests pass, `expo-doctor` 20/20, web and iO
 
 **Screenshots in this commit.** `docs/screens/audit-2026-12-14/` holds the paywall in English and German, the locked and Pro logic screens, and the Hebrew calculator store shot. Not yet captured: the Settings dark row and the German home at 375 points.
 
-## Update 2026-12-25 (redesign: translations pending)
+## Update 2026-12-25 (redesign)
 
-Release blocker: the redesign's new strings are in English only. `node scripts/check-locales.mjs` fails (about 223 keys per language, so other languages show English next to their own words) and `node scripts/check-captions.mjs` fails (new store captions). Translate both before a release.
+- New Home, search, number help, lab index and calculator layout. Number help is separate from calm mode and off by default. Number words are spelled in English only.
+- New strings and captions are machine translated into every language and unreviewed. `check-locales` and `check-captions` pass.
+- Store pictures were retaken: eight frames that join into one picture, seven for custom product pages, and the lifestyle set. They are web renders, not device captures. Hebrew frames are laid out right to left on the assumption that the store swipes that way.
+- `expo-speech` was added, so this needs a new native build. Speech, haptics, VoiceOver and large text are untested on a device.

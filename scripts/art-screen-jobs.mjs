@@ -15,7 +15,7 @@ for (const l of locs) {
   const dec = decimalFor(l);
   const base = `lang=${l}&pro=0&space=everyday&assist=0`;
   const name = (scene) => `${l}/${scene}`;
-  jobs.push({ name: name('sofa'), vh: 880, url: `/calculator?${base}&expr=${encodeURIComponent('1÷4 + 3÷8')}` });
+  jobs.push({ name: name('sofa'), vh: 826, url: `/calculator?${base}&expr=${encodeURIComponent('1÷4 + 3÷8')}` });
   jobs.push({ name: name('kitchen'), url: `/cooking?${base}&from=4&to=6` });
   jobs.push({ name: name('cafe'), url: `/money?${base}&mode=split&bill=${encodeURIComponent('86.40'.replace('.', dec))}&tip=18&people=3` });
   jobs.push({ name: name('workshop'), url: `/build?${base}&a=${encodeURIComponent('3 5/16')}&b=${encodeURIComponent('1 7/8')}&op=%2B&round=16` });
