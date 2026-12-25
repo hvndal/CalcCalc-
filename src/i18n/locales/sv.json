@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "se planer",
     "plusCtaTrial": "starta gratis provperiod",
-    "plusTrialGeneric": "gratis provperiod"
+    "plusTrialGeneric": "gratis provperiod",
+    "numberHelp": "sifferhjälp",
+    "pickUp": "fortsätt",
+    "pickUpLabel": "fortsätt där du slutade: {{sum}}",
+    "proCard": "logik, labb, färger",
+    "calmRest": "alla andra verktyg finns i sökningen.",
+    "tile": {
+      "calculator": "exakta svar",
+      "cooking": "dl till gram",
+      "build": "fot & tum",
+      "money": "dricks & delning",
+      "loans": "bolån, eff. ränta",
+      "dates": "dagar emellan",
+      "health": "kg eller lb",
+      "school": "bråk",
+      "fractions": "förhållanden",
+      "grades": "GPA, viktat",
+      "discrete": "sanningstabeller",
+      "lab": "analys och mer",
+      "calc101": "derivator",
+      "calc102": "integraler",
+      "calc103": "partialderivator"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "steg {{n}} av {{total}}",
     "previewNext": "nästa steg",
     "previewRoomy": "så här läses några rader enkla ord med ditt avstånd.",
-    "previewTint": "så här ser sidan bakom orden ut med din ton."
+    "previewTint": "så här ser sidan bakom orden ut med din ton.",
+    "numberHelp": "sifferhjälp",
+    "numberHelpBody": "dyskalkylivänliga hjälpmedel bredvid talen.",
+    "homeFirst": "vad som kommer först på startskärmen"
   },
   "calc": {
     "clear": "AC",
@@ -269,8 +294,8 @@
     "delete": "ta bort",
     "mixedForm": "visa som blandat tal",
     "travelHint": "svaret åker ned ↓",
-    "exactAnswer": "Exakt svar",
-    "decimalAnswer": "Decimalsvar",
+    "exactAnswer": "exakt svar",
+    "decimalAnswer": "decimalsvar",
     "flipHint": "tryck för att vända · exakt först",
     "viewExact": "visa exakt svar",
     "viewDecimal": "visa decimalsvar",
@@ -286,7 +311,22 @@
     "historyUse": "använd {{line}}",
     "historyClear": "rensa historik",
     "historyRemove": "ta bort {{line}}",
-    "historySaved": "sparad"
+    "historySaved": "sparad",
+    "showSteps": "visa stegen",
+    "more": "mer om det här svaret",
+    "holdHint": "tryck för exakt/decimal, håll för mer",
+    "menu": {
+      "copy": "kopiera",
+      "share": "dela",
+      "save": "spara"
+    },
+    "keys": {
+      "openBracket": "vänsterparentes",
+      "closeBracket": "högerparentes",
+      "fraction": "bråk",
+      "power": "potens",
+      "root": "kvadratrot"
+    }
   },
   "cooking": {
     "title": "matlagning",
@@ -450,6 +490,12 @@
         "next": "nästa rabatt",
         "together": "sparat i procent"
       }
+    },
+    "seg": {
+      "split": "dela",
+      "discount": "rabatt",
+      "percent": "procent",
+      "save": "besparing"
     }
   },
   "school": {
@@ -678,7 +724,7 @@
       },
       "limit": "gränsvärde",
       "series": "serier",
-      "partial": "delsummor",
+      "partial": "partiella derivator",
       "maclaurin": "maclaurinserie",
       "taylor": "taylorserie",
       "center": "kring x =",
@@ -725,6 +771,97 @@
         "mid": "mittpunkt",
         "trap": "trapets",
         "simpson": "simpson"
+      },
+      "all": "alla {{n}}",
+      "allLabel": "alla {{n}} lägen",
+      "modesCount": "{{n}} lägen",
+      "order": "ordning",
+      "orders": {
+        "1": "1:a",
+        "2": "2:a",
+        "3": "3:e"
+      },
+      "about": {
+        "derivative": "lutningen hos f, upp till den tredje",
+        "integral": "primitiv funktion, med + C",
+        "definite": "area mellan två x-värden",
+        "limit": "vad f närmar sig nära en punkt",
+        "series": "maclaurin- och taylortermer",
+        "partial": "lutningar hos f med två variabler",
+        "extrema": "var f toppar, dalar eller planar ut",
+        "roots": "där f(x) = 0",
+        "riemann": "vänster, höger, mittpunkt, simpson"
+      }
+    },
+    "index": {
+      "intro": "åtta arbetsbänkar. varje svar förblir exakt.",
+      "free": "gratis: ett löst exempel i varje. pro låser upp dina egna tal.",
+      "modes": {
+        "calculus": "rita ett polynom: lutning, tangent, area",
+        "functions": "derivata, integral, gränsvärde, serie +{{n}}",
+        "primes": "är det ett primtal? faktorer, såll",
+        "digits": "pi, e och rötter med många decimaler",
+        "matrix": "determinant och invers",
+        "numbers": "SGD, MGM, delare, talbaser, romerska +{{n}}",
+        "powers": "lagar, logaritmer, tillväxt, halveringstid +{{n}}",
+        "counting": "ordna, chans, serie, mönster +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "visa alla",
+      "oneAtATime": "ett i taget",
+      "previous": "föregående",
+      "whyFirst": "varför det här först",
+      "whyNow": "varför det här nu",
+      "whyRule": "varför den här regeln",
+      "only": "det är den enda regel raden behöver.",
+      "inside": "det fortsätter från stegen före.",
+      "nextOrder": "det börjar från raden som steget före gav.",
+      "partialIn": "ändra {{v}}, håll {{other}} fast",
+      "partsTwice": "partiell integration två gånger, lös sedan ut integralen",
+      "halveAngle": "halvera potensen med dubbla vinkeln",
+      "fallback": "den här regeln gör om raden till vänster till raden till höger.",
+      "first": {
+        "whole": "det här är regeln för hela raden. mindre steg sker inuti den.",
+        "sum": "raden är delar som adderas, så dela upp den först.",
+        "product": "hela raden är en multiplikation. de mindre reglerna sker inuti den.",
+        "quotient": "hela raden är ett bråk. de mindre reglerna sker inuti det.",
+        "chain": "det yttre omsluter allt, så börja där och arbeta inåt.",
+        "constant-multiple": "talet multiplicerar hela raden, så ställ det åt sidan först.",
+        "partial": "bestäm vilken bokstav som ändras innan du använder en regel.",
+        "repeat": "en högre ordning utgår från den under.",
+        "substitution": "att först döpa om en del gör resten lättare att se.",
+        "parts": "ingen enklare regel passar, så byt först till en lättare."
+      },
+      "d": {
+        "constant": "det finns inget x, så den ändras aldrig. lutningen är 0.",
+        "identity": "x ökar med ett för varje steg. lutningen är 1.",
+        "power": "flytta ner exponenten framför. gör sedan exponenten ett mindre.",
+        "constant-multiple": "ett tal multipliceras. behåll det. ändra bara resten.",
+        "sum": "delar adderas. ändra varje del för sig.",
+        "product": "saker multipliceras. ändra en, behåll resten. byt sedan och addera.",
+        "quotient": "en sak delas med en annan. ändra täljaren, behåll nämnaren. dra bort täljaren gånger den ändrade nämnaren. dela med nämnaren i kvadrat.",
+        "chain": "en sak ligger inuti en annan. ändra det yttre och multiplicera med ändringen av det inre.",
+        "exponential": "x står i exponenten. behåll raden och multiplicera med logaritmen av basen.",
+        "logarithmic": "den här går via logaritmer. ändringen av ln x är 1 genom x.",
+        "trig": "varje trigonometrisk funktion har en känd ändring. sin blir cos. cos blir minus sin.",
+        "inverse-trig": "en invers trigonometrisk funktion har en känd ändring, skriven som ett bråk.",
+        "abs": "absolutbelopp. lutningen är 1 över noll och minus 1 under.",
+        "partial": "bara en bokstav ändras. behandla alla andra bokstäver som vanliga tal.",
+        "repeat": "ta raden du har och hitta dess lutning. varje ordning gör detta en gång."
+      },
+      "i": {
+        "constant": "det finns inget x. skriv talet gånger x.",
+        "power": "gör exponenten ett större och dela med den nya. 1 genom x blir ln x.",
+        "constant-multiple": "ett tal multipliceras. behåll det. arbeta med resten.",
+        "sum": "delar adderas. integrera varje del för sig.",
+        "table": "den här formen har ett känt svar, som man slår upp i multiplikationstabellen.",
+        "linear": "inuti finns något enkelt som 2x + 1. använd samma regel och dela med talet framför x.",
+        "substitution": "kalla en del u så att raden ser enklare ut. sätt tillbaka den på slutet.",
+        "parts": "integrera en del och derivera den andra, så blir det lättare. delen du integrerar kan vara bara 1.",
+        "partial-fractions": "dela ett stort bråk i små som är lätta att integrera.",
+        "trig-power": "en potens av sin, cos eller tan. en identitet skriver om den i enklare delar.",
+        "rewrite": "samma sak skriven på ett annat sätt, så att en regel passar."
       }
     }
   },
@@ -779,7 +916,8 @@
   "modules": {
     "group": {
       "everyday": "vardag",
-      "study": "studier & klassiker"
+      "study": "studier & klassiker",
+      "studyShort": "plugg"
     },
     "switch": "byt verktyg",
     "current": "{{name}}, byt verktyg",
@@ -829,7 +967,7 @@
       "ex1": "derivatan av 3x^2 − x/2 + 5",
       "ex2": "primfaktorer av 360",
       "ex3": "de första 50 decimalerna av π",
-      "keywords": "analys, primtal, matris, decimaler, pi"
+      "keywords": "analys, primtal, matris, decimaler, pi, derivata, integral, SGD"
     },
     "discrete": {
       "how": "Skriv ett resonemang med bokstäver och se om sista raden verkligen följer. Alla fall prövas, så svaret är säkert.",
@@ -1040,6 +1178,34 @@
     "cumulative-gpa": {
       "title": "räkna ut ett kumulativt GPA",
       "keywords": "totalt gpa, tidigare gpa, betygsutdrag, studiepoäng hittills"
+    },
+    "fn-derivative": {
+      "title": "derivata",
+      "keywords": "analys, funktion, förändringshastighet, lutning, derivera"
+    },
+    "fn-second-derivative": {
+      "title": "andraderivata",
+      "keywords": "analys, kurva, krökning"
+    },
+    "fn-partials": {
+      "title": "partiella derivator",
+      "keywords": "analys, två variabler"
+    },
+    "slope-of-curve": {
+      "title": "lutningen på en kurva",
+      "keywords": "branthet, tangent, derivata"
+    },
+    "fn-integral": {
+      "title": "integral",
+      "keywords": "analys, area, primitiv funktion"
+    },
+    "fn-limit": {
+      "title": "gränsvärde",
+      "keywords": "analys, går mot"
+    },
+    "gcd-lcm": {
+      "title": "SGD och MGM",
+      "keywords": "största gemensamma delare, minsta gemensamma multipel, faktorer"
     }
   },
   "share": {
@@ -1108,7 +1274,11 @@
       "equals": "lika med",
       "clear": "rensa",
       "delete": "ta bort",
-      "negate": "plus eller minus"
+      "negate": "tecken",
+      "open": "öppna",
+      "close": "stäng",
+      "power": "potens",
+      "root": "rot"
     },
     "why": {
       "title": "varför finns den här?",
@@ -1176,7 +1346,63 @@
         "does": "jämför mängder: så mycket av det här för så mycket av det där."
       }
     },
-    "unfinished": "inte klart än. fortsätt skriva."
+    "unfinished": "inte klart än. fortsätt skriva.",
+    "band": {
+      "ones": "under {{n}}",
+      "thousands": "tusental",
+      "millions": "miljoner",
+      "billions": "miljarder",
+      "trillions": "biljoner",
+      "lakhs": "lakh",
+      "crores": "crore"
+    },
+    "say": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "gånger",
+      "divide": "delat med",
+      "over": "genom",
+      "power": "upphöjt till",
+      "percent": "procent",
+      "equals": "är lika med",
+      "about": "ungefär",
+      "open": "parentes börjar",
+      "close": "parentes slutar",
+      "root": "kvadratroten ur",
+      "pi": "pi",
+      "to": "till",
+      "negative": "minus",
+      "and": "och"
+    },
+    "sayIt": "läs upp",
+    "seeIt": "se det här talet",
+    "lineLabel": "tallinje från {{min}} till {{max}}",
+    "copyNote": "tidigare: {{n}}. samma?",
+    "thisNumber": {
+      "title": "det här talet",
+      "picture": "bild",
+      "words": "ord",
+      "symbol": "symbol",
+      "written": "skrivet",
+      "inParts": "i delar",
+      "from": "var det kom ifrån",
+      "sits": "var det ligger",
+      "nearerZero": "närmare 0 än {{end}}.",
+      "nearerEnd": "närmare {{end}} än 0.",
+      "half": "mitt emellan 0 och {{end}}.",
+      "atZero": "vid 0.",
+      "atEnd": "vid {{end}}.",
+      "about": "ungefär {{n}}.",
+      "below": "under noll",
+      "thousands_one": "{{count}} tusental",
+      "thousands_other": "{{count}} tusental",
+      "hundreds_one": "{{count}} hundratal",
+      "hundreds_other": "{{count}} hundratal",
+      "tens_one": "{{count}} tiotal",
+      "tens_other": "{{count}} tiotal",
+      "ones_one": "{{count}} ental",
+      "ones_other": "{{count}} ental"
+    }
   },
   "logic": {
     "title": "logik",
@@ -1804,5 +2030,78 @@
     "feedback": "Skicka feedback",
     "feedbackHint": "Öppnar ett mejl till oss. Det stannar mellan oss och publiceras inte någonstans.",
     "feedbackSubject": "calcCalc feedback"
+  },
+  "header": {
+    "back": "tillbaka"
+  },
+  "search": {
+    "placeholder": "sök verktyg och uppgifter",
+    "clear": "rensa sökningen",
+    "try": "prova",
+    "tryChips": {
+      "split": "dela notan",
+      "derivative": "derivata",
+      "gcd": "SGD",
+      "cups": "dl till gram",
+      "mortgage": "bolån",
+      "days": "dagar till"
+    },
+    "recent": "senaste",
+    "tasks": "uppgifter",
+    "tools": "verktyg",
+    "noMatch": "inget matchar det än. prova andra ord.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "sifferhjälp",
+      "crumb": "dyskalkylivänliga hjälpmedel vid talen",
+      "keywords": "dyskalkyli, taluppfattning, lugn, siffror är svåra, platsvärde, läs upp"
+    }
+  },
+  "numberHelp": {
+    "title": "sifferhjälp",
+    "intro": "dyskalkylivänlig. hjälpen visas bredvid talet, i varje verktyg.",
+    "masterOn": "på. välj det du vill ha.",
+    "masterOff": "av. slå på för att välja.",
+    "calm": "lugn vy är på, så ord på knappar, ungefärligt svar och ett steg i taget visas där även om de är avstängda här.",
+    "tryIt": "testa det på kalkylatorn",
+    "promise": "inga timers, inga poäng. svaren ändras aldrig.",
+    "aboutLabel": "vad sifferhjälp gör",
+    "about": {
+      "title": "vad den gör",
+      "adds": "den lägger bara till. alla knappar sitter kvar och alla svar är desamma.",
+      "where": "hjälpen sitter vid talet: dess ord, dess grupper, ett ungefärligt svar och var det ligger på en linje.",
+      "choose": "du kan stänga av vilken hjälp som helst här när du vill."
+    },
+    "aid": {
+      "words": {
+        "name": "tal i ord",
+        "line": "under svaret"
+      },
+      "bands": {
+        "name": "talgrupper",
+        "line": "namnger varje grupp"
+      },
+      "rough": {
+        "name": "ungefärligt svar",
+        "line": "och var det ligger"
+      },
+      "say": {
+        "name": "säg det högt",
+        "line": "läser upp det"
+      },
+      "keys": {
+        "name": "ord på knappar",
+        "line": "håll in för varför"
+      },
+      "copy": {
+        "name": "avskriftskontroll",
+        "line": "hittar omkastade siffror"
+      },
+      "steps": {
+        "name": "ett steg i taget",
+        "line": "du trycker på nästa"
+      }
+    },
+    "next": "nästa"
   }
 }

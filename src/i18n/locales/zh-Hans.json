@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "查看方案",
     "plusCtaTrial": "开始免费试用",
-    "plusTrialGeneric": "免费试用"
+    "plusTrialGeneric": "免费试用",
+    "numberHelp": "数字辅助",
+    "pickUp": "继续",
+    "pickUpLabel": "从上次的地方继续：{{sum}}",
+    "proCard": "逻辑、实验室、配色",
+    "calmRest": "其他工具都能在搜索里找到。",
+    "tile": {
+      "calculator": "精确结果",
+      "cooking": "杯换算成克",
+      "build": "英尺和英寸",
+      "money": "小费和分账",
+      "loans": "房贷、APR",
+      "dates": "相隔天数",
+      "health": "千克或磅",
+      "school": "分数",
+      "fractions": "比",
+      "grades": "GPA、加权",
+      "discrete": "真值表",
+      "lab": "微积分、质数等",
+      "calc101": "导数",
+      "calc102": "积分",
+      "calc103": "偏导数"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "第 {{n}} 步，共 {{total}} 步",
     "previewNext": "下一步",
     "previewRoomy": "用你选的间距，几行简单的话读起来就是这样。",
-    "previewTint": "用你选的底色，文字后面的页面就是这个样子。"
+    "previewTint": "用你选的底色，文字后面的页面就是这个样子。",
+    "numberHelp": "数字辅助",
+    "numberHelpBody": "对计算障碍友好的辅助，就在数字旁边。",
+    "homeFirst": "首屏最先显示什么"
   },
   "calc": {
     "clear": "AC",
@@ -286,7 +311,22 @@
     "historyUse": "使用 {{line}}",
     "historyClear": "清除历史记录",
     "historyRemove": "删除 {{line}}",
-    "historySaved": "已保存"
+    "historySaved": "已保存",
+    "showSteps": "显示步骤",
+    "more": "此结果的更多操作",
+    "holdHint": "轻点切换精确值和小数，长按查看更多",
+    "menu": {
+      "copy": "复制",
+      "share": "分享",
+      "save": "保存"
+    },
+    "keys": {
+      "openBracket": "左括号",
+      "closeBracket": "右括号",
+      "fraction": "分数",
+      "power": "乘方",
+      "root": "平方根"
+    }
   },
   "cooking": {
     "title": "烹饪",
@@ -450,6 +490,12 @@
         "next": "下一次折扣",
         "together": "省下的百分比"
       }
+    },
+    "seg": {
+      "split": "分账",
+      "discount": "折扣",
+      "percent": "百分比",
+      "save": "节省"
     }
   },
   "school": {
@@ -678,7 +724,7 @@
       },
       "limit": "极限",
       "series": "级数",
-      "partial": "部分和",
+      "partial": "偏导数",
       "maclaurin": "麦克劳林级数",
       "taylor": "泰勒级数",
       "center": "在 x = 附近",
@@ -725,6 +771,97 @@
         "mid": "中点",
         "trap": "梯形",
         "simpson": "辛普森"
+      },
+      "all": "全部 {{n}}",
+      "allLabel": "全部 {{n}} 种模式",
+      "modesCount": "{{n}} 种模式",
+      "order": "阶数",
+      "orders": {
+        "1": "一阶",
+        "2": "二阶",
+        "3": "三阶"
+      },
+      "about": {
+        "derivative": "f 的斜率，最高到三阶",
+        "integral": "原函数，带 + C",
+        "definite": "两个 x 值之间的面积",
+        "limit": "f 在某点附近趋近的值",
+        "series": "麦克劳林和泰勒展开项",
+        "partial": "二元函数 f 的斜率",
+        "extrema": "f 的高点、低点和平坦处",
+        "roots": "f(x) = 0 的位置",
+        "riemann": "左、右、中点、辛普森"
+      }
+    },
+    "index": {
+      "intro": "八个工作台。每个结果都保持精确。",
+      "free": "免费：每项有一个示例。开通 Pro 后可输入自己的数字。",
+      "modes": {
+        "calculus": "画多项式图像：斜率、切线、面积",
+        "functions": "导数、积分、极限、级数 +{{n}}",
+        "primes": "是质数吗？因数、筛法",
+        "digits": "π、e 和平方根的很多位",
+        "matrix": "行列式和逆矩阵",
+        "numbers": "最大公约数、最小公倍数、约数、进制、罗马数字 +{{n}}",
+        "powers": "指数法则、对数、增长、半衰期 +{{n}}",
+        "counting": "排列、概率、数列、规律 +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "全部显示",
+      "oneAtATime": "一步一步",
+      "previous": "上一步",
+      "whyFirst": "为什么先做这个",
+      "whyNow": "为什么现在做这个",
+      "whyRule": "为什么用这条规则",
+      "only": "这个式子只需要这一条规则。",
+      "inside": "它接着前面的步骤往下做。",
+      "nextOrder": "从上一步得到的式子开始。",
+      "partialIn": "让 {{v}} 变化，{{other}} 保持不变",
+      "partsTwice": "分部积分两次，再解出这个积分",
+      "halveAngle": "用二倍角公式把次数降一半",
+      "fallback": "这条规则把左边的式子变成右边的式子。",
+      "first": {
+        "whole": "这是整个式子的规则。更小的步骤在它里面进行。",
+        "sum": "这个式子是几部分相加，所以先把它拆开。",
+        "product": "整个式子是一个乘法。更小的规则在里面用。",
+        "quotient": "整个式子是一个分数。更小的规则在里面用。",
+        "chain": "外层包住了全部，所以从外层开始，一层层向里。",
+        "constant-multiple": "这个普通的数乘着整个式子，所以先把它放在一边。",
+        "partial": "用规则之前，先确定哪个字母在变。",
+        "repeat": "高一阶要从低一阶开始算。",
+        "substitution": "先给一部分换个名字，其余部分就更容易看清。",
+        "parts": "没有更简单的规则适合整个式子，所以先把它换成更容易的。"
+      },
+      "d": {
+        "constant": "里面没有 x，所以它从不变化。斜率是 0。",
+        "identity": "每向前走一步，x 就增加 1。斜率是 1。",
+        "power": "把指数拿到前面，再把指数减 1。",
+        "constant-multiple": "有一个普通的数在相乘。保留它，只对其余部分求变化。",
+        "sum": "几部分相加。每部分单独求变化。",
+        "product": "几项相乘。变一个，其余保留。再换过来，然后相加。",
+        "quotient": "一个式子除以另一个。分子求变化，分母保留。减去分子乘以分母的变化。再除以分母的平方。",
+        "chain": "一个式子套在另一个里面。先对外层求变化，再乘以内层的变化。",
+        "exponential": "x 在指数上。保留原式，再乘以底数的对数。",
+        "logarithmic": "这一步要用对数。ln x 的变化是 x 分之 1。",
+        "trig": "每个三角函数都有固定的变化。sin 变成 cos，cos 变成负 sin。",
+        "inverse-trig": "反三角函数的变化是固定的，写成分数。",
+        "abs": "这是绝对值。大于 0 时斜率是 1，小于 0 时是负 1。",
+        "partial": "只有一个字母在变。其他字母都当作普通的数。",
+        "repeat": "对现有的式子求斜率。每一阶做一次。"
+      },
+      "i": {
+        "constant": "里面没有 x。写成这个数乘以 x。",
+        "power": "指数加 1，再除以新的指数。x 分之 1 变成 ln x。",
+        "constant-multiple": "有一个普通的数在相乘。保留它，处理其余部分。",
+        "sum": "几部分相加。每部分单独积分。",
+        "table": "这种形式有现成的答案，像查乘法表一样查出来。",
+        "linear": "里面是 2x + 1 这样的简单式子。用同一条规则，再除以 x 旁边的数。",
+        "substitution": "把一部分叫做 u，让式子看起来更简单。最后再换回去。",
+        "parts": "一部分积分，另一部分求导，得到更容易的式子。被积分的那部分可以就是 1。",
+        "partial-fractions": "把一个大分数拆成几个容易积分的小分数。",
+        "trig-power": "这是 sin、cos 或 tan 的幂。用恒等式改写成更容易的几部分。",
+        "rewrite": "同一个式子换种写法，让规则能用上。"
       }
     }
   },
@@ -779,7 +916,8 @@
   "modules": {
     "group": {
       "everyday": "日常",
-      "study": "学习与经典"
+      "study": "学习与经典",
+      "studyShort": "学习"
     },
     "switch": "切换工具",
     "current": "{{name}}，切换工具",
@@ -829,7 +967,7 @@
       "ex1": "3x^2 − x/2 + 5 的导数",
       "ex2": "360 的质因数",
       "ex3": "π 的前 50 位小数",
-      "keywords": "微积分, 质数, 矩阵, 小数位, 圆周率"
+      "keywords": "微积分, 质数, 矩阵, 小数位, 圆周率, 导数, 积分, 最大公约数"
     },
     "discrete": {
       "how": "用字母写出一个推理，看最后一行是不是真的成立。每种情况都试过，所以结果是确定的。",
@@ -1040,6 +1178,34 @@
     "cumulative-gpa": {
       "title": "算出累计 GPA",
       "keywords": "总 GPA, 之前的 GPA, 成绩单, 目前的学分"
+    },
+    "fn-derivative": {
+      "title": "导数",
+      "keywords": "微积分, 函数, 变化率, 斜率"
+    },
+    "fn-second-derivative": {
+      "title": "二阶导数",
+      "keywords": "微积分, 曲线, 弯曲"
+    },
+    "fn-partials": {
+      "title": "偏导数",
+      "keywords": "微积分, 两个变量"
+    },
+    "slope-of-curve": {
+      "title": "曲线的斜率",
+      "keywords": "陡峭程度, 切线, 导数"
+    },
+    "fn-integral": {
+      "title": "积分",
+      "keywords": "微积分, 面积, 原函数"
+    },
+    "fn-limit": {
+      "title": "极限",
+      "keywords": "微积分, 趋近"
+    },
+    "gcd-lcm": {
+      "title": "最大公约数和最小公倍数",
+      "keywords": "最大公约数, 最小公倍数, 因数"
     }
   },
   "share": {
@@ -1108,7 +1274,11 @@
       "equals": "等于",
       "clear": "清除",
       "delete": "删除",
-      "negate": "正负"
+      "negate": "正负",
+      "open": "左括号",
+      "close": "右括号",
+      "power": "乘方",
+      "root": "根号"
     },
     "why": {
       "title": "这个为什么在这里？",
@@ -1176,7 +1346,59 @@
         "does": "比较数量：这个有多少，那个有多少。"
       }
     },
-    "unfinished": "还没写完。请继续输入。"
+    "unfinished": "还没写完。请继续输入。",
+    "band": {
+      "ones": "小于 {{n}}",
+      "thousands": "千",
+      "millions": "百万",
+      "billions": "十亿",
+      "trillions": "万亿",
+      "lakhs": "十万",
+      "crores": "千万"
+    },
+    "say": {
+      "plus": "加",
+      "minus": "减",
+      "times": "乘以",
+      "divide": "除以",
+      "over": "除以",
+      "power": "乘方",
+      "percent": "百分号",
+      "equals": "等于",
+      "about": "约",
+      "open": "左括号",
+      "close": "右括号",
+      "root": "根号",
+      "pi": "派",
+      "to": "比",
+      "negative": "负",
+      "and": "又"
+    },
+    "sayIt": "读出来",
+    "seeIt": "查看这个数",
+    "lineLabel": "从 {{min}} 到 {{max}} 的数轴",
+    "copyNote": "之前是 {{n}}。一样吗？",
+    "thisNumber": {
+      "title": "这个数",
+      "picture": "图示",
+      "words": "文字",
+      "symbol": "符号",
+      "written": "写法",
+      "inParts": "拆开看",
+      "from": "它从哪里来",
+      "sits": "它在哪里",
+      "nearerZero": "比起 {{end}}，更靠近 0。",
+      "nearerEnd": "比起 0，更靠近 {{end}}。",
+      "half": "正好在 0 和 {{end}} 中间。",
+      "atZero": "就在 0。",
+      "atEnd": "就在 {{end}}。",
+      "about": "约 {{n}}。",
+      "below": "小于零",
+      "thousands_other": "{{count}} 个千",
+      "hundreds_other": "{{count}} 个百",
+      "tens_other": "{{count}} 个十",
+      "ones_other": "{{count}} 个一"
+    }
   },
   "logic": {
     "title": "逻辑",
@@ -1804,5 +2026,78 @@
     "feedback": "发送反馈",
     "feedbackHint": "打开一封写给我们的邮件。内容只在你我之间，不会公开发布。",
     "feedbackSubject": "calcCalc 反馈"
+  },
+  "header": {
+    "back": "返回"
+  },
+  "search": {
+    "placeholder": "搜索工具和任务",
+    "clear": "清除搜索",
+    "try": "试试",
+    "tryChips": {
+      "split": "AA 分账",
+      "derivative": "导数",
+      "gcd": "最大公约数",
+      "cups": "杯换算成克",
+      "mortgage": "房贷",
+      "days": "还有几天"
+    },
+    "recent": "最近",
+    "tasks": "任务",
+    "tools": "工具",
+    "noMatch": "还没有匹配的。换个说法试试。",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "数字辅助",
+      "crumb": "对计算障碍友好的数字旁辅助",
+      "keywords": "计算障碍, 数感, 安静视图, 数字好难, 数位, 朗读"
+    }
+  },
+  "numberHelp": {
+    "title": "数字辅助",
+    "intro": "对计算障碍友好。辅助内容显示在每个工具里的数字旁边。",
+    "masterOn": "已开启。选择你想要的。",
+    "masterOff": "已关闭。开启后即可选择。",
+    "calm": "安静视图已开，所以即使在这里关掉，按键文字、大致结果和一次一步仍会在其中显示。",
+    "tryIt": "在计算器上试试",
+    "promise": "不计时，不打分。结果绝不改变。",
+    "aboutLabel": "数字辅助有什么用",
+    "about": {
+      "title": "它能做什么",
+      "adds": "它只做添加。每个按键位置不变，每个结果也不变。",
+      "where": "辅助就在数字旁边：文字读法、数位分组、大致结果，以及它在数轴上的位置。",
+      "choose": "任何一项都可以随时在这里关掉。"
+    },
+    "aid": {
+      "words": {
+        "name": "数字读法",
+        "line": "显示在结果下方"
+      },
+      "bands": {
+        "name": "数位分组",
+        "line": "标出每组名称"
+      },
+      "rough": {
+        "name": "大致结果",
+        "line": "以及它的位置"
+      },
+      "say": {
+        "name": "读给你听",
+        "line": "大声读出来"
+      },
+      "keys": {
+        "name": "按键文字",
+        "line": "长按查看用途"
+      },
+      "copy": {
+        "name": "抄写检查",
+        "line": "发现颠倒的数字"
+      },
+      "steps": {
+        "name": "一次一步",
+        "line": "由你按下一步"
+      }
+    },
+    "next": "下一步"
   }
 }

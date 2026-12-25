@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "zobacz plany",
     "plusCtaTrial": "wypróbuj za darmo",
-    "plusTrialGeneric": "bezpłatny okres próbny"
+    "plusTrialGeneric": "bezpłatny okres próbny",
+    "numberHelp": "pomoc z liczbami",
+    "pickUp": "kontynuuj",
+    "pickUpLabel": "kontynuuj od miejsca przerwania: {{sum}}",
+    "proCard": "logika, lab, kolory",
+    "calmRest": "wszystkie inne narzędzia są w wyszukiwarce.",
+    "tile": {
+      "calculator": "dokładne wyniki",
+      "cooking": "szklanki na gramy",
+      "build": "stopy i cale",
+      "money": "napiwek i podział",
+      "loans": "hipoteka, RRSO",
+      "dates": "dni między datami",
+      "health": "kg lub lb",
+      "school": "ułamki",
+      "fractions": "proporcje",
+      "grades": "GPA, ważone",
+      "discrete": "tabele prawdy",
+      "lab": "analiza i więcej",
+      "calc101": "pochodne",
+      "calc102": "całki",
+      "calc103": "pochodne cząstk."
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "krok {{n}} z {{total}}",
     "previewNext": "następny krok",
     "previewRoomy": "tak wygląda kilka wierszy prostych słów z Twoim odstępem.",
-    "previewTint": "tak wygląda strona za słowami z Twoim odcieniem."
+    "previewTint": "tak wygląda strona za słowami z Twoim odcieniem.",
+    "numberHelp": "pomoc z liczbami",
+    "numberHelpBody": "ułatwienia obok liczb, przyjazne osobom z dyskalkulią.",
+    "homeFirst": "co jest najpierw na pierwszym ekranie"
   },
   "calc": {
     "clear": "AC",
@@ -269,8 +294,8 @@
     "delete": "usuń",
     "mixedForm": "pokaż jako liczbę mieszaną",
     "travelHint": "wynik przechodzi niżej ↓",
-    "exactAnswer": "Dokładny wynik",
-    "decimalAnswer": "Wynik dziesiętny",
+    "exactAnswer": "dokładny wynik",
+    "decimalAnswer": "wynik dziesiętny",
     "flipHint": "dotknij, aby przełączyć · najpierw dokładny",
     "viewExact": "pokaż dokładny wynik",
     "viewDecimal": "pokaż wynik dziesiętny",
@@ -286,7 +311,22 @@
     "historyUse": "użyj {{line}}",
     "historyClear": "wyczyść historię",
     "historyRemove": "usuń {{line}}",
-    "historySaved": "zapisano"
+    "historySaved": "zapisano",
+    "showSteps": "pokaż kroki",
+    "more": "więcej o tym wyniku",
+    "holdHint": "dotknij: dokładny/dziesiętny, przytrzymaj: więcej",
+    "menu": {
+      "copy": "kopiuj",
+      "share": "udostępnij",
+      "save": "zapisz"
+    },
+    "keys": {
+      "openBracket": "otwórz nawias",
+      "closeBracket": "zamknij nawias",
+      "fraction": "ułamek",
+      "power": "potęga",
+      "root": "pierwiastek"
+    }
   },
   "cooking": {
     "title": "gotowanie",
@@ -454,7 +494,13 @@
       }
     },
     "uneven_few": "{{count}} osoby płacą {{amount}}",
-    "uneven_many": "{{count}} osób płaci {{amount}}"
+    "uneven_many": "{{count}} osób płaci {{amount}}",
+    "seg": {
+      "split": "podział",
+      "discount": "rabat",
+      "percent": "procent",
+      "save": "oszczędności"
+    }
   },
   "school": {
     "title": "szkoła",
@@ -682,7 +728,7 @@
       },
       "limit": "granica",
       "series": "szereg",
-      "partial": "sumy częściowe",
+      "partial": "pochodne cząstkowe",
       "maclaurin": "szereg maclaurina",
       "taylor": "szereg taylora",
       "center": "wokół x =",
@@ -729,10 +775,101 @@
         "mid": "środkowe",
         "trap": "trapezy",
         "simpson": "simpson"
+      },
+      "all": "wszystkie: {{n}}",
+      "allLabel": "wszystkie tryby: {{n}}",
+      "modesCount": "tryby: {{n}}",
+      "order": "rząd",
+      "orders": {
+        "1": "1.",
+        "2": "2.",
+        "3": "3."
+      },
+      "about": {
+        "derivative": "nachylenie f, do trzeciej pochodnej",
+        "integral": "funkcja pierwotna, z + C",
+        "definite": "pole między dwiema wartościami x",
+        "limit": "do czego dąży f w pobliżu punktu",
+        "series": "wyrazy maclaurina i taylora",
+        "partial": "nachylenia f dwóch zmiennych",
+        "extrema": "gdzie f ma szczyt, dołek lub się wypłaszcza",
+        "roots": "gdzie f(x) = 0",
+        "riemann": "lewe, prawe, środkowe, simpson"
       }
     },
     "digitsCount_few": "{{count}} cyfry",
-    "digitsCount_many": "{{count}} cyfr"
+    "digitsCount_many": "{{count}} cyfr",
+    "index": {
+      "intro": "osiem stanowisk. każdy wynik pozostaje dokładny.",
+      "free": "za darmo: po jednym rozwiązanym przykładzie. Pro odblokowuje własne liczby.",
+      "modes": {
+        "calculus": "wykres wielomianu: nachylenie, styczna, pole",
+        "functions": "pochodna, całka, granica, szereg +{{n}}",
+        "primes": "czy to liczba pierwsza? czynniki, sito",
+        "digits": "pi, e i pierwiastki z wieloma cyframi",
+        "matrix": "wyznacznik i macierz odwrotna",
+        "numbers": "NWD, NWW, dzielniki, systemy, rzymskie +{{n}}",
+        "powers": "prawa, logarytmy, wzrost, półrozpad +{{n}}",
+        "counting": "układy, szanse, szeregi, wzorce +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "pokaż wszystko",
+      "oneAtATime": "po jednym",
+      "previous": "poprzedni",
+      "whyFirst": "dlaczego to najpierw",
+      "whyNow": "dlaczego to teraz",
+      "whyRule": "dlaczego ta reguła",
+      "only": "to jedyna reguła, której potrzebuje ten zapis.",
+      "inside": "to ciąg dalszy wcześniejszych kroków.",
+      "nextOrder": "zaczyna od zapisu z poprzedniego kroku.",
+      "partialIn": "zmieniaj {{v}}, a {{other}} trzymaj w miejscu",
+      "partsTwice": "dwa razy przez części, potem wyznacz całkę",
+      "halveAngle": "obniż potęgę o połowę wzorem na podwojony kąt",
+      "fallback": "ta reguła zamienia zapis po lewej w zapis po prawej.",
+      "first": {
+        "whole": "to reguła dla całego zapisu. mniejsze kroki dzieją się w środku.",
+        "sum": "zapis to dodane części, więc najpierw go rozdziel.",
+        "product": "cały zapis to jedno mnożenie. mniejsze reguły działają w środku.",
+        "quotient": "cały zapis to jeden ułamek. mniejsze reguły działają w środku.",
+        "chain": "to, co na zewnątrz, obejmuje wszystko, więc zacznij tam i idź do środka.",
+        "constant-multiple": "sama liczba mnoży cały zapis, więc najpierw odłóż ją na bok.",
+        "partial": "przed użyciem reguł ustal, która litera się zmienia.",
+        "repeat": "wyższy rząd zaczyna od niższego.",
+        "substitution": "nazwanie jednego kawałka od nowa ułatwia zobaczyć resztę.",
+        "parts": "żadna prostsza reguła nie pasuje do całości, więc najpierw zamień ją na łatwiejszą."
+      },
+      "d": {
+        "constant": "nie ma tu x, więc nic się nie zmienia. nachylenie to 0.",
+        "identity": "x rośnie o jeden na każdy krok. nachylenie to 1.",
+        "power": "przenieś wykładnik na przód. potem zmniejsz go o jeden.",
+        "constant-multiple": "sama liczba mnoży. zostaw ją. różniczkuj tylko resztę.",
+        "sum": "części są dodane. różniczkuj każdą osobno.",
+        "product": "to iloczyn. zróżniczkuj jeden czynnik, resztę zostaw. potem zamień i dodaj.",
+        "quotient": "jedno jest dzielone przez drugie. zróżniczkuj licznik, zostaw mianownik. odejmij licznik razy pochodną mianownika. podziel przez mianownik do kwadratu.",
+        "chain": "jedno siedzi w drugim. zróżniczkuj zewnętrzne, potem pomnóż przez pochodną wewnętrznego.",
+        "exponential": "x jest w wykładniku. zostaw zapis i pomnóż przez logarytm podstawy.",
+        "logarithmic": "tu pomagają logarytmy. pochodna ln x to 1 przez x.",
+        "trig": "każda funkcja trygonometryczna ma znaną pochodną. sin daje cos. cos daje minus sin.",
+        "inverse-trig": "funkcja cyklometryczna ma znaną pochodną zapisaną jako ułamek.",
+        "abs": "wartość bezwzględna. nachylenie to 1 powyżej zera i minus 1 poniżej.",
+        "partial": "zmienia się tylko jedna litera. pozostałe traktuj jak zwykłe liczby.",
+        "repeat": "weź obecny zapis i znajdź jego nachylenie. każdy rząd robi to raz."
+      },
+      "i": {
+        "constant": "nie ma tu x. zapisz liczbę razy x.",
+        "power": "zwiększ wykładnik o jeden i podziel przez nowy wykładnik. z 1 przez x robi się ln z x.",
+        "constant-multiple": "sama liczba mnoży. zostaw ją. zajmij się resztą.",
+        "sum": "części są dodane. scałkuj każdą osobno.",
+        "table": "ten kształt ma znany wynik, sprawdzany jak w tabliczce mnożenia.",
+        "linear": "w środku jest prosty kawałek, np. 2x + 1. użyj tej samej reguły i podziel przez liczbę przy x.",
+        "substitution": "nazwij jeden kawałek u, by zapis był prostszy. na końcu wstaw go z powrotem.",
+        "parts": "scałkuj jeden kawałek i zróżniczkuj drugi, by dostać łatwiejszy. całkowany kawałek może być samą 1.",
+        "partial-fractions": "rozbij duży ułamek na małe, które łatwo scałkować.",
+        "trig-power": "potęga sin, cos lub tan. tożsamość przepisuje ją na łatwiejsze części.",
+        "rewrite": "to samo zapisane inaczej, żeby pasowała reguła."
+      }
+    }
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -785,7 +922,8 @@
   "modules": {
     "group": {
       "everyday": "na co dzień",
-      "study": "nauka i klasyka"
+      "study": "nauka i klasyka",
+      "studyShort": "nauka"
     },
     "switch": "zmień narzędzie",
     "current": "{{name}}, zmień narzędzie",
@@ -835,7 +973,7 @@
       "ex1": "pochodna z 3x^2 − x/2 + 5",
       "ex2": "czynniki pierwsze liczby 360",
       "ex3": "pierwsze 50 cyfr po przecinku liczby π",
-      "keywords": "rachunek różniczkowy, liczby pierwsze, macierz, cyfry, pi"
+      "keywords": "rachunek różniczkowy, liczby pierwsze, macierz, cyfry, pi, pochodna, całka, NWD"
     },
     "discrete": {
       "how": "Zapisz rozumowanie literami i zobacz, czy ostatni wiersz naprawdę z niego wynika. Sprawdzany jest każdy przypadek, więc wynik jest pewny.",
@@ -1046,6 +1184,34 @@
     "cumulative-gpa": {
       "title": "policz łączne GPA",
       "keywords": "gpa ogólne, wcześniejsze gpa, suplement, dotychczasowe punkty"
+    },
+    "fn-derivative": {
+      "title": "pochodna",
+      "keywords": "rachunek różniczkowy, funkcja, tempo zmian, nachylenie"
+    },
+    "fn-second-derivative": {
+      "title": "druga pochodna",
+      "keywords": "rachunek różniczkowy, krzywa, wygięcia"
+    },
+    "fn-partials": {
+      "title": "pochodne cząstkowe",
+      "keywords": "rachunek różniczkowy, dwie zmienne"
+    },
+    "slope-of-curve": {
+      "title": "nachylenie krzywej",
+      "keywords": "stromość, prosta styczna, pochodna"
+    },
+    "fn-integral": {
+      "title": "całka",
+      "keywords": "rachunek całkowy, pole, funkcja pierwotna"
+    },
+    "fn-limit": {
+      "title": "granica",
+      "keywords": "rachunek różniczkowy, dąży"
+    },
+    "gcd-lcm": {
+      "title": "NWD i NWW",
+      "keywords": "największy wspólny dzielnik, najmniejsza wspólna wielokrotność, czynniki"
     }
   },
   "share": {
@@ -1116,7 +1282,11 @@
       "equals": "równa się",
       "clear": "wyczyść",
       "delete": "usuń",
-      "negate": "plus lub minus"
+      "negate": "znak",
+      "open": "otwórz",
+      "close": "zamknij",
+      "power": "potęga",
+      "root": "pierwiastek"
     },
     "why": {
       "title": "dlaczego to tu jest?",
@@ -1184,7 +1354,71 @@
         "does": "porównuje ilości: tyle tego na tyle tamtego."
       }
     },
-    "unfinished": "jeszcze nie skończone. pisz dalej."
+    "unfinished": "jeszcze nie skończone. pisz dalej.",
+    "band": {
+      "ones": "poniżej {{n}}",
+      "thousands": "tysiące",
+      "millions": "miliony",
+      "billions": "miliardy",
+      "trillions": "biliony",
+      "lakhs": "lakhy",
+      "crores": "krory"
+    },
+    "say": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "razy",
+      "divide": "podzielić przez",
+      "over": "przez",
+      "power": "do potęgi",
+      "percent": "procent",
+      "equals": "równa się",
+      "about": "około",
+      "open": "otwórz nawias",
+      "close": "zamknij nawias",
+      "root": "pierwiastek kwadratowy z",
+      "pi": "pi",
+      "to": "do",
+      "negative": "minus",
+      "and": "i"
+    },
+    "sayIt": "przeczytaj",
+    "seeIt": "zobacz tę liczbę",
+    "lineLabel": "oś liczbowa od {{min}} do {{max}}",
+    "copyNote": "wcześniej: {{n}}. to samo?",
+    "thisNumber": {
+      "title": "ta liczba",
+      "picture": "obrazek",
+      "words": "słowa",
+      "symbol": "symbol",
+      "written": "zapis",
+      "inParts": "w częściach",
+      "from": "skąd się wzięła",
+      "sits": "gdzie leży",
+      "nearerZero": "bliżej 0 niż {{end}}.",
+      "nearerEnd": "bliżej {{end}} niż 0.",
+      "half": "w połowie między 0 a {{end}}.",
+      "atZero": "w punkcie 0.",
+      "atEnd": "w punkcie {{end}}.",
+      "about": "około {{n}}.",
+      "below": "poniżej zera",
+      "thousands_few": "{{count}} tysiące",
+      "thousands_many": "{{count}} tysięcy",
+      "thousands_one": "{{count}} tysiąc",
+      "thousands_other": "{{count}} tysiąca",
+      "hundreds_few": "{{count}} setki",
+      "hundreds_many": "{{count}} setek",
+      "hundreds_one": "{{count}} setka",
+      "hundreds_other": "{{count}} setki",
+      "tens_few": "{{count}} dziesiątki",
+      "tens_many": "{{count}} dziesiątek",
+      "tens_one": "{{count}} dziesiątka",
+      "tens_other": "{{count}} dziesiątki",
+      "ones_few": "{{count}} jedności",
+      "ones_many": "{{count}} jedności",
+      "ones_one": "{{count}} jedność",
+      "ones_other": "{{count}} jedności"
+    }
   },
   "logic": {
     "title": "logika",
@@ -1842,5 +2076,78 @@
     "feedback": "Wyślij uwagi",
     "feedbackHint": "Otwiera e-mail do nas. Zostaje między nami i nigdzie nie jest publikowany.",
     "feedbackSubject": "calcCalc: uwagi"
+  },
+  "header": {
+    "back": "wstecz"
+  },
+  "search": {
+    "placeholder": "szukaj narzędzi i zadań",
+    "clear": "wyczyść wyszukiwanie",
+    "try": "spróbuj",
+    "tryChips": {
+      "split": "podziel rachunek",
+      "derivative": "pochodna",
+      "gcd": "NWD",
+      "cups": "szklanki na gramy",
+      "mortgage": "hipoteka",
+      "days": "dni do"
+    },
+    "recent": "ostatnie",
+    "tasks": "zadania",
+    "tools": "narzędzia",
+    "noMatch": "nic jeszcze nie pasuje. spróbuj innych słów.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "pomoc z liczbami",
+      "crumb": "ułatwienia obok liczb, przyjazne osobom z dyskalkulią",
+      "keywords": "dyskalkulia, umiejętność liczenia, spokojny, liczby są trudne, wartość pozycyjna, czytaj na głos"
+    }
+  },
+  "numberHelp": {
+    "title": "pomoc z liczbami",
+    "intro": "przyjazne osobom z dyskalkulią. pomoc pojawia się obok liczby, w każdym narzędziu.",
+    "masterOn": "włączone. wybierz, co chcesz.",
+    "masterOff": "wyłączone. włącz, aby wybrać.",
+    "calm": "widok spokojny jest włączony, więc słowa na klawiszach, wynik w przybliżeniu i jeden krok naraz są tam widoczne, nawet gdy tu są wyłączone.",
+    "tryIt": "wypróbuj w kalkulatorze",
+    "promise": "bez stoperów i punktów. wyniki nigdy się nie zmieniają.",
+    "aboutLabel": "co robi pomoc z liczbami",
+    "about": {
+      "title": "co robi",
+      "adds": "tylko dodaje. każdy klawisz zostaje na miejscu, a każdy wynik jest taki sam.",
+      "where": "pomoc jest obok liczby: jej słowa, grupy, wynik w przybliżeniu i miejsce na osi.",
+      "choose": "każdą z pomocy możesz tu wyłączyć w dowolnej chwili."
+    },
+    "aid": {
+      "words": {
+        "name": "liczba słowami",
+        "line": "pod wynikiem"
+      },
+      "bands": {
+        "name": "grupy rzędów",
+        "line": "nazywa każdą grupę"
+      },
+      "rough": {
+        "name": "wynik w przybliżeniu",
+        "line": "i gdzie leży"
+      },
+      "say": {
+        "name": "odczytaj",
+        "line": "czyta na głos"
+      },
+      "keys": {
+        "name": "słowa na klawiszach",
+        "line": "przytrzymaj: dlaczego"
+      },
+      "copy": {
+        "name": "kontrola przepisania",
+        "line": "wykrywa zamienione cyfry"
+      },
+      "steps": {
+        "name": "jeden krok naraz",
+        "line": "ty naciskasz dalej"
+      }
+    },
+    "next": "dalej"
   }
 }

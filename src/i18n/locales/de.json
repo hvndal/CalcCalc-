@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "Pläne ansehen",
     "plusCtaTrial": "Gratis-Test starten",
-    "plusTrialGeneric": "Gratis-Test"
+    "plusTrialGeneric": "Gratis-Test",
+    "numberHelp": "Zahlenhilfe",
+    "pickUp": "weitermachen",
+    "pickUpLabel": "mach weiter, wo du aufgehört hast: {{sum}}",
+    "proCard": "Logik, Labor, Farben",
+    "calmRest": "alle anderen Werkzeuge findest du in der Suche.",
+    "tile": {
+      "calculator": "exakte Ergebnisse",
+      "cooking": "Tassen in Gramm",
+      "build": "Fuß & Zoll",
+      "money": "Trinkgeld, teilen",
+      "loans": "Hypothek, Zins",
+      "dates": "Tage dazwischen",
+      "health": "kg oder lb",
+      "school": "Brüche",
+      "fractions": "Verhältnisse",
+      "grades": "GPA, gewichtet",
+      "discrete": "Wahrheitstabellen",
+      "lab": "Analysis u. mehr",
+      "calc101": "Ableitungen",
+      "calc102": "Integrale",
+      "calc103": "partiell ableiten"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "Schritt {{n}} von {{total}}",
     "previewNext": "nächster Schritt",
     "previewRoomy": "so lesen sich ein paar Zeilen einfacher Wörter mit deinem Abstand.",
-    "previewTint": "so sieht die Seite hinter den Wörtern mit deiner Tönung aus."
+    "previewTint": "so sieht die Seite hinter den Wörtern mit deiner Tönung aus.",
+    "numberHelp": "Zahlenhilfe",
+    "numberHelpBody": "dyskalkuliefreundliche Hilfen neben den Zahlen.",
+    "homeFirst": "was auf der Startseite zuerst kommt"
   },
   "calc": {
     "clear": "AC",
@@ -269,8 +294,8 @@
     "delete": "löschen",
     "mixedForm": "als gemischte Zahl zeigen",
     "travelHint": "die Antwort wandert nach unten ↓",
-    "exactAnswer": "Exakte Antwort",
-    "decimalAnswer": "Dezimale Antwort",
+    "exactAnswer": "exakte Antwort",
+    "decimalAnswer": "dezimale Antwort",
     "flipHint": "tippen zum Wenden · zuerst exakt",
     "viewExact": "exakte Antwort zeigen",
     "viewDecimal": "dezimale Antwort zeigen",
@@ -286,7 +311,22 @@
     "historyUse": "{{line}} verwenden",
     "historyClear": "Verlauf leeren",
     "historyRemove": "{{line}} entfernen",
-    "historySaved": "gespeichert"
+    "historySaved": "gespeichert",
+    "showSteps": "Schritte zeigen",
+    "more": "mehr zu diesem Ergebnis",
+    "holdHint": "tippen: exakt/dezimal, halten: mehr",
+    "menu": {
+      "copy": "kopieren",
+      "share": "teilen",
+      "save": "speichern"
+    },
+    "keys": {
+      "openBracket": "Klammer auf",
+      "closeBracket": "Klammer zu",
+      "fraction": "Bruch",
+      "power": "Potenz",
+      "root": "Wurzel"
+    }
   },
   "cooking": {
     "title": "kochen",
@@ -450,6 +490,12 @@
         "next": "nächster Rabatt",
         "together": "gespart in Prozent"
       }
+    },
+    "seg": {
+      "split": "teilen",
+      "discount": "Rabatt",
+      "percent": "Prozent",
+      "save": "Ersparnis"
     }
   },
   "school": {
@@ -678,7 +724,7 @@
       },
       "limit": "grenzwert",
       "series": "reihe",
-      "partial": "partialsummen",
+      "partial": "partielle Ableitungen",
       "maclaurin": "Maclaurin-Reihe",
       "taylor": "Taylor-Reihe",
       "center": "um x =",
@@ -725,6 +771,97 @@
         "mid": "mittelpunkt",
         "trap": "trapez",
         "simpson": "simpson"
+      },
+      "all": "alle {{n}}",
+      "allLabel": "alle {{n}} Modi",
+      "modesCount": "{{n}} Modi",
+      "order": "Ordnung",
+      "orders": {
+        "1": "1.",
+        "2": "2.",
+        "3": "3."
+      },
+      "about": {
+        "derivative": "Steigung von f, bis zur dritten",
+        "integral": "Stammfunktion, mit + C",
+        "definite": "Fläche zwischen zwei x-Werten",
+        "limit": "wogegen f nahe einem Punkt geht",
+        "series": "Maclaurin- und Taylor-Glieder",
+        "partial": "Steigungen von f mit zwei Variablen",
+        "extrema": "wo f Höhen, Tiefen oder flache Stellen hat",
+        "roots": "wo f(x) = 0",
+        "riemann": "links, rechts, Mitte, Simpson"
+      }
+    },
+    "index": {
+      "intro": "acht Werkbänke. jedes Ergebnis bleibt exakt.",
+      "free": "gratis: je ein Beispiel mit Lösung. Pro schaltet eigene Zahlen frei.",
+      "modes": {
+        "calculus": "Polynom zeichnen: Steigung, Tangente, Fläche",
+        "functions": "Ableitung, Integral, Grenzwert, Reihe +{{n}}",
+        "primes": "ist es prim? Faktoren, Sieb",
+        "digits": "pi, e und Wurzeln auf viele Stellen",
+        "matrix": "Determinante und Inverse",
+        "numbers": "ggT, kgV, Teiler, Basen, römisch +{{n}}",
+        "powers": "Gesetze, Logarithmen, Wachstum, Halbwertszeit +{{n}}",
+        "counting": "anordnen, Chance, Reihe, Muster +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "alle zeigen",
+      "oneAtATime": "einzeln",
+      "previous": "zurück",
+      "whyFirst": "warum das zuerst",
+      "whyNow": "warum das jetzt",
+      "whyRule": "warum diese Regel",
+      "only": "es ist die einzige Regel, die diese Zeile braucht.",
+      "inside": "es geht von den Schritten davor weiter.",
+      "nextOrder": "es beginnt mit der Zeile aus dem Schritt davor.",
+      "partialIn": "{{v}} ändern, {{other}} festhalten",
+      "partsTwice": "zweimal partiell integrieren, dann nach dem Integral auflösen",
+      "halveAngle": "Potenz mit dem Doppelwinkel halbieren",
+      "fallback": "diese Regel macht aus der linken Zeile die rechte.",
+      "first": {
+        "whole": "das ist die Regel für die ganze Zeile. kleinere Schritte passieren darin.",
+        "sum": "die Zeile ist eine Summe von Teilen, also erst aufteilen.",
+        "product": "die ganze Zeile ist eine Multiplikation. die kleineren Regeln kommen darin vor.",
+        "quotient": "die ganze Zeile ist ein Bruch. die kleineren Regeln kommen darin vor.",
+        "chain": "das Äußere umschließt alles, also dort beginnen und nach innen arbeiten.",
+        "constant-multiple": "die Zahl multipliziert die ganze Zeile, also erst zur Seite stellen.",
+        "partial": "erst festlegen, welcher Buchstabe sich ändert, dann eine Regel nehmen.",
+        "repeat": "eine höhere Ordnung baut auf der darunter auf.",
+        "substitution": "erst ein Stück umzubenennen macht den Rest übersichtlicher.",
+        "parts": "keine einfachere Regel passt, also erst gegen eine leichtere Zeile tauschen."
+      },
+      "d": {
+        "constant": "kein x darin, also ändert es sich nie. die Steigung ist 0.",
+        "identity": "x wächst mit jedem Schritt um eins. die Steigung ist 1.",
+        "power": "den Exponenten nach vorne holen. dann den Exponenten um eins senken.",
+        "constant-multiple": "eine Zahl wird multipliziert. behalte sie. ändere nur den Rest.",
+        "sum": "Teile werden addiert. jeden Teil einzeln ändern.",
+        "product": "es wird multipliziert. eins ändern, den Rest behalten. dann tauschen und addieren.",
+        "quotient": "eins wird durch ein anderes geteilt. Zähler ändern, Nenner behalten. Zähler mal geänderten Nenner abziehen. durch den Nenner im Quadrat teilen.",
+        "chain": "eins steckt im anderen. das Äußere ändern, dann mit der Änderung des Inneren multiplizieren.",
+        "exponential": "x steht im Exponenten. Zeile behalten und mit dem Logarithmus der Basis multiplizieren.",
+        "logarithmic": "hier geht es über Logarithmen. die Änderung von ln x ist 1 durch x.",
+        "trig": "jede Winkelfunktion hat eine bekannte Änderung. sin wird cos. cos wird minus sin.",
+        "inverse-trig": "eine Arkusfunktion hat eine bekannte Änderung, als Bruch geschrieben.",
+        "abs": "Betrag. die Steigung ist 1 über null und minus 1 darunter.",
+        "partial": "nur ein Buchstabe ändert sich. jeden anderen wie eine Zahl behandeln.",
+        "repeat": "nimm die aktuelle Zeile und finde ihre Steigung. jede Ordnung tut das einmal."
+      },
+      "i": {
+        "constant": "kein x darin. schreibe die Zahl mal x.",
+        "power": "den Exponenten um eins erhöhen, dann durch ihn teilen. 1 durch x wird ln x.",
+        "constant-multiple": "eine Zahl wird multipliziert. behalte sie. rechne mit dem Rest.",
+        "sum": "Teile werden addiert. jeden Teil einzeln zurückrechnen.",
+        "table": "diese Form hat ein bekanntes Ergebnis, nachgeschlagen wie beim Einmaleins.",
+        "linear": "innen steckt ein einfaches Stück wie 2x + 1. gleiche Regel, dann durch die Zahl vor x teilen.",
+        "substitution": "ein Stück u nennen, damit die Zeile einfacher aussieht. am Ende zurücksetzen.",
+        "parts": "ein Stück integrieren, das andere ableiten, dann wird es leichter. das integrierte Stück darf einfach 1 sein.",
+        "partial-fractions": "einen großen Bruch in kleine zerlegen, die sich leicht integrieren lassen.",
+        "trig-power": "eine Potenz von sin, cos oder tan. eine Identität zerlegt sie in leichtere Stücke.",
+        "rewrite": "dasselbe anders geschrieben, damit eine Regel passt."
       }
     }
   },
@@ -779,7 +916,8 @@
   "modules": {
     "group": {
       "everyday": "Alltag",
-      "study": "Lernen & Klassiker"
+      "study": "Lernen & Klassiker",
+      "studyShort": "Lernen"
     },
     "switch": "Werkzeug wechseln",
     "current": "{{name}}, Werkzeug wechseln",
@@ -829,7 +967,7 @@
       "ex1": "Ableitung von 3x^2 − x/2 + 5",
       "ex2": "Primfaktoren von 360",
       "ex3": "die ersten 50 Nachkommastellen von π",
-      "keywords": "Analysis, Primzahlen, Matrix, Stellen, Pi"
+      "keywords": "Analysis, Primzahlen, Matrix, Stellen, pi, Ableitung, Integral, ggT"
     },
     "discrete": {
       "how": "Schreibe ein Argument mit Buchstaben und sieh, ob die letzte Zeile wirklich folgt. Jeder Fall wird geprüft, deshalb ist die Antwort sicher.",
@@ -1040,6 +1178,34 @@
     "cumulative-gpa": {
       "title": "einen kumulativen GPA ausrechnen",
       "keywords": "Gesamt-GPA, bisheriger GPA, Notenspiegel, bisherige Credits"
+    },
+    "fn-derivative": {
+      "title": "Ableitung",
+      "keywords": "Analysis, Funktion, Änderungsrate, Steigung"
+    },
+    "fn-second-derivative": {
+      "title": "zweite Ableitung",
+      "keywords": "Analysis, Kurve, Krümmung"
+    },
+    "fn-partials": {
+      "title": "partielle Ableitungen",
+      "keywords": "Analysis, zwei Variablen"
+    },
+    "slope-of-curve": {
+      "title": "Steigung einer Kurve",
+      "keywords": "Steilheit, Tangente, Ableitung"
+    },
+    "fn-integral": {
+      "title": "Integral",
+      "keywords": "Analysis, Fläche, Stammfunktion"
+    },
+    "fn-limit": {
+      "title": "Grenzwert",
+      "keywords": "Analysis, geht gegen"
+    },
+    "gcd-lcm": {
+      "title": "ggT und kgV",
+      "keywords": "größter gemeinsamer Teiler, kleinstes gemeinsames Vielfaches, Faktoren"
     }
   },
   "share": {
@@ -1108,7 +1274,11 @@
       "equals": "gleich",
       "clear": "leeren",
       "delete": "löschen",
-      "negate": "Plus oder Minus"
+      "negate": "Vorzeichen",
+      "open": "auf",
+      "close": "zu",
+      "power": "Potenz",
+      "root": "Wurzel"
     },
     "why": {
       "title": "wozu ist das da?",
@@ -1176,7 +1346,63 @@
         "does": "vergleicht Mengen: so viel hiervon für so viel davon."
       }
     },
-    "unfinished": "noch nicht fertig. tippe weiter."
+    "unfinished": "noch nicht fertig. tippe weiter.",
+    "band": {
+      "ones": "unter {{n}}",
+      "thousands": "Tausender",
+      "millions": "Millionen",
+      "billions": "Milliarden",
+      "trillions": "Billionen",
+      "lakhs": "Lakh",
+      "crores": "Crore"
+    },
+    "say": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "mal",
+      "divide": "geteilt durch",
+      "over": "durch",
+      "power": "hoch",
+      "percent": "Prozent",
+      "equals": "gleich",
+      "about": "ungefähr",
+      "open": "Klammer auf",
+      "close": "Klammer zu",
+      "root": "Wurzel aus",
+      "pi": "Pi",
+      "to": "zu",
+      "negative": "minus",
+      "and": "und"
+    },
+    "sayIt": "vorlesen",
+    "seeIt": "diese Zahl ansehen",
+    "lineLabel": "Zahlenstrahl von {{min}} bis {{max}}",
+    "copyNote": "vorhin: {{n}}. dieselbe?",
+    "thisNumber": {
+      "title": "diese Zahl",
+      "picture": "Bild",
+      "words": "in Worten",
+      "symbol": "Zeichen",
+      "written": "geschrieben",
+      "inParts": "in Teilen",
+      "from": "woher sie kommt",
+      "sits": "wo sie liegt",
+      "nearerZero": "näher an 0 als an {{end}}.",
+      "nearerEnd": "näher an {{end}} als an 0.",
+      "half": "genau zwischen 0 und {{end}}.",
+      "atZero": "bei 0.",
+      "atEnd": "bei {{end}}.",
+      "about": "ungefähr {{n}}.",
+      "below": "unter null",
+      "thousands_one": "{{count}} Tausender",
+      "thousands_other": "{{count}} Tausender",
+      "hundreds_one": "{{count}} Hunderter",
+      "hundreds_other": "{{count}} Hunderter",
+      "tens_one": "{{count}} Zehner",
+      "tens_other": "{{count}} Zehner",
+      "ones_one": "{{count}} Einer",
+      "ones_other": "{{count}} Einer"
+    }
   },
   "logic": {
     "title": "logik",
@@ -1804,5 +2030,78 @@
     "feedback": "Feedback senden",
     "feedbackHint": "Öffnet eine E-Mail an uns. Sie bleibt zwischen uns und wird nirgends veröffentlicht.",
     "feedbackSubject": "calcCalc-Feedback"
+  },
+  "header": {
+    "back": "zurück"
+  },
+  "search": {
+    "placeholder": "Werkzeuge und Aufgaben suchen",
+    "clear": "Suche leeren",
+    "try": "probier",
+    "tryChips": {
+      "split": "Rechnung teilen",
+      "derivative": "Ableitung",
+      "gcd": "ggT",
+      "cups": "Tassen in Gramm",
+      "mortgage": "Hypothek",
+      "days": "Tage bis"
+    },
+    "recent": "zuletzt",
+    "tasks": "Aufgaben",
+    "tools": "Werkzeuge",
+    "noMatch": "dazu passt noch nichts. probier andere Wörter.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "Zahlenhilfe",
+      "crumb": "dyskalkuliefreundliche Hilfen neben den Zahlen",
+      "keywords": "Dyskalkulie, Rechenschwäche, ruhig, Zahlen fallen schwer, Stellenwert, vorlesen"
+    }
+  },
+  "numberHelp": {
+    "title": "Zahlenhilfe",
+    "intro": "dyskalkuliefreundlich. die Hilfe erscheint neben der Zahl, in jedem Werkzeug.",
+    "masterOn": "an. wähle, was du möchtest.",
+    "masterOff": "aus. schalte sie ein, um auszuwählen.",
+    "calm": "die ruhige Ansicht ist an: Wörter auf Tasten, gerundetes Ergebnis und Schritt für Schritt erscheinen dort, auch wenn sie hier aus sind.",
+    "tryIt": "am Rechner ausprobieren",
+    "promise": "keine Timer, keine Punkte. Ergebnisse ändern sich nie.",
+    "aboutLabel": "was die Zahlenhilfe macht",
+    "about": {
+      "title": "was sie macht",
+      "adds": "sie fügt nur hinzu. jede Taste bleibt an ihrem Platz, jedes Ergebnis bleibt gleich.",
+      "where": "die Hilfe steht neben der Zahl: in Worten, in Gruppen, gerundet und auf dem Zahlenstrahl.",
+      "choose": "jede einzelne Hilfe kannst du hier jederzeit ausschalten."
+    },
+    "aid": {
+      "words": {
+        "name": "Zahl in Worten",
+        "line": "unter dem Ergebnis"
+      },
+      "bands": {
+        "name": "Stellengruppen",
+        "line": "benennt jede Gruppe"
+      },
+      "rough": {
+        "name": "gerundetes Ergebnis",
+        "line": "und wo es liegt"
+      },
+      "say": {
+        "name": "vorlesen",
+        "line": "liest es laut vor"
+      },
+      "keys": {
+        "name": "Wörter auf Tasten",
+        "line": "Taste halten: wozu"
+      },
+      "copy": {
+        "name": "Abschreibkontrolle",
+        "line": "findet Zahlendreher"
+      },
+      "steps": {
+        "name": "ein Schritt nach dem anderen",
+        "line": "du drückst weiter"
+      }
+    },
+    "next": "weiter"
   }
 }

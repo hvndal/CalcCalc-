@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "se planer",
     "plusCtaTrial": "start gratis prøveperiode",
-    "plusTrialGeneric": "gratis prøveperiode"
+    "plusTrialGeneric": "gratis prøveperiode",
+    "numberHelp": "talhjælp",
+    "pickUp": "fortsæt",
+    "pickUpLabel": "fortsæt, hvor du slap: {{sum}}",
+    "proCard": "logik, lab, farver",
+    "calmRest": "alle andre værktøjer findes i søgningen.",
+    "tile": {
+      "calculator": "præcise svar",
+      "cooking": "kopper til gram",
+      "build": "fod og tommer",
+      "money": "drikkepenge, del",
+      "loans": "boliglån, ÅOP",
+      "dates": "dage imellem",
+      "health": "kg eller lb",
+      "school": "brøker",
+      "fractions": "forhold",
+      "grades": "GPA, vægtet",
+      "discrete": "sandhedstabeller",
+      "lab": "calculus og mere",
+      "calc101": "afledte",
+      "calc102": "integraler",
+      "calc103": "partielle afledte"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "trin {{n}} af {{total}}",
     "previewNext": "næste trin",
     "previewRoomy": "sådan læses nogle få linjer med enkle ord med din afstand.",
-    "previewTint": "sådan ser siden ud bag ordene med din farvetone."
+    "previewTint": "sådan ser siden ud bag ordene med din farvetone.",
+    "numberHelp": "talhjælp",
+    "numberHelpBody": "dyskalkulivenlige hjælpemidler ved siden af tallene.",
+    "homeFirst": "hvad der kommer først på startskærmen"
   },
   "calc": {
     "clear": "AC",
@@ -269,8 +294,8 @@
     "delete": "slet",
     "mixedForm": "vis som blandet tal",
     "travelHint": "svaret rejser ned ↓",
-    "exactAnswer": "Præcist svar",
-    "decimalAnswer": "Decimalsvar",
+    "exactAnswer": "præcist svar",
+    "decimalAnswer": "decimalsvar",
     "flipHint": "tryk for at vende · præcis først",
     "viewExact": "vis det præcise svar",
     "viewDecimal": "vis decimalsvaret",
@@ -286,7 +311,22 @@
     "historyUse": "brug {{line}}",
     "historyClear": "ryd historik",
     "historyRemove": "fjern {{line}}",
-    "historySaved": "gemt"
+    "historySaved": "gemt",
+    "showSteps": "vis trin",
+    "more": "mere til dette svar",
+    "holdHint": "tryk for præcis/decimal, hold for mere",
+    "menu": {
+      "copy": "kopiér",
+      "share": "del",
+      "save": "gem"
+    },
+    "keys": {
+      "openBracket": "parentes start",
+      "closeBracket": "parentes slut",
+      "fraction": "brøk",
+      "power": "potens",
+      "root": "kvadratrod"
+    }
   },
   "cooking": {
     "title": "madlavning",
@@ -450,6 +490,12 @@
         "next": "næste rabat",
         "together": "sparet i procent"
       }
+    },
+    "seg": {
+      "split": "del",
+      "discount": "rabat",
+      "percent": "procent",
+      "save": "besparelse"
     }
   },
   "school": {
@@ -678,7 +724,7 @@
       },
       "limit": "grænseværdi",
       "series": "række",
-      "partial": "delsummer",
+      "partial": "partielle afledte",
       "maclaurin": "maclaurin-række",
       "taylor": "taylor-række",
       "center": "omkring x =",
@@ -725,6 +771,97 @@
         "mid": "midtpunkt",
         "trap": "trapez",
         "simpson": "simpson"
+      },
+      "all": "alle {{n}}",
+      "allLabel": "alle {{n}} tilstande",
+      "modesCount": "{{n}} tilstande",
+      "order": "orden",
+      "orders": {
+        "1": "1.",
+        "2": "2.",
+        "3": "3."
+      },
+      "about": {
+        "derivative": "hældningen af f, op til den tredje",
+        "integral": "stamfunktion, med + C",
+        "definite": "areal mellem to x-værdier",
+        "limit": "hvad f nærmer sig ved et punkt",
+        "series": "maclaurin- og taylorled",
+        "partial": "hældninger for f med to variable",
+        "extrema": "hvor f topper, dykker eller flader ud",
+        "roots": "hvor f(x) = 0",
+        "riemann": "venstre, højre, midtpunkt, simpson"
+      }
+    },
+    "index": {
+      "intro": "otte værksteder. alle svar forbliver præcise.",
+      "free": "gratis: ét regnet eksempel i hver. pro låser op for dine egne tal.",
+      "modes": {
+        "calculus": "tegn et polynomium: hældning, tangent, areal",
+        "functions": "afledet, integral, grænseværdi, række +{{n}}",
+        "primes": "er det et primtal? faktorer, si",
+        "digits": "pi, e og rødder med mange decimaler",
+        "matrix": "determinant og invers",
+        "numbers": "sfd, mfm, divisorer, talsystemer, romertal +{{n}}",
+        "powers": "regler, logaritmer, vækst, halveringstid +{{n}}",
+        "counting": "rækkefølger, chance, række, mønster +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "vis alle",
+      "oneAtATime": "ét ad gangen",
+      "previous": "forrige",
+      "whyFirst": "hvorfor det først",
+      "whyNow": "hvorfor det nu",
+      "whyRule": "hvorfor denne regel",
+      "only": "det er den eneste regel, linjen har brug for.",
+      "inside": "det fortsætter fra trinene før.",
+      "nextOrder": "det starter fra linjen, trinet før gav.",
+      "partialIn": "ændr {{v}}, hold {{other}} fast",
+      "partsTwice": "delvis integration to gange, og isolér så integralet",
+      "halveAngle": "halvér potensen med den dobbelte vinkel",
+      "fallback": "denne regel gør linjen til venstre til linjen til højre.",
+      "first": {
+        "whole": "det er reglen for hele linjen. de mindre trin sker inde i den.",
+        "sum": "linjen er dele lagt sammen, så del den op først.",
+        "product": "hele linjen er ét gangestykke. de mindre regler bruges inde i det.",
+        "quotient": "hele linjen er én brøk. de mindre regler bruges inde i den.",
+        "chain": "det yderste omslutter alt, så start der og arbejd indad.",
+        "constant-multiple": "tallet ganger hele linjen, så sæt det til side først.",
+        "partial": "vælg hvilket bogstav der ændres, før du bruger en regel.",
+        "repeat": "en højere orden starter fra den under.",
+        "substitution": "at omdøbe en del først gør resten lettere at se.",
+        "parts": "ingen simplere regel passer, så byt den først til en lettere."
+      },
+      "d": {
+        "constant": "der er intet x, så den ændrer sig aldrig. hældningen er 0.",
+        "identity": "x stiger med én for hvert skridt. hældningen er 1.",
+        "power": "sæt eksponenten ned foran. gør så eksponenten én mindre.",
+        "constant-multiple": "der ganges med et tal. behold det. ændr kun resten.",
+        "sum": "dele lægges sammen. ændr hver del for sig.",
+        "product": "ting ganges. ændr den ene, behold resten. byt så om, og læg sammen.",
+        "quotient": "det ene divideres med det andet. ændr tælleren, behold nævneren. træk tælleren gange den ændrede nævner fra. divider med nævneren i anden.",
+        "chain": "det ene ligger inde i det andet. ændr det ydre, og gang med ændringen af det indre.",
+        "exponential": "x står i eksponenten. behold linjen, og gang med logaritmen af grundtallet.",
+        "logarithmic": "den her går via logaritmer. ændringen af ln x er 1 over x.",
+        "trig": "hver trigonometrisk funktion har en kendt ændring. sin bliver cos. cos bliver minus sin.",
+        "inverse-trig": "en invers trigonometrisk funktion har en kendt ændring, skrevet som en brøk.",
+        "abs": "numerisk værdi. hældningen er 1 over nul og minus 1 under.",
+        "partial": "kun ét bogstav ændres. behandl alle andre bogstaver som almindelige tal.",
+        "repeat": "tag linjen, du har, og find dens hældning. hver orden gør det én gang."
+      },
+      "i": {
+        "constant": "der er intet x. skriv tallet gange x.",
+        "power": "gør eksponenten én større, og divider med den nye. 1 over x bliver ln x.",
+        "constant-multiple": "der ganges med et tal. behold det. arbejd med resten.",
+        "sum": "dele lægges sammen. integrér hver del for sig.",
+        "table": "den form har et kendt svar, slået op som i den lille tabel.",
+        "linear": "indeni står noget simpelt som 2x + 1. brug samme regel, og divider med tallet foran x.",
+        "substitution": "kald en del u, så linjen ser simplere ud. sæt den tilbage til sidst.",
+        "parts": "integrér den ene del og differentiér den anden, så det bliver lettere. delen, du integrerer, kan bare være 1.",
+        "partial-fractions": "del én stor brøk i små, der er lette at integrere.",
+        "trig-power": "en potens af sin, cos eller tan. en identitet omskriver den til lettere dele.",
+        "rewrite": "det samme skrevet på en anden måde, så en regel passer."
       }
     }
   },
@@ -779,7 +916,8 @@
   "modules": {
     "group": {
       "everyday": "hverdag",
-      "study": "studie & klassikere"
+      "study": "studie & klassikere",
+      "studyShort": "studie"
     },
     "switch": "skift værktøj",
     "current": "{{name}}, skift værktøj",
@@ -829,7 +967,7 @@
       "ex1": "afledet af 3x^2 − x/2 + 5",
       "ex2": "primfaktorer af 360",
       "ex3": "de første 50 decimaler af π",
-      "keywords": "calculus, primtal, matrix, decimaler, pi"
+      "keywords": "calculus, primtal, matrix, decimaler, pi, afledet, integral, sfd"
     },
     "discrete": {
       "how": "Skriv et argument med bogstaver og se, om den sidste linje virkelig følger. Alle tilfælde prøves, så svaret er sikkert.",
@@ -1040,6 +1178,34 @@
     "cumulative-gpa": {
       "title": "regn en samlet GPA ud",
       "keywords": "samlet gpa, tidligere gpa, karakterudskrift, point indtil nu"
+    },
+    "fn-derivative": {
+      "title": "afledet funktion",
+      "keywords": "calculus, funktion, væksthastighed, hældning, differentiere"
+    },
+    "fn-second-derivative": {
+      "title": "anden afledede",
+      "keywords": "calculus, kurve, krumning"
+    },
+    "fn-partials": {
+      "title": "partielle afledte",
+      "keywords": "calculus, to variable"
+    },
+    "slope-of-curve": {
+      "title": "hældningen på en kurve",
+      "keywords": "stejlhed, tangent, afledet"
+    },
+    "fn-integral": {
+      "title": "integral",
+      "keywords": "calculus, areal, stamfunktion"
+    },
+    "fn-limit": {
+      "title": "grænseværdi",
+      "keywords": "calculus, går mod"
+    },
+    "gcd-lcm": {
+      "title": "sfd og mfm",
+      "keywords": "største fælles divisor, mindste fælles multiplum, faktorer"
     }
   },
   "share": {
@@ -1108,7 +1274,11 @@
       "equals": "lig med",
       "clear": "ryd",
       "delete": "slet",
-      "negate": "plus eller minus"
+      "negate": "fortegn",
+      "open": "start",
+      "close": "slut",
+      "power": "potens",
+      "root": "rod"
     },
     "why": {
       "title": "hvorfor er den her?",
@@ -1176,7 +1346,63 @@
         "does": "sammenligner mængder: så meget af det her til så meget af det der."
       }
     },
-    "unfinished": "ikke færdig endnu. bliv ved med at skrive."
+    "unfinished": "ikke færdig endnu. bliv ved med at skrive.",
+    "band": {
+      "ones": "under {{n}}",
+      "thousands": "tusinder",
+      "millions": "millioner",
+      "billions": "milliarder",
+      "trillions": "billioner",
+      "lakhs": "lakh",
+      "crores": "crore"
+    },
+    "say": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "gange",
+      "divide": "divideret med",
+      "over": "over",
+      "power": "opløftet i",
+      "percent": "procent",
+      "equals": "er lig med",
+      "about": "cirka",
+      "open": "parentes start",
+      "close": "parentes slut",
+      "root": "kvadratroden af",
+      "pi": "pi",
+      "to": "til",
+      "negative": "minus",
+      "and": "og"
+    },
+    "sayIt": "læs op",
+    "seeIt": "se dette tal",
+    "lineLabel": "tallinje fra {{min}} til {{max}}",
+    "copyNote": "tidligere: {{n}}. det samme?",
+    "thisNumber": {
+      "title": "dette tal",
+      "picture": "billede",
+      "words": "ord",
+      "symbol": "symbol",
+      "written": "skrevet",
+      "inParts": "i dele",
+      "from": "hvor det kom fra",
+      "sits": "hvor det ligger",
+      "nearerZero": "tættere på 0 end på {{end}}.",
+      "nearerEnd": "tættere på {{end}} end på 0.",
+      "half": "midt mellem 0 og {{end}}.",
+      "atZero": "ved 0.",
+      "atEnd": "ved {{end}}.",
+      "about": "omkring {{n}}.",
+      "below": "under nul",
+      "thousands_one": "{{count}} tusinde",
+      "thousands_other": "{{count}} tusinder",
+      "hundreds_one": "{{count}} hundreder",
+      "hundreds_other": "{{count}} hundreder",
+      "tens_one": "{{count}} tier",
+      "tens_other": "{{count}} tiere",
+      "ones_one": "{{count}} ener",
+      "ones_other": "{{count}} enere"
+    }
   },
   "logic": {
     "title": "logik",
@@ -1804,5 +2030,78 @@
     "feedback": "Send feedback",
     "feedbackHint": "Åbner en e-mail til os. Den bliver mellem os og bliver ikke offentliggjort nogen steder.",
     "feedbackSubject": "Feedback om calcCalc"
+  },
+  "header": {
+    "back": "tilbage"
+  },
+  "search": {
+    "placeholder": "søg værktøjer og opgaver",
+    "clear": "ryd søgning",
+    "try": "prøv",
+    "tryChips": {
+      "split": "del regningen",
+      "derivative": "afledet",
+      "gcd": "sfd",
+      "cups": "kopper til gram",
+      "mortgage": "boliglån",
+      "days": "dage til"
+    },
+    "recent": "seneste",
+    "tasks": "opgaver",
+    "tools": "værktøjer",
+    "noMatch": "intet matcher det endnu. prøv andre ord.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "talhjælp",
+      "crumb": "dyskalkulivenlige hjælpemidler ved tallene",
+      "keywords": "dyskalkuli, talforståelse, rolig, tal er svære, positionssystem, læs højt"
+    }
+  },
+  "numberHelp": {
+    "title": "talhjælp",
+    "intro": "dyskalkulivenlig. hjælpen vises ved siden af tallet, i hvert værktøj.",
+    "masterOn": "slået til. vælg, hvad du vil have.",
+    "masterOff": "slået fra. slå til for at vælge.",
+    "calm": "rolig visning er til, så ord på taster, cirkasvar og ét trin ad gangen vises der, selv når de er slået fra her.",
+    "tryIt": "prøv det på lommeregneren",
+    "promise": "intet stopur, ingen point. svarene ændres aldrig.",
+    "aboutLabel": "hvad talhjælp gør",
+    "about": {
+      "title": "hvad den gør",
+      "adds": "den føjer kun noget til. alle taster bliver, hvor de er, og alle svar er de samme.",
+      "where": "hjælpen står ved tallet: dets ord, dets grupper, et cirkasvar og hvor det ligger på en linje.",
+      "choose": "du kan slå hver hjælp fra her når som helst."
+    },
+    "aid": {
+      "words": {
+        "name": "tal med ord",
+        "line": "under svaret"
+      },
+      "bands": {
+        "name": "talgrupper",
+        "line": "navngiver hver gruppe"
+      },
+      "rough": {
+        "name": "cirkasvar",
+        "line": "og hvor det ligger"
+      },
+      "say": {
+        "name": "sig det højt",
+        "line": "læser det op"
+      },
+      "keys": {
+        "name": "ord på taster",
+        "line": "hold en tast for hvorfor"
+      },
+      "copy": {
+        "name": "afskriftstjek",
+        "line": "finder ombyttede cifre"
+      },
+      "steps": {
+        "name": "ét trin ad gangen",
+        "line": "du trykker næste"
+      }
+    },
+    "next": "næste"
   }
 }

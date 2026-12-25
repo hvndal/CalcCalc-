@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "zobrazit plány",
     "plusCtaTrial": "začít zkušební dobu zdarma",
-    "plusTrialGeneric": "zkušební doba zdarma"
+    "plusTrialGeneric": "zkušební doba zdarma",
+    "numberHelp": "pomoc s čísly",
+    "pickUp": "pokračovat",
+    "pickUpLabel": "pokračuj tam, kde to skončilo: {{sum}}",
+    "proCard": "logika, laboratoř, barvy",
+    "calmRest": "všechny ostatní nástroje najdeš ve vyhledávání.",
+    "tile": {
+      "calculator": "přesné výsledky",
+      "cooking": "hrnky na gramy",
+      "build": "stopy a palce",
+      "money": "spropitné, dělení",
+      "loans": "hypotéka, RPSN",
+      "dates": "dny mezi daty",
+      "health": "kg nebo lb",
+      "school": "zlomky",
+      "fractions": "poměry",
+      "grades": "GPA, vážené",
+      "discrete": "pravdivostní tabulky",
+      "lab": "analýza a další",
+      "calc101": "derivace",
+      "calc102": "integrály",
+      "calc103": "parciální deriv."
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "krok {{n}} z {{total}}",
     "previewNext": "další krok",
     "previewRoomy": "takto se čte pár řádků jednoduchých slov s tvým rozestupem.",
-    "previewTint": "takto vypadá stránka za slovy s tvým odstínem."
+    "previewTint": "takto vypadá stránka za slovy s tvým odstínem.",
+    "numberHelp": "pomoc s čísly",
+    "numberHelpBody": "pomůcky u čísel, přátelské k lidem s dyskalkulií.",
+    "homeFirst": "co je na první obrazovce nejdřív"
   },
   "calc": {
     "clear": "AC",
@@ -269,8 +294,8 @@
     "delete": "smazat",
     "mixedForm": "zobrazit jako smíšené číslo",
     "travelHint": "výsledek jde dolů ↓",
-    "exactAnswer": "Přesná odpověď",
-    "decimalAnswer": "Desetinná odpověď",
+    "exactAnswer": "přesná odpověď",
+    "decimalAnswer": "desetinná odpověď",
     "flipHint": "klepni pro otočení · nejdřív přesná",
     "viewExact": "zobrazit přesnou odpověď",
     "viewDecimal": "zobrazit desetinnou odpověď",
@@ -286,7 +311,22 @@
     "historyUse": "použít {{line}}",
     "historyClear": "smazat historii",
     "historyRemove": "odebrat {{line}}",
-    "historySaved": "uloženo"
+    "historySaved": "uloženo",
+    "showSteps": "ukázat postup",
+    "more": "více k této odpovědi",
+    "holdHint": "klepni: přesná/desetinná, podrž: více",
+    "menu": {
+      "copy": "kopírovat",
+      "share": "sdílet",
+      "save": "uložit"
+    },
+    "keys": {
+      "openBracket": "levá závorka",
+      "closeBracket": "pravá závorka",
+      "fraction": "zlomek",
+      "power": "mocnina",
+      "root": "odmocnina"
+    }
   },
   "cooking": {
     "title": "vaření",
@@ -454,7 +494,13 @@
       }
     },
     "uneven_few": "{{count}} lidé platí {{amount}}",
-    "uneven_many": "{{count}} člověka platí {{amount}}"
+    "uneven_many": "{{count}} člověka platí {{amount}}",
+    "seg": {
+      "split": "rozdělit",
+      "discount": "sleva",
+      "percent": "procenta",
+      "save": "úspora"
+    }
   },
   "school": {
     "title": "škola",
@@ -682,7 +728,7 @@
       },
       "limit": "limita",
       "series": "řada",
-      "partial": "částečné součty",
+      "partial": "parciální derivace",
       "maclaurin": "Maclaurinova řada",
       "taylor": "Taylorova řada",
       "center": "kolem x =",
@@ -729,10 +775,101 @@
         "mid": "střed",
         "trap": "lichoběžník",
         "simpson": "simpson"
+      },
+      "all": "vše: {{n}}",
+      "allLabel": "všechny režimy: {{n}}",
+      "modesCount": "režimy: {{n}}",
+      "order": "řád",
+      "orders": {
+        "1": "1.",
+        "2": "2.",
+        "3": "3."
+      },
+      "about": {
+        "derivative": "sklon f, až po třetí derivaci",
+        "integral": "primitivní funkce s + C",
+        "definite": "obsah mezi dvěma hodnotami x",
+        "limit": "k čemu se f blíží u bodu",
+        "series": "členy maclaurinovy a taylorovy řady",
+        "partial": "sklony f dvou proměnných",
+        "extrema": "kde má f vrchol, dno nebo se vyrovná",
+        "roots": "kde f(x) = 0",
+        "riemann": "levý, pravý, střed, simpson"
       }
     },
     "digitsCount_few": "{{count}} číslice",
-    "digitsCount_many": "{{count}} číslice"
+    "digitsCount_many": "{{count}} číslice",
+    "index": {
+      "intro": "osm pracovních stolů. každá odpověď zůstává přesná.",
+      "free": "zdarma: v každém jeden vyřešený příklad. Pro odemkne vlastní čísla.",
+      "modes": {
+        "calculus": "graf polynomu: směrnice, tečna, obsah",
+        "functions": "derivace, integrál, limita, řada +{{n}}",
+        "primes": "je to prvočíslo? dělitelé, síto",
+        "digits": "pí, e a odmocniny na mnoho míst",
+        "matrix": "determinant a inverzní matice",
+        "numbers": "NSD, NSN, dělitelé, soustavy, římské +{{n}}",
+        "powers": "pravidla, logaritmy, růst, poločas +{{n}}",
+        "counting": "uspořádání, šance, řady, vzory +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "ukázat vše",
+      "oneAtATime": "po jednom",
+      "previous": "předchozí",
+      "whyFirst": "proč tohle nejdřív",
+      "whyNow": "proč tohle teď",
+      "whyRule": "proč toto pravidlo",
+      "only": "je to jediné pravidlo, které tento řádek potřebuje.",
+      "inside": "navazuje na předchozí kroky.",
+      "nextOrder": "začíná z řádku, který vznikl v předchozím kroku.",
+      "partialIn": "měň {{v}}, {{other}} nech beze změny",
+      "partsTwice": "dvakrát per partes a pak vyjádřit integrál",
+      "halveAngle": "sniž mocninu na polovinu vzorcem pro dvojnásobný úhel",
+      "fallback": "toto pravidlo změní řádek vlevo na řádek vpravo.",
+      "first": {
+        "whole": "toto je pravidlo pro celý řádek. menší kroky se dějí uvnitř.",
+        "sum": "řádek jsou sečtené části, takže ho nejdřív rozděl.",
+        "product": "celý řádek je jedno násobení. menší pravidla se použijí uvnitř.",
+        "quotient": "celý řádek je jeden zlomek. menší pravidla se použijí uvnitř.",
+        "chain": "vnějšek obaluje všechno, takže začni tam a postupuj dovnitř.",
+        "constant-multiple": "samotné číslo násobí celý řádek, takže ho nejdřív dej stranou.",
+        "partial": "než použiješ pravidlo, urči, které písmeno se mění.",
+        "repeat": "vyšší řád vychází z toho o stupeň nižšího.",
+        "substitution": "když jeden kus přejmenuješ, zbytek je lépe vidět.",
+        "parts": "žádné jednodušší pravidlo na celý řádek nesedí, takže ho nejdřív vyměň za snazší."
+      },
+      "d": {
+        "constant": "není v tom x, takže se to nikdy nemění. sklon je 0.",
+        "identity": "x roste o jedna s každým krokem. sklon je 1.",
+        "power": "dej mocninu dopředu. pak ji zmenši o jedna.",
+        "constant-multiple": "násobí se tu samotným číslem. nech ho. derivuj jen zbytek.",
+        "sum": "části se sčítají. derivuj každou zvlášť.",
+        "product": "je to součin. zderivuj jednoho činitele, ostatní nech. pak prohoď a sečti.",
+        "quotient": "jedno se dělí druhým. zderivuj čitatele, jmenovatele nech. odečti čitatele krát derivaci jmenovatele. vyděl jmenovatelem na druhou.",
+        "chain": "jedno je uvnitř druhého. zderivuj vnější a vynásob derivací vnitřního.",
+        "exponential": "x je v exponentu. řádek nech a vynásob logaritmem základu.",
+        "logarithmic": "tohle jde přes logaritmy. derivace ln x je 1 lomeno x.",
+        "trig": "každá goniometrická funkce má známou derivaci. ze sin je cos. z cos je minus sin.",
+        "inverse-trig": "cyklometrická funkce má známou derivaci ve tvaru zlomku.",
+        "abs": "absolutní hodnota. sklon je 1 nad nulou a minus 1 pod ní.",
+        "partial": "mění se jen jedno písmeno. ostatní ber jako obyčejná čísla.",
+        "repeat": "vezmi řádek, který máš, a najdi jeho sklon. každý řád to udělá jednou."
+      },
+      "i": {
+        "constant": "není v tom x. napiš číslo krát x.",
+        "power": "zvětši mocninu o jedna a vyděl novou mocninou. z 1 lomeno x bude ln x.",
+        "constant-multiple": "násobí se tu samotným číslem. nech ho. pracuj se zbytkem.",
+        "sum": "části se sčítají. zintegruj každou zvlášť.",
+        "table": "tento tvar má známý výsledek, který se hledá jako v násobilce.",
+        "linear": "uvnitř je jednoduchý kus jako 2x + 1. použij stejné pravidlo a vyděl číslem u x.",
+        "substitution": "označ jeden kus jako u, ať řádek vypadá jednodušeji. na konci ho vrať.",
+        "parts": "jeden kus zintegruj a druhý zderivuj, vyjde snazší. integrovaný kus může být jen 1.",
+        "partial-fractions": "rozděl velký zlomek na malé, které se snadno integrují.",
+        "trig-power": "mocnina sin, cos nebo tan. identita ji přepíše na snazší části.",
+        "rewrite": "totéž zapsané jinak, aby sedělo pravidlo."
+      }
+    }
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -785,7 +922,8 @@
   "modules": {
     "group": {
       "everyday": "každodenní",
-      "study": "učení a klasika"
+      "study": "učení a klasika",
+      "studyShort": "učení"
     },
     "switch": "přepnout nástroj",
     "current": "{{name}}, přepnout nástroj",
@@ -835,7 +973,7 @@
       "ex1": "derivace 3x^2 − x/2 + 5",
       "ex2": "prvočinitelé čísla 360",
       "ex3": "prvních 50 desetinných míst π",
-      "keywords": "analýza, prvočísla, matice, číslice, pí"
+      "keywords": "analýza, prvočísla, matice, číslice, pí, derivace, integrál, NSD"
     },
     "discrete": {
       "how": "Napiš úsudek pomocí písmen a uvidíš, jestli poslední řádek opravdu vyplývá. Zkusí se každý případ, takže odpověď je jistá.",
@@ -1046,6 +1184,34 @@
     "cumulative-gpa": {
       "title": "spočítej kumulativní GPA",
       "keywords": "celkové gpa, dřívější gpa, výpis známek, dosavadní kredity"
+    },
+    "fn-derivative": {
+      "title": "derivace",
+      "keywords": "analýza, funkce, rychlost změny, sklon"
+    },
+    "fn-second-derivative": {
+      "title": "druhá derivace",
+      "keywords": "analýza, křivka, ohyby"
+    },
+    "fn-partials": {
+      "title": "parciální derivace",
+      "keywords": "analýza, dvě proměnné"
+    },
+    "slope-of-curve": {
+      "title": "sklon křivky",
+      "keywords": "strmost, tečna, derivace"
+    },
+    "fn-integral": {
+      "title": "integrál",
+      "keywords": "analýza, obsah, primitivní funkce"
+    },
+    "fn-limit": {
+      "title": "limita",
+      "keywords": "analýza, blíží se"
+    },
+    "gcd-lcm": {
+      "title": "NSD a NSN",
+      "keywords": "největší společný dělitel, nejmenší společný násobek, činitelé"
     }
   },
   "share": {
@@ -1116,7 +1282,11 @@
       "equals": "rovná se",
       "clear": "smazat",
       "delete": "smazat",
-      "negate": "plus nebo mínus"
+      "negate": "znaménko",
+      "open": "levá",
+      "close": "pravá",
+      "power": "mocnina",
+      "root": "odmocnina"
     },
     "why": {
       "title": "proč tu je tohle?",
@@ -1184,7 +1354,71 @@
         "does": "porovnává množství: tolik tohoto na tolik tamtoho."
       }
     },
-    "unfinished": "ještě není hotovo. piš dál."
+    "unfinished": "ještě není hotovo. piš dál.",
+    "band": {
+      "ones": "méně než {{n}}",
+      "thousands": "tisíce",
+      "millions": "miliony",
+      "billions": "miliardy",
+      "trillions": "biliony",
+      "lakhs": "lakhy",
+      "crores": "krory"
+    },
+    "say": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "krát",
+      "divide": "děleno",
+      "over": "lomeno",
+      "power": "na",
+      "percent": "procent",
+      "equals": "rovná se",
+      "about": "přibližně",
+      "open": "levá závorka",
+      "close": "pravá závorka",
+      "root": "druhá odmocnina z",
+      "pi": "pí",
+      "to": "ku",
+      "negative": "minus",
+      "and": "a"
+    },
+    "sayIt": "přečíst",
+    "seeIt": "zobrazit toto číslo",
+    "lineLabel": "číselná osa od {{min}} do {{max}}",
+    "copyNote": "dříve: {{n}}. stejné?",
+    "thisNumber": {
+      "title": "toto číslo",
+      "picture": "obrázek",
+      "words": "slova",
+      "symbol": "symbol",
+      "written": "zápis",
+      "inParts": "po částech",
+      "from": "odkud se vzalo",
+      "sits": "kde leží",
+      "nearerZero": "blíž k 0 než k {{end}}.",
+      "nearerEnd": "blíž k {{end}} než k 0.",
+      "half": "v polovině mezi 0 a {{end}}.",
+      "atZero": "v bodě 0.",
+      "atEnd": "v bodě {{end}}.",
+      "about": "asi {{n}}.",
+      "below": "pod nulou",
+      "thousands_few": "{{count}} tisíce",
+      "thousands_many": "{{count}} tisíce",
+      "thousands_one": "{{count}} tisíc",
+      "thousands_other": "{{count}} tisíc",
+      "hundreds_few": "{{count}} stovky",
+      "hundreds_many": "{{count}} stovky",
+      "hundreds_one": "{{count}} stovka",
+      "hundreds_other": "{{count}} stovek",
+      "tens_few": "{{count}} desítky",
+      "tens_many": "{{count}} desítky",
+      "tens_one": "{{count}} desítka",
+      "tens_other": "{{count}} desítek",
+      "ones_few": "{{count}} jednotky",
+      "ones_many": "{{count}} jednotky",
+      "ones_one": "{{count}} jednotka",
+      "ones_other": "{{count}} jednotek"
+    }
   },
   "logic": {
     "title": "logika",
@@ -1842,5 +2076,78 @@
     "feedback": "Poslat zpětnou vazbu",
     "feedbackHint": "Otevře e-mail pro nás. Zůstane jen mezi námi a nikde se nezveřejní.",
     "feedbackSubject": "calcCalc – zpětná vazba"
+  },
+  "header": {
+    "back": "zpět"
+  },
+  "search": {
+    "placeholder": "hledat nástroje a úlohy",
+    "clear": "smazat hledání",
+    "try": "zkus",
+    "tryChips": {
+      "split": "rozdělit účet",
+      "derivative": "derivace",
+      "gcd": "NSD",
+      "cups": "hrnky na gramy",
+      "mortgage": "hypotéka",
+      "days": "dny do"
+    },
+    "recent": "nedávné",
+    "tasks": "úlohy",
+    "tools": "nástroje",
+    "noMatch": "zatím nic nenalezeno. zkus jiná slova.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "pomoc s čísly",
+      "crumb": "pomůcky u čísel, přátelské k lidem s dyskalkulií",
+      "keywords": "dyskalkulie, počítání, klid, čísla jsou těžká, řád číslice, číst nahlas"
+    }
+  },
+  "numberHelp": {
+    "title": "pomoc s čísly",
+    "intro": "přátelské k lidem s dyskalkulií. pomoc se ukazuje vedle čísla, v každém nástroji.",
+    "masterOn": "zapnuto. vyber si, co chceš.",
+    "masterOff": "vypnuto. zapni a vyber si.",
+    "calm": "klidný pohled je zapnutý, takže slova na klávesách, přibližná odpověď a jeden krok po druhém se tam zobrazují, i když jsou tady vypnuté.",
+    "tryIt": "vyzkoušej v kalkulačce",
+    "promise": "žádné časovače ani body. odpovědi se nikdy nemění.",
+    "aboutLabel": "co dělá pomoc s čísly",
+    "about": {
+      "title": "co dělá",
+      "adds": "jen přidává. každá klávesa zůstává na místě a každá odpověď je stejná.",
+      "where": "pomoc je vedle čísla: jeho slova, skupiny, přibližná odpověď a místo na ose.",
+      "choose": "kteroukoli pomůcku tu můžeš kdykoli vypnout."
+    },
+    "aid": {
+      "words": {
+        "name": "číslo slovy",
+        "line": "pod odpovědí"
+      },
+      "bands": {
+        "name": "skupiny řádů",
+        "line": "pojmenuje každou skupinu"
+      },
+      "rough": {
+        "name": "přibližná odpověď",
+        "line": "a kde leží"
+      },
+      "say": {
+        "name": "přečíst zpět",
+        "line": "přečte to nahlas"
+      },
+      "keys": {
+        "name": "slova na klávesách",
+        "line": "podrž klávesu: proč"
+      },
+      "copy": {
+        "name": "kontrola opisu",
+        "line": "pozná prohozené číslice"
+      },
+      "steps": {
+        "name": "jeden krok po druhém",
+        "line": "ty mačkáš další"
+      }
+    },
+    "next": "další"
   }
 }

@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "pogledaj planove",
     "plusCtaTrial": "isprobaj besplatno",
-    "plusTrialGeneric": "besplatna proba"
+    "plusTrialGeneric": "besplatna proba",
+    "numberHelp": "pomoć s brojevima",
+    "pickUp": "nastavi",
+    "pickUpLabel": "nastavi tamo gdje je stalo: {{sum}}",
+    "proCard": "logika, laboratorij, boje",
+    "calmRest": "svi ostali alati su u pretrazi.",
+    "tile": {
+      "calculator": "točni rezultati",
+      "cooking": "šalice u grame",
+      "build": "stope i inči",
+      "money": "napojnica, podjela",
+      "loans": "hipoteka, EKS",
+      "dates": "dani između",
+      "health": "kg ili lb",
+      "school": "razlomci",
+      "fractions": "omjeri",
+      "grades": "GPA, ponderirani",
+      "discrete": "tablice istinitosti",
+      "lab": "analiza i još",
+      "calc101": "derivacije",
+      "calc102": "integrali",
+      "calc103": "parcijalne deriv."
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "korak {{n}} od {{total}}",
     "previewNext": "sljedeći korak",
     "previewRoomy": "ovako se čita nekoliko redaka jednostavnih riječi s tvojim razmakom.",
-    "previewTint": "ovako izgleda stranica iza riječi s tvojom nijansom."
+    "previewTint": "ovako izgleda stranica iza riječi s tvojom nijansom.",
+    "numberHelp": "pomoć s brojevima",
+    "numberHelpBody": "pomagala uz brojeve, prilagođena osobama s diskalkulijom.",
+    "homeFirst": "što je prvo na prvom zaslonu"
   },
   "calc": {
     "clear": "AC",
@@ -286,7 +311,22 @@
     "historyUse": "upotrijebi {{line}}",
     "historyClear": "obriši povijest",
     "historyRemove": "ukloni {{line}}",
-    "historySaved": "spremljeno"
+    "historySaved": "spremljeno",
+    "showSteps": "prikaži korake",
+    "more": "više za ovaj odgovor",
+    "holdHint": "dodirni: točno/decimalno, drži: više",
+    "menu": {
+      "copy": "kopiraj",
+      "share": "podijeli",
+      "save": "spremi"
+    },
+    "keys": {
+      "openBracket": "otvori zagradu",
+      "closeBracket": "zatvori zagradu",
+      "fraction": "razlomak",
+      "power": "potencija",
+      "root": "korijen"
+    }
   },
   "cooking": {
     "title": "kuhanje",
@@ -452,7 +492,13 @@
         "together": "ušteda kao postotak"
       }
     },
-    "uneven_few": "{{count}} osobe plaćaju {{amount}}"
+    "uneven_few": "{{count}} osobe plaćaju {{amount}}",
+    "seg": {
+      "split": "podjela",
+      "discount": "popust",
+      "percent": "postotak",
+      "save": "ušteda"
+    }
   },
   "school": {
     "title": "škola",
@@ -680,7 +726,7 @@
       },
       "limit": "limes",
       "series": "red",
-      "partial": "parcijalne sume",
+      "partial": "parcijalne derivacije",
       "maclaurin": "maclaurinov red",
       "taylor": "taylorov red",
       "center": "oko x =",
@@ -727,9 +773,100 @@
         "mid": "sredina",
         "trap": "trapez",
         "simpson": "simpson"
+      },
+      "all": "sve: {{n}}",
+      "allLabel": "svi načini: {{n}}",
+      "modesCount": "načini: {{n}}",
+      "order": "red",
+      "orders": {
+        "1": "1.",
+        "2": "2.",
+        "3": "3."
+      },
+      "about": {
+        "derivative": "nagib od f, do treće derivacije",
+        "integral": "primitivna funkcija, uz + C",
+        "definite": "površina između dviju vrijednosti x",
+        "limit": "čemu f teži blizu točke",
+        "series": "članovi maclaurinova i taylorova reda",
+        "partial": "nagibi f s dvije varijable",
+        "extrema": "gdje f ima vrh, dno ili se izravna",
+        "roots": "gdje je f(x) = 0",
+        "riemann": "lijevo, desno, sredina, simpson"
       }
     },
-    "digitsCount_few": "{{count}} znamenke"
+    "digitsCount_few": "{{count}} znamenke",
+    "index": {
+      "intro": "osam radnih stolova. svaki odgovor ostaje točan.",
+      "free": "besplatno: u svakom jedan riješen primjer. Pro otključava tvoje brojeve.",
+      "modes": {
+        "calculus": "graf polinoma: nagib, tangenta, površina",
+        "functions": "derivacija, integral, limes, red +{{n}}",
+        "primes": "je li prost? faktori, sito",
+        "digits": "pi, e i korijeni na mnogo decimala",
+        "matrix": "determinanta i inverz",
+        "numbers": "nzd, nzv, djelitelji, baze, rimski +{{n}}",
+        "powers": "zakoni, logaritmi, rast, poluraspad +{{n}}",
+        "counting": "razmještaji, šanse, redovi, uzorci +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "prikaži sve",
+      "oneAtATime": "jedan po jedan",
+      "previous": "prethodni",
+      "whyFirst": "zašto prvo ovo",
+      "whyNow": "zašto sada ovo",
+      "whyRule": "zašto ovo pravilo",
+      "only": "to je jedino pravilo koje ovaj redak treba.",
+      "inside": "nastavlja se na prethodne korake.",
+      "nextOrder": "počinje od retka iz prethodnog koraka.",
+      "partialIn": "mijenjaj {{v}}, {{other}} drži mirnim",
+      "partsTwice": "dvaput parcijalno, zatim izrazi integral",
+      "halveAngle": "prepolovi potenciju formulom dvostrukog kuta",
+      "fallback": "ovo pravilo pretvara lijevi redak u desni.",
+      "first": {
+        "whole": "ovo je pravilo za cijeli redak. manji koraci događaju se unutar njega.",
+        "sum": "redak su zbrojeni dijelovi, pa ga prvo rastavi.",
+        "product": "cijeli redak je jedno množenje. manja pravila primjenjuju se unutar njega.",
+        "quotient": "cijeli redak je jedan razlomak. manja pravila primjenjuju se unutar njega.",
+        "chain": "vanjski dio obuhvaća sve, pa počni od njega i idi prema unutra.",
+        "constant-multiple": "običan broj množi cijeli redak, pa ga prvo stavi sa strane.",
+        "partial": "prije pravila odluči koje se slovo mijenja.",
+        "repeat": "viši red kreće od onoga ispod njega.",
+        "substitution": "preimenuješ li jedan dio, ostatak se lakše vidi.",
+        "parts": "nijedno jednostavnije pravilo ne odgovara cijelom retku, pa ga prvo zamijeni lakšim."
+      },
+      "d": {
+        "constant": "nema x, pa se nikad ne mijenja. nagib je 0.",
+        "identity": "x raste za jedan sa svakim korakom. nagib je 1.",
+        "power": "spusti potenciju naprijed. zatim je smanji za jedan.",
+        "constant-multiple": "množi se običnim brojem. zadrži ga. deriviraj samo ostatak.",
+        "sum": "dijelovi se zbrajaju. deriviraj svaki zasebno.",
+        "product": "to je umnožak. deriviraj jedan faktor, ostale zadrži. zatim zamijeni i zbroji.",
+        "quotient": "jedno se dijeli drugim. deriviraj brojnik, zadrži nazivnik. oduzmi brojnik puta deriviran nazivnik. podijeli s kvadratom nazivnika.",
+        "chain": "jedno je unutar drugog. deriviraj vanjsko pa pomnoži derivacijom unutarnjeg.",
+        "exponential": "x je u eksponentu. zadrži redak i pomnoži logaritmom baze.",
+        "logarithmic": "ovo ide preko logaritama. derivacija od ln x je 1 kroz x.",
+        "trig": "svaka trigonometrijska funkcija ima poznatu derivaciju. sin postaje cos. cos postaje minus sin.",
+        "inverse-trig": "inverzna trigonometrijska funkcija ima poznatu derivaciju zapisanu kao razlomak.",
+        "abs": "apsolutna vrijednost. nagib je 1 iznad nule i minus 1 ispod nje.",
+        "partial": "mijenja se samo jedno slovo. ostala tretiraj kao obične brojeve.",
+        "repeat": "uzmi redak koji imaš i nađi mu nagib. svaki red to napravi jednom."
+      },
+      "i": {
+        "constant": "nema x. napiši broj puta x.",
+        "power": "povećaj potenciju za jedan i podijeli novom potencijom. 1 kroz x postaje ln od x.",
+        "constant-multiple": "množi se običnim brojem. zadrži ga. radi s ostatkom.",
+        "sum": "dijelovi se zbrajaju. integriraj svaki zasebno.",
+        "table": "ovaj oblik ima poznat rezultat, koji se traži kao u tablici množenja.",
+        "linear": "unutra je jednostavan dio poput 2x + 1. primijeni isto pravilo pa podijeli brojem uz x.",
+        "substitution": "nazovi jedan dio u da redak izgleda jednostavnije. na kraju ga vrati.",
+        "parts": "jedan dio integriraj, a drugi deriviraj, da dobiješ lakši. dio koji integriraš može biti samo 1.",
+        "partial-fractions": "rastavi veliki razlomak na male koje je lako integrirati.",
+        "trig-power": "potencija od sin, cos ili tan. identitet je prepisuje u lakše dijelove.",
+        "rewrite": "ista stvar napisana drukčije, da pravilo odgovara."
+      }
+    }
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -782,7 +919,8 @@
   "modules": {
     "group": {
       "everyday": "svakodnevno",
-      "study": "učenje i klasici"
+      "study": "učenje i klasici",
+      "studyShort": "učenje"
     },
     "switch": "promijeni alat",
     "current": "{{name}}, promijeni alat",
@@ -832,7 +970,7 @@
       "ex1": "derivacija od 3x^2 − x/2 + 5",
       "ex2": "prosti faktori broja 360",
       "ex3": "prvih 50 decimala broja π",
-      "keywords": "analiza, prosti brojevi, matrica, znamenke, pi"
+      "keywords": "analiza, prosti brojevi, matrica, znamenke, pi, derivacija, integral, nzd"
     },
     "discrete": {
       "how": "Napiši zaključivanje slovima i vidi slijedi li zadnji redak stvarno. Isprobava se svaki slučaj, pa je odgovor siguran.",
@@ -1043,6 +1181,34 @@
     "cumulative-gpa": {
       "title": "izračunaj kumulativni GPA",
       "keywords": "ukupni gpa, raniji gpa, prijepis ocjena, dosadašnji bodovi"
+    },
+    "fn-derivative": {
+      "title": "derivacija",
+      "keywords": "analiza, funkcija, brzina promjene, nagib"
+    },
+    "fn-second-derivative": {
+      "title": "druga derivacija",
+      "keywords": "analiza, krivulja, zakrivljenost"
+    },
+    "fn-partials": {
+      "title": "parcijalne derivacije",
+      "keywords": "analiza, dvije varijable"
+    },
+    "slope-of-curve": {
+      "title": "nagib krivulje",
+      "keywords": "strmina, tangenta, derivacija"
+    },
+    "fn-integral": {
+      "title": "integral",
+      "keywords": "analiza, površina, primitivna funkcija"
+    },
+    "fn-limit": {
+      "title": "limes",
+      "keywords": "analiza, teži"
+    },
+    "gcd-lcm": {
+      "title": "nzd i nzv",
+      "keywords": "najveći zajednički djelitelj, najmanji zajednički višekratnik, faktori"
     }
   },
   "share": {
@@ -1112,7 +1278,11 @@
       "equals": "jednako",
       "clear": "obriši",
       "delete": "obriši",
-      "negate": "plus ili minus"
+      "negate": "predznak",
+      "open": "otvori",
+      "close": "zatvori",
+      "power": "potencija",
+      "root": "korijen"
     },
     "why": {
       "title": "zašto je ovo tu?",
@@ -1180,7 +1350,67 @@
         "does": "uspoređuje količine: toliko ovoga za toliko onoga."
       }
     },
-    "unfinished": "još nije gotovo. nastavi tipkati."
+    "unfinished": "još nije gotovo. nastavi tipkati.",
+    "band": {
+      "ones": "ispod {{n}}",
+      "thousands": "tisuće",
+      "millions": "milijuni",
+      "billions": "milijarde",
+      "trillions": "bilijuni",
+      "lakhs": "lakhovi",
+      "crores": "krorovi"
+    },
+    "say": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "puta",
+      "divide": "podijeljeno s",
+      "over": "kroz",
+      "power": "na potenciju",
+      "percent": "posto",
+      "equals": "jednako",
+      "about": "otprilike",
+      "open": "otvorena zagrada",
+      "close": "zatvorena zagrada",
+      "root": "drugi korijen iz",
+      "pi": "pi",
+      "to": "naprema",
+      "negative": "minus",
+      "and": "i"
+    },
+    "sayIt": "izgovori",
+    "seeIt": "pogledaj ovaj broj",
+    "lineLabel": "brojevni pravac od {{min}} do {{max}}",
+    "copyNote": "ranije: {{n}}. isto?",
+    "thisNumber": {
+      "title": "ovaj broj",
+      "picture": "slika",
+      "words": "riječi",
+      "symbol": "simbol",
+      "written": "zapisano",
+      "inParts": "po dijelovima",
+      "from": "odakle dolazi",
+      "sits": "gdje se nalazi",
+      "nearerZero": "bliže 0 nego {{end}}.",
+      "nearerEnd": "bliže {{end}} nego 0.",
+      "half": "na pola puta između 0 i {{end}}.",
+      "atZero": "na 0.",
+      "atEnd": "na {{end}}.",
+      "about": "oko {{n}}.",
+      "below": "ispod nule",
+      "thousands_few": "{{count}} tisuće",
+      "thousands_one": "{{count}} tisuća",
+      "thousands_other": "{{count}} tisuća",
+      "hundreds_few": "{{count}} stotice",
+      "hundreds_one": "{{count}} stotica",
+      "hundreds_other": "{{count}} stotica",
+      "tens_few": "{{count}} desetice",
+      "tens_one": "{{count}} desetica",
+      "tens_other": "{{count}} desetica",
+      "ones_few": "{{count}} jedinice",
+      "ones_one": "{{count}} jedinica",
+      "ones_other": "{{count}} jedinica"
+    }
   },
   "logic": {
     "title": "logika",
@@ -1823,5 +2053,78 @@
     "feedback": "Pošalji povratne informacije",
     "feedbackHint": "Otvara e-poštu za nas. Ostaje između nas i nigdje se ne objavljuje.",
     "feedbackSubject": "calcCalc povratne informacije"
+  },
+  "header": {
+    "back": "natrag"
+  },
+  "search": {
+    "placeholder": "pretraži alate i zadatke",
+    "clear": "obriši pretragu",
+    "try": "probaj",
+    "tryChips": {
+      "split": "podijeli račun",
+      "derivative": "derivacija",
+      "gcd": "nzd",
+      "cups": "šalice u grame",
+      "mortgage": "hipoteka",
+      "days": "dani do"
+    },
+    "recent": "nedavno",
+    "tasks": "zadaci",
+    "tools": "alati",
+    "noMatch": "još ništa ne odgovara. probaj druge riječi.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "pomoć s brojevima",
+      "crumb": "pomagala uz brojeve, prilagođena osobama s diskalkulijom",
+      "keywords": "diskalkulija, računanje, smireno, brojevi su teški, mjesna vrijednost, čitaj naglas"
+    }
+  },
+  "numberHelp": {
+    "title": "pomoć s brojevima",
+    "intro": "prilagođeno osobama s diskalkulijom. pomoć se prikazuje uz broj, u svakom alatu.",
+    "masterOn": "uključeno. odaberi što želiš.",
+    "masterOff": "isključeno. uključi da odabereš.",
+    "calm": "smireni prikaz je uključen, pa se riječi na tipkama, približan odgovor i jedan korak odjednom ondje prikazuju čak i kad su ovdje isključeni.",
+    "tryIt": "isprobaj na kalkulatoru",
+    "promise": "bez mjerača vremena i bodova. odgovori se nikad ne mijenjaju.",
+    "aboutLabel": "što radi pomoć s brojevima",
+    "about": {
+      "title": "što radi",
+      "adds": "samo dodaje. svaka tipka ostaje na mjestu i svaki odgovor ostaje isti.",
+      "where": "pomoć stoji uz broj: njegove riječi, skupine, približan odgovor i mjesto na pravcu.",
+      "choose": "bilo koje pomagalo možeš ovdje isključiti u svakom trenutku."
+    },
+    "aid": {
+      "words": {
+        "name": "broj riječima",
+        "line": "ispod odgovora"
+      },
+      "bands": {
+        "name": "skupine mjesta",
+        "line": "imenuje svaku skupinu"
+      },
+      "rough": {
+        "name": "približan odgovor",
+        "line": "i gdje se nalazi"
+      },
+      "say": {
+        "name": "ponovi naglas",
+        "line": "čita to naglas"
+      },
+      "keys": {
+        "name": "riječi na tipkama",
+        "line": "drži tipku: zašto"
+      },
+      "copy": {
+        "name": "provjera prijepisa",
+        "line": "uočava zamijenjene znamenke"
+      },
+      "steps": {
+        "name": "jedan korak odjednom",
+        "line": "ti pritišćeš dalje"
+      }
+    },
+    "next": "dalje"
   }
 }

@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "planları gör",
     "plusCtaTrial": "ücretsiz denemeyi başlat",
-    "plusTrialGeneric": "ücretsiz deneme"
+    "plusTrialGeneric": "ücretsiz deneme",
+    "numberHelp": "sayı yardımı",
+    "pickUp": "devam et",
+    "pickUpLabel": "kaldığın yerden devam et: {{sum}}",
+    "proCard": "mantık, lab, renkler",
+    "calmRest": "diğer tüm araçlar aramada.",
+    "tile": {
+      "calculator": "kesin cevaplar",
+      "cooking": "bardaktan grama",
+      "build": "fit ve inç",
+      "money": "bahşiş, bölme",
+      "loans": "konut kredisi",
+      "dates": "gün farkı",
+      "health": "kg veya lb",
+      "school": "kesirler",
+      "fractions": "oranlar",
+      "grades": "not ortalaması",
+      "discrete": "doğruluk tablosu",
+      "lab": "analiz, asallar",
+      "calc101": "türevler",
+      "calc102": "integraller",
+      "calc103": "kısmiler"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "adım {{n}} / {{total}}",
     "previewNext": "sonraki adım",
     "previewRoomy": "birkaç satır sade sözcük senin aralığınla böyle okunur.",
-    "previewTint": "kelimelerin arkasındaki sayfa senin tonunla böyle görünür."
+    "previewTint": "kelimelerin arkasındaki sayfa senin tonunla böyle görünür.",
+    "numberHelp": "sayı yardımı",
+    "numberHelpBody": "sayıların yanında diskalkuli dostu destekler.",
+    "homeFirst": "ilk ekranda önce ne gelsin"
   },
   "calc": {
     "clear": "AC",
@@ -269,8 +294,8 @@
     "delete": "sil",
     "mixedForm": "karma sayı olarak göster",
     "travelHint": "cevap aşağı iner ↓",
-    "exactAnswer": "Kesin cevap",
-    "decimalAnswer": "Ondalık cevap",
+    "exactAnswer": "kesin cevap",
+    "decimalAnswer": "ondalık cevap",
     "flipHint": "çevirmek için dokun · önce kesin",
     "viewExact": "kesin cevabı göster",
     "viewDecimal": "ondalık cevabı göster",
@@ -286,7 +311,22 @@
     "historyUse": "{{line}} kullan",
     "historyClear": "geçmişi temizle",
     "historyRemove": "{{line}} öğesini kaldır",
-    "historySaved": "kaydedildi"
+    "historySaved": "kaydedildi",
+    "showSteps": "adımları göster",
+    "more": "bu cevap için daha fazlası",
+    "holdHint": "kesin/ondalık için dokun, fazlası için basılı tut",
+    "menu": {
+      "copy": "kopyala",
+      "share": "paylaş",
+      "save": "kaydet"
+    },
+    "keys": {
+      "openBracket": "parantez aç",
+      "closeBracket": "parantez kapa",
+      "fraction": "kesir",
+      "power": "üs",
+      "root": "karekök"
+    }
   },
   "cooking": {
     "title": "mutfak",
@@ -450,6 +490,12 @@
         "next": "sonraki indirim",
         "together": "yüzde olarak tasarruf"
       }
+    },
+    "seg": {
+      "split": "bölme",
+      "discount": "indirim",
+      "percent": "yüzde",
+      "save": "birikim"
     }
   },
   "school": {
@@ -678,7 +724,7 @@
       },
       "limit": "limit",
       "series": "seri",
-      "partial": "kısmi toplamlar",
+      "partial": "kısmi türevler",
       "maclaurin": "maclaurin serisi",
       "taylor": "taylor serisi",
       "center": "x = çevresinde",
@@ -725,6 +771,97 @@
         "mid": "orta nokta",
         "trap": "yamuk",
         "simpson": "simpson"
+      },
+      "all": "tümü {{n}}",
+      "allLabel": "tüm {{n}} mod",
+      "modesCount": "{{n}} mod",
+      "order": "derece",
+      "orders": {
+        "1": "1.",
+        "2": "2.",
+        "3": "3."
+      },
+      "about": {
+        "derivative": "f'nin eğimi, üçüncüye kadar",
+        "integral": "ters türev, + C ile",
+        "definite": "iki x değeri arasındaki alan",
+        "limit": "bir nokta yakınında f'nin yaklaştığı değer",
+        "series": "maclaurin ve taylor terimleri",
+        "partial": "iki değişkenli f'nin eğimleri",
+        "extrema": "f'nin tepe, çukur veya düz olduğu yerler",
+        "roots": "f(x) = 0 olan yerler",
+        "riemann": "sol, sağ, orta nokta, simpson"
+      }
+    },
+    "index": {
+      "intro": "sekiz çalışma tezgâhı. her cevap kesin kalır.",
+      "free": "ücretsiz: her birinde çözülmüş bir örnek. pro kendi sayılarını açar.",
+      "modes": {
+        "calculus": "polinom grafiği: eğim, teğet, alan",
+        "functions": "türev, integral, limit, seri +{{n}}",
+        "primes": "asal mı? çarpanlar, elek",
+        "digits": "pi, e ve kökler, çok basamaklı",
+        "matrix": "determinant ve ters",
+        "numbers": "obeb, okek, bölenler, tabanlar, roma +{{n}}",
+        "powers": "kurallar, log, büyüme, yarı ömür +{{n}}",
+        "counting": "dizilim, olasılık, seri, örüntü +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "hepsini göster",
+      "oneAtATime": "teker teker",
+      "previous": "önceki",
+      "whyFirst": "neden önce bu",
+      "whyNow": "neden şimdi bu",
+      "whyRule": "neden bu kural",
+      "only": "bu satıra gereken tek kural bu.",
+      "inside": "önceki adımlardan devam ediyor.",
+      "nextOrder": "önceki adımın oluşturduğu satırdan başlıyor.",
+      "partialIn": "{{v}} değişsin, {{other}} sabit kalsın",
+      "partsTwice": "iki kez kısmi integral al, sonra integrali çöz",
+      "halveAngle": "çift açı ile üssü yarıya indir",
+      "fallback": "bu kural soldaki satırı sağdaki satıra dönüştürür.",
+      "first": {
+        "whole": "bu, tüm satırın kuralı. küçük adımlar bunun içinde olur.",
+        "sum": "satır toplanan parçalardan oluşuyor, o yüzden önce onu ayır.",
+        "product": "tüm satır tek bir çarpma. küçük kurallar bunun içinde olur.",
+        "quotient": "tüm satır tek bir kesir. küçük kurallar bunun içinde olur.",
+        "chain": "dıştaki her şeyi sarıyor, o yüzden oradan başla ve içe doğru ilerle.",
+        "constant-multiple": "yalın sayı tüm satırı çarpıyor, o yüzden önce onu kenara al.",
+        "partial": "herhangi bir kuraldan önce hangi harfin değiştiğine karar ver.",
+        "repeat": "yüksek derece, bir altındakinden başlar.",
+        "substitution": "önce bir parçaya yeni ad vermek gerisini görmeyi kolaylaştırır.",
+        "parts": "tüm satıra daha basit bir kural uymuyor, o yüzden önce daha kolayıyla değiştir."
+      },
+      "d": {
+        "constant": "içinde x yok, o yüzden hiç değişmez. eğimi 0.",
+        "identity": "x her adımda bir artar. eğimi 1.",
+        "power": "üssü öne indir. sonra üssü bir azalt.",
+        "constant-multiple": "yalın bir sayı çarpıyor. onu koru. yalnızca gerisini değiştir.",
+        "sum": "parçalar toplanıyor. her parçayı ayrı ayrı değiştir.",
+        "product": "çarpılan şeyler var. birini değiştir, gerisini koru. sonra tersini yap ve topla.",
+        "quotient": "bir şey diğerine bölünüyor. üsttekini değiştir, alttakini koru. üstteki çarpı değişmiş alttakini çıkar. alttakinin karesine böl.",
+        "chain": "bir şey diğerinin içinde. dıştakini değiştir, sonra içtekinin değişimiyle çarp.",
+        "exponential": "x üste, kuvvette. satırı koru ve tabanın logaritmasıyla çarp.",
+        "logarithmic": "bu, logaritma üzerinden gider. ln x'in değişimi 1 bölü x'tir.",
+        "trig": "her trigonometrik fonksiyonun bilinen bir değişimi var. sin, cos olur. cos, eksi sin olur.",
+        "inverse-trig": "ters trigonometrik fonksiyonun değişimi bilinir, kesir olarak yazılır.",
+        "abs": "mutlak değer. eğim sıfırın üstünde 1, altında eksi 1.",
+        "partial": "yalnızca bir harf değişir. diğer harfleri yalın sayı gibi düşün.",
+        "repeat": "elindeki satırı al ve eğimini bul. her derece bunu bir kez yapar."
+      },
+      "i": {
+        "constant": "içinde x yok. sayıyı x ile çarpılmış yaz.",
+        "power": "üssü bir artır, sonra yeni üsse böl. 1 bölü x, ln x olur.",
+        "constant-multiple": "yalın bir sayı çarpıyor. onu koru. gerisiyle uğraş.",
+        "sum": "parçalar toplanıyor. her parçayı ayrı ayrı geri al.",
+        "table": "bu biçimin bilinen bir cevabı var, çarpım tablosu gibi bakılır.",
+        "linear": "içeride 2x + 1 gibi basit bir parça var. aynı kuralı kullan, sonra x'in yanındaki sayıya böl.",
+        "substitution": "satır sade görünsün diye bir parçaya u de. sonunda yerine geri koy.",
+        "parts": "bir parçayı geri al, diğerini değiştir ki daha kolayı çıksın. geri aldığın parça sadece 1 olabilir.",
+        "partial-fractions": "büyük bir kesri geri alması kolay küçük kesirlere ayır.",
+        "trig-power": "sin, cos veya tan kuvveti. bir özdeşlik onu daha kolay parçalara çevirir.",
+        "rewrite": "aynı şeyin başka yazılışı, böylece bir kural uyar."
       }
     }
   },
@@ -779,7 +916,8 @@
   "modules": {
     "group": {
       "everyday": "günlük",
-      "study": "ders ve klasikler"
+      "study": "ders ve klasikler",
+      "studyShort": "ders"
     },
     "switch": "aracı değiştir",
     "current": "{{name}}, aracı değiştir",
@@ -829,7 +967,7 @@
       "ex1": "3x^2 − x/2 + 5 ifadesinin türevi",
       "ex2": "360'ın asal çarpanları",
       "ex3": "π'nin ilk 50 ondalığı",
-      "keywords": "analiz, asal, matris, basamak, pi"
+      "keywords": "analiz, asal, matris, basamak, pi, türev, integral, obeb"
     },
     "discrete": {
       "how": "Harflerle bir argüman yaz ve son satırın gerçekten çıkıp çıkmadığını gör. Her durum denenir, bu yüzden cevap kesindir.",
@@ -1040,6 +1178,34 @@
     "cumulative-gpa": {
       "title": "kümülatif GNO hesapla",
       "keywords": "genel gno, önceki gno, transkript, şimdiye kadarki krediler"
+    },
+    "fn-derivative": {
+      "title": "türev",
+      "keywords": "kalkülüs, fonksiyon, değişim hızı, eğim"
+    },
+    "fn-second-derivative": {
+      "title": "ikinci türev",
+      "keywords": "kalkülüs, eğri, bükülme"
+    },
+    "fn-partials": {
+      "title": "kısmi türevler",
+      "keywords": "kalkülüs, iki değişken"
+    },
+    "slope-of-curve": {
+      "title": "eğrinin eğimi",
+      "keywords": "diklik, teğet doğrusu, türev"
+    },
+    "fn-integral": {
+      "title": "integral",
+      "keywords": "kalkülüs, alan, ters türev"
+    },
+    "fn-limit": {
+      "title": "limit",
+      "keywords": "kalkülüs, yaklaşır"
+    },
+    "gcd-lcm": {
+      "title": "obeb ve okek",
+      "keywords": "en büyük ortak bölen, en küçük ortak kat, çarpanlar"
     }
   },
   "share": {
@@ -1108,7 +1274,11 @@
       "equals": "eşittir",
       "clear": "temizle",
       "delete": "sil",
-      "negate": "artı veya eksi"
+      "negate": "işaret",
+      "open": "aç",
+      "close": "kapa",
+      "power": "üs",
+      "root": "kök"
     },
     "why": {
       "title": "bu neden burada?",
@@ -1176,7 +1346,63 @@
         "does": "miktarları karşılaştırır: buradan şu kadar, şuradan bu kadar."
       }
     },
-    "unfinished": "henüz bitmedi. yazmaya devam et."
+    "unfinished": "henüz bitmedi. yazmaya devam et.",
+    "band": {
+      "ones": "{{n}} altı",
+      "thousands": "binler",
+      "millions": "milyonlar",
+      "billions": "milyarlar",
+      "trillions": "trilyonlar",
+      "lakhs": "lakh",
+      "crores": "crore"
+    },
+    "say": {
+      "plus": "artı",
+      "minus": "eksi",
+      "times": "çarpı",
+      "divide": "bölü",
+      "over": "bölü",
+      "power": "üzeri",
+      "percent": "yüzde",
+      "equals": "eşittir",
+      "about": "yaklaşık",
+      "open": "parantez aç",
+      "close": "parantez kapa",
+      "root": "karekök",
+      "pi": "pi",
+      "to": "oranı",
+      "negative": "eksi",
+      "and": "tam"
+    },
+    "sayIt": "seslendir",
+    "seeIt": "bu sayıya bak",
+    "lineLabel": "{{min}} ile {{max}} arası sayı doğrusu",
+    "copyNote": "az önce: {{n}}. aynı mı?",
+    "thisNumber": {
+      "title": "bu sayı",
+      "picture": "resim",
+      "words": "sözcükler",
+      "symbol": "sembol",
+      "written": "yazılı",
+      "inParts": "parçalarıyla",
+      "from": "nereden geldi",
+      "sits": "nerede duruyor",
+      "nearerZero": "{{end}} değil, 0 tarafına daha yakın.",
+      "nearerEnd": "0 değil, {{end}} tarafına daha yakın.",
+      "half": "0 ile {{end}} arasının tam ortasında.",
+      "atZero": "tam 0 noktasında.",
+      "atEnd": "tam {{end}} noktasında.",
+      "about": "yaklaşık {{n}}.",
+      "below": "sıfırın altında",
+      "thousands_one": "{{count}} binlik",
+      "thousands_other": "{{count}} binlik",
+      "hundreds_one": "{{count}} yüzlük",
+      "hundreds_other": "{{count}} yüzlük",
+      "tens_one": "{{count}} onluk",
+      "tens_other": "{{count}} onluk",
+      "ones_one": "{{count}} birlik",
+      "ones_other": "{{count}} birlik"
+    }
   },
   "logic": {
     "title": "mantık",
@@ -1804,5 +2030,78 @@
     "feedback": "Geri bildirim gönder",
     "feedbackHint": "Bize bir e-posta açar. Aramızda kalır, hiçbir yerde yayınlanmaz.",
     "feedbackSubject": "calcCalc geri bildirimi"
+  },
+  "header": {
+    "back": "geri"
+  },
+  "search": {
+    "placeholder": "araç ve görev ara",
+    "clear": "aramayı temizle",
+    "try": "dene",
+    "tryChips": {
+      "split": "hesabı böl",
+      "derivative": "türev",
+      "gcd": "obeb",
+      "cups": "bardaktan grama",
+      "mortgage": "konut kredisi",
+      "days": "kalan gün"
+    },
+    "recent": "son aramalar",
+    "tasks": "görevler",
+    "tools": "araçlar",
+    "noMatch": "henüz eşleşen bir şey yok. başka sözcükler dene.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "sayı yardımı",
+      "crumb": "sayıların yanında diskalkuli dostu destekler",
+      "keywords": "diskalkuli, sayısal beceri, sakin, sayılar zor, basamak değeri, sesli okuma"
+    }
+  },
+  "numberHelp": {
+    "title": "sayı yardımı",
+    "intro": "diskalkuli dostu. yardım her aracın içinde, sayının yanında görünür.",
+    "masterOn": "açık. istediklerini seç.",
+    "masterOff": "kapalı. istediklerini seçmek için aç.",
+    "calm": "sakin görünüm açık; bu yüzden tuşlarda sözcükler, yaklaşık cevap ve her seferde bir adım, burada kapalı olsa da orada görünür.",
+    "tryIt": "hesap makinesinde dene",
+    "promise": "süre yok, puan yok. cevaplar asla değişmez.",
+    "aboutLabel": "sayı yardımı ne yapar",
+    "about": {
+      "title": "ne yapar",
+      "adds": "yalnızca ekler. her tuş yerinde kalır, her cevap aynı kalır.",
+      "where": "yardım sayının yanında durur: sözcükleri, grupları, yaklaşık bir cevap ve sayı doğrusundaki yeri.",
+      "choose": "buradan herhangi bir yardımı istediğin zaman kapat."
+    },
+    "aid": {
+      "words": {
+        "name": "sözcüklerle sayı",
+        "line": "cevabın altında"
+      },
+      "bands": {
+        "name": "basamak grupları",
+        "line": "her grubu adlandırır"
+      },
+      "rough": {
+        "name": "yaklaşık cevap",
+        "line": "ve nerede durduğu"
+      },
+      "say": {
+        "name": "sesli tekrar",
+        "line": "yüksek sesle okur"
+      },
+      "keys": {
+        "name": "tuşlarda sözcükler",
+        "line": "nedeni için basılı tut"
+      },
+      "copy": {
+        "name": "kopya kontrolü",
+        "line": "yer değişen rakamı bulur"
+      },
+      "steps": {
+        "name": "her seferde bir adım",
+        "line": "sonraki'ne sen basarsın"
+      }
+    },
+    "next": "sonraki"
   }
 }

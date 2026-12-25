@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "katso vaihtoehdot",
     "plusCtaTrial": "aloita ilmainen kokeilu",
-    "plusTrialGeneric": "ilmainen kokeilu"
+    "plusTrialGeneric": "ilmainen kokeilu",
+    "numberHelp": "numerotuki",
+    "pickUp": "jatka",
+    "pickUpLabel": "jatka siitä, mihin jäit: {{sum}}",
+    "proCard": "logiikka, lab, värit",
+    "calmRest": "kaikki muut työkalut löytyvät hausta.",
+    "tile": {
+      "calculator": "tarkat vastaukset",
+      "cooking": "kupit grammoiksi",
+      "build": "jalat ja tuumat",
+      "money": "tippi ja jako",
+      "loans": "asuntolaina, korko",
+      "dates": "päiviä välissä",
+      "health": "kg tai lb",
+      "school": "murtoluvut",
+      "fractions": "suhteet",
+      "grades": "GPA, painotettu",
+      "discrete": "totuustaulut",
+      "lab": "analyysi ym.",
+      "calc101": "derivaatat",
+      "calc102": "integraalit",
+      "calc103": "osittaisderiv."
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "vaihe {{n}} / {{total}}",
     "previewNext": "seuraava vaihe",
     "previewRoomy": "näin muutama rivi selkeitä sanoja näyttää sinun välistykselläsi.",
-    "previewTint": "näin sivu näyttää sanojen takana sinun sävylläsi."
+    "previewTint": "näin sivu näyttää sanojen takana sinun sävylläsi.",
+    "numberHelp": "numerotuki",
+    "numberHelpBody": "dyskalkuliaystävälliset apukeinot numeroiden vieressä.",
+    "homeFirst": "mitä aloitusnäytöllä näkyy ensin"
   },
   "calc": {
     "clear": "AC",
@@ -269,8 +294,8 @@
     "delete": "poista",
     "mixedForm": "näytä sekalukuna",
     "travelHint": "vastaus siirtyy alas ↓",
-    "exactAnswer": "Tarkka vastaus",
-    "decimalAnswer": "Desimaalivastaus",
+    "exactAnswer": "tarkka vastaus",
+    "decimalAnswer": "desimaalivastaus",
     "flipHint": "napauta kääntääksesi · tarkka ensin",
     "viewExact": "näytä tarkka vastaus",
     "viewDecimal": "näytä desimaalivastaus",
@@ -286,7 +311,22 @@
     "historyUse": "käytä {{line}}",
     "historyClear": "tyhjennä historia",
     "historyRemove": "poista {{line}}",
-    "historySaved": "tallennettu"
+    "historySaved": "tallennettu",
+    "showSteps": "näytä vaiheet",
+    "more": "lisää tästä vastauksesta",
+    "holdHint": "napauta: tarkka tai desimaali, pidä: lisää",
+    "menu": {
+      "copy": "kopioi",
+      "share": "jaa",
+      "save": "tallenna"
+    },
+    "keys": {
+      "openBracket": "avaava sulku",
+      "closeBracket": "sulkeva sulku",
+      "fraction": "murtoluku",
+      "power": "potenssi",
+      "root": "neliöjuuri"
+    }
   },
   "cooking": {
     "title": "ruoanlaitto",
@@ -450,6 +490,12 @@
         "next": "seuraava alennus",
         "together": "säästetty prosenttina"
       }
+    },
+    "seg": {
+      "split": "jako",
+      "discount": "alennus",
+      "percent": "prosentti",
+      "save": "säästö"
     }
   },
   "school": {
@@ -678,7 +724,7 @@
       },
       "limit": "raja-arvo",
       "series": "sarja",
-      "partial": "osasummat",
+      "partial": "osittaisderivaatat",
       "maclaurin": "maclaurinin sarja",
       "taylor": "taylorin sarja",
       "center": "pisteessä x =",
@@ -725,6 +771,97 @@
         "mid": "keskipiste",
         "trap": "puolisuunnikas",
         "simpson": "simpson"
+      },
+      "all": "kaikki {{n}}",
+      "allLabel": "kaikki {{n}} tilaa",
+      "modesCount": "tiloja: {{n}}",
+      "order": "kertaluku",
+      "orders": {
+        "1": "1.",
+        "2": "2.",
+        "3": "3."
+      },
+      "about": {
+        "derivative": "f:n kulmakerroin, kolmanteen asti",
+        "integral": "integraalifunktio ja + C",
+        "definite": "pinta-ala kahden x:n arvon välillä",
+        "limit": "mitä f lähestyy pisteen lähellä",
+        "series": "maclaurinin ja taylorin termit",
+        "partial": "kahden muuttujan f:n kulmakertoimet",
+        "extrema": "missä f huipentuu, painuu tai tasaantuu",
+        "roots": "missä f(x) = 0",
+        "riemann": "vasen, oikea, keskipiste, simpson"
+      }
+    },
+    "index": {
+      "intro": "kahdeksan työpistettä. vastaukset pysyvät tarkkoina.",
+      "free": "ilmaiseksi: kussakin yksi ratkaistu esimerkki. Pro avaa omat lukusi.",
+      "modes": {
+        "calculus": "polynomin kuvaaja: kulmakerroin, tangentti, pinta-ala",
+        "functions": "derivaatta, integraali, raja-arvo, sarja +{{n}}",
+        "primes": "onko alkuluku? tekijät, seula",
+        "digits": "pii, e ja juuret monella desimaalilla",
+        "matrix": "determinantti ja käänteismatriisi",
+        "numbers": "syt, pyj, tekijät, kannat, roomalaiset +{{n}}",
+        "powers": "säännöt, logit, kasvu, puoliintuminen +{{n}}",
+        "counting": "järjestykset, todennäk., sarjat, kuviot +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "näytä kaikki",
+      "oneAtATime": "yksi kerrallaan",
+      "previous": "edellinen",
+      "whyFirst": "miksi tämä ensin",
+      "whyNow": "miksi tämä nyt",
+      "whyRule": "miksi tämä sääntö",
+      "only": "se on ainoa sääntö, jota tämä rivi tarvitsee.",
+      "inside": "se jatkaa siitä, mihin edelliset vaiheet jäivät.",
+      "nextOrder": "se alkaa edellisen vaiheen tuottamasta rivistä.",
+      "partialIn": "derivoi muuttujan {{v}} suhteen, pidä {{other}} vakiona",
+      "partsTwice": "osittaisintegroi kahdesti ja ratkaise integraali",
+      "halveAngle": "puolita potenssi kaksinkertaisen kulman kaavalla",
+      "fallback": "tämä sääntö muuttaa vasemman rivin oikeanpuoleiseksi.",
+      "first": {
+        "whole": "tämä on koko rivin sääntö. pienemmät vaiheet tapahtuvat sen sisällä.",
+        "sum": "rivillä on yhteenlaskettavia osia, joten erota ne ensin.",
+        "product": "koko rivi on yksi kertolasku. pienemmät säännöt tulevat sen sisällä.",
+        "quotient": "koko rivi on yksi murtoluku. pienemmät säännöt tulevat sen sisällä.",
+        "chain": "ulko-osa kietoo kaiken, joten aloita siitä ja etene sisäänpäin.",
+        "constant-multiple": "pelkkä luku kertoo koko rivin, joten siirrä se ensin sivuun.",
+        "partial": "päätä ennen sääntöjä, mikä kirjain muuttuu.",
+        "repeat": "korkeampi kertaluku alkaa sitä alemmasta.",
+        "substitution": "kun nimeät osan uudelleen, loppu näkyy helpommin.",
+        "parts": "yksinkertaisempi sääntö ei sovi, joten vaihda rivi ensin helpompaan."
+      },
+      "d": {
+        "constant": "siinä ei ole x:ää, joten se ei muutu. kulmakerroin on 0.",
+        "identity": "x kasvaa yhdellä joka askelta kohden. kulmakerroin on 1.",
+        "power": "tuo potenssi eteen. pienennä sitten potenssia yhdellä.",
+        "constant-multiple": "pelkkä luku on kertojana. pidä se. derivoi vain loput.",
+        "sum": "osat lasketaan yhteen. derivoi jokainen erikseen.",
+        "product": "asiat kerrotaan. derivoi yksi, pidä muut. vaihda sitten ja laske yhteen.",
+        "quotient": "yksi jaetaan toisella. derivoi osoittaja, pidä nimittäjä. vähennä osoittaja kertaa derivoitu nimittäjä. jaa nimittäjän neliöllä.",
+        "chain": "yksi asia on toisen sisällä. derivoi ulompi ja kerro sisemmän derivaatalla.",
+        "exponential": "x on eksponentissa. pidä rivi ja kerro kantaluvun logaritmilla.",
+        "logarithmic": "tämä kulkee logaritmien kautta. ln x:n derivaatta on 1 / x.",
+        "trig": "jokaisella trigonometrisella funktiolla on tunnettu derivaatta. sin → cos. cos → −sin.",
+        "inverse-trig": "käänteisellä trigonometrisella funktiolla on tunnettu derivaatta, joka on murtoluku.",
+        "abs": "itseisarvo. kulmakerroin on 1 nollan yläpuolella ja −1 alapuolella.",
+        "partial": "vain yksi kirjain muuttuu. käsittele muita kuin tavallisia lukuja.",
+        "repeat": "ota nykyinen rivi ja derivoi se. jokainen kertaluku tekee tämän kerran."
+      },
+      "i": {
+        "constant": "siinä ei ole x:ää. kirjoita luku kertaa x.",
+        "power": "kasvata potenssia yhdellä ja jaa uudella potenssilla. 1 / x antaa ln x.",
+        "constant-multiple": "pelkkä luku on kertojana. pidä se. käsittele loput.",
+        "sum": "osat lasketaan yhteen. integroi jokainen erikseen.",
+        "table": "tällä muodolla on tunnettu vastaus, kuten kertotaulussa.",
+        "linear": "sisällä on yksinkertainen osa, kuten 2x + 1. käytä samaa sääntöä ja jaa x:n kertoimella.",
+        "substitution": "kutsu yhtä osaa u:ksi, niin rivi näyttää yksinkertaisemmalta. palauta se lopuksi.",
+        "parts": "integroi yksi osa ja derivoi toinen, niin saat helpomman. integroitava osa voi olla pelkkä 1.",
+        "partial-fractions": "jaa iso murtoluku pieniin, jotka on helppo integroida.",
+        "trig-power": "sin:n, cos:n tai tan:n potenssi. identiteetti kirjoittaa sen helpommiksi osiksi.",
+        "rewrite": "sama asia toisin kirjoitettuna, jotta sääntö sopii."
       }
     }
   },
@@ -779,7 +916,8 @@
   "modules": {
     "group": {
       "everyday": "arki",
-      "study": "opiskelu & klassikot"
+      "study": "opiskelu & klassikot",
+      "studyShort": "opiskelu"
     },
     "switch": "vaihda työkalua",
     "current": "{{name}}, vaihda työkalua",
@@ -829,7 +967,7 @@
       "ex1": "polynomin 3x^2 − x/2 + 5 derivaatta",
       "ex2": "luvun 360 alkutekijät",
       "ex3": "π:n 50 ensimmäistä desimaalia",
-      "keywords": "analyysi, alkuluvut, matriisi, desimaalit, pii"
+      "keywords": "analyysi, alkuluvut, matriisi, desimaalit, pii, derivaatta, integraali, syt"
     },
     "discrete": {
       "how": "Kirjoita päättely kirjaimilla ja katso, seuraako viimeinen rivi todella. Jokainen tapaus kokeillaan, joten vastaus on varma.",
@@ -1040,6 +1178,34 @@
     "cumulative-gpa": {
       "title": "laske kumulatiivinen GPA",
       "keywords": "kokonais-gpa, aiempi gpa, todistus, opintopisteet toistaiseksi"
+    },
+    "fn-derivative": {
+      "title": "derivaatta",
+      "keywords": "analyysi, funktio, muutosnopeus, kulmakerroin"
+    },
+    "fn-second-derivative": {
+      "title": "toinen derivaatta",
+      "keywords": "analyysi, käyrä, kaareutuu"
+    },
+    "fn-partials": {
+      "title": "osittaisderivaatat",
+      "keywords": "analyysi, kaksi muuttujaa"
+    },
+    "slope-of-curve": {
+      "title": "käyrän kulmakerroin",
+      "keywords": "jyrkkyys, tangenttisuora, derivaatta"
+    },
+    "fn-integral": {
+      "title": "integraali",
+      "keywords": "analyysi, pinta-ala, integraalifunktio"
+    },
+    "fn-limit": {
+      "title": "raja-arvo",
+      "keywords": "analyysi, lähestyy"
+    },
+    "gcd-lcm": {
+      "title": "syt ja pyj",
+      "keywords": "suurin yhteinen tekijä, pienin yhteinen jaettava, tekijät"
     }
   },
   "share": {
@@ -1108,7 +1274,11 @@
       "equals": "yhtä kuin",
       "clear": "tyhjennä",
       "delete": "poista",
-      "negate": "plus tai miinus"
+      "negate": "etumerkki",
+      "open": "avaa",
+      "close": "sulje",
+      "power": "potenssi",
+      "root": "juuri"
     },
     "why": {
       "title": "miksi tämä on tässä?",
@@ -1176,7 +1346,63 @@
         "does": "vertaa määriä: näin paljon tätä näin paljon tuota kohti."
       }
     },
-    "unfinished": "ei valmis vielä. jatka kirjoittamista."
+    "unfinished": "ei valmis vielä. jatka kirjoittamista.",
+    "band": {
+      "ones": "alle {{n}}",
+      "thousands": "tuhannet",
+      "millions": "miljoonat",
+      "billions": "miljardit",
+      "trillions": "biljoonat",
+      "lakhs": "lakhit",
+      "crores": "croret"
+    },
+    "say": {
+      "plus": "plus",
+      "minus": "miinus",
+      "times": "kertaa",
+      "divide": "jaettuna",
+      "over": "kautta",
+      "power": "potenssiin",
+      "percent": "prosenttia",
+      "equals": "on yhtä kuin",
+      "about": "noin",
+      "open": "sulku auki",
+      "close": "sulku kiinni",
+      "root": "neliöjuuri",
+      "pi": "pii",
+      "to": "suhteessa",
+      "negative": "miinus",
+      "and": "ja"
+    },
+    "sayIt": "sano se",
+    "seeIt": "katso tätä lukua",
+    "lineLabel": "lukusuora välillä {{min}} – {{max}}",
+    "copyNote": "aiemmin: {{n}}. sama?",
+    "thisNumber": {
+      "title": "tämä luku",
+      "picture": "kuva",
+      "words": "sanat",
+      "symbol": "merkki",
+      "written": "kirjoitettuna",
+      "inParts": "osina",
+      "from": "mistä se tuli",
+      "sits": "missä se sijaitsee",
+      "nearerZero": "lähempänä nollaa kuin lukua {{end}}.",
+      "nearerEnd": "lähempänä lukua {{end}} kuin nollaa.",
+      "half": "puolivälissä: 0 ja {{end}}.",
+      "atZero": "kohdassa 0.",
+      "atEnd": "kohdassa {{end}}.",
+      "about": "noin {{n}}.",
+      "below": "alle nollan",
+      "thousands_one": "{{count}} tuhat",
+      "thousands_other": "{{count}} tuhatta",
+      "hundreds_one": "{{count}} sata",
+      "hundreds_other": "{{count}} sataa",
+      "tens_one": "{{count}} kymmenen",
+      "tens_other": "{{count}} kymmentä",
+      "ones_one": "{{count}} ykkönen",
+      "ones_other": "{{count}} ykköstä"
+    }
   },
   "logic": {
     "title": "logiikka",
@@ -1804,5 +2030,78 @@
     "feedback": "Lähetä palautetta",
     "feedbackHint": "Avaa sähköpostin meille. Se jää meidän väliseksemme, eikä sitä julkaista missään.",
     "feedbackSubject": "calcCalc-palaute"
+  },
+  "header": {
+    "back": "takaisin"
+  },
+  "search": {
+    "placeholder": "hae työkaluja ja tehtäviä",
+    "clear": "tyhjennä haku",
+    "try": "kokeile",
+    "tryChips": {
+      "split": "jaa lasku",
+      "derivative": "derivaatta",
+      "gcd": "syt",
+      "cups": "kupit grammoiksi",
+      "mortgage": "asuntolaina",
+      "days": "päiviä jäljellä"
+    },
+    "recent": "viimeisimmät",
+    "tasks": "tehtävät",
+    "tools": "työkalut",
+    "noMatch": "mikään ei vastaa vielä. kokeile muita sanoja.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "numerotuki",
+      "crumb": "dyskalkuliaystävälliset apukeinot numeroiden vieressä",
+      "keywords": "dyskalkulia, numerotaito, rauhallinen, numerot ovat vaikeita, paikka-arvo, lue ääneen"
+    }
+  },
+  "numberHelp": {
+    "title": "numerotuki",
+    "intro": "dyskalkuliaystävällinen. tuki näkyy luvun vieressä jokaisessa työkalussa.",
+    "masterOn": "päällä. valitse, mitä haluat.",
+    "masterOff": "pois. kytke päälle valitaksesi.",
+    "calm": "rauhallinen näkymä on päällä, joten sanat näppäimissä, likimääräinen vastaus ja yksi vaihe kerrallaan näkyvät siellä, vaikka ne olisi kytketty pois täällä.",
+    "tryIt": "kokeile laskimessa",
+    "promise": "ei ajastimia, ei pisteitä. vastaukset eivät koskaan muutu.",
+    "aboutLabel": "mitä numerotuki tekee",
+    "about": {
+      "title": "mitä se tekee",
+      "adds": "se vain lisää. kaikki näppäimet pysyvät paikoillaan ja vastaukset samoina.",
+      "where": "tuki on luvun vieressä: sanat, ryhmät, likimääräinen vastaus ja paikka lukusuoralla.",
+      "choose": "voit kytkeä minkä tahansa tuen pois täällä milloin vain."
+    },
+    "aid": {
+      "words": {
+        "name": "luku sanoina",
+        "line": "vastauksen alla"
+      },
+      "bands": {
+        "name": "paikkaryhmät",
+        "line": "nimeää jokaisen ryhmän"
+      },
+      "rough": {
+        "name": "likimääräinen vastaus",
+        "line": "ja missä se on"
+      },
+      "say": {
+        "name": "lue takaisin",
+        "line": "lukee sen ääneen"
+      },
+      "keys": {
+        "name": "sanat näppäimissä",
+        "line": "pidä näppäintä: miksi"
+      },
+      "copy": {
+        "name": "kopiointitarkistus",
+        "line": "huomaa vaihtuneet numerot"
+      },
+      "steps": {
+        "name": "yksi vaihe kerrallaan",
+        "line": "sinä painat seuraava"
+      }
+    },
+    "next": "seuraava"
   }
 }

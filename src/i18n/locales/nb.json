@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "se planer",
     "plusCtaTrial": "start gratis prøveperiode",
-    "plusTrialGeneric": "gratis prøveperiode"
+    "plusTrialGeneric": "gratis prøveperiode",
+    "numberHelp": "tallhjelp",
+    "pickUp": "fortsett",
+    "pickUpLabel": "fortsett der du slapp: {{sum}}",
+    "proCard": "logikk, lab, farger",
+    "calmRest": "alle andre verktøy finner du i søket.",
+    "tile": {
+      "calculator": "eksakte svar",
+      "cooking": "kopper til gram",
+      "build": "fot og tommer",
+      "money": "driks og deling",
+      "loans": "boliglån, rente",
+      "dates": "dager mellom",
+      "health": "kg eller lb",
+      "school": "brøker",
+      "fractions": "forhold",
+      "grades": "GPA, vektet",
+      "discrete": "sannhetstabeller",
+      "lab": "kalkulus og mer",
+      "calc101": "deriverte",
+      "calc102": "integraler",
+      "calc103": "partielle deriverte"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "trinn {{n}} av {{total}}",
     "previewNext": "neste trinn",
     "previewRoomy": "slik ser noen linjer med enkle ord ut med avstanden din.",
-    "previewTint": "slik ser siden ut bak ordene med tonen din."
+    "previewTint": "slik ser siden ut bak ordene med tonen din.",
+    "numberHelp": "tallhjelp",
+    "numberHelpBody": "dyskalkulivennlige hjelpemidler ved siden av tallene.",
+    "homeFirst": "hva som kommer først på startskjermen"
   },
   "calc": {
     "clear": "AC",
@@ -269,8 +294,8 @@
     "delete": "slett",
     "mixedForm": "vis som blandet tall",
     "travelHint": "svaret flyttes ned ↓",
-    "exactAnswer": "Eksakt svar",
-    "decimalAnswer": "Desimalsvar",
+    "exactAnswer": "eksakt svar",
+    "decimalAnswer": "desimalsvar",
     "flipHint": "trykk for å bytte · eksakt først",
     "viewExact": "vis eksakt svar",
     "viewDecimal": "vis desimalsvar",
@@ -286,7 +311,22 @@
     "historyUse": "bruk {{line}}",
     "historyClear": "tøm historikk",
     "historyRemove": "fjern {{line}}",
-    "historySaved": "lagret"
+    "historySaved": "lagret",
+    "showSteps": "vis trinn",
+    "more": "mer om dette svaret",
+    "holdHint": "trykk for eksakt/desimal, hold for mer",
+    "menu": {
+      "copy": "kopier",
+      "share": "del",
+      "save": "lagre"
+    },
+    "keys": {
+      "openBracket": "parentes start",
+      "closeBracket": "parentes slutt",
+      "fraction": "brøk",
+      "power": "potens",
+      "root": "kvadratrot"
+    }
   },
   "cooking": {
     "title": "matlaging",
@@ -450,6 +490,12 @@
         "next": "neste rabatt",
         "together": "spart, som prosent"
       }
+    },
+    "seg": {
+      "split": "del",
+      "discount": "rabatt",
+      "percent": "prosent",
+      "save": "sparing"
     }
   },
   "school": {
@@ -678,7 +724,7 @@
       },
       "limit": "grense",
       "series": "rekke",
-      "partial": "delsummer",
+      "partial": "partielle deriverte",
       "maclaurin": "maclaurin-rekke",
       "taylor": "taylor-rekke",
       "center": "rundt x =",
@@ -725,6 +771,97 @@
         "mid": "midtpunkt",
         "trap": "trapes",
         "simpson": "simpson"
+      },
+      "all": "alle {{n}}",
+      "allLabel": "alle {{n}} moduser",
+      "modesCount": "{{n}} moduser",
+      "order": "orden",
+      "orders": {
+        "1": "1.",
+        "2": "2.",
+        "3": "3."
+      },
+      "about": {
+        "derivative": "stigningen til f, opp til den tredje",
+        "integral": "antiderivert, med + C",
+        "definite": "areal mellom to x-verdier",
+        "limit": "hva f nærmer seg ved et punkt",
+        "series": "maclaurin- og taylorledd",
+        "partial": "stigninger for f med to variabler",
+        "extrema": "hvor f topper, dupper eller flater ut",
+        "roots": "hvor f(x) = 0",
+        "riemann": "venstre, høyre, midtpunkt, simpson"
+      }
+    },
+    "index": {
+      "intro": "åtte arbeidsbenker. alle svar forblir eksakte.",
+      "free": "gratis: ett regnet eksempel i hver. pro låser opp dine egne tall.",
+      "modes": {
+        "calculus": "tegn et polynom: stigning, tangent, areal",
+        "functions": "derivert, integral, grense, rekke +{{n}}",
+        "primes": "er det et primtall? faktorer, sil",
+        "digits": "pi, e og røtter med mange desimaler",
+        "matrix": "determinant og invers",
+        "numbers": "sff, mfm, divisorer, tallsystemer, romertall +{{n}}",
+        "powers": "regler, logaritmer, vekst, halveringstid +{{n}}",
+        "counting": "ordne, sjanse, rekke, mønster +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "vis alle",
+      "oneAtATime": "ett om gangen",
+      "previous": "forrige",
+      "whyFirst": "hvorfor dette først",
+      "whyNow": "hvorfor dette nå",
+      "whyRule": "hvorfor denne regelen",
+      "only": "det er den eneste regelen linjen trenger.",
+      "inside": "det fortsetter fra trinnene før.",
+      "nextOrder": "det starter fra linjen trinnet før laget.",
+      "partialIn": "endre {{v}}, hold {{other}} fast",
+      "partsTwice": "delvis integrasjon to ganger, løs så for integralet",
+      "halveAngle": "halver potensen med dobbel vinkel",
+      "fallback": "denne regelen gjør linjen til venstre om til linjen til høyre.",
+      "first": {
+        "whole": "dette er regelen for hele linjen. mindre trinn skjer inni den.",
+        "sum": "linjen er deler lagt sammen, så del den opp først.",
+        "product": "hele linjen er ett gangestykke. de mindre reglene skjer inni det.",
+        "quotient": "hele linjen er én brøk. de mindre reglene skjer inni den.",
+        "chain": "det ytterste omslutter alt, så start der og jobb innover.",
+        "constant-multiple": "tallet ganger hele linjen, så sett det til side først.",
+        "partial": "bestem hvilken bokstav som endres før du bruker en regel.",
+        "repeat": "en høyere orden starter fra den under.",
+        "substitution": "å gi en del nytt navn først gjør resten lettere å se.",
+        "parts": "ingen enklere regel passer, så bytt den først ut med en lettere."
+      },
+      "d": {
+        "constant": "det er ingen x, så den endrer seg aldri. stigningen er 0.",
+        "identity": "x øker med én for hvert steg. stigningen er 1.",
+        "power": "sett eksponenten foran. gjør så eksponenten én mindre.",
+        "constant-multiple": "det ganges med et tall. behold det. endre bare resten.",
+        "sum": "deler legges sammen. endre hver del for seg.",
+        "product": "ting ganges. endre den ene, behold resten. bytt så om, og legg sammen.",
+        "quotient": "det ene deles på det andre. endre telleren, behold nevneren. trekk fra telleren ganger den endrede nevneren. del på nevneren i andre.",
+        "chain": "det ene ligger inni det andre. endre det ytre, og gang med endringen av det indre.",
+        "exponential": "x står i eksponenten. behold linjen og gang med logaritmen til grunntallet.",
+        "logarithmic": "denne går via logaritmer. endringen av ln x er 1 over x.",
+        "trig": "hver trigonometrisk funksjon har en kjent endring. sin blir cos. cos blir minus sin.",
+        "inverse-trig": "en invers trigonometrisk funksjon har en kjent endring, skrevet som en brøk.",
+        "abs": "absoluttverdi. stigningen er 1 over null og minus 1 under.",
+        "partial": "bare én bokstav endres. behandle alle andre bokstaver som vanlige tall.",
+        "repeat": "ta linjen du har og finn stigningen. hver orden gjør dette én gang."
+      },
+      "i": {
+        "constant": "det er ingen x. skriv tallet ganger x.",
+        "power": "gjør eksponenten én større, og del på den nye. 1 over x blir ln x.",
+        "constant-multiple": "det ganges med et tall. behold det. jobb med resten.",
+        "sum": "deler legges sammen. integrer hver del for seg.",
+        "table": "denne formen har et kjent svar, slått opp som i gangetabellen.",
+        "linear": "inni står noe enkelt som 2x + 1. bruk samme regel, og del på tallet foran x.",
+        "substitution": "kall en del u så linjen ser enklere ut. sett den tilbake til slutt.",
+        "parts": "integrer den ene delen og deriver den andre, så blir det lettere. delen du integrerer kan være bare 1.",
+        "partial-fractions": "del én stor brøk i små som er lette å integrere.",
+        "trig-power": "en potens av sin, cos eller tan. en identitet skriver den om til lettere deler.",
+        "rewrite": "det samme skrevet på en annen måte, så en regel passer."
       }
     }
   },
@@ -779,7 +916,8 @@
   "modules": {
     "group": {
       "everyday": "hverdag",
-      "study": "studier & klassikere"
+      "study": "studier & klassikere",
+      "studyShort": "studie"
     },
     "switch": "bytt verktøy",
     "current": "{{name}}, bytt verktøy",
@@ -829,7 +967,7 @@
       "ex1": "derivert av 3x^2 − x/2 + 5",
       "ex2": "primfaktorer av 360",
       "ex3": "de første 50 desimalene av π",
-      "keywords": "kalkulus, primtall, matrise, sifre, pi"
+      "keywords": "kalkulus, primtall, matrise, desimaler, pi, derivert, integral, sff"
     },
     "discrete": {
       "how": "Skriv et argument med bokstaver og se om den siste linjen virkelig følger. Alle tilfeller prøves, så svaret er sikkert.",
@@ -1040,6 +1178,34 @@
     "cumulative-gpa": {
       "title": "regn ut en samlet GPA",
       "keywords": "samlet gpa, tidligere gpa, vitnemål, studiepoeng så langt"
+    },
+    "fn-derivative": {
+      "title": "derivert",
+      "keywords": "kalkulus, funksjon, vekstfart, stigning, derivasjon"
+    },
+    "fn-second-derivative": {
+      "title": "andrederivert",
+      "keywords": "kalkulus, kurve, krumning"
+    },
+    "fn-partials": {
+      "title": "partielle deriverte",
+      "keywords": "kalkulus, to variabler"
+    },
+    "slope-of-curve": {
+      "title": "stigningen til en kurve",
+      "keywords": "bratthet, tangent, derivert"
+    },
+    "fn-integral": {
+      "title": "integral",
+      "keywords": "kalkulus, areal, antiderivert"
+    },
+    "fn-limit": {
+      "title": "grenseverdi",
+      "keywords": "kalkulus, går mot, grense"
+    },
+    "gcd-lcm": {
+      "title": "sff og mfm",
+      "keywords": "største felles faktor, minste felles multiplum, faktorer"
     }
   },
   "share": {
@@ -1108,7 +1274,11 @@
       "equals": "lik",
       "clear": "tøm",
       "delete": "slett",
-      "negate": "pluss eller minus"
+      "negate": "fortegn",
+      "open": "start",
+      "close": "slutt",
+      "power": "potens",
+      "root": "rot"
     },
     "why": {
       "title": "hvorfor er den her?",
@@ -1176,7 +1346,63 @@
         "does": "sammenligner mengder: så mye av dette til så mye av det."
       }
     },
-    "unfinished": "ikke ferdig ennå. fortsett å skrive."
+    "unfinished": "ikke ferdig ennå. fortsett å skrive.",
+    "band": {
+      "ones": "under {{n}}",
+      "thousands": "tusener",
+      "millions": "millioner",
+      "billions": "milliarder",
+      "trillions": "billioner",
+      "lakhs": "lakh",
+      "crores": "crore"
+    },
+    "say": {
+      "plus": "pluss",
+      "minus": "minus",
+      "times": "ganger",
+      "divide": "delt på",
+      "over": "over",
+      "power": "opphøyd i",
+      "percent": "prosent",
+      "equals": "er lik",
+      "about": "omtrent",
+      "open": "parentes start",
+      "close": "parentes slutt",
+      "root": "kvadratroten av",
+      "pi": "pi",
+      "to": "til",
+      "negative": "minus",
+      "and": "og"
+    },
+    "sayIt": "les opp",
+    "seeIt": "se dette tallet",
+    "lineLabel": "tallinje fra {{min}} til {{max}}",
+    "copyNote": "tidligere: {{n}}. det samme?",
+    "thisNumber": {
+      "title": "dette tallet",
+      "picture": "bilde",
+      "words": "ord",
+      "symbol": "symbol",
+      "written": "skrevet",
+      "inParts": "i deler",
+      "from": "hvor det kom fra",
+      "sits": "hvor det ligger",
+      "nearerZero": "nærmere 0 enn {{end}}.",
+      "nearerEnd": "nærmere {{end}} enn 0.",
+      "half": "midt mellom 0 og {{end}}.",
+      "atZero": "ved 0.",
+      "atEnd": "ved {{end}}.",
+      "about": "omtrent {{n}}.",
+      "below": "under null",
+      "thousands_one": "{{count}} tusener",
+      "thousands_other": "{{count}} tusenere",
+      "hundreds_one": "{{count}} hundrer",
+      "hundreds_other": "{{count}} hundrere",
+      "tens_one": "{{count}} tier",
+      "tens_other": "{{count}} tiere",
+      "ones_one": "{{count}} ener",
+      "ones_other": "{{count}} enere"
+    }
   },
   "logic": {
     "title": "logikk",
@@ -1804,5 +2030,78 @@
     "feedback": "Send tilbakemelding",
     "feedbackHint": "Åpner en e-post til oss. Den blir mellom oss og legges ikke ut noe sted.",
     "feedbackSubject": "calcCalc tilbakemelding"
+  },
+  "header": {
+    "back": "tilbake"
+  },
+  "search": {
+    "placeholder": "søk i verktøy og oppgaver",
+    "clear": "tøm søket",
+    "try": "prøv",
+    "tryChips": {
+      "split": "del regningen",
+      "derivative": "derivert",
+      "gcd": "sff",
+      "cups": "kopper til gram",
+      "mortgage": "boliglån",
+      "days": "dager til"
+    },
+    "recent": "nylige",
+    "tasks": "oppgaver",
+    "tools": "verktøy",
+    "noMatch": "ingenting passer ennå. prøv andre ord.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "tallhjelp",
+      "crumb": "dyskalkulivennlige hjelpemidler ved tallene",
+      "keywords": "dyskalkuli, tallforståelse, rolig, tall er vanskelige, plassverdi, les høyt"
+    }
+  },
+  "numberHelp": {
+    "title": "tallhjelp",
+    "intro": "dyskalkulivennlig. hjelpen vises ved siden av tallet, i hvert verktøy.",
+    "masterOn": "på. velg det du vil ha.",
+    "masterOff": "av. slå på for å velge.",
+    "calm": "rolig visning er på, så ord på tastene, omtrentlig svar og ett trinn om gangen vises der selv om de er av her.",
+    "tryIt": "prøv det på kalkulatoren",
+    "promise": "ingen klokke, ingen poeng. svarene endres aldri.",
+    "aboutLabel": "hva tallhjelp gjør",
+    "about": {
+      "title": "hva den gjør",
+      "adds": "den bare legger til. hver tast blir der den er, og hvert svar er det samme.",
+      "where": "hjelpen står ved tallet: ordene, gruppene, et omtrentlig svar og hvor det ligger på en linje.",
+      "choose": "du kan slå av hver hjelp her når som helst."
+    },
+    "aid": {
+      "words": {
+        "name": "tallet med ord",
+        "line": "under svaret"
+      },
+      "bands": {
+        "name": "tallgrupper",
+        "line": "navngir hver gruppe"
+      },
+      "rough": {
+        "name": "omtrentlig svar",
+        "line": "og hvor det ligger"
+      },
+      "say": {
+        "name": "si det høyt",
+        "line": "leser det høyt"
+      },
+      "keys": {
+        "name": "ord på tastene",
+        "line": "hold en tast for hvorfor"
+      },
+      "copy": {
+        "name": "avskriftssjekk",
+        "line": "finner ombyttede sifre"
+      },
+      "steps": {
+        "name": "ett trinn om gangen",
+        "line": "du trykker neste"
+      }
+    },
+    "next": "neste"
   }
 }

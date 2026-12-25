@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "lihat pelan",
     "plusCtaTrial": "mula percubaan percuma",
-    "plusTrialGeneric": "percubaan percuma"
+    "plusTrialGeneric": "percubaan percuma",
+    "numberHelp": "bantuan nombor",
+    "pickUp": "sambung",
+    "pickUpLabel": "sambung dari tempat anda berhenti: {{sum}}",
+    "proCard": "logik, makmal, warna",
+    "calmRest": "semua alat lain ada dalam carian.",
+    "tile": {
+      "calculator": "jawapan tepat",
+      "cooking": "cawan ke gram",
+      "build": "kaki & inci",
+      "money": "tip & bahagi bil",
+      "loans": "gadai janji, APR",
+      "dates": "hari antara",
+      "health": "kg atau lb",
+      "school": "pecahan",
+      "fractions": "nisbah",
+      "grades": "GPA, berwajaran",
+      "discrete": "jadual kebenaran",
+      "lab": "kalkulus, perdana…",
+      "calc101": "terbitan",
+      "calc102": "kamiran",
+      "calc103": "terbitan separa"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "langkah {{n}} daripada {{total}}",
     "previewNext": "langkah seterusnya",
     "previewRoomy": "beginilah rupa beberapa baris perkataan mudah dengan jarak anda.",
-    "previewTint": "beginilah rupa halaman di belakang perkataan dengan rona anda."
+    "previewTint": "beginilah rupa halaman di belakang perkataan dengan rona anda.",
+    "numberHelp": "bantuan nombor",
+    "numberHelpBody": "bantuan mesra diskalkulia di sebelah nombor.",
+    "homeFirst": "apa yang muncul dahulu pada skrin pertama"
   },
   "calc": {
     "clear": "AC",
@@ -286,7 +311,22 @@
     "historyUse": "guna {{line}}",
     "historyClear": "kosongkan sejarah",
     "historyRemove": "buang {{line}}",
-    "historySaved": "disimpan"
+    "historySaved": "disimpan",
+    "showSteps": "tunjuk langkah",
+    "more": "lagi untuk jawapan ini",
+    "holdHint": "ketik untuk tukar tepat dan perpuluhan, tahan untuk lagi",
+    "menu": {
+      "copy": "salin",
+      "share": "kongsi",
+      "save": "simpan"
+    },
+    "keys": {
+      "openBracket": "buka kurungan",
+      "closeBracket": "tutup kurungan",
+      "fraction": "pecahan",
+      "power": "kuasa",
+      "root": "punca kuasa dua"
+    }
   },
   "cooking": {
     "title": "memasak",
@@ -450,6 +490,12 @@
         "next": "diskaun seterusnya",
         "together": "dijimatkan sebagai peratus"
       }
+    },
+    "seg": {
+      "split": "bahagi",
+      "discount": "diskaun",
+      "percent": "peratus",
+      "save": "jimat"
     }
   },
   "school": {
@@ -678,7 +724,7 @@
       },
       "limit": "had",
       "series": "siri",
-      "partial": "separa",
+      "partial": "terbitan separa",
       "maclaurin": "siri maclaurin",
       "taylor": "siri taylor",
       "center": "sekitar x =",
@@ -725,6 +771,97 @@
         "mid": "titik tengah",
         "trap": "trapezium",
         "simpson": "simpson"
+      },
+      "all": "semua {{n}}",
+      "allLabel": "semua {{n}} mod",
+      "modesCount": "{{n}} mod",
+      "order": "peringkat",
+      "orders": {
+        "1": "ke-1",
+        "2": "ke-2",
+        "3": "ke-3"
+      },
+      "about": {
+        "derivative": "kecerunan f, hingga terbitan ketiga",
+        "integral": "antiterbitan, dengan + C",
+        "definite": "luas antara dua nilai x",
+        "limit": "nilai yang dihampiri f dekat satu titik",
+        "series": "sebutan Maclaurin dan Taylor",
+        "partial": "kecerunan f dua pemboleh ubah",
+        "extrema": "tempat f memuncak, menurun atau mendatar",
+        "roots": "tempat f(x) = 0",
+        "riemann": "kiri, kanan, titik tengah, Simpson"
+      }
+    },
+    "index": {
+      "intro": "lapan meja kerja. setiap jawapan kekal tepat.",
+      "free": "percuma: satu contoh berjalan dalam setiap satu. pro membuka nombor anda sendiri.",
+      "modes": {
+        "calculus": "graf polinomial: kecerunan, tangen, luas",
+        "functions": "terbitan, kamiran, had, siri +{{n}}",
+        "primes": "perdana atau tidak? faktor, ayak",
+        "digits": "pi, e dan punca hingga banyak tempat perpuluhan",
+        "matrix": "penentu dan songsangan",
+        "numbers": "fstb, gstk, pembahagi, asas, roman +{{n}}",
+        "powers": "hukum, log, pertumbuhan, separuh hayat +{{n}}",
+        "counting": "susunan, kebarangkalian, siri, pola +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "tunjuk semua",
+      "oneAtATime": "satu demi satu",
+      "previous": "sebelumnya",
+      "whyFirst": "mengapa ini dahulu",
+      "whyNow": "mengapa ini sekarang",
+      "whyRule": "mengapa peraturan ini",
+      "only": "ini satu-satunya peraturan yang diperlukan baris ini.",
+      "inside": "ini menyambung daripada langkah sebelumnya.",
+      "nextOrder": "ini bermula daripada baris yang dihasilkan langkah sebelumnya.",
+      "partialIn": "ubah {{v}}, kekalkan {{other}}",
+      "partsTwice": "bahagian demi bahagian dua kali, kemudian selesaikan untuk kamiran",
+      "halveAngle": "kurangkan kuasa dengan sudut ganda dua",
+      "fallback": "peraturan ini menukar baris di kiri kepada baris di kanan.",
+      "first": {
+        "whole": "ini peraturan untuk seluruh baris. langkah kecil berlaku di dalamnya.",
+        "sum": "baris ini ialah bahagian yang ditambah, jadi pisahkannya dahulu.",
+        "product": "seluruh baris ialah satu darab. peraturan yang lebih kecil berlaku di dalamnya.",
+        "quotient": "seluruh baris ialah satu pecahan. peraturan yang lebih kecil berlaku di dalamnya.",
+        "chain": "bahagian luar membungkus semuanya, jadi mula di situ dan bergerak ke dalam.",
+        "constant-multiple": "nombor biasa mendarab seluruh baris, jadi asingkannya dahulu.",
+        "partial": "tentukan huruf mana yang berubah sebelum guna sebarang peraturan.",
+        "repeat": "peringkat lebih tinggi bermula daripada yang di bawahnya.",
+        "substitution": "menamakan semula satu bahagian dahulu memudahkan yang lain dilihat.",
+        "parts": "tiada peraturan lebih mudah yang sesuai, jadi tukarkannya dengan yang lebih senang dahulu."
+      },
+      "d": {
+        "constant": "tiada x di dalamnya, jadi ia tidak berubah. kecerunannya 0.",
+        "identity": "x naik satu bagi setiap langkah. kecerunannya 1.",
+        "power": "turunkan kuasa ke depan. kemudian kurangkan kuasa sebanyak satu.",
+        "constant-multiple": "ada nombor biasa yang mendarab. kekalkannya. ubah yang lain sahaja.",
+        "sum": "bahagian-bahagian ditambah. ubah setiap satu secara berasingan.",
+        "product": "ada benda yang didarab. ubah satu, kekalkan yang lain. kemudian tukar, dan tambah.",
+        "quotient": "satu benda dibahagi dengan yang lain. ubah atas, kekalkan bawah. tolak atas darab bawah yang diubah. bahagi dengan bawah kuasa dua.",
+        "chain": "satu benda berada di dalam yang lain. ubah bahagian luar, kemudian darab dengan perubahan bahagian dalam.",
+        "exponential": "x berada pada kuasa. kekalkan baris itu dan darab dengan log asasnya.",
+        "logarithmic": "yang ini melalui log. perubahan ln x ialah 1 per x.",
+        "trig": "setiap fungsi trigonometri ada perubahan yang diketahui. sin menjadi cos. cos menjadi tolak sin.",
+        "inverse-trig": "fungsi trigonometri songsang ada perubahan yang diketahui, ditulis sebagai pecahan.",
+        "abs": "nilai mutlak. kecerunannya 1 di atas sifar dan negatif 1 di bawahnya.",
+        "partial": "hanya satu huruf berubah. anggap huruf lain seperti nombor biasa.",
+        "repeat": "ambil baris yang ada dan cari kecerunannya. setiap peringkat buat ini sekali."
+      },
+      "i": {
+        "constant": "tiada x di dalamnya. tulis nombor itu darab x.",
+        "power": "tambah kuasa sebanyak satu, kemudian bahagi dengan kuasa baharu. 1 per x menjadi ln x.",
+        "constant-multiple": "ada nombor biasa yang mendarab. kekalkannya. selesaikan yang lain.",
+        "sum": "bahagian-bahagian ditambah. songsangkan setiap satu secara berasingan.",
+        "table": "bentuk ini ada jawapan yang diketahui, dirujuk seperti sifir.",
+        "linear": "ada bahagian mudah seperti 2x + 1 di dalam. guna peraturan sama, kemudian bahagi dengan nombor di sebelah x.",
+        "substitution": "namakan satu bahagian u supaya baris nampak lebih mudah. di hujung, letakkannya semula.",
+        "parts": "songsangkan satu bahagian dan ubah yang lain, supaya lebih mudah. bahagian yang disongsangkan boleh jadi 1 sahaja.",
+        "partial-fractions": "pecahkan satu pecahan besar kepada pecahan kecil yang mudah disongsangkan.",
+        "trig-power": "kuasa bagi sin, cos atau tan. identiti menulisnya semula kepada bahagian yang lebih mudah.",
+        "rewrite": "benda sama ditulis dengan cara lain, supaya ada peraturan yang sesuai."
       }
     }
   },
@@ -779,7 +916,8 @@
   "modules": {
     "group": {
       "everyday": "harian",
-      "study": "belajar & klasik"
+      "study": "belajar & klasik",
+      "studyShort": "belajar"
     },
     "switch": "tukar alat",
     "current": "{{name}}, tukar alat",
@@ -829,7 +967,7 @@
       "ex1": "terbitan bagi 3x^2 − x/2 + 5",
       "ex2": "faktor perdana bagi 360",
       "ex3": "50 perpuluhan pertama π",
-      "keywords": "kalkulus, perdana, matriks, digit, pi"
+      "keywords": "kalkulus, perdana, matriks, digit, pi, terbitan, kamiran, fstb"
     },
     "discrete": {
       "how": "Tulis satu hujah dengan huruf dan lihat sama ada baris terakhir benar-benar mengikutinya. Setiap kes dicuba, jadi jawapannya pasti.",
@@ -1040,6 +1178,34 @@
     "cumulative-gpa": {
       "title": "kira GPA kumulatif",
       "keywords": "gpa keseluruhan, gpa terdahulu, transkrip, kredit setakat ini"
+    },
+    "fn-derivative": {
+      "title": "terbitan",
+      "keywords": "kalkulus, fungsi, kadar perubahan, kecerunan"
+    },
+    "fn-second-derivative": {
+      "title": "terbitan kedua",
+      "keywords": "kalkulus, lengkung, bengkokan"
+    },
+    "fn-partials": {
+      "title": "terbitan separa",
+      "keywords": "kalkulus, dua pemboleh ubah"
+    },
+    "slope-of-curve": {
+      "title": "kecerunan lengkung",
+      "keywords": "kecuraman, garis tangen, terbitan"
+    },
+    "fn-integral": {
+      "title": "kamiran",
+      "keywords": "kalkulus, luas, antiterbitan"
+    },
+    "fn-limit": {
+      "title": "had",
+      "keywords": "kalkulus, menghampiri"
+    },
+    "gcd-lcm": {
+      "title": "fstb dan gstk",
+      "keywords": "faktor sepunya terbesar, gandaan sepunya terkecil, faktor"
     }
   },
   "share": {
@@ -1108,7 +1274,11 @@
       "equals": "sama dengan",
       "clear": "kosongkan",
       "delete": "padam",
-      "negate": "tambah atau tolak"
+      "negate": "tanda",
+      "open": "buka",
+      "close": "tutup",
+      "power": "kuasa",
+      "root": "punca"
     },
     "why": {
       "title": "kenapa ini ada di sini?",
@@ -1176,7 +1346,59 @@
         "does": "membandingkan jumlah: sekian ini untuk sekian itu."
       }
     },
-    "unfinished": "belum siap. teruskan menaip."
+    "unfinished": "belum siap. teruskan menaip.",
+    "band": {
+      "ones": "bawah {{n}}",
+      "thousands": "ribu",
+      "millions": "juta",
+      "billions": "bilion",
+      "trillions": "trilion",
+      "lakhs": "lakh",
+      "crores": "crore"
+    },
+    "say": {
+      "plus": "tambah",
+      "minus": "tolak",
+      "times": "darab",
+      "divide": "bahagi",
+      "over": "per",
+      "power": "kuasa",
+      "percent": "peratus",
+      "equals": "sama dengan",
+      "about": "kira-kira",
+      "open": "buka kurungan",
+      "close": "tutup kurungan",
+      "root": "punca kuasa dua bagi",
+      "pi": "pai",
+      "to": "hingga",
+      "negative": "negatif",
+      "and": "dan"
+    },
+    "sayIt": "sebut",
+    "seeIt": "lihat nombor ini",
+    "lineLabel": "garis nombor dari {{min}} hingga {{max}}",
+    "copyNote": "tadi: {{n}}. sama?",
+    "thisNumber": {
+      "title": "nombor ini",
+      "picture": "gambar",
+      "words": "perkataan",
+      "symbol": "simbol",
+      "written": "tulisan",
+      "inParts": "mengikut bahagian",
+      "from": "dari mana datangnya",
+      "sits": "kedudukannya",
+      "nearerZero": "lebih dekat dengan 0 daripada {{end}}.",
+      "nearerEnd": "lebih dekat dengan {{end}} daripada 0.",
+      "half": "di tengah-tengah antara 0 dan {{end}}.",
+      "atZero": "pada 0.",
+      "atEnd": "pada {{end}}.",
+      "about": "kira-kira {{n}}.",
+      "below": "bawah sifar",
+      "thousands_other": "{{count}} ribu",
+      "hundreds_other": "{{count}} ratus",
+      "tens_other": "{{count}} puluh",
+      "ones_other": "{{count}} sa"
+    }
   },
   "logic": {
     "title": "logik",
@@ -1804,5 +2026,78 @@
     "feedback": "Hantar maklum balas",
     "feedbackHint": "Membuka e-mel kepada kami. Ia kekal antara kita dan tidak disiarkan di mana-mana.",
     "feedbackSubject": "maklum balas calcCalc"
+  },
+  "header": {
+    "back": "kembali"
+  },
+  "search": {
+    "placeholder": "cari alat dan tugas",
+    "clear": "kosongkan carian",
+    "try": "cuba",
+    "tryChips": {
+      "split": "bahagi bil",
+      "derivative": "terbitan",
+      "gcd": "fstb",
+      "cups": "cawan ke gram",
+      "mortgage": "gadai janji",
+      "days": "kira detik"
+    },
+    "recent": "terkini",
+    "tasks": "tugas",
+    "tools": "alat",
+    "noMatch": "belum ada yang sepadan. cuba perkataan lain.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "bantuan nombor",
+      "crumb": "bantuan mesra diskalkulia di sebelah nombor",
+      "keywords": "diskalkulia, numerasi, tenang, nombor itu susah, nilai tempat, baca kuat"
+    }
+  },
+  "numberHelp": {
+    "title": "bantuan nombor",
+    "intro": "mesra diskalkulia. bantuan muncul di sebelah nombor, dalam setiap alat.",
+    "masterOn": "hidup. pilih apa yang anda mahu.",
+    "masterOff": "mati. hidupkan untuk pilih apa yang anda mahu.",
+    "calm": "paparan tenang hidup, jadi perkataan pada kekunci, jawapan anggaran dan satu langkah pada satu masa dipaparkan di sana walaupun dimatikan di sini.",
+    "tryIt": "cuba pada kalkulator",
+    "promise": "tiada pemasa, tiada markah. jawapan tidak pernah berubah.",
+    "aboutLabel": "fungsi bantuan nombor",
+    "about": {
+      "title": "apa fungsinya",
+      "adds": "ia hanya menambah. setiap kekunci kekal di tempatnya, dan setiap jawapan kekal sama.",
+      "where": "bantuan berada di sebelah nombor: perkataannya, kumpulannya, jawapan anggaran dan kedudukannya pada garis.",
+      "choose": "matikan mana-mana bantuan di sini, bila-bila masa."
+    },
+    "aid": {
+      "words": {
+        "name": "nombor dalam perkataan",
+        "line": "di bawah jawapan"
+      },
+      "bands": {
+        "name": "jalur nilai tempat",
+        "line": "menamakan setiap kumpulan"
+      },
+      "rough": {
+        "name": "jawapan anggaran",
+        "line": "dan kedudukannya"
+      },
+      "say": {
+        "name": "sebut semula",
+        "line": "membacanya dengan kuat"
+      },
+      "keys": {
+        "name": "perkataan pada kekunci",
+        "line": "tahan kekunci untuk sebabnya"
+      },
+      "copy": {
+        "name": "semak salinan",
+        "line": "mengesan digit tertukar"
+      },
+      "steps": {
+        "name": "satu langkah pada satu masa",
+        "line": "anda tekan seterusnya"
+      }
+    },
+    "next": "seterusnya"
   }
 }

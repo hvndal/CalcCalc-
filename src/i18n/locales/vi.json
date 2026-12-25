@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "xem các gói",
     "plusCtaTrial": "bắt đầu dùng thử miễn phí",
-    "plusTrialGeneric": "dùng thử miễn phí"
+    "plusTrialGeneric": "dùng thử miễn phí",
+    "numberHelp": "hỗ trợ con số",
+    "pickUp": "làm tiếp",
+    "pickUpLabel": "tiếp tục từ chỗ bạn dừng: {{sum}}",
+    "proCard": "logic, lab, màu sắc",
+    "calmRest": "mọi công cụ khác đều có trong tìm kiếm.",
+    "tile": {
+      "calculator": "kết quả chính xác",
+      "cooking": "cốc sang gam",
+      "build": "feet và inch",
+      "money": "tiền boa, chia",
+      "loans": "thế chấp, APR",
+      "dates": "số ngày cách nhau",
+      "health": "kg hoặc lb",
+      "school": "phân số",
+      "fractions": "tỉ số",
+      "grades": "GPA, có trọng số",
+      "discrete": "bảng chân trị",
+      "lab": "giải tích, v.v.",
+      "calc101": "đạo hàm",
+      "calc102": "tích phân",
+      "calc103": "đạo hàm riêng"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "bước {{n}} trên {{total}}",
     "previewNext": "bước tiếp theo",
     "previewRoomy": "vài dòng chữ đơn giản đọc như thế này với khoảng cách của bạn.",
-    "previewTint": "đây là nền trang phía sau chữ với màu giấy của bạn."
+    "previewTint": "đây là nền trang phía sau chữ với màu giấy của bạn.",
+    "numberHelp": "hỗ trợ con số",
+    "numberHelpBody": "công cụ hỗ trợ thân thiện với chứng khó học toán, ngay bên con số.",
+    "homeFirst": "nội dung hiện trước ở màn hình đầu"
   },
   "calc": {
     "clear": "AC",
@@ -269,8 +294,8 @@
     "delete": "xóa",
     "mixedForm": "hiện dạng hỗn số",
     "travelHint": "đáp án trôi xuống ↓",
-    "exactAnswer": "Đáp án chính xác",
-    "decimalAnswer": "Đáp án thập phân",
+    "exactAnswer": "kết quả chính xác",
+    "decimalAnswer": "kết quả thập phân",
     "flipHint": "chạm để lật · chính xác trước",
     "viewExact": "hiện đáp án chính xác",
     "viewDecimal": "hiện đáp án thập phân",
@@ -286,7 +311,22 @@
     "historyUse": "dùng {{line}}",
     "historyClear": "xóa lịch sử",
     "historyRemove": "xóa {{line}}",
-    "historySaved": "đã lưu"
+    "historySaved": "đã lưu",
+    "showSteps": "xem các bước",
+    "more": "thêm cho kết quả này",
+    "holdHint": "chạm để đổi chính xác và thập phân, giữ để xem thêm",
+    "menu": {
+      "copy": "sao chép",
+      "share": "chia sẻ",
+      "save": "lưu"
+    },
+    "keys": {
+      "openBracket": "mở ngoặc",
+      "closeBracket": "đóng ngoặc",
+      "fraction": "phân số",
+      "power": "lũy thừa",
+      "root": "căn bậc hai"
+    }
   },
   "cooking": {
     "title": "nấu ăn",
@@ -450,6 +490,12 @@
         "next": "giảm giá tiếp theo",
         "together": "tiết kiệm theo phần trăm"
       }
+    },
+    "seg": {
+      "split": "chia",
+      "discount": "giảm giá",
+      "percent": "phần trăm",
+      "save": "tiết kiệm"
     }
   },
   "school": {
@@ -678,7 +724,7 @@
       },
       "limit": "giới hạn",
       "series": "chuỗi",
-      "partial": "tổng riêng",
+      "partial": "đạo hàm riêng",
       "maclaurin": "chuỗi maclaurin",
       "taylor": "chuỗi taylor",
       "center": "quanh x =",
@@ -725,6 +771,97 @@
         "mid": "điểm giữa",
         "trap": "hình thang",
         "simpson": "simpson"
+      },
+      "all": "cả {{n}}",
+      "allLabel": "tất cả {{n}} chế độ",
+      "modesCount": "{{n}} chế độ",
+      "order": "cấp",
+      "orders": {
+        "1": "cấp 1",
+        "2": "cấp 2",
+        "3": "cấp 3"
+      },
+      "about": {
+        "derivative": "hệ số góc của f, đến cấp ba",
+        "integral": "nguyên hàm, có + C",
+        "definite": "diện tích giữa hai giá trị x",
+        "limit": "giá trị f tiến tới gần một điểm",
+        "series": "các số hạng Maclaurin và Taylor",
+        "partial": "hệ số góc của f hai biến",
+        "extrema": "nơi f đạt đỉnh, đáy hoặc nằm ngang",
+        "roots": "nơi f(x) = 0",
+        "riemann": "trái, phải, trung điểm, Simpson"
+      }
+    },
+    "index": {
+      "intro": "tám khu làm việc. mọi kết quả đều chính xác.",
+      "free": "miễn phí: mỗi mục một ví dụ giải sẵn. pro mở khóa số của riêng bạn.",
+      "modes": {
+        "calculus": "vẽ đa thức: hệ số góc, tiếp tuyến, diện tích",
+        "functions": "đạo hàm, tích phân, giới hạn, chuỗi +{{n}}",
+        "primes": "có phải số nguyên tố? thừa số, sàng",
+        "digits": "pi, e và căn với nhiều chữ số thập phân",
+        "matrix": "định thức và nghịch đảo",
+        "numbers": "ƯCLN, BCNN, ước số, hệ cơ số, số la mã +{{n}}",
+        "powers": "quy tắc, log, tăng trưởng, bán rã +{{n}}",
+        "counting": "sắp xếp, xác suất, chuỗi, quy luật +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "hiện tất cả",
+      "oneAtATime": "từng bước một",
+      "previous": "bước trước",
+      "whyFirst": "vì sao làm bước này trước",
+      "whyNow": "vì sao làm bước này lúc này",
+      "whyRule": "vì sao dùng quy tắc này",
+      "only": "đây là quy tắc duy nhất dòng này cần.",
+      "inside": "bước này nối tiếp các bước trước.",
+      "nextOrder": "bước này bắt đầu từ dòng mà bước trước tạo ra.",
+      "partialIn": "cho {{v}} thay đổi, giữ nguyên {{other}}",
+      "partsTwice": "từng phần hai lần, rồi giải ra tích phân",
+      "halveAngle": "hạ bậc bằng công thức góc nhân đôi",
+      "fallback": "quy tắc này biến dòng bên trái thành dòng bên phải.",
+      "first": {
+        "whole": "đây là quy tắc cho cả dòng. các bước nhỏ hơn diễn ra bên trong.",
+        "sum": "dòng này gồm các phần cộng lại, nên tách ra trước tiên.",
+        "product": "cả dòng là một phép nhân. các quy tắc nhỏ hơn diễn ra bên trong.",
+        "quotient": "cả dòng là một phân số. các quy tắc nhỏ hơn diễn ra bên trong.",
+        "chain": "phần ngoài bao trùm tất cả, nên bắt đầu từ đó rồi đi vào trong.",
+        "constant-multiple": "một số thường nhân cả dòng, nên để nó sang một bên trước.",
+        "partial": "xác định chữ nào thay đổi trước khi dùng quy tắc.",
+        "repeat": "cấp cao hơn bắt đầu từ cấp ngay dưới nó.",
+        "substitution": "đặt tên lại một phần trước giúp dễ nhìn phần còn lại hơn.",
+        "parts": "không quy tắc đơn giản nào hợp cả dòng, nên trước hết đổi nó thành dạng dễ hơn."
+      },
+      "d": {
+        "constant": "không có x trong đó nên nó không bao giờ đổi. hệ số góc là 0.",
+        "identity": "x tăng một sau mỗi bước. hệ số góc là 1.",
+        "power": "đưa số mũ xuống phía trước. rồi giảm số mũ đi một.",
+        "constant-multiple": "có một số thường đang nhân. giữ nguyên nó. chỉ đổi phần còn lại.",
+        "sum": "các phần được cộng lại. đổi từng phần riêng.",
+        "product": "các phần nhân với nhau. đổi một phần, giữ phần kia. rồi đổi vai, và cộng lại.",
+        "quotient": "một phần chia cho phần khác. đổi tử, giữ mẫu. trừ đi tử nhân với mẫu đã đổi. chia cho bình phương của mẫu.",
+        "chain": "một phần nằm trong phần khác. đổi phần ngoài, rồi nhân với biến đổi của phần trong.",
+        "exponential": "x nằm ở số mũ. giữ nguyên dòng và nhân với log của cơ số.",
+        "logarithmic": "bước này đi qua logarit. biến đổi của ln x là 1 phần x.",
+        "trig": "mỗi hàm lượng giác có biến đổi đã biết. sin thành cos. cos thành trừ sin.",
+        "inverse-trig": "hàm lượng giác ngược có biến đổi đã biết, viết dưới dạng phân số.",
+        "abs": "giá trị tuyệt đối. hệ số góc là 1 khi trên 0 và âm 1 khi dưới 0.",
+        "partial": "chỉ một chữ thay đổi. coi mọi chữ khác như số thường.",
+        "repeat": "lấy dòng đang có và tìm hệ số góc của nó. mỗi cấp làm việc này một lần."
+      },
+      "i": {
+        "constant": "không có x trong đó. viết số đó nhân x.",
+        "power": "tăng số mũ thêm một, rồi chia cho số mũ mới. 1 phần x thành ln của x.",
+        "constant-multiple": "có một số thường đang nhân. giữ nguyên nó. xử lý phần còn lại.",
+        "sum": "các phần được cộng lại. làm ngược từng phần riêng.",
+        "table": "dạng này có đáp án sẵn, tra như bảng cửu chương.",
+        "linear": "bên trong là biểu thức đơn giản như 2x + 1. dùng quy tắc đó, rồi chia cho số đứng cạnh x.",
+        "substitution": "gọi một phần là u để dòng gọn hơn. cuối cùng, thay nó trở lại.",
+        "parts": "làm ngược một phần và đổi phần kia để được bài dễ hơn. phần làm ngược có thể chỉ là 1.",
+        "partial-fractions": "tách một phân số lớn thành các phân số nhỏ dễ làm ngược.",
+        "trig-power": "lũy thừa của sin, cos hoặc tan. một hằng đẳng thức viết lại thành các phần dễ hơn.",
+        "rewrite": "cùng một biểu thức viết theo cách khác để áp dụng được quy tắc."
       }
     }
   },
@@ -779,7 +916,8 @@
   "modules": {
     "group": {
       "everyday": "hằng ngày",
-      "study": "việc học & kinh điển"
+      "study": "việc học & kinh điển",
+      "studyShort": "học"
     },
     "switch": "đổi công cụ",
     "current": "{{name}}, đổi công cụ",
@@ -829,7 +967,7 @@
       "ex1": "đạo hàm của 3x^2 − x/2 + 5",
       "ex2": "thừa số nguyên tố của 360",
       "ex3": "50 chữ số thập phân đầu của π",
-      "keywords": "giải tích, số nguyên tố, ma trận, chữ số, pi"
+      "keywords": "giải tích, số nguyên tố, ma trận, chữ số, pi, đạo hàm, tích phân, ƯCLN"
     },
     "discrete": {
       "how": "Viết một lập luận bằng chữ cái và xem dòng cuối có thật sự suy ra được không. Mọi trường hợp đều được thử, nên kết quả chắc chắn.",
@@ -1040,6 +1178,34 @@
     "cumulative-gpa": {
       "title": "tính GPA tích lũy",
       "keywords": "gpa chung, gpa trước đó, bảng điểm, tín chỉ đã học"
+    },
+    "fn-derivative": {
+      "title": "đạo hàm",
+      "keywords": "giải tích, hàm số, tốc độ biến thiên, hệ số góc"
+    },
+    "fn-second-derivative": {
+      "title": "đạo hàm cấp hai",
+      "keywords": "giải tích, đường cong, độ lồi lõm"
+    },
+    "fn-partials": {
+      "title": "đạo hàm riêng",
+      "keywords": "giải tích, hai biến"
+    },
+    "slope-of-curve": {
+      "title": "hệ số góc của đường cong",
+      "keywords": "độ dốc, tiếp tuyến, đạo hàm"
+    },
+    "fn-integral": {
+      "title": "tích phân",
+      "keywords": "giải tích, diện tích, nguyên hàm"
+    },
+    "fn-limit": {
+      "title": "giới hạn",
+      "keywords": "giải tích, tiến tới"
+    },
+    "gcd-lcm": {
+      "title": "ƯCLN và BCNN",
+      "keywords": "ước chung lớn nhất, bội chung nhỏ nhất, thừa số"
     }
   },
   "share": {
@@ -1108,7 +1274,11 @@
       "equals": "bằng",
       "clear": "xóa",
       "delete": "xóa",
-      "negate": "dương hoặc âm"
+      "negate": "dấu",
+      "open": "mở",
+      "close": "đóng",
+      "power": "mũ",
+      "root": "căn"
     },
     "why": {
       "title": "vì sao có cái này?",
@@ -1176,7 +1346,59 @@
         "does": "so sánh các lượng: bao nhiêu cái này cho bao nhiêu cái kia."
       }
     },
-    "unfinished": "chưa xong. cứ gõ tiếp."
+    "unfinished": "chưa xong. cứ gõ tiếp.",
+    "band": {
+      "ones": "dưới {{n}}",
+      "thousands": "nghìn",
+      "millions": "triệu",
+      "billions": "tỷ",
+      "trillions": "nghìn tỷ",
+      "lakhs": "lakh",
+      "crores": "crore"
+    },
+    "say": {
+      "plus": "cộng",
+      "minus": "trừ",
+      "times": "nhân",
+      "divide": "chia cho",
+      "over": "phần",
+      "power": "mũ",
+      "percent": "phần trăm",
+      "equals": "bằng",
+      "about": "khoảng",
+      "open": "mở ngoặc",
+      "close": "đóng ngoặc",
+      "root": "căn bậc hai của",
+      "pi": "pi",
+      "to": "đến",
+      "negative": "âm",
+      "and": "và"
+    },
+    "sayIt": "đọc lên",
+    "seeIt": "xem số này",
+    "lineLabel": "trục số từ {{min}} đến {{max}}",
+    "copyNote": "trước đó: {{n}}. giống không?",
+    "thisNumber": {
+      "title": "con số này",
+      "picture": "hình",
+      "words": "bằng chữ",
+      "symbol": "ký hiệu",
+      "written": "dạng viết",
+      "inParts": "theo phần",
+      "from": "nó từ đâu ra",
+      "sits": "nó nằm ở đâu",
+      "nearerZero": "gần 0 hơn {{end}}.",
+      "nearerEnd": "gần {{end}} hơn 0.",
+      "half": "nằm giữa 0 và {{end}}.",
+      "atZero": "ở 0.",
+      "atEnd": "ở {{end}}.",
+      "about": "khoảng {{n}}.",
+      "below": "dưới 0",
+      "thousands_other": "{{count}} nghìn",
+      "hundreds_other": "{{count}} trăm",
+      "tens_other": "{{count}} chục",
+      "ones_other": "{{count}} đơn vị"
+    }
   },
   "logic": {
     "title": "logic",
@@ -1804,5 +2026,78 @@
     "feedback": "Gửi góp ý",
     "feedbackHint": "Mở một email gửi cho chúng tôi. Nội dung chỉ giữa chúng ta và không được đăng ở đâu cả.",
     "feedbackSubject": "góp ý calcCalc"
+  },
+  "header": {
+    "back": "quay lại"
+  },
+  "search": {
+    "placeholder": "tìm công cụ và việc cần làm",
+    "clear": "xóa tìm kiếm",
+    "try": "thử",
+    "tryChips": {
+      "split": "chia hóa đơn",
+      "derivative": "đạo hàm",
+      "gcd": "ƯCLN",
+      "cups": "cốc sang gam",
+      "mortgage": "thế chấp",
+      "days": "đếm ngược"
+    },
+    "recent": "gần đây",
+    "tasks": "việc cần làm",
+    "tools": "công cụ",
+    "noMatch": "chưa có gì khớp. thử từ khác nhé.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "hỗ trợ con số",
+      "crumb": "công cụ thân thiện với chứng khó học toán, bên con số",
+      "keywords": "chứng khó học toán, khả năng tính toán, nhẹ nhàng, con số khó, giá trị hàng, đọc to"
+    }
+  },
+  "numberHelp": {
+    "title": "hỗ trợ con số",
+    "intro": "thân thiện với chứng khó học toán. phần hỗ trợ hiện bên con số, trong từng công cụ.",
+    "masterOn": "đang bật. chọn thứ bạn muốn.",
+    "masterOff": "đang tắt. bật lên để chọn thứ bạn muốn.",
+    "calm": "chế độ nhẹ nhàng đang bật, nên chữ trên phím, kết quả ước lượng và từng bước một vẫn hiện ở đó dù đã tắt ở đây.",
+    "tryIt": "thử trên máy tính",
+    "promise": "không tính giờ, không chấm điểm. kết quả không bao giờ đổi.",
+    "aboutLabel": "hỗ trợ con số làm gì",
+    "about": {
+      "title": "nó làm gì",
+      "adds": "nó chỉ thêm vào. mọi phím giữ nguyên chỗ, và mọi kết quả vẫn như cũ.",
+      "where": "phần hỗ trợ nằm cạnh con số: cách đọc bằng chữ, các nhóm, kết quả ước lượng và vị trí trên trục số.",
+      "choose": "tắt bất kỳ hỗ trợ nào tại đây, bất cứ lúc nào."
+    },
+    "aid": {
+      "words": {
+        "name": "số bằng chữ",
+        "line": "dưới kết quả"
+      },
+      "bands": {
+        "name": "dải hàng số",
+        "line": "gọi tên từng nhóm"
+      },
+      "rough": {
+        "name": "kết quả ước lượng",
+        "line": "và vị trí của nó"
+      },
+      "say": {
+        "name": "đọc lại",
+        "line": "đọc to lên"
+      },
+      "keys": {
+        "name": "chữ trên phím",
+        "line": "giữ phím để biết vì sao"
+      },
+      "copy": {
+        "name": "kiểm tra chép số",
+        "line": "phát hiện chữ số bị đảo"
+      },
+      "steps": {
+        "name": "từng bước một",
+        "line": "bạn bấm tiếp"
+      }
+    },
+    "next": "tiếp"
   }
 }

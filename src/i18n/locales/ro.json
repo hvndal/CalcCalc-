@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "vezi planurile",
     "plusCtaTrial": "începe proba gratuită",
-    "plusTrialGeneric": "probă gratuită"
+    "plusTrialGeneric": "probă gratuită",
+    "numberHelp": "ajutor la numere",
+    "pickUp": "reia",
+    "pickUpLabel": "reia de unde ai rămas: {{sum}}",
+    "proCard": "logică, laborator, culori",
+    "calmRest": "restul uneltelor sunt în căutare.",
+    "tile": {
+      "calculator": "rezultate exacte",
+      "cooking": "căni în grame",
+      "build": "picioare și inci",
+      "money": "bacșiș, împărțit",
+      "loans": "ipotecă, DAE",
+      "dates": "zile între date",
+      "health": "kg sau lb",
+      "school": "fracții",
+      "fractions": "rapoarte",
+      "grades": "medie ponderată",
+      "discrete": "tabele de adevăr",
+      "lab": "analiză și primi",
+      "calc101": "derivate",
+      "calc102": "integrale",
+      "calc103": "parțiale"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "pasul {{n}} din {{total}}",
     "previewNext": "pasul următor",
     "previewRoomy": "așa se citesc câteva rânduri de cuvinte simple cu spațierea ta.",
-    "previewTint": "așa arată pagina din spatele cuvintelor cu nuanța ta."
+    "previewTint": "așa arată pagina din spatele cuvintelor cu nuanța ta.",
+    "numberHelp": "ajutor la numere",
+    "numberHelpBody": "ajutoare lângă numere, gândite pentru discalculie.",
+    "homeFirst": "ce apare primul pe primul ecran"
   },
   "calc": {
     "clear": "AC",
@@ -269,8 +294,8 @@
     "delete": "șterge",
     "mixedForm": "arată ca număr mixt",
     "travelHint": "răspunsul coboară ↓",
-    "exactAnswer": "Răspuns exact",
-    "decimalAnswer": "Răspuns zecimal",
+    "exactAnswer": "răspuns exact",
+    "decimalAnswer": "răspuns zecimal",
     "flipHint": "atinge ca să întorci · întâi exact",
     "viewExact": "arată răspunsul exact",
     "viewDecimal": "arată răspunsul zecimal",
@@ -286,7 +311,22 @@
     "historyUse": "folosește {{line}}",
     "historyClear": "șterge istoricul",
     "historyRemove": "elimină {{line}}",
-    "historySaved": "salvat"
+    "historySaved": "salvat",
+    "showSteps": "arată pașii",
+    "more": "mai multe pentru acest răspuns",
+    "holdHint": "atinge pentru exact sau zecimal, ține apăsat pentru mai multe",
+    "menu": {
+      "copy": "copiază",
+      "share": "distribuie",
+      "save": "salvează"
+    },
+    "keys": {
+      "openBracket": "deschide par.",
+      "closeBracket": "închide par.",
+      "fraction": "fracție",
+      "power": "putere",
+      "root": "radical"
+    }
   },
   "cooking": {
     "title": "gătit",
@@ -452,7 +492,13 @@
         "together": "economisit, în procente"
       }
     },
-    "uneven_few": "{{count}} persoane plătesc {{amount}}"
+    "uneven_few": "{{count}} persoane plătesc {{amount}}",
+    "seg": {
+      "split": "împarte",
+      "discount": "reducere",
+      "percent": "procent",
+      "save": "economii"
+    }
   },
   "school": {
     "title": "școală",
@@ -680,7 +726,7 @@
       },
       "limit": "limită",
       "series": "serie",
-      "partial": "sume parțiale",
+      "partial": "derivate parțiale",
       "maclaurin": "serie maclaurin",
       "taylor": "serie taylor",
       "center": "în jurul lui x =",
@@ -727,9 +773,100 @@
         "mid": "punct de mijloc",
         "trap": "trapez",
         "simpson": "simpson"
+      },
+      "all": "toate {{n}}",
+      "allLabel": "toate cele {{n}} moduri",
+      "modesCount": "{{n}} moduri",
+      "order": "ordin",
+      "orders": {
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      },
+      "about": {
+        "derivative": "panta lui f, până la ordinul trei",
+        "integral": "primitiva, cu + C",
+        "definite": "aria dintre două valori ale lui x",
+        "limit": "spre ce tinde f lângă un punct",
+        "series": "termeni maclaurin și taylor",
+        "partial": "pantele unui f de două variabile",
+        "extrema": "unde f are vârf, minim sau palier",
+        "roots": "unde f(x) = 0",
+        "riemann": "stânga, dreapta, mijloc, simpson"
       }
     },
-    "digitsCount_few": "{{count}} cifre"
+    "digitsCount_few": "{{count}} cifre",
+    "index": {
+      "intro": "opt ateliere. fiecare răspuns rămâne exact.",
+      "free": "gratuit: câte un exemplu rezolvat în fiecare. pro deblochează numerele tale.",
+      "modes": {
+        "calculus": "graficul unui polinom: pantă, tangentă, arie",
+        "functions": "derivată, integrală, limită, serii +{{n}}",
+        "primes": "e prim? factori, ciur",
+        "digits": "pi, e și radicali cu multe zecimale",
+        "matrix": "determinant și inversă",
+        "numbers": "cmmdc, cmmmc, divizori, baze, romane +{{n}}",
+        "powers": "reguli, logaritmi, creștere, înjumătățire +{{n}}",
+        "counting": "aranjări, șanse, serii, tipare +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "arată tot",
+      "oneAtATime": "pe rând",
+      "previous": "înapoi",
+      "whyFirst": "de ce asta întâi",
+      "whyNow": "de ce asta acum",
+      "whyRule": "de ce această regulă",
+      "only": "este singura regulă de care are nevoie linia asta.",
+      "inside": "continuă din pașii de dinainte.",
+      "nextOrder": "pornește de la linia făcută de pasul anterior.",
+      "partialIn": "schimbă {{v}}, ține {{other}} pe loc",
+      "partsTwice": "prin părți de două ori, apoi rezolvă pentru integrală",
+      "halveAngle": "înjumătățește puterea cu unghiul dublu",
+      "fallback": "această regulă transformă linia din stânga în linia din dreapta.",
+      "first": {
+        "whole": "aceasta e regula pentru toată linia. pașii mai mici au loc în interiorul ei.",
+        "sum": "linia e o adunare de părți, așa că desparte-o înainte de orice.",
+        "product": "toată linia e o singură înmulțire. regulile mici au loc în interiorul ei.",
+        "quotient": "toată linia e o singură fracție. regulile mici au loc în interiorul ei.",
+        "chain": "partea din afară cuprinde tot, așa că începe de acolo și mergi spre interior.",
+        "constant-multiple": "numărul simplu înmulțește toată linia, așa că pune-l întâi deoparte.",
+        "partial": "hotărăște ce literă se mișcă înainte de orice regulă.",
+        "repeat": "un ordin mai mare pornește de la cel de dedesubt.",
+        "substitution": "dacă redenumești întâi o bucată, restul se vede mai ușor.",
+        "parts": "nicio regulă mai simplă nu se potrivește, așa că schimb-o întâi cu una mai ușoară."
+      },
+      "d": {
+        "constant": "nu are x, deci nu se schimbă niciodată. panta e 0.",
+        "identity": "x crește cu unu la fiecare pas. panta e 1.",
+        "power": "adu puterea în față. apoi micșorează puterea cu unu.",
+        "constant-multiple": "un număr simplu înmulțește. păstrează-l. schimbă doar restul.",
+        "sum": "sunt părți adunate. schimbă fiecare parte separat.",
+        "product": "sunt lucruri înmulțite. schimbă unul, păstrează restul. apoi invers, și adună.",
+        "quotient": "un lucru e împărțit la altul. schimbă sus, păstrează jos. scade sus înmulțit cu jos schimbat. împarte la jos la pătrat.",
+        "chain": "un lucru stă în altul. schimbă exteriorul, apoi înmulțește cu schimbarea interiorului.",
+        "exponential": "x e sus, la putere. păstrează linia și înmulțește cu logaritmul bazei.",
+        "logarithmic": "aceasta trece prin logaritmi. schimbarea lui ln x este 1 supra x.",
+        "trig": "fiecare funcție trigonometrică are o schimbare știută. sin devine cos. cos devine minus sin.",
+        "inverse-trig": "o funcție trigonometrică inversă are o schimbare știută, scrisă ca fracție.",
+        "abs": "valoare absolută. panta e 1 peste zero și minus 1 sub zero.",
+        "partial": "doar o literă se mișcă. tratează celelalte ca pe numere simple.",
+        "repeat": "ia linia pe care o ai și află-i panta. fiecare ordin face asta o dată."
+      },
+      "i": {
+        "constant": "nu are x. scrie numărul înmulțit cu x.",
+        "power": "mărește puterea cu unu, apoi împarte la noua putere. 1 supra x devine ln de x.",
+        "constant-multiple": "un număr simplu înmulțește. păstrează-l. lucrează cu restul.",
+        "sum": "sunt părți adunate. desfă fiecare parte separat.",
+        "table": "forma asta are un răspuns știut, găsit ca în tabla înmulțirii.",
+        "linear": "înăuntru e o bucată simplă, ca 2x + 1. aceeași regulă, apoi împarte la numărul de lângă x.",
+        "substitution": "numește o bucată u ca linia să pară mai simplă. la final, pune-o înapoi.",
+        "parts": "desfă o bucată și schimb-o pe cealaltă, ca să obții una mai ușoară. bucata desfăcută poate fi doar 1.",
+        "partial-fractions": "împarte o fracție mare în fracții mici, ușor de desfăcut.",
+        "trig-power": "o putere de sin, cos sau tan. o identitate o rescrie în bucăți mai ușoare.",
+        "rewrite": "același lucru scris altfel, ca să se potrivească o regulă."
+      }
+    }
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -782,7 +919,8 @@
   "modules": {
     "group": {
       "everyday": "zilnic",
-      "study": "studiu și clasice"
+      "study": "studiu și clasice",
+      "studyShort": "studiu"
     },
     "switch": "schimbă unealta",
     "current": "{{name}}, schimbă unealta",
@@ -832,7 +970,7 @@
       "ex1": "derivata lui 3x^2 − x/2 + 5",
       "ex2": "factorii primi ai lui 360",
       "ex3": "primele 50 de zecimale ale lui π",
-      "keywords": "analiză, numere prime, matrice, cifre, pi"
+      "keywords": "analiză, numere prime, matrice, cifre, pi, derivată, integrală, cmmdc"
     },
     "discrete": {
       "how": "Scrie un argument cu litere și vezi dacă ultima linie chiar rezultă. Se încearcă toate cazurile, așa că răspunsul este sigur.",
@@ -1043,6 +1181,34 @@
     "cumulative-gpa": {
       "title": "calculează un GPA cumulat",
       "keywords": "gpa total, gpa anterior, foaie matricolă, credite până acum"
+    },
+    "fn-derivative": {
+      "title": "derivată",
+      "keywords": "analiză, funcție, rată de schimbare, pantă"
+    },
+    "fn-second-derivative": {
+      "title": "derivata a doua",
+      "keywords": "analiză, curbă, curbură"
+    },
+    "fn-partials": {
+      "title": "derivate parțiale",
+      "keywords": "analiză, două variabile"
+    },
+    "slope-of-curve": {
+      "title": "panta unei curbe",
+      "keywords": "înclinare, tangentă, derivată"
+    },
+    "fn-integral": {
+      "title": "integrală",
+      "keywords": "analiză, arie, primitivă"
+    },
+    "fn-limit": {
+      "title": "limită",
+      "keywords": "analiză, tinde spre"
+    },
+    "gcd-lcm": {
+      "title": "cmmdc și cmmmc",
+      "keywords": "cel mai mare divizor comun, cel mai mic multiplu comun, factori"
     }
   },
   "share": {
@@ -1112,7 +1278,11 @@
       "equals": "egal",
       "clear": "șterge",
       "delete": "șterge",
-      "negate": "plus sau minus"
+      "negate": "semn",
+      "open": "desch.",
+      "close": "închid.",
+      "power": "putere",
+      "root": "radical"
     },
     "why": {
       "title": "de ce este aici?",
@@ -1180,7 +1350,67 @@
         "does": "compară cantități: atât din asta la atât din cealaltă."
       }
     },
-    "unfinished": "încă nu e gata. continuă să scrii."
+    "unfinished": "încă nu e gata. continuă să scrii.",
+    "band": {
+      "ones": "sub {{n}}",
+      "thousands": "mii",
+      "millions": "milioane",
+      "billions": "miliarde",
+      "trillions": "trilioane",
+      "lakhs": "lakh",
+      "crores": "crore"
+    },
+    "say": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "ori",
+      "divide": "împărțit la",
+      "over": "supra",
+      "power": "la puterea",
+      "percent": "la sută",
+      "equals": "egal",
+      "about": "aproximativ",
+      "open": "paranteză deschisă",
+      "close": "paranteză închisă",
+      "root": "radical din",
+      "pi": "pi",
+      "to": "la",
+      "negative": "minus",
+      "and": "și"
+    },
+    "sayIt": "rostește",
+    "seeIt": "vezi acest număr",
+    "lineLabel": "axa numerelor de la {{min}} la {{max}}",
+    "copyNote": "mai devreme: {{n}}. la fel?",
+    "thisNumber": {
+      "title": "acest număr",
+      "picture": "imagine",
+      "words": "cuvinte",
+      "symbol": "simbol",
+      "written": "scris",
+      "inParts": "pe părți",
+      "from": "de unde vine",
+      "sits": "unde se află",
+      "nearerZero": "mai aproape de 0 decât de {{end}}.",
+      "nearerEnd": "mai aproape de {{end}} decât de 0.",
+      "half": "la jumătatea dintre 0 și {{end}}.",
+      "atZero": "la 0.",
+      "atEnd": "la {{end}}.",
+      "about": "aproximativ {{n}}.",
+      "below": "sub zero",
+      "thousands_few": "{{count}} mii",
+      "thousands_one": "{{count}} mie",
+      "thousands_other": "{{count}} de mii",
+      "hundreds_few": "{{count}} sute",
+      "hundreds_one": "{{count}} sută",
+      "hundreds_other": "{{count}} de sute",
+      "tens_few": "{{count}} zeci",
+      "tens_one": "{{count}} zece",
+      "tens_other": "{{count}} de zeci",
+      "ones_few": "{{count}} unități",
+      "ones_one": "{{count}} unitate",
+      "ones_other": "{{count}} de unități"
+    }
   },
   "logic": {
     "title": "logică",
@@ -1823,5 +2053,78 @@
     "feedback": "Trimite o părere",
     "feedbackHint": "Deschide un e-mail către noi. Rămâne între noi și nu este postat nicăieri.",
     "feedbackSubject": "Păreri despre calcCalc"
+  },
+  "header": {
+    "back": "înapoi"
+  },
+  "search": {
+    "placeholder": "caută unelte și sarcini",
+    "clear": "șterge căutarea",
+    "try": "încearcă",
+    "tryChips": {
+      "split": "împarte nota",
+      "derivative": "derivată",
+      "gcd": "cmmdc",
+      "cups": "căni în grame",
+      "mortgage": "ipotecă",
+      "days": "zile până la"
+    },
+    "recent": "recente",
+    "tasks": "sarcini",
+    "tools": "unelte",
+    "noMatch": "încă nu se potrivește nimic. încearcă alte cuvinte.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "ajutor la numere",
+      "crumb": "ajutoare lângă numere, gândite pentru discalculie",
+      "keywords": "discalculie, numerație, calm, numerele sunt grele, valoarea cifrelor, citire cu voce"
+    }
+  },
+  "numberHelp": {
+    "title": "ajutor la numere",
+    "intro": "gândit pentru discalculie. ajutorul apare lângă număr, în fiecare unealtă.",
+    "masterOn": "pornit. alege ce vrei.",
+    "masterOff": "oprit. pornește-l ca să alegi ce vrei.",
+    "calm": "vederea calmă e pornită, așa că cuvintele pe taste, răspunsul aproximativ și un pas pe rând apar acolo chiar dacă sunt oprite aici.",
+    "tryIt": "încearcă pe calculator",
+    "promise": "fără cronometre, fără scoruri. răspunsurile nu se schimbă.",
+    "aboutLabel": "ce face ajutorul la numere",
+    "about": {
+      "title": "ce face",
+      "adds": "doar adaugă. fiecare tastă rămâne la locul ei și fiecare răspuns rămâne același.",
+      "where": "ajutorul stă lângă număr: în cuvinte, pe grupe, un răspuns aproximativ și locul lui pe o axă.",
+      "choose": "poți opri oricând oricare ajutor de aici."
+    },
+    "aid": {
+      "words": {
+        "name": "numărul în cuvinte",
+        "line": "sub răspuns"
+      },
+      "bands": {
+        "name": "benzi de ordine",
+        "line": "numește fiecare grupă"
+      },
+      "rough": {
+        "name": "răspuns aproximativ",
+        "line": "și unde se află"
+      },
+      "say": {
+        "name": "spune-l înapoi",
+        "line": "îl citește cu voce tare"
+      },
+      "keys": {
+        "name": "cuvinte pe taste",
+        "line": "ține apăsat: de ce"
+      },
+      "copy": {
+        "name": "verificare la copiere",
+        "line": "vede cifre inversate"
+      },
+      "steps": {
+        "name": "un pas pe rând",
+        "line": "tu apeși pe următorul"
+      }
+    },
+    "next": "următorul"
   }
 }

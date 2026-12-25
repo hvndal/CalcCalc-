@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "lihat paket",
     "plusCtaTrial": "mulai uji coba gratis",
-    "plusTrialGeneric": "uji coba gratis"
+    "plusTrialGeneric": "uji coba gratis",
+    "numberHelp": "bantuan angka",
+    "pickUp": "lanjutkan",
+    "pickUpLabel": "lanjutkan dari yang terakhir: {{sum}}",
+    "proCard": "logika, lab, warna",
+    "calmRest": "semua alat lainnya ada di pencarian.",
+    "tile": {
+      "calculator": "jawaban pasti",
+      "cooking": "cup ke gram",
+      "build": "kaki & inci",
+      "money": "tip & patungan",
+      "loans": "KPR, APR",
+      "dates": "selisih hari",
+      "health": "kg atau lb",
+      "school": "pecahan",
+      "fractions": "rasio",
+      "grades": "GPA, berbobot",
+      "discrete": "tabel kebenaran",
+      "lab": "kalkulus, prima…",
+      "calc101": "turunan",
+      "calc102": "integral",
+      "calc103": "turunan parsial"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "langkah {{n}} dari {{total}}",
     "previewNext": "langkah berikutnya",
     "previewRoomy": "begini tampilan beberapa baris kata sederhana dengan jarakmu.",
-    "previewTint": "begini tampilan halaman di balik kata-kata dengan ronamu."
+    "previewTint": "begini tampilan halaman di balik kata-kata dengan ronamu.",
+    "numberHelp": "bantuan angka",
+    "numberHelpBody": "alat bantu ramah diskalkulia di samping angka.",
+    "homeFirst": "apa yang muncul lebih dulu di layar pertama"
   },
   "calc": {
     "clear": "AC",
@@ -286,7 +311,22 @@
     "historyUse": "pakai {{line}}",
     "historyClear": "hapus riwayat",
     "historyRemove": "hapus {{line}}",
-    "historySaved": "tersimpan"
+    "historySaved": "tersimpan",
+    "showSteps": "lihat langkah",
+    "more": "lainnya untuk jawaban ini",
+    "holdHint": "ketuk untuk ganti pasti dan desimal, tahan untuk lainnya",
+    "menu": {
+      "copy": "salin",
+      "share": "bagikan",
+      "save": "simpan"
+    },
+    "keys": {
+      "openBracket": "buka kurung",
+      "closeBracket": "tutup kurung",
+      "fraction": "pecahan",
+      "power": "pangkat",
+      "root": "akar kuadrat"
+    }
   },
   "cooking": {
     "title": "memasak",
@@ -450,6 +490,12 @@
         "next": "diskon berikutnya",
         "together": "dihemat dalam persen"
       }
+    },
+    "seg": {
+      "split": "patungan",
+      "discount": "diskon",
+      "percent": "persen",
+      "save": "hemat"
     }
   },
   "school": {
@@ -678,7 +724,7 @@
       },
       "limit": "limit",
       "series": "deret",
-      "partial": "jumlah parsial",
+      "partial": "turunan parsial",
       "maclaurin": "deret maclaurin",
       "taylor": "deret taylor",
       "center": "di sekitar x =",
@@ -725,6 +771,97 @@
         "mid": "titik tengah",
         "trap": "trapesium",
         "simpson": "simpson"
+      },
+      "all": "semua {{n}}",
+      "allLabel": "semua {{n}} mode",
+      "modesCount": "{{n}} mode",
+      "order": "orde",
+      "orders": {
+        "1": "ke-1",
+        "2": "ke-2",
+        "3": "ke-3"
+      },
+      "about": {
+        "derivative": "gradien f, sampai turunan ketiga",
+        "integral": "antiturunan, dengan + C",
+        "definite": "luas di antara dua nilai x",
+        "limit": "nilai yang didekati f di dekat suatu titik",
+        "series": "suku Maclaurin dan Taylor",
+        "partial": "gradien f dua variabel",
+        "extrema": "di mana f memuncak, turun, atau mendatar",
+        "roots": "di mana f(x) = 0",
+        "riemann": "kiri, kanan, titik tengah, Simpson"
+      }
+    },
+    "index": {
+      "intro": "delapan meja kerja. setiap jawaban tetap pasti.",
+      "free": "gratis: satu contoh terjawab di tiap bagian. pro membuka angkamu sendiri.",
+      "modes": {
+        "calculus": "grafik polinomial: gradien, garis singgung, luas",
+        "functions": "turunan, integral, limit, deret +{{n}}",
+        "primes": "apakah prima? faktor, saringan",
+        "digits": "pi, e, dan akar hingga banyak desimal",
+        "matrix": "determinan dan invers",
+        "numbers": "fpb, kpk, pembagi, basis, romawi +{{n}}",
+        "powers": "hukum, log, pertumbuhan, waktu paruh +{{n}}",
+        "counting": "susunan, peluang, deret, pola +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "tampilkan semua",
+      "oneAtATime": "satu per satu",
+      "previous": "sebelumnya",
+      "whyFirst": "kenapa ini dulu",
+      "whyNow": "kenapa ini sekarang",
+      "whyRule": "kenapa aturan ini",
+      "only": "hanya aturan ini yang diperlukan baris ini.",
+      "inside": "ini meneruskan langkah-langkah sebelumnya.",
+      "nextOrder": "ini berawal dari baris hasil langkah sebelumnya.",
+      "partialIn": "ubah {{v}}, tahan {{other}} tetap",
+      "partsTwice": "parsial dua kali, lalu selesaikan untuk integralnya",
+      "halveAngle": "turunkan pangkat dengan sudut rangkap",
+      "fallback": "aturan ini mengubah baris di kiri menjadi baris di kanan.",
+      "first": {
+        "whole": "ini aturan untuk seluruh baris. langkah kecil terjadi di dalamnya.",
+        "sum": "baris ini berisi bagian yang dijumlahkan, jadi pisahkan dulu.",
+        "product": "seluruh baris ini satu perkalian. aturan yang lebih kecil terjadi di dalamnya.",
+        "quotient": "seluruh baris ini satu pecahan. aturan yang lebih kecil terjadi di dalamnya.",
+        "chain": "bagian luar membungkus semuanya, jadi mulai dari sana lalu ke dalam.",
+        "constant-multiple": "angka biasa mengalikan seluruh baris, jadi sisihkan dulu.",
+        "partial": "tentukan huruf mana yang berubah sebelum memakai aturan apa pun.",
+        "repeat": "orde yang lebih tinggi berawal dari yang di bawahnya.",
+        "substitution": "mengganti nama satu bagian dulu membuat sisanya lebih mudah dilihat.",
+        "parts": "tidak ada aturan lebih sederhana yang cocok, jadi tukar dulu dengan yang lebih mudah."
+      },
+      "d": {
+        "constant": "tidak ada x di dalamnya, jadi tidak pernah berubah. gradiennya 0.",
+        "identity": "x naik satu untuk tiap langkah. gradiennya 1.",
+        "power": "turunkan pangkat ke depan. lalu kurangi pangkatnya satu.",
+        "constant-multiple": "ada angka biasa yang mengalikan. biarkan. ubah sisanya saja.",
+        "sum": "bagian-bagian dijumlahkan. ubah tiap bagian sendiri-sendiri.",
+        "product": "ada yang dikalikan. ubah satu, biarkan yang lain. lalu tukar, dan jumlahkan.",
+        "quotient": "satu hal dibagi dengan yang lain. ubah yang atas, biarkan yang bawah. kurangi dengan atas kali bawah yang diubah. bagi dengan bawah kuadrat.",
+        "chain": "satu hal ada di dalam yang lain. ubah bagian luar, lalu kalikan dengan perubahan bagian dalam.",
+        "exponential": "x ada di pangkat. biarkan barisnya dan kalikan dengan log basisnya.",
+        "logarithmic": "yang ini lewat logaritma. perubahan ln x adalah 1 per x.",
+        "trig": "tiap fungsi trigonometri punya perubahan yang sudah diketahui. sin jadi cos. cos jadi minus sin.",
+        "inverse-trig": "fungsi trigonometri invers punya perubahan yang sudah diketahui, ditulis sebagai pecahan.",
+        "abs": "nilai mutlak. gradiennya 1 di atas nol dan minus 1 di bawahnya.",
+        "partial": "hanya satu huruf yang berubah. anggap huruf lain seperti angka biasa.",
+        "repeat": "ambil baris yang ada dan cari gradiennya. tiap orde melakukannya sekali."
+      },
+      "i": {
+        "constant": "tidak ada x di dalamnya. tulis angkanya kali x.",
+        "power": "tambah pangkatnya satu, lalu bagi dengan pangkat baru. 1 per x menjadi ln x.",
+        "constant-multiple": "ada angka biasa yang mengalikan. biarkan. kerjakan sisanya.",
+        "sum": "bagian-bagian dijumlahkan. balikkan tiap bagian sendiri-sendiri.",
+        "table": "bentuk ini punya jawaban yang sudah diketahui, dicari seperti tabel perkalian.",
+        "linear": "ada bagian sederhana seperti 2x + 1 di dalam. pakai aturan yang sama, lalu bagi dengan angka di samping x.",
+        "substitution": "sebut satu bagian u agar baris terlihat lebih sederhana. di akhir, kembalikan.",
+        "parts": "balikkan satu bagian dan ubah yang lain, agar jadi lebih mudah. bagian yang dibalik boleh hanya 1.",
+        "partial-fractions": "pecah satu pecahan besar menjadi pecahan kecil yang mudah dibalikkan.",
+        "trig-power": "pangkat dari sin, cos, atau tan. identitas menulisnya ulang menjadi bagian yang lebih mudah.",
+        "rewrite": "hal yang sama ditulis dengan cara lain, agar ada aturan yang cocok."
       }
     }
   },
@@ -779,7 +916,8 @@
   "modules": {
     "group": {
       "everyday": "sehari-hari",
-      "study": "belajar & klasik"
+      "study": "belajar & klasik",
+      "studyShort": "belajar"
     },
     "switch": "ganti alat",
     "current": "{{name}}, ganti alat",
@@ -829,7 +967,7 @@
       "ex1": "turunan dari 3x^2 − x/2 + 5",
       "ex2": "faktor prima dari 360",
       "ex3": "50 desimal pertama π",
-      "keywords": "kalkulus, prima, matriks, digit, pi"
+      "keywords": "kalkulus, prima, matriks, digit, pi, turunan, integral, fpb"
     },
     "discrete": {
       "how": "Tulis argumen dengan huruf dan lihat apakah baris terakhir benar-benar mengikuti. Semua kasus dicoba, jadi jawabannya pasti.",
@@ -1040,6 +1178,34 @@
     "cumulative-gpa": {
       "title": "hitung GPA kumulatif",
       "keywords": "gpa keseluruhan, gpa sebelumnya, transkrip, kredit sejauh ini"
+    },
+    "fn-derivative": {
+      "title": "turunan",
+      "keywords": "kalkulus, fungsi, laju perubahan, gradien"
+    },
+    "fn-second-derivative": {
+      "title": "turunan kedua",
+      "keywords": "kalkulus, kurva, lengkungan"
+    },
+    "fn-partials": {
+      "title": "turunan parsial",
+      "keywords": "kalkulus, dua variabel"
+    },
+    "slope-of-curve": {
+      "title": "gradien kurva",
+      "keywords": "kecuraman, garis singgung, turunan"
+    },
+    "fn-integral": {
+      "title": "integral",
+      "keywords": "kalkulus, luas, antiturunan"
+    },
+    "fn-limit": {
+      "title": "limit",
+      "keywords": "kalkulus, mendekati"
+    },
+    "gcd-lcm": {
+      "title": "fpb dan kpk",
+      "keywords": "faktor persekutuan terbesar, kelipatan persekutuan terkecil, faktor"
     }
   },
   "share": {
@@ -1108,7 +1274,11 @@
       "equals": "sama dengan",
       "clear": "hapus",
       "delete": "hapus",
-      "negate": "tambah atau kurang"
+      "negate": "tanda",
+      "open": "buka",
+      "close": "tutup",
+      "power": "pangkat",
+      "root": "akar"
     },
     "why": {
       "title": "kenapa ini ada di sini?",
@@ -1176,7 +1346,59 @@
         "does": "membandingkan jumlah: sekian ini untuk sekian itu."
       }
     },
-    "unfinished": "belum selesai. terus ketik."
+    "unfinished": "belum selesai. terus ketik.",
+    "band": {
+      "ones": "di bawah {{n}}",
+      "thousands": "ribuan",
+      "millions": "jutaan",
+      "billions": "miliaran",
+      "trillions": "triliunan",
+      "lakhs": "lakh",
+      "crores": "crore"
+    },
+    "say": {
+      "plus": "tambah",
+      "minus": "kurang",
+      "times": "kali",
+      "divide": "dibagi",
+      "over": "per",
+      "power": "pangkat",
+      "percent": "persen",
+      "equals": "sama dengan",
+      "about": "sekitar",
+      "open": "buka kurung",
+      "close": "tutup kurung",
+      "root": "akar kuadrat dari",
+      "pi": "pi",
+      "to": "sampai",
+      "negative": "negatif",
+      "and": "dan"
+    },
+    "sayIt": "ucapkan",
+    "seeIt": "lihat angka ini",
+    "lineLabel": "garis bilangan dari {{min}} sampai {{max}}",
+    "copyNote": "sebelumnya: {{n}}. sama?",
+    "thisNumber": {
+      "title": "angka ini",
+      "picture": "gambar",
+      "words": "kata-kata",
+      "symbol": "simbol",
+      "written": "tulisan",
+      "inParts": "per bagian",
+      "from": "asalnya",
+      "sits": "posisinya",
+      "nearerZero": "lebih dekat ke 0 daripada ke {{end}}.",
+      "nearerEnd": "lebih dekat ke {{end}} daripada ke 0.",
+      "half": "di tengah antara 0 dan {{end}}.",
+      "atZero": "di 0.",
+      "atEnd": "di {{end}}.",
+      "about": "sekitar {{n}}.",
+      "below": "di bawah nol",
+      "thousands_other": "{{count}} ribuan",
+      "hundreds_other": "{{count}} ratusan",
+      "tens_other": "{{count}} puluhan",
+      "ones_other": "{{count}} satuan"
+    }
   },
   "logic": {
     "title": "logika",
@@ -1804,5 +2026,78 @@
     "feedback": "Kirim masukan",
     "feedbackHint": "Membuka email untuk kami. Isinya hanya antara kita dan tidak diposting di mana pun.",
     "feedbackSubject": "masukan calcCalc"
+  },
+  "header": {
+    "back": "kembali"
+  },
+  "search": {
+    "placeholder": "cari alat dan tugas",
+    "clear": "hapus pencarian",
+    "try": "coba",
+    "tryChips": {
+      "split": "bagi tagihan",
+      "derivative": "turunan",
+      "gcd": "fpb",
+      "cups": "cup ke gram",
+      "mortgage": "KPR",
+      "days": "hitung mundur"
+    },
+    "recent": "terbaru",
+    "tasks": "tugas",
+    "tools": "alat",
+    "noMatch": "belum ada yang cocok. coba kata lain.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "bantuan angka",
+      "crumb": "alat bantu ramah diskalkulia di samping angka",
+      "keywords": "diskalkulia, numerasi, tenang, angka itu sulit, nilai tempat, bacakan"
+    }
+  },
+  "numberHelp": {
+    "title": "bantuan angka",
+    "intro": "ramah diskalkulia. bantuan muncul di samping angka, di dalam tiap alat.",
+    "masterOn": "nyala. pilih yang kamu mau.",
+    "masterOff": "mati. nyalakan untuk memilih yang kamu mau.",
+    "calm": "tampilan tenang nyala, jadi kata di tombol, jawaban kira-kira, dan satu langkah satu waktu tetap tampil di sana meski dimatikan di sini.",
+    "tryIt": "coba di kalkulator",
+    "promise": "tanpa waktu, tanpa skor. jawaban tidak pernah berubah.",
+    "aboutLabel": "apa fungsi bantuan angka",
+    "about": {
+      "title": "apa fungsinya",
+      "adds": "ini hanya menambahkan. semua tombol tetap di tempatnya, dan semua jawaban tetap sama.",
+      "where": "bantuan ada di samping angka: kata-katanya, kelompoknya, jawaban kira-kira, dan posisinya di garis.",
+      "choose": "matikan bantuan mana pun di sini, kapan saja."
+    },
+    "aid": {
+      "words": {
+        "name": "angka dalam kata",
+        "line": "di bawah jawaban"
+      },
+      "bands": {
+        "name": "pita nilai tempat",
+        "line": "menamai tiap kelompok"
+      },
+      "rough": {
+        "name": "jawaban kira-kira",
+        "line": "dan posisinya"
+      },
+      "say": {
+        "name": "ucapkan kembali",
+        "line": "membacanya dengan suara"
+      },
+      "keys": {
+        "name": "kata di tombol",
+        "line": "tahan tombol untuk alasannya"
+      },
+      "copy": {
+        "name": "cek salinan",
+        "line": "menemukan digit tertukar"
+      },
+      "steps": {
+        "name": "satu langkah satu waktu",
+        "line": "kamu tekan lanjut"
+      }
+    },
+    "next": "lanjut"
   }
 }

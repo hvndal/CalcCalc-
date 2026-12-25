@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "veure els plans",
     "plusCtaTrial": "comença la prova gratuïta",
-    "plusTrialGeneric": "prova gratuïta"
+    "plusTrialGeneric": "prova gratuïta",
+    "numberHelp": "ajuda amb nombres",
+    "pickUp": "reprèn",
+    "pickUpLabel": "reprèn on ho vas deixar: {{sum}}",
+    "proCard": "lògica, laboratori, colors",
+    "calmRest": "la resta d'eines són a la cerca.",
+    "tile": {
+      "calculator": "respostes exactes",
+      "cooking": "de tasses a grams",
+      "build": "peus i polzades",
+      "money": "propina, repartir",
+      "loans": "hipoteca, TAE",
+      "dates": "dies entre dates",
+      "health": "kg o lb",
+      "school": "fraccions",
+      "fractions": "raons",
+      "grades": "mitjana ponderada",
+      "discrete": "taules de veritat",
+      "lab": "càlcul, primers",
+      "calc101": "derivades",
+      "calc102": "integrals",
+      "calc103": "parcials"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "pas {{n}} de {{total}}",
     "previewNext": "pas següent",
     "previewRoomy": "així es llegeixen unes quantes línies de paraules senzilles amb el teu espaiat.",
-    "previewTint": "així es veu la pàgina darrere les paraules amb el teu to."
+    "previewTint": "així es veu la pàgina darrere les paraules amb el teu to.",
+    "numberHelp": "ajuda amb nombres",
+    "numberHelpBody": "ajudes al costat dels nombres, pensades per a la discalcúlia.",
+    "homeFirst": "què surt primer a la primera pantalla"
   },
   "calc": {
     "clear": "AC",
@@ -269,8 +294,8 @@
     "delete": "esborra",
     "mixedForm": "mostra com a nombre mixt",
     "travelHint": "la resposta baixa ↓",
-    "exactAnswer": "Resposta exacta",
-    "decimalAnswer": "Resposta decimal",
+    "exactAnswer": "resposta exacta",
+    "decimalAnswer": "resposta decimal",
     "flipHint": "toca per girar · primer l'exacta",
     "viewExact": "mostra la resposta exacta",
     "viewDecimal": "mostra la resposta decimal",
@@ -286,7 +311,22 @@
     "historyUse": "fes servir {{line}}",
     "historyClear": "esborra l'historial",
     "historyRemove": "treu {{line}}",
-    "historySaved": "desat"
+    "historySaved": "desat",
+    "showSteps": "mostra els passos",
+    "more": "més opcions per a aquesta resposta",
+    "holdHint": "toca per canviar entre exacta i decimal, mantén per a més",
+    "menu": {
+      "copy": "copia",
+      "share": "comparteix",
+      "save": "desa"
+    },
+    "keys": {
+      "openBracket": "obre parèntesi",
+      "closeBracket": "tanca parèntesi",
+      "fraction": "fracció",
+      "power": "potència",
+      "root": "arrel"
+    }
   },
   "cooking": {
     "title": "cuina",
@@ -452,7 +492,13 @@
         "together": "estalvi en percentatge"
       }
     },
-    "uneven_many": "{{count}} persones paguen {{amount}}"
+    "uneven_many": "{{count}} persones paguen {{amount}}",
+    "seg": {
+      "split": "repartir",
+      "discount": "rebaixa",
+      "percent": "percentatge",
+      "save": "estalvi"
+    }
   },
   "school": {
     "title": "escola",
@@ -680,7 +726,7 @@
       },
       "limit": "límit",
       "series": "sèrie",
-      "partial": "sumes parcials",
+      "partial": "derivades parcials",
       "maclaurin": "sèrie de maclaurin",
       "taylor": "sèrie de taylor",
       "center": "al voltant de x =",
@@ -727,9 +773,100 @@
         "mid": "punt mitjà",
         "trap": "trapezi",
         "simpson": "simpson"
+      },
+      "all": "tots {{n}}",
+      "allLabel": "tots els {{n}} modes",
+      "modesCount": "{{n}} modes",
+      "order": "ordre",
+      "orders": {
+        "1": "1a",
+        "2": "2a",
+        "3": "3a"
+      },
+      "about": {
+        "derivative": "pendent de f, fins a la tercera",
+        "integral": "primitiva, amb + C",
+        "definite": "àrea entre dos valors de x",
+        "limit": "a què s'acosta f prop d'un punt",
+        "series": "termes de maclaurin i taylor",
+        "partial": "pendents d'una f de dues variables",
+        "extrema": "on f puja al màxim, baixa o s'aplana",
+        "roots": "on f(x) = 0",
+        "riemann": "esquerra, dreta, punt mitjà, simpson"
       }
     },
-    "digitsCount_many": "{{count}} dígits"
+    "digitsCount_many": "{{count}} dígits",
+    "index": {
+      "intro": "vuit taules de treball. cada resposta es manté exacta.",
+      "free": "gratis: un exemple resolt a cadascuna. pro desbloqueja els teus nombres.",
+      "modes": {
+        "calculus": "grafica un polinomi: pendent, tangent, àrea",
+        "functions": "derivada, integral, límit, sèrie +{{n}}",
+        "primes": "és primer? factors, garbell",
+        "digits": "pi, e i arrels amb molts decimals",
+        "matrix": "determinant i inversa",
+        "numbers": "MCD, mcm, divisors, bases, romans +{{n}}",
+        "powers": "lleis, logs, creixement, semivida +{{n}}",
+        "counting": "ordenacions, atzar, sèries, patrons +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "mostra-ho tot",
+      "oneAtATime": "d'un en un",
+      "previous": "anterior",
+      "whyFirst": "per què això primer",
+      "whyNow": "per què això ara",
+      "whyRule": "per què aquesta regla",
+      "only": "és l'única regla que necessita aquesta línia.",
+      "inside": "continua a partir dels passos anteriors.",
+      "nextOrder": "parteix de la línia que ha fet el pas anterior.",
+      "partialIn": "canvia {{v}}, deixa {{other}} quiet",
+      "partsTwice": "per parts dues vegades i després aïlla la integral",
+      "halveAngle": "redueix la potència amb l'angle doble",
+      "fallback": "aquesta regla converteix la línia de l'esquerra en la de la dreta.",
+      "first": {
+        "whole": "aquesta és la regla de tota la línia. els passos petits passen a dins.",
+        "sum": "la línia són parts sumades, així que separa-la abans de res.",
+        "product": "tota la línia és una sola multiplicació. les regles petites passen a dins.",
+        "quotient": "tota la línia és una sola fracció. les regles petites passen a dins.",
+        "chain": "la part de fora ho embolcalla tot, així que comença per allà i ves cap a dins.",
+        "constant-multiple": "el nombre sol multiplica tota la línia, així que aparta'l primer.",
+        "partial": "decideix quina lletra es mou abans d'usar cap regla.",
+        "repeat": "un ordre superior parteix del de sota.",
+        "substitution": "canviar primer el nom d'un tros fa que la resta es vegi més fàcil.",
+        "parts": "cap regla més simple encaixa amb tota la línia, així que primer canvia-la per una de més fàcil."
+      },
+      "d": {
+        "constant": "no hi ha cap x, així que no canvia mai. el pendent és 0.",
+        "identity": "x puja u a cada pas. el pendent és 1.",
+        "power": "baixa l'exponent al davant. després resta u a l'exponent.",
+        "constant-multiple": "un nombre sol multiplica. conserva'l. canvia només la resta.",
+        "sum": "hi ha parts sumades. canvia cada part per separat.",
+        "product": "hi ha coses multiplicades. canvia'n una i conserva la resta. després a l'inrevés, i suma.",
+        "quotient": "una cosa es divideix per una altra. canvia la de dalt i conserva la de baix. resta la de dalt per la de baix canviada. divideix per la de baix al quadrat.",
+        "chain": "una cosa és dins d'una altra. canvia la de fora i multiplica pel canvi de la de dins.",
+        "exponential": "x és a l'exponent. conserva la línia i multiplica pel logaritme de la base.",
+        "logarithmic": "aquesta passa pels logaritmes. el canvi de ln x és 1 sobre x.",
+        "trig": "cada funció trigonomètrica té un canvi conegut. sin passa a ser cos. cos passa a ser menys sin.",
+        "inverse-trig": "una funció trigonomètrica inversa té un canvi conegut, escrit com a fracció.",
+        "abs": "valor absolut. el pendent és 1 per sobre de zero i menys 1 per sota.",
+        "partial": "només es mou una lletra. tracta les altres com a nombres.",
+        "repeat": "agafa la línia que tens i troba'n el pendent. cada ordre ho fa una vegada."
+      },
+      "i": {
+        "constant": "no hi ha cap x. escriu el nombre per x.",
+        "power": "puja u a l'exponent i divideix pel nou exponent. 1 sobre x passa a ser ln de x.",
+        "constant-multiple": "un nombre sol multiplica. conserva'l. treballa la resta.",
+        "sum": "hi ha parts sumades. desfés cada part per separat.",
+        "table": "aquesta forma té una resposta coneguda, que es consulta com les taules de multiplicar.",
+        "linear": "a dins hi ha un tros simple com 2x + 1. fes servir la mateixa regla i divideix pel nombre del costat de x.",
+        "substitution": "anomena u un tros perquè la línia sembli més simple. al final, torna'l a posar.",
+        "parts": "desfés un tros i canvia l'altre per obtenir-ne un de més fàcil. el tros que desfàs pot ser només 1.",
+        "partial-fractions": "parteix una fracció gran en petites, fàcils de desfer.",
+        "trig-power": "una potència de sin, cos o tan. una identitat la reescriu en trossos més fàcils.",
+        "rewrite": "el mateix escrit d'una altra manera, perquè hi encaixi una regla."
+      }
+    }
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -782,7 +919,8 @@
   "modules": {
     "group": {
       "everyday": "dia a dia",
-      "study": "estudi i clàssics"
+      "study": "estudi i clàssics",
+      "studyShort": "estudi"
     },
     "switch": "canvia d'eina",
     "current": "{{name}}, canvia d'eina",
@@ -832,7 +970,7 @@
       "ex1": "derivada de 3x^2 − x/2 + 5",
       "ex2": "factors primers de 360",
       "ex3": "els primers 50 decimals de π",
-      "keywords": "càlcul, primers, matriu, dígits, pi"
+      "keywords": "càlcul, primers, matriu, dígits, pi, derivada, integral, mcd"
     },
     "discrete": {
       "how": "Escriu un argument amb lletres i mira si l'última línia es dedueix de debò. Es proven tots els casos, així que la resposta és segura.",
@@ -1043,6 +1181,34 @@
     "cumulative-gpa": {
       "title": "calcula una mitjana acumulada (GPA)",
       "keywords": "mitjana global, mitjana anterior, expedient, crèdits fins ara"
+    },
+    "fn-derivative": {
+      "title": "derivada",
+      "keywords": "càlcul, funció, ritme de canvi, pendent"
+    },
+    "fn-second-derivative": {
+      "title": "segona derivada",
+      "keywords": "càlcul, corba, curvatura"
+    },
+    "fn-partials": {
+      "title": "derivades parcials",
+      "keywords": "càlcul, dues variables"
+    },
+    "slope-of-curve": {
+      "title": "pendent d'una corba",
+      "keywords": "inclinació, recta tangent, derivada"
+    },
+    "fn-integral": {
+      "title": "integral",
+      "keywords": "càlcul, àrea, primitiva"
+    },
+    "fn-limit": {
+      "title": "límit",
+      "keywords": "càlcul, s'acosta"
+    },
+    "gcd-lcm": {
+      "title": "MCD i mcm",
+      "keywords": "màxim comú divisor, mínim comú múltiple, factors"
     }
   },
   "share": {
@@ -1112,7 +1278,11 @@
       "equals": "igual",
       "clear": "esborra",
       "delete": "esborra",
-      "negate": "més o menys"
+      "negate": "signe",
+      "open": "obre",
+      "close": "tanca",
+      "power": "potència",
+      "root": "arrel"
     },
     "why": {
       "title": "per què és aquí això?",
@@ -1180,7 +1350,67 @@
         "does": "compara quantitats: tant d'això per tant d'allò."
       }
     },
-    "unfinished": "encara no és acabat. continua escrivint."
+    "unfinished": "encara no és acabat. continua escrivint.",
+    "band": {
+      "ones": "menys de {{n}}",
+      "thousands": "milers",
+      "millions": "milions",
+      "billions": "milers de milions",
+      "trillions": "bilions",
+      "lakhs": "lakhs",
+      "crores": "crores"
+    },
+    "say": {
+      "plus": "més",
+      "minus": "menys",
+      "times": "per",
+      "divide": "dividit per",
+      "over": "sobre",
+      "power": "elevat a",
+      "percent": "per cent",
+      "equals": "igual a",
+      "about": "aproximadament",
+      "open": "obre parèntesi",
+      "close": "tanca parèntesi",
+      "root": "arrel quadrada de",
+      "pi": "pi",
+      "to": "a",
+      "negative": "negatiu",
+      "and": "i"
+    },
+    "sayIt": "digues-ho",
+    "seeIt": "mira aquest nombre",
+    "lineLabel": "recta numèrica de {{min}} a {{max}}",
+    "copyNote": "abans: {{n}}. és igual?",
+    "thisNumber": {
+      "title": "aquest nombre",
+      "picture": "imatge",
+      "words": "paraules",
+      "symbol": "símbol",
+      "written": "escrit",
+      "inParts": "per parts",
+      "from": "d'on ha sortit",
+      "sits": "on se situa",
+      "nearerZero": "més a prop de 0 que de {{end}}.",
+      "nearerEnd": "més a prop de {{end}} que de 0.",
+      "half": "a mig camí entre 0 i {{end}}.",
+      "atZero": "a 0.",
+      "atEnd": "a {{end}}.",
+      "about": "aproximadament {{n}}.",
+      "below": "sota zero",
+      "thousands_many": "{{count}} de milers",
+      "thousands_one": "{{count}} miler",
+      "thousands_other": "{{count}} milers",
+      "hundreds_many": "{{count}} de centenes",
+      "hundreds_one": "{{count}} centena",
+      "hundreds_other": "{{count}} centenes",
+      "tens_many": "{{count}} de desenes",
+      "tens_one": "{{count}} desena",
+      "tens_other": "{{count}} desenes",
+      "ones_many": "{{count}} de unitats",
+      "ones_one": "{{count}} unitat",
+      "ones_other": "{{count}} unitats"
+    }
   },
   "logic": {
     "title": "lògica",
@@ -1823,5 +2053,78 @@
     "feedback": "Envia comentaris",
     "feedbackHint": "Obre un correu electrònic per a nosaltres. Queda entre nosaltres i no es publica enlloc.",
     "feedbackSubject": "Comentaris sobre calcCalc"
+  },
+  "header": {
+    "back": "enrere"
+  },
+  "search": {
+    "placeholder": "cerca eines i tasques",
+    "clear": "esborra la cerca",
+    "try": "prova",
+    "tryChips": {
+      "split": "reparteix el compte",
+      "derivative": "derivada",
+      "gcd": "mcd",
+      "cups": "de tasses a grams",
+      "mortgage": "hipoteca",
+      "days": "dies fins a"
+    },
+    "recent": "recents",
+    "tasks": "tasques",
+    "tools": "eines",
+    "noMatch": "encara no hi ha res que hi coincideixi. prova altres paraules.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "ajuda amb nombres",
+      "crumb": "ajudes al costat dels nombres, pensades per a la discalcúlia",
+      "keywords": "discalcúlia, numeració, calma, els números costen, valor posicional, llegir en veu alta"
+    }
+  },
+  "numberHelp": {
+    "title": "ajuda amb nombres",
+    "intro": "pensada per a la discalcúlia. l'ajuda surt al costat del nombre, dins de cada eina.",
+    "masterOn": "activada. tria el que vulguis.",
+    "masterOff": "desactivada. activa-la per triar el que vulguis.",
+    "calm": "la vista calma està activada, així que les paraules a les tecles, la resposta aproximada i un pas cada cop hi surten encara que aquí estiguin desactivats.",
+    "tryIt": "prova-ho a la calculadora",
+    "promise": "sense cronòmetres ni puntuacions. les respostes no canvien mai.",
+    "aboutLabel": "què fa l'ajuda amb nombres",
+    "about": {
+      "title": "què fa",
+      "adds": "només afegeix. cada tecla es queda al seu lloc i cada resposta és la mateixa.",
+      "where": "l'ajuda és al costat del nombre: en paraules, en grups, una resposta aproximada i on cau en una recta.",
+      "choose": "pots desactivar qualsevol ajuda aquí, quan vulguis."
+    },
+    "aid": {
+      "words": {
+        "name": "nombre en paraules",
+        "line": "sota la resposta"
+      },
+      "bands": {
+        "name": "franges de posició",
+        "line": "anomena cada grup"
+      },
+      "rough": {
+        "name": "resposta aproximada",
+        "line": "i on se situa"
+      },
+      "say": {
+        "name": "digues-m'ho",
+        "line": "ho llegeix en veu alta"
+      },
+      "keys": {
+        "name": "paraules a les tecles",
+        "line": "mantén per saber per què"
+      },
+      "copy": {
+        "name": "revisió de còpia",
+        "line": "detecta xifres girades"
+      },
+      "steps": {
+        "name": "un pas cada cop",
+        "line": "tu prems següent"
+      }
+    },
+    "next": "següent"
   }
 }

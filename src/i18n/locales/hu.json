@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "csomagok",
     "plusCtaTrial": "ingyenes próba indítása",
-    "plusTrialGeneric": "ingyenes próba"
+    "plusTrialGeneric": "ingyenes próba",
+    "numberHelp": "számsegítő",
+    "pickUp": "folytatás",
+    "pickUpLabel": "folytasd, ahol abbahagytad: {{sum}}",
+    "proCard": "logika, labor, színek",
+    "calmRest": "a többi eszközt a keresőben találod.",
+    "tile": {
+      "calculator": "pontos válaszok",
+      "cooking": "csésze grammba",
+      "build": "láb és hüvelyk",
+      "money": "borravaló, osztás",
+      "loans": "jelzálog, THM",
+      "dates": "napok száma",
+      "health": "kg vagy font",
+      "school": "törtek",
+      "fractions": "arányok",
+      "grades": "GPA, súlyozott",
+      "discrete": "igazságtáblák",
+      "lab": "analízis, prímek",
+      "calc101": "deriváltak",
+      "calc102": "integrálok",
+      "calc103": "parciálisok"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "{{n}}. lépés, összesen {{total}}",
     "previewNext": "következő lépés",
     "previewRoomy": "így olvasható néhány sor egyszerű szavakkal a te térközöddel.",
-    "previewTint": "így néz ki az oldal a szavak mögött a te árnyalatoddal."
+    "previewTint": "így néz ki az oldal a szavak mögött a te árnyalatoddal.",
+    "numberHelp": "számsegítő",
+    "numberHelpBody": "diszkalkuliabarát segítségek a számok mellett.",
+    "homeFirst": "mi legyen elöl az első képernyőn"
   },
   "calc": {
     "clear": "AC",
@@ -286,7 +311,22 @@
     "historyUse": "{{line}} használata",
     "historyClear": "előzmények törlése",
     "historyRemove": "{{line}} eltávolítása",
-    "historySaved": "mentve"
+    "historySaved": "mentve",
+    "showSteps": "lépések mutatása",
+    "more": "több ehhez a válaszhoz",
+    "holdHint": "koppints: pontos vagy tizedes, tartsd nyomva a többiért",
+    "menu": {
+      "copy": "másolás",
+      "share": "megosztás",
+      "save": "mentés"
+    },
+    "keys": {
+      "openBracket": "nyitó zár.",
+      "closeBracket": "záró zár.",
+      "fraction": "tört",
+      "power": "hatvány",
+      "root": "gyök"
+    }
   },
   "cooking": {
     "title": "főzés",
@@ -450,6 +490,12 @@
         "next": "következő kedvezmény",
         "together": "megtakarítás százalékban"
       }
+    },
+    "seg": {
+      "split": "osztás",
+      "discount": "leárazás",
+      "percent": "százalék",
+      "save": "spórolás"
     }
   },
   "school": {
@@ -678,7 +724,7 @@
       },
       "limit": "határérték",
       "series": "sor",
-      "partial": "részletösszegek",
+      "partial": "parciális deriváltak",
       "maclaurin": "maclaurin-sor",
       "taylor": "taylor-sor",
       "center": "x = körül",
@@ -725,6 +771,97 @@
         "mid": "középső",
         "trap": "trapéz",
         "simpson": "simpson"
+      },
+      "all": "összes: {{n}}",
+      "allLabel": "összes mód: {{n}}",
+      "modesCount": "{{n}} mód",
+      "order": "rend",
+      "orders": {
+        "1": "1.",
+        "2": "2.",
+        "3": "3."
+      },
+      "about": {
+        "derivative": "f meredeksége, a harmadik rendig",
+        "integral": "primitív függvény, + C-vel",
+        "definite": "a terület két x érték között",
+        "limit": "amihez f közelít egy pont körül",
+        "series": "maclaurin- és taylor-tagok",
+        "partial": "kétváltozós f meredekségei",
+        "extrema": "ahol f csúcsos, mélyül vagy ellaposodik",
+        "roots": "ahol f(x) = 0",
+        "riemann": "bal, jobb, középpont, simpson"
+      }
+    },
+    "index": {
+      "intro": "nyolc munkapad. minden válasz pontos marad.",
+      "free": "ingyen: mindegyikben egy kidolgozott példa. a saját számaidhoz pro kell.",
+      "modes": {
+        "calculus": "polinom grafikonja: meredekség, érintő, terület",
+        "functions": "derivált, integrál, határérték, sor +{{n}}",
+        "primes": "prím-e? tényezők, szita",
+        "digits": "pi, e és gyökök sok jegyig",
+        "matrix": "determináns és inverz",
+        "numbers": "lnko, lkkt, osztók, alapok, római +{{n}}",
+        "powers": "azonosságok, log, növekedés, felezés +{{n}}",
+        "counting": "elrendezés, esély, sor, mintázat +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "az összes mutatása",
+      "oneAtATime": "egyenként",
+      "previous": "előző",
+      "whyFirst": "miért ez először",
+      "whyNow": "miért most ez",
+      "whyRule": "miért ez a szabály",
+      "only": "ehhez a sorhoz csak ez a szabály kell.",
+      "inside": "az előző lépésekből halad tovább.",
+      "nextOrder": "az előző lépésben kapott sorból indul.",
+      "partialIn": "{{v}} változik, {{other}} marad",
+      "partsTwice": "kétszer parciálisan, majd oldd meg az integrálra",
+      "halveAngle": "felezd a hatványt a kétszeres szöggel",
+      "fallback": "ez a szabály a bal oldali sorból a jobb oldalit készíti el.",
+      "first": {
+        "whole": "ez a szabály az egész sorra vonatkozik. a kisebb lépések ezen belül történnek.",
+        "sum": "a sor összeadott részekből áll, ezért először bontsd szét.",
+        "product": "az egész sor egyetlen szorzás. a kisebb szabályok ezen belül jönnek.",
+        "quotient": "az egész sor egyetlen tört. a kisebb szabályok ezen belül jönnek.",
+        "chain": "a külső mindent körülölel, ezért onnan indulj, és haladj befelé.",
+        "constant-multiple": "a sima szám az egész sort szorozza, ezért előbb tedd félre.",
+        "partial": "szabály előtt döntsd el, melyik betű változik.",
+        "repeat": "a magasabb rend az alatta lévőből indul.",
+        "substitution": "ha előbb átnevezel egy részt, a többi könnyebben átlátható.",
+        "parts": "egyszerűbb szabály nem illik az egész sorra, ezért előbb cseréld könnyebbre."
+      },
+      "d": {
+        "constant": "nincs benne x, ezért sosem változik. a meredeksége 0.",
+        "identity": "x minden lépéssel eggyel nő. a meredeksége 1.",
+        "power": "hozd előre a kitevőt. aztán csökkentsd a kitevőt eggyel.",
+        "constant-multiple": "egy sima szám szoroz. tartsd meg. csak a többit változtasd.",
+        "sum": "összeadott részek. mindegyiket külön változtasd.",
+        "product": "szorzás van. egyiket változtasd, a másikat tartsd meg. aztán fordítva, és add össze.",
+        "quotient": "egyik a másikkal osztva. változtasd a felsőt, tartsd az alsót. vond ki a felső szorozva a megváltoztatott alsóval. oszd el az alsó négyzetével.",
+        "chain": "egyik dolog a másikban ül. változtasd a külsőt, majd szorozd a belső változásával.",
+        "exponential": "x a kitevőben van. tartsd meg a sort, és szorozd az alap logaritmusával.",
+        "logarithmic": "ez logaritmuson át megy. ln x változása 1 per x.",
+        "trig": "minden szögfüggvény változása ismert. sin-ből cos lesz. cos-ból mínusz sin.",
+        "inverse-trig": "az inverz szögfüggvény változása ismert, törtként írva.",
+        "abs": "abszolút érték. a meredekség nulla felett 1, alatta mínusz 1.",
+        "partial": "csak egy betű mozog. a többit kezeld sima számként.",
+        "repeat": "vedd a meglévő sort, és keresd a meredekségét. minden rend ezt egyszer teszi meg."
+      },
+      "i": {
+        "constant": "nincs benne x. írd a számot x-szel szorozva.",
+        "power": "növeld a kitevőt eggyel, majd oszd az új kitevővel. 1 per x-ből ln x lesz.",
+        "constant-multiple": "egy sima szám szoroz. tartsd meg. dolgozz a többin.",
+        "sum": "összeadott részek. mindegyiket külön fejtsd vissza.",
+        "table": "ennek az alaknak ismert a válasza, úgy keresed ki, mint a szorzótáblát.",
+        "linear": "egy egyszerű rész, például 2x + 1 van belül. ugyanaz a szabály, majd oszd az x melletti számmal.",
+        "substitution": "egy részt nevezz u-nak, hogy egyszerűbb legyen a sor. a végén írd vissza.",
+        "parts": "egyik részt fejtsd vissza, a másikat változtasd, hogy könnyebb legyen. a visszafejtett rész lehet csak 1 is.",
+        "partial-fractions": "bontsd a nagy törtet kicsikre, amelyeket könnyű visszafejteni.",
+        "trig-power": "sin, cos vagy tan hatványa. egy azonosság könnyebb részekre írja át.",
+        "rewrite": "ugyanaz másképp leírva, hogy illjen rá egy szabály."
       }
     }
   },
@@ -779,7 +916,8 @@
   "modules": {
     "group": {
       "everyday": "hétköznapi",
-      "study": "tanulás és klasszikusok"
+      "study": "tanulás és klasszikusok",
+      "studyShort": "tanulás"
     },
     "switch": "eszköz váltása",
     "current": "{{name}}, eszköz váltása",
@@ -829,7 +967,7 @@
       "ex1": "3x^2 − x/2 + 5 deriváltja",
       "ex2": "360 prímtényezői",
       "ex3": "a π első 50 tizedesjegye",
-      "keywords": "analízis, prímek, mátrix, számjegyek, pi"
+      "keywords": "analízis, prímek, mátrix, számjegyek, pi, derivált, integrál, lnko"
     },
     "discrete": {
       "how": "Írj le egy érvelést betűkkel, és nézd meg, hogy az utolsó sor tényleg következik-e. Minden esetet végigpróbál, így a válasz biztos.",
@@ -1040,6 +1178,34 @@
     "cumulative-gpa": {
       "title": "számold ki az összesített GPA-t",
       "keywords": "teljes gpa, korábbi gpa, leckekönyv, eddigi kreditek"
+    },
+    "fn-derivative": {
+      "title": "derivált",
+      "keywords": "analízis, függvény, változás üteme, meredekség"
+    },
+    "fn-second-derivative": {
+      "title": "második derivált",
+      "keywords": "analízis, görbe, hajlás"
+    },
+    "fn-partials": {
+      "title": "parciális deriváltak",
+      "keywords": "analízis, két változó"
+    },
+    "slope-of-curve": {
+      "title": "görbe meredeksége",
+      "keywords": "meredekség, érintő, derivált"
+    },
+    "fn-integral": {
+      "title": "integrál",
+      "keywords": "analízis, terület, primitív függvény"
+    },
+    "fn-limit": {
+      "title": "határérték",
+      "keywords": "analízis, közelít"
+    },
+    "gcd-lcm": {
+      "title": "lnko és lkkt",
+      "keywords": "legnagyobb közös osztó, legkisebb közös többszörös, tényezők"
     }
   },
   "share": {
@@ -1108,7 +1274,11 @@
       "equals": "egyenlő",
       "clear": "törlés",
       "delete": "törlés",
-      "negate": "plusz vagy mínusz"
+      "negate": "előjel",
+      "open": "nyit",
+      "close": "zár",
+      "power": "hatvány",
+      "root": "gyök"
     },
     "why": {
       "title": "miért van itt ez?",
@@ -1176,7 +1346,63 @@
         "does": "mennyiségeket hasonlít össze: ennyi ebből annyi abból."
       }
     },
-    "unfinished": "még nincs kész. írj tovább."
+    "unfinished": "még nincs kész. írj tovább.",
+    "band": {
+      "ones": "{{n}} alatt",
+      "thousands": "ezresek",
+      "millions": "milliók",
+      "billions": "milliárdok",
+      "trillions": "billiók",
+      "lakhs": "lakh",
+      "crores": "crore"
+    },
+    "say": {
+      "plus": "plusz",
+      "minus": "mínusz",
+      "times": "szorozva",
+      "divide": "osztva",
+      "over": "per",
+      "power": "a hatványon",
+      "percent": "százalék",
+      "equals": "egyenlő",
+      "about": "körülbelül",
+      "open": "zárójel nyílik",
+      "close": "zárójel bezárul",
+      "root": "négyzetgyök",
+      "pi": "pi",
+      "to": "aránya",
+      "negative": "negatív",
+      "and": "egész"
+    },
+    "sayIt": "mondd ki",
+    "seeIt": "nézd meg ezt a számot",
+    "lineLabel": "számegyenes {{min}} és {{max}} között",
+    "copyNote": "korábban: {{n}}. ugyanaz?",
+    "thisNumber": {
+      "title": "ez a szám",
+      "picture": "kép",
+      "words": "szavakkal",
+      "symbol": "jellel",
+      "written": "írásban",
+      "inParts": "részekre bontva",
+      "from": "honnan jött",
+      "sits": "hol helyezkedik el",
+      "nearerZero": "a 0-hoz közelebb, mint ehhez: {{end}}.",
+      "nearerEnd": "ehhez közelebb, mint a 0-hoz: {{end}}.",
+      "half": "félúton: 0 és {{end}} között.",
+      "atZero": "pont a 0-nál.",
+      "atEnd": "pont itt: {{end}}.",
+      "about": "körülbelül {{n}}.",
+      "below": "nulla alatt",
+      "thousands_one": "{{count}} ezres",
+      "thousands_other": "{{count}} ezres",
+      "hundreds_one": "{{count}} százas",
+      "hundreds_other": "{{count}} százas",
+      "tens_one": "{{count}} tízes",
+      "tens_other": "{{count}} tízes",
+      "ones_one": "{{count}} egyes",
+      "ones_other": "{{count}} egyes"
+    }
   },
   "logic": {
     "title": "logika",
@@ -1804,5 +2030,78 @@
     "feedback": "Visszajelzés küldése",
     "feedbackHint": "Megnyit egy e-mailt nekünk. Köztünk marad, és sehol nem jelenik meg.",
     "feedbackSubject": "calcCalc visszajelzés"
+  },
+  "header": {
+    "back": "vissza"
+  },
+  "search": {
+    "placeholder": "keresés eszközök és feladatok között",
+    "clear": "keresés törlése",
+    "try": "próbáld",
+    "tryChips": {
+      "split": "számla elosztása",
+      "derivative": "derivált",
+      "gcd": "lnko",
+      "cups": "csésze grammba",
+      "mortgage": "jelzálog",
+      "days": "napok eddig"
+    },
+    "recent": "legutóbbi",
+    "tasks": "feladatok",
+    "tools": "eszközök",
+    "noMatch": "erre még nincs találat. próbálj más szavakat.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "számsegítő",
+      "crumb": "diszkalkuliabarát segítségek a számok mellett",
+      "keywords": "diszkalkulia, számolás, nyugodt, nehezek a számok, helyiérték, felolvasás"
+    }
+  },
+  "numberHelp": {
+    "title": "számsegítő",
+    "intro": "diszkalkuliabarát. a segítség minden eszközben a szám mellett jelenik meg.",
+    "masterOn": "be. válaszd ki, mit szeretnél.",
+    "masterOff": "ki. kapcsold be, hogy választhass.",
+    "calm": "a nyugodt nézet be van kapcsolva, ezért a szavak a gombokon, a becsült válasz és az egyszerre egy lépés ott akkor is látszik, ha itt ki van kapcsolva.",
+    "tryIt": "próbáld ki a számológépen",
+    "promise": "nincs időzítő, nincs pontszám. a válaszok nem változnak.",
+    "aboutLabel": "mit csinál a számsegítő",
+    "about": {
+      "title": "mit csinál",
+      "adds": "csak hozzáad. minden gomb a helyén marad, és minden válasz ugyanaz.",
+      "where": "a segítség a szám mellett van: szavakkal, csoportokkal, becsült válasszal és a helyével a számegyenesen.",
+      "choose": "bármelyik segítséget bármikor kikapcsolhatod itt."
+    },
+    "aid": {
+      "words": {
+        "name": "szám szavakkal",
+        "line": "a válasz alatt"
+      },
+      "bands": {
+        "name": "helyiérték-sávok",
+        "line": "minden csoportot megnevez"
+      },
+      "rough": {
+        "name": "becsült válasz",
+        "line": "és hogy hol van"
+      },
+      "say": {
+        "name": "mondd vissza",
+        "line": "hangosan felolvassa"
+      },
+      "keys": {
+        "name": "szavak a gombokon",
+        "line": "tartsd nyomva: miért"
+      },
+      "copy": {
+        "name": "másolás-ellenőrzés",
+        "line": "észreveszi a felcserélést"
+      },
+      "steps": {
+        "name": "egyszerre egy lépés",
+        "line": "te nyomod a következőt"
+      }
+    },
+    "next": "tovább"
   }
 }

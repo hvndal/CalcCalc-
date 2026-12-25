@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "bekijk abonnementen",
     "plusCtaTrial": "start gratis proefperiode",
-    "plusTrialGeneric": "gratis proefperiode"
+    "plusTrialGeneric": "gratis proefperiode",
+    "numberHelp": "rekenhulp",
+    "pickUp": "ga verder",
+    "pickUpLabel": "ga verder waar je was: {{sum}}",
+    "proCard": "logica, lab, kleuren",
+    "calmRest": "alle andere tools vind je via zoeken.",
+    "tile": {
+      "calculator": "exacte antwoorden",
+      "cooking": "cups naar gram",
+      "build": "voet & inches",
+      "money": "fooi & splitsen",
+      "loans": "hypotheek, JKP",
+      "dates": "dagen ertussen",
+      "health": "kg of lb",
+      "school": "breuken",
+      "fractions": "verhoudingen",
+      "grades": "GPA, gewogen",
+      "discrete": "waarheidstabellen",
+      "lab": "analyse en meer",
+      "calc101": "afgeleiden",
+      "calc102": "integralen",
+      "calc103": "partiële afgeleiden"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "stap {{n}} van {{total}}",
     "previewNext": "volgende stap",
     "previewRoomy": "zo lezen een paar regels gewone woorden met jouw spatiëring.",
-    "previewTint": "zo ziet de pagina eruit achter de woorden met jouw tint."
+    "previewTint": "zo ziet de pagina eruit achter de woorden met jouw tint.",
+    "numberHelp": "rekenhulp",
+    "numberHelpBody": "dyscalculievriendelijke hulpjes naast de getallen.",
+    "homeFirst": "wat bovenaan het eerste scherm staat"
   },
   "calc": {
     "clear": "AC",
@@ -269,8 +294,8 @@
     "delete": "verwijder",
     "mixedForm": "toon als gemengd getal",
     "travelHint": "antwoord gaat naar beneden ↓",
-    "exactAnswer": "Exact antwoord",
-    "decimalAnswer": "Decimaal antwoord",
+    "exactAnswer": "exact antwoord",
+    "decimalAnswer": "decimaal antwoord",
     "flipHint": "tik om te wisselen · exact eerst",
     "viewExact": "toon exact antwoord",
     "viewDecimal": "toon decimaal antwoord",
@@ -286,7 +311,22 @@
     "historyUse": "gebruik {{line}}",
     "historyClear": "geschiedenis wissen",
     "historyRemove": "verwijder {{line}}",
-    "historySaved": "bewaard"
+    "historySaved": "bewaard",
+    "showSteps": "toon stappen",
+    "more": "meer bij dit antwoord",
+    "holdHint": "tik voor exact of decimaal, houd vast voor meer",
+    "menu": {
+      "copy": "kopieer",
+      "share": "deel",
+      "save": "bewaar"
+    },
+    "keys": {
+      "openBracket": "haakje open",
+      "closeBracket": "haakje dicht",
+      "fraction": "breuk",
+      "power": "macht",
+      "root": "wortel"
+    }
   },
   "cooking": {
     "title": "koken",
@@ -450,6 +490,12 @@
         "next": "volgende korting",
         "together": "bespaard als percentage"
       }
+    },
+    "seg": {
+      "split": "splitsen",
+      "discount": "korting",
+      "percent": "procent",
+      "save": "besparing"
     }
   },
   "school": {
@@ -678,7 +724,7 @@
       },
       "limit": "limiet",
       "series": "reeks",
-      "partial": "partiële",
+      "partial": "partiële afgeleiden",
       "maclaurin": "maclaurinreeks",
       "taylor": "taylorreeks",
       "center": "rond x =",
@@ -725,6 +771,97 @@
         "mid": "middelpunt",
         "trap": "trapezium",
         "simpson": "simpson"
+      },
+      "all": "alle {{n}}",
+      "allLabel": "alle {{n}} modi",
+      "modesCount": "{{n}} modi",
+      "order": "orde",
+      "orders": {
+        "1": "1e",
+        "2": "2e",
+        "3": "3e"
+      },
+      "about": {
+        "derivative": "helling van f, tot de derde",
+        "integral": "primitieve functie, met + C",
+        "definite": "oppervlakte tussen twee x-waarden",
+        "limit": "wat f nadert bij een punt",
+        "series": "maclaurin- en taylortermen",
+        "partial": "hellingen van f met twee variabelen",
+        "extrema": "waar f piekt, daalt of vlak is",
+        "roots": "waar f(x) = 0",
+        "riemann": "links, rechts, midden, simpson"
+      }
+    },
+    "index": {
+      "intro": "acht werkbanken. elk antwoord blijft exact.",
+      "free": "gratis: in elk één uitgewerkt voorbeeld. met pro gebruik je eigen getallen.",
+      "modes": {
+        "calculus": "teken een polynoom: helling, raaklijn, oppervlakte",
+        "functions": "afgeleide, integraal, limiet, reeks +{{n}}",
+        "primes": "is het een priemgetal? factoren, zeef",
+        "digits": "pi, e en wortels met veel decimalen",
+        "matrix": "determinant en inverse",
+        "numbers": "ggd, kgv, delers, talstelsels, romeins +{{n}}",
+        "powers": "regels, logaritmen, groei, halfwaardetijd +{{n}}",
+        "counting": "rangschikken, kans, reeks, patroon +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "toon alles",
+      "oneAtATime": "één tegelijk",
+      "previous": "vorige",
+      "whyFirst": "waarom dit eerst",
+      "whyNow": "waarom dit nu",
+      "whyRule": "waarom deze regel",
+      "only": "dit is de enige regel die deze uitdrukking nodig heeft.",
+      "inside": "dit gaat verder op de stappen ervoor.",
+      "nextOrder": "dit begint bij de regel uit de vorige stap.",
+      "partialIn": "verander {{v}}, houd {{other}} vast",
+      "partsTwice": "twee keer partieel integreren, dan de integraal oplossen",
+      "halveAngle": "halveer de macht met de dubbele hoek",
+      "fallback": "deze regel maakt van de linkerkant de rechterkant.",
+      "first": {
+        "whole": "dit is de regel voor de hele uitdrukking. kleinere stappen gebeuren daarbinnen.",
+        "sum": "de uitdrukking is een optelling, dus splits die eerst.",
+        "product": "de hele uitdrukking is één vermenigvuldiging. de kleinere regels komen daarbinnen.",
+        "quotient": "de hele uitdrukking is één breuk. de kleinere regels komen daarbinnen.",
+        "chain": "de buitenkant omvat alles, dus begin daar en werk naar binnen.",
+        "constant-multiple": "het getal vermenigvuldigt de hele uitdrukking, dus zet het eerst apart.",
+        "partial": "bepaal eerst welke letter verandert, vóór je een regel gebruikt.",
+        "repeat": "een hogere orde begint bij de orde eronder.",
+        "substitution": "een stuk eerst een andere naam geven maakt de rest duidelijker.",
+        "parts": "geen eenvoudigere regel past, dus ruil het eerst in voor iets makkelijkers."
+      },
+      "d": {
+        "constant": "er zit geen x in, dus het verandert nooit. de helling is 0.",
+        "identity": "x gaat per stap één omhoog. de helling is 1.",
+        "power": "zet de exponent ervoor. maak de exponent dan één kleiner.",
+        "constant-multiple": "er wordt met een getal vermenigvuldigd. houd het. verander alleen de rest.",
+        "sum": "delen worden opgeteld. verander elk deel apart.",
+        "product": "er wordt vermenigvuldigd. verander er één, houd de rest. wissel dan om en tel op.",
+        "quotient": "het ene wordt door het andere gedeeld. verander de teller, houd de noemer. trek de teller maal de veranderde noemer eraf. deel door de noemer in het kwadraat.",
+        "chain": "het ene zit in het andere. verander de buitenkant en vermenigvuldig met de verandering van de binnenkant.",
+        "exponential": "x staat in de exponent. houd de uitdrukking en vermenigvuldig met de logaritme van het grondtal.",
+        "logarithmic": "dit gaat via logaritmen. de verandering van ln x is 1 gedeeld door x.",
+        "trig": "elke goniometrische functie heeft een bekende verandering. sin wordt cos. cos wordt min sin.",
+        "inverse-trig": "een inverse goniometrische functie heeft een bekende verandering, geschreven als breuk.",
+        "abs": "absolute waarde. de helling is 1 boven nul en min 1 eronder.",
+        "partial": "maar één letter verandert. behandel elke andere letter als een gewoon getal.",
+        "repeat": "neem wat je hebt en bepaal de helling. elke orde doet dit één keer."
+      },
+      "i": {
+        "constant": "er zit geen x in. schrijf het getal maal x.",
+        "power": "maak de exponent één groter en deel door de nieuwe exponent. 1 gedeeld door x wordt ln x.",
+        "constant-multiple": "er wordt met een getal vermenigvuldigd. houd het. werk aan de rest.",
+        "sum": "delen worden opgeteld. primitiveer elk deel apart.",
+        "table": "deze vorm heeft een bekend antwoord, opgezocht zoals een tafel van vermenigvuldiging.",
+        "linear": "binnenin zit iets eenvoudigs als 2x + 1. gebruik dezelfde regel en deel door het getal bij x.",
+        "substitution": "noem een stuk u zodat het eenvoudiger lijkt. zet het aan het eind terug.",
+        "parts": "primitiveer het ene stuk en differentieer het andere, dan wordt het makkelijker. het stuk dat je primitiveert mag gewoon 1 zijn.",
+        "partial-fractions": "splits één grote breuk in kleine die makkelijk te primitiveren zijn.",
+        "trig-power": "een macht van sin, cos of tan. een identiteit herschrijft die in makkelijkere stukken.",
+        "rewrite": "hetzelfde, anders geschreven, zodat er een regel past."
       }
     }
   },
@@ -779,7 +916,8 @@
   "modules": {
     "group": {
       "everyday": "dagelijks",
-      "study": "studie & klassiekers"
+      "study": "studie & klassiekers",
+      "studyShort": "studie"
     },
     "switch": "wissel van gereedschap",
     "current": "{{name}}, wissel van gereedschap",
@@ -829,7 +967,7 @@
       "ex1": "afgeleide van 3x^2 − x/2 + 5",
       "ex2": "priemfactoren van 360",
       "ex3": "de eerste 50 decimalen van π",
-      "keywords": "analyse, priemgetallen, matrix, cijfers, pi"
+      "keywords": "analyse, priemgetallen, matrix, decimalen, pi, afgeleide, integraal, ggd"
     },
     "discrete": {
       "how": "Schrijf een redenering met letters en zie of de laatste regel echt volgt. Elk geval wordt geprobeerd, dus het antwoord is zeker.",
@@ -1040,6 +1178,34 @@
     "cumulative-gpa": {
       "title": "een cumulatieve GPA berekenen",
       "keywords": "totale gpa, eerdere gpa, cijferlijst, credits tot nu toe"
+    },
+    "fn-derivative": {
+      "title": "afgeleide",
+      "keywords": "analyse, functie, veranderingssnelheid, helling, differentiëren"
+    },
+    "fn-second-derivative": {
+      "title": "tweede afgeleide",
+      "keywords": "analyse, kromme, buiging"
+    },
+    "fn-partials": {
+      "title": "partiële afgeleiden",
+      "keywords": "analyse, twee variabelen"
+    },
+    "slope-of-curve": {
+      "title": "helling van een kromme",
+      "keywords": "steilheid, raaklijn, afgeleide"
+    },
+    "fn-integral": {
+      "title": "integraal",
+      "keywords": "analyse, oppervlakte, primitieve"
+    },
+    "fn-limit": {
+      "title": "limiet",
+      "keywords": "analyse, nadert"
+    },
+    "gcd-lcm": {
+      "title": "ggd en kgv",
+      "keywords": "grootste gemene deler, kleinste gemene veelvoud, factoren"
     }
   },
   "share": {
@@ -1108,7 +1274,11 @@
       "equals": "is gelijk aan",
       "clear": "wissen",
       "delete": "verwijder",
-      "negate": "plus of min"
+      "negate": "teken",
+      "open": "open",
+      "close": "dicht",
+      "power": "macht",
+      "root": "wortel"
     },
     "why": {
       "title": "waarom staat dit hier?",
@@ -1176,7 +1346,63 @@
         "does": "vergelijkt hoeveelheden: zoveel hiervan op zoveel daarvan."
       }
     },
-    "unfinished": "nog niet klaar. typ verder."
+    "unfinished": "nog niet klaar. typ verder.",
+    "band": {
+      "ones": "onder {{n}}",
+      "thousands": "duizendtallen",
+      "millions": "miljoenen",
+      "billions": "miljarden",
+      "trillions": "biljoenen",
+      "lakhs": "lakhs",
+      "crores": "crores"
+    },
+    "say": {
+      "plus": "plus",
+      "minus": "min",
+      "times": "keer",
+      "divide": "gedeeld door",
+      "over": "op",
+      "power": "tot de macht",
+      "percent": "procent",
+      "equals": "is",
+      "about": "ongeveer",
+      "open": "haakje openen",
+      "close": "haakje sluiten",
+      "root": "wortel uit",
+      "pi": "pi",
+      "to": "staat tot",
+      "negative": "min",
+      "and": "en"
+    },
+    "sayIt": "lees voor",
+    "seeIt": "bekijk dit getal",
+    "lineLabel": "getallenlijn van {{min}} tot {{max}}",
+    "copyNote": "eerder: {{n}}. hetzelfde?",
+    "thisNumber": {
+      "title": "dit getal",
+      "picture": "plaatje",
+      "words": "woorden",
+      "symbol": "symbool",
+      "written": "geschreven",
+      "inParts": "in delen",
+      "from": "waar het vandaan komt",
+      "sits": "waar het ligt",
+      "nearerZero": "dichter bij 0 dan bij {{end}}.",
+      "nearerEnd": "dichter bij {{end}} dan bij 0.",
+      "half": "halverwege 0 en {{end}}.",
+      "atZero": "op 0.",
+      "atEnd": "op {{end}}.",
+      "about": "ongeveer {{n}}.",
+      "below": "onder nul",
+      "thousands_one": "{{count}} duizendtal",
+      "thousands_other": "{{count}} duizendtallen",
+      "hundreds_one": "{{count}} honderdtal",
+      "hundreds_other": "{{count}} honderdtallen",
+      "tens_one": "{{count}} tiental",
+      "tens_other": "{{count}} tientallen",
+      "ones_one": "{{count}} eenheid",
+      "ones_other": "{{count}} eenheden"
+    }
   },
   "logic": {
     "title": "logica",
@@ -1804,5 +2030,78 @@
     "feedback": "Feedback sturen",
     "feedbackHint": "Opent een e-mail aan ons. Het blijft tussen ons en wordt nergens geplaatst.",
     "feedbackSubject": "calcCalc feedback"
+  },
+  "header": {
+    "back": "terug"
+  },
+  "search": {
+    "placeholder": "zoek tools en taken",
+    "clear": "zoekopdracht wissen",
+    "try": "probeer",
+    "tryChips": {
+      "split": "rekening splitsen",
+      "derivative": "afgeleide",
+      "gcd": "ggd",
+      "cups": "cups naar gram",
+      "mortgage": "hypotheek",
+      "days": "dagen tot"
+    },
+    "recent": "recent",
+    "tasks": "taken",
+    "tools": "tools",
+    "noMatch": "daar past nog niets bij. probeer andere woorden.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "rekenhulp",
+      "crumb": "dyscalculievriendelijke hulpjes naast de getallen",
+      "keywords": "dyscalculie, gecijferdheid, rustig, getallen zijn moeilijk, plaatswaarde, voorlezen"
+    }
+  },
+  "numberHelp": {
+    "title": "rekenhulp",
+    "intro": "dyscalculievriendelijk. de hulp staat naast het getal, in elke tool.",
+    "masterOn": "aan. kies wat je wilt.",
+    "masterOff": "uit. zet aan om te kiezen.",
+    "calm": "de rustige weergave staat aan: woorden op toetsen, ruw antwoord en stap voor stap zie je daar ook als ze hier uit staan.",
+    "tryIt": "probeer het op de rekenmachine",
+    "promise": "geen timers, geen scores. antwoorden veranderen nooit.",
+    "aboutLabel": "wat rekenhulp doet",
+    "about": {
+      "title": "wat het doet",
+      "adds": "het voegt alleen toe. elke toets blijft op zijn plek en elk antwoord blijft hetzelfde.",
+      "where": "de hulp staat naast het getal: in woorden, in groepjes, als ruw antwoord en op een lijn.",
+      "choose": "je kunt elke hulp hier altijd uitzetten."
+    },
+    "aid": {
+      "words": {
+        "name": "getal in woorden",
+        "line": "onder het antwoord"
+      },
+      "bands": {
+        "name": "groepjes",
+        "line": "benoemt elk groepje"
+      },
+      "rough": {
+        "name": "ruw antwoord",
+        "line": "en waar het ligt"
+      },
+      "say": {
+        "name": "lees terug",
+        "line": "leest het hardop voor"
+      },
+      "keys": {
+        "name": "woorden op toetsen",
+        "line": "houd vast voor uitleg"
+      },
+      "copy": {
+        "name": "overschrijfcheck",
+        "line": "ziet verwisselde cijfers"
+      },
+      "steps": {
+        "name": "één stap tegelijk",
+        "line": "jij drukt op volgende"
+      }
+    },
+    "next": "volgende"
   }
 }

@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "查看方案",
     "plusCtaTrial": "開始免費試用",
-    "plusTrialGeneric": "免費試用"
+    "plusTrialGeneric": "免費試用",
+    "numberHelp": "數字輔助",
+    "pickUp": "繼續",
+    "pickUpLabel": "從上次的地方繼續：{{sum}}",
+    "proCard": "邏輯、實驗室、配色",
+    "calmRest": "其他工具都能在搜尋裡找到。",
+    "tile": {
+      "calculator": "精確結果",
+      "cooking": "杯換公克",
+      "build": "英尺和英吋",
+      "money": "小費和分帳",
+      "loans": "房貸、APR",
+      "dates": "相隔天數",
+      "health": "公斤或磅",
+      "school": "分數",
+      "fractions": "比",
+      "grades": "GPA、加權",
+      "discrete": "真值表",
+      "lab": "微積分、質數等",
+      "calc101": "導數",
+      "calc102": "積分",
+      "calc103": "偏導數"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "第 {{n}} 步，共 {{total}} 步",
     "previewNext": "下一步",
     "previewRoomy": "用你選的間距，幾行簡單的話讀起來就是這樣。",
-    "previewTint": "用你選的底色，文字後面的頁面就是這個樣子。"
+    "previewTint": "用你選的底色，文字後面的頁面就是這個樣子。",
+    "numberHelp": "數字輔助",
+    "numberHelpBody": "對計算障礙友善的輔助，就在數字旁邊。",
+    "homeFirst": "首頁最先顯示什麼"
   },
   "calc": {
     "clear": "AC",
@@ -286,7 +311,22 @@
     "historyUse": "使用 {{line}}",
     "historyClear": "清除歷史記錄",
     "historyRemove": "移除 {{line}}",
-    "historySaved": "已儲存"
+    "historySaved": "已儲存",
+    "showSteps": "顯示步驟",
+    "more": "此結果的更多操作",
+    "holdHint": "點一下切換精確值和小數，長按查看更多",
+    "menu": {
+      "copy": "複製",
+      "share": "分享",
+      "save": "儲存"
+    },
+    "keys": {
+      "openBracket": "左括號",
+      "closeBracket": "右括號",
+      "fraction": "分數",
+      "power": "次方",
+      "root": "平方根"
+    }
   },
   "cooking": {
     "title": "料理",
@@ -450,6 +490,12 @@
         "next": "下一次折扣",
         "together": "省下的百分比"
       }
+    },
+    "seg": {
+      "split": "分帳",
+      "discount": "折扣",
+      "percent": "百分比",
+      "save": "省下"
     }
   },
   "school": {
@@ -678,7 +724,7 @@
       },
       "limit": "極限",
       "series": "級數",
-      "partial": "部分和",
+      "partial": "偏導數",
       "maclaurin": "麥克勞林級數",
       "taylor": "泰勒級數",
       "center": "在 x = 附近",
@@ -725,6 +771,97 @@
         "mid": "中點",
         "trap": "梯形",
         "simpson": "辛普森"
+      },
+      "all": "全部 {{n}}",
+      "allLabel": "全部 {{n}} 種模式",
+      "modesCount": "{{n}} 種模式",
+      "order": "階數",
+      "orders": {
+        "1": "一階",
+        "2": "二階",
+        "3": "三階"
+      },
+      "about": {
+        "derivative": "f 的斜率，最高到三階",
+        "integral": "反導函數，附 + C",
+        "definite": "兩個 x 值之間的面積",
+        "limit": "f 在某點附近趨近的值",
+        "series": "麥克勞林和泰勒展開項",
+        "partial": "二元函數 f 的斜率",
+        "extrema": "f 的高點、低點和平坦處",
+        "roots": "f(x) = 0 的位置",
+        "riemann": "左、右、中點、辛普森"
+      }
+    },
+    "index": {
+      "intro": "八個工作台。每個結果都保持精確。",
+      "free": "免費：每項有一個範例。升級 Pro 後可輸入自己的數字。",
+      "modes": {
+        "calculus": "畫多項式圖形：斜率、切線、面積",
+        "functions": "導數、積分、極限、級數 +{{n}}",
+        "primes": "是質數嗎？因數、篩法",
+        "digits": "π、e 和平方根的很多位",
+        "matrix": "行列式和反矩陣",
+        "numbers": "最大公因數、最小公倍數、因數、進位制、羅馬數字 +{{n}}",
+        "powers": "指數律、對數、成長、半衰期 +{{n}}",
+        "counting": "排列、機率、數列、規律 +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "全部顯示",
+      "oneAtATime": "一步一步",
+      "previous": "上一步",
+      "whyFirst": "為什麼先做這個",
+      "whyNow": "為什麼現在做這個",
+      "whyRule": "為什麼用這條規則",
+      "only": "這個式子只需要這一條規則。",
+      "inside": "它接著前面的步驟往下做。",
+      "nextOrder": "從上一步得到的式子開始。",
+      "partialIn": "讓 {{v}} 變化，{{other}} 保持不變",
+      "partsTwice": "分部積分兩次，再解出這個積分",
+      "halveAngle": "用二倍角公式把次數降一半",
+      "fallback": "這條規則把左邊的式子變成右邊的式子。",
+      "first": {
+        "whole": "這是整個式子的規則。更小的步驟在它裡面進行。",
+        "sum": "這個式子是幾部分相加，所以先把它拆開。",
+        "product": "整個式子是一個乘法。更小的規則在裡面用。",
+        "quotient": "整個式子是一個分數。更小的規則在裡面用。",
+        "chain": "外層包住了全部，所以從外層開始，一層層向裡。",
+        "constant-multiple": "這個普通的數乘著整個式子，所以先把它放在一邊。",
+        "partial": "用規則之前，先確定哪個字母在變。",
+        "repeat": "高一階要從低一階開始算。",
+        "substitution": "先給一部分換個名字，其餘部分就更容易看清。",
+        "parts": "沒有更簡單的規則適合整個式子，所以先把它換成更容易的。"
+      },
+      "d": {
+        "constant": "裡面沒有 x，所以它永遠不變。斜率是 0。",
+        "identity": "每往前走一步，x 就增加 1。斜率是 1。",
+        "power": "把指數拿到前面，再把指數減 1。",
+        "constant-multiple": "有一個普通的數在相乘。保留它，只對其餘部分求變化。",
+        "sum": "幾部分相加。每部分單獨求變化。",
+        "product": "幾項相乘。變一個，其餘保留。再換過來，然後相加。",
+        "quotient": "一個式子除以另一個。分子求變化，分母保留。減去分子乘以分母的變化。再除以分母的平方。",
+        "chain": "一個式子套在另一個裡面。先對外層求變化，再乘以內層的變化。",
+        "exponential": "x 在指數上。保留原式，再乘以底數的對數。",
+        "logarithmic": "這一步要用對數。ln x 的變化是 x 分之 1。",
+        "trig": "每個三角函數都有固定的變化。sin 變成 cos，cos 變成負 sin。",
+        "inverse-trig": "反三角函數的變化是固定的，寫成分數。",
+        "abs": "這是絕對值。大於 0 時斜率是 1，小於 0 時是負 1。",
+        "partial": "只有一個字母在變。其他字母都當作普通的數。",
+        "repeat": "對現有的式子求斜率。每一階做一次。"
+      },
+      "i": {
+        "constant": "裡面沒有 x。寫成這個數乘以 x。",
+        "power": "指數加 1，再除以新的指數。x 分之 1 變成 ln x。",
+        "constant-multiple": "有一個普通的數在相乘。保留它，處理其餘部分。",
+        "sum": "幾部分相加。每部分單獨積分。",
+        "table": "這種形式有現成的答案，像查九九乘法表一樣查出來。",
+        "linear": "裡面是 2x + 1 這樣的簡單式子。用同一條規則，再除以 x 旁邊的數。",
+        "substitution": "把一部分叫做 u，讓式子看起來更簡單。最後再換回去。",
+        "parts": "一部分積分，另一部分微分，得到更容易的式子。被積分的那部分可以就是 1。",
+        "partial-fractions": "把一個大分數拆成幾個容易積分的小分數。",
+        "trig-power": "這是 sin、cos 或 tan 的次方。用恆等式改寫成更容易的幾部分。",
+        "rewrite": "同一個式子換種寫法，讓規則能用上。"
       }
     }
   },
@@ -779,7 +916,8 @@
   "modules": {
     "group": {
       "everyday": "日常",
-      "study": "學習與經典"
+      "study": "學習與經典",
+      "studyShort": "學習"
     },
     "switch": "切換工具",
     "current": "{{name}}，切換工具",
@@ -829,7 +967,7 @@
       "ex1": "3x^2 − x/2 + 5 的導數",
       "ex2": "360 的質因數",
       "ex3": "π 的前 50 位小數",
-      "keywords": "微積分, 質數, 矩陣, 小數位數, 圓周率"
+      "keywords": "微積分, 質數, 矩陣, 小數位數, 圓周率, 導數, 積分, 最大公因數"
     },
     "discrete": {
       "how": "用字母寫出一個推理，看最後一行是不是真的成立。每種情況都試過，所以結果是確定的。",
@@ -1040,6 +1178,34 @@
     "cumulative-gpa": {
       "title": "算出累計 GPA",
       "keywords": "總 gpa, 先前 gpa, 成績單, 目前學分"
+    },
+    "fn-derivative": {
+      "title": "導數",
+      "keywords": "微積分, 函數, 變化率, 斜率"
+    },
+    "fn-second-derivative": {
+      "title": "二階導數",
+      "keywords": "微積分, 曲線, 彎曲"
+    },
+    "fn-partials": {
+      "title": "偏導數",
+      "keywords": "微積分, 兩個變數"
+    },
+    "slope-of-curve": {
+      "title": "曲線的斜率",
+      "keywords": "陡峭程度, 切線, 導數"
+    },
+    "fn-integral": {
+      "title": "積分",
+      "keywords": "微積分, 面積, 反導函數"
+    },
+    "fn-limit": {
+      "title": "極限",
+      "keywords": "微積分, 趨近"
+    },
+    "gcd-lcm": {
+      "title": "最大公因數和最小公倍數",
+      "keywords": "最大公因數, 最小公倍數, 因數"
     }
   },
   "share": {
@@ -1108,7 +1274,11 @@
       "equals": "等於",
       "clear": "清除",
       "delete": "刪除",
-      "negate": "正負"
+      "negate": "正負",
+      "open": "左括號",
+      "close": "右括號",
+      "power": "次方",
+      "root": "根號"
     },
     "why": {
       "title": "這個為什麼在這裡？",
@@ -1176,7 +1346,59 @@
         "does": "比較數量：這個有多少，那個有多少。"
       }
     },
-    "unfinished": "還沒寫完。請繼續輸入。"
+    "unfinished": "還沒寫完。請繼續輸入。",
+    "band": {
+      "ones": "未滿 {{n}}",
+      "thousands": "千",
+      "millions": "百萬",
+      "billions": "十億",
+      "trillions": "兆",
+      "lakhs": "十萬",
+      "crores": "千萬"
+    },
+    "say": {
+      "plus": "加",
+      "minus": "減",
+      "times": "乘以",
+      "divide": "除以",
+      "over": "除以",
+      "power": "次方",
+      "percent": "百分號",
+      "equals": "等於",
+      "about": "約",
+      "open": "左括號",
+      "close": "右括號",
+      "root": "根號",
+      "pi": "派",
+      "to": "比",
+      "negative": "負",
+      "and": "又"
+    },
+    "sayIt": "唸出來",
+    "seeIt": "查看這個數",
+    "lineLabel": "從 {{min}} 到 {{max}} 的數線",
+    "copyNote": "之前是 {{n}}。一樣嗎？",
+    "thisNumber": {
+      "title": "這個數",
+      "picture": "圖示",
+      "words": "文字",
+      "symbol": "符號",
+      "written": "寫法",
+      "inParts": "拆開看",
+      "from": "它從哪裡來",
+      "sits": "它在哪裡",
+      "nearerZero": "比起 {{end}}，更靠近 0。",
+      "nearerEnd": "比起 0，更靠近 {{end}}。",
+      "half": "正好在 0 和 {{end}} 中間。",
+      "atZero": "就在 0。",
+      "atEnd": "就在 {{end}}。",
+      "about": "約 {{n}}。",
+      "below": "小於零",
+      "thousands_other": "{{count}} 個千",
+      "hundreds_other": "{{count}} 個百",
+      "tens_other": "{{count}} 個十",
+      "ones_other": "{{count}} 個一"
+    }
   },
   "logic": {
     "title": "邏輯",
@@ -1804,5 +2026,78 @@
     "feedback": "傳送意見",
     "feedbackHint": "會開啟一封寄給我們的電子郵件。內容只在我們之間，不會公開張貼。",
     "feedbackSubject": "calcCalc 意見回饋"
+  },
+  "header": {
+    "back": "返回"
+  },
+  "search": {
+    "placeholder": "搜尋工具和任務",
+    "clear": "清除搜尋",
+    "try": "試試",
+    "tryChips": {
+      "split": "分帳",
+      "derivative": "導數",
+      "gcd": "最大公因數",
+      "cups": "杯換算成公克",
+      "mortgage": "房貸",
+      "days": "還有幾天"
+    },
+    "recent": "最近",
+    "tasks": "任務",
+    "tools": "工具",
+    "noMatch": "還沒有符合的。換個說法試試。",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "數字輔助",
+      "crumb": "對計算障礙友善的數字旁輔助",
+      "keywords": "計算障礙, 數感, 安靜檢視, 數字好難, 位值, 朗讀"
+    }
+  },
+  "numberHelp": {
+    "title": "數字輔助",
+    "intro": "對計算障礙友善。輔助內容顯示在每個工具裡的數字旁邊。",
+    "masterOn": "已開啟。選擇你想要的。",
+    "masterOff": "已關閉。開啟後即可選擇。",
+    "calm": "安靜檢視已開，所以即使在這裡關掉，按鍵文字、大略結果和一次一步仍會在其中顯示。",
+    "tryIt": "在計算機上試試",
+    "promise": "不計時，不打分數。結果絕不改變。",
+    "aboutLabel": "數字輔助有什麼用",
+    "about": {
+      "title": "它能做什麼",
+      "adds": "它只做添加。每個按鍵位置不變，每個結果也不變。",
+      "where": "輔助就在數字旁邊：文字讀法、位數分組、大略結果，以及它在數線上的位置。",
+      "choose": "任何一項都可以隨時在這裡關掉。"
+    },
+    "aid": {
+      "words": {
+        "name": "數字讀法",
+        "line": "顯示在結果下方"
+      },
+      "bands": {
+        "name": "位數分組",
+        "line": "標出每組名稱"
+      },
+      "rough": {
+        "name": "大略結果",
+        "line": "以及它的位置"
+      },
+      "say": {
+        "name": "唸給你聽",
+        "line": "大聲唸出來"
+      },
+      "keys": {
+        "name": "按鍵文字",
+        "line": "長按查看用途"
+      },
+      "copy": {
+        "name": "抄寫檢查",
+        "line": "發現顛倒的數字"
+      },
+      "steps": {
+        "name": "一次一步",
+        "line": "由你按下一步"
+      }
+    },
+    "next": "下一步"
   }
 }

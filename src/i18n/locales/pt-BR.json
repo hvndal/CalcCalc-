@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "ver planos",
     "plusCtaTrial": "começar teste grátis",
-    "plusTrialGeneric": "teste grátis"
+    "plusTrialGeneric": "teste grátis",
+    "numberHelp": "ajuda com números",
+    "pickUp": "continuar",
+    "pickUpLabel": "continue de onde parou: {{sum}}",
+    "proCard": "lógica, lab, cores",
+    "calmRest": "todas as outras ferramentas estão na busca.",
+    "tile": {
+      "calculator": "respostas exatas",
+      "cooking": "xícaras em gramas",
+      "build": "pés e polegadas",
+      "money": "gorjeta e divisão",
+      "loans": "financiamento, CET",
+      "dates": "dias entre datas",
+      "health": "kg ou lb",
+      "school": "frações",
+      "fractions": "razões",
+      "grades": "média ponderada",
+      "discrete": "tabelas-verdade",
+      "lab": "cálculo, primos",
+      "calc101": "derivadas",
+      "calc102": "integrais",
+      "calc103": "parciais"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "passo {{n}} de {{total}}",
     "previewNext": "próximo passo",
     "previewRoomy": "assim ficam algumas linhas de palavras simples com o seu espaçamento.",
-    "previewTint": "assim fica a página por trás das palavras com o seu tom."
+    "previewTint": "assim fica a página por trás das palavras com o seu tom.",
+    "numberHelp": "ajuda com números",
+    "numberHelpBody": "apoios ao lado dos números, pensados para a discalculia.",
+    "homeFirst": "o que vem primeiro na primeira tela"
   },
   "calc": {
     "clear": "AC",
@@ -269,8 +294,8 @@
     "delete": "apagar",
     "mixedForm": "mostrar como número misto",
     "travelHint": "a resposta desce ↓",
-    "exactAnswer": "Resposta exata",
-    "decimalAnswer": "Resposta decimal",
+    "exactAnswer": "resposta exata",
+    "decimalAnswer": "resposta decimal",
     "flipHint": "toque para alternar · exato primeiro",
     "viewExact": "mostrar resposta exata",
     "viewDecimal": "mostrar resposta decimal",
@@ -286,7 +311,22 @@
     "historyUse": "usar {{line}}",
     "historyClear": "limpar histórico",
     "historyRemove": "remover {{line}}",
-    "historySaved": "salvo"
+    "historySaved": "salvo",
+    "showSteps": "ver passos",
+    "more": "mais sobre esta resposta",
+    "holdHint": "toque para alternar exato e decimal, segure para mais",
+    "menu": {
+      "copy": "copiar",
+      "share": "compartilhar",
+      "save": "salvar"
+    },
+    "keys": {
+      "openBracket": "abrir (",
+      "closeBracket": "fechar )",
+      "fraction": "fração",
+      "power": "potência",
+      "root": "raiz"
+    }
   },
   "cooking": {
     "title": "cozinha",
@@ -452,7 +492,13 @@
         "together": "economia em porcentagem"
       }
     },
-    "uneven_many": "{{count}} pessoas pagam {{amount}}"
+    "uneven_many": "{{count}} pessoas pagam {{amount}}",
+    "seg": {
+      "split": "dividir",
+      "discount": "desconto",
+      "percent": "por cento",
+      "save": "economia"
+    }
   },
   "school": {
     "title": "escola",
@@ -680,7 +726,7 @@
       },
       "limit": "limite",
       "series": "série",
-      "partial": "somas parciais",
+      "partial": "derivadas parciais",
       "maclaurin": "série de maclaurin",
       "taylor": "série de taylor",
       "center": "em torno de x =",
@@ -727,9 +773,100 @@
         "mid": "ponto médio",
         "trap": "trapézio",
         "simpson": "simpson"
+      },
+      "all": "tudo: {{n}}",
+      "allLabel": "todos os {{n}} modos",
+      "modesCount": "{{n}} modos",
+      "order": "ordem",
+      "orders": {
+        "1": "1ª",
+        "2": "2ª",
+        "3": "3ª"
+      },
+      "about": {
+        "derivative": "inclinação de f, até a terceira",
+        "integral": "primitiva, com + C",
+        "definite": "área entre dois valores de x",
+        "limit": "do que f se aproxima perto de um ponto",
+        "series": "termos de maclaurin e taylor",
+        "partial": "inclinações de uma f de duas variáveis",
+        "extrema": "onde f tem picos, vales ou fica plana",
+        "roots": "onde f(x) = 0",
+        "riemann": "esquerda, direita, ponto médio, simpson"
       }
     },
-    "digitsCount_many": "{{count}} dígitos"
+    "digitsCount_many": "{{count}} dígitos",
+    "index": {
+      "intro": "oito bancadas. toda resposta continua exata.",
+      "free": "grátis: um exemplo resolvido em cada uma. o Pro libera seus próprios números.",
+      "modes": {
+        "calculus": "gráfico de um polinômio: inclinação, tangente, área",
+        "functions": "derivada, integral, limite, série +{{n}}",
+        "primes": "é primo? fatores, crivo",
+        "digits": "pi, e e raízes com muitas casas",
+        "matrix": "determinante e inversa",
+        "numbers": "mdc, mmc, divisores, bases, romanos +{{n}}",
+        "powers": "leis, logs, crescimento, meia-vida +{{n}}",
+        "counting": "arranjos, chance, séries, padrões +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "ver tudo",
+      "oneAtATime": "um por vez",
+      "previous": "anterior",
+      "whyFirst": "por que isto primeiro",
+      "whyNow": "por que isto agora",
+      "whyRule": "por que esta regra",
+      "only": "é a única regra de que esta linha precisa.",
+      "inside": "continua a partir dos passos anteriores.",
+      "nextOrder": "começa na linha que o passo anterior deixou.",
+      "partialIn": "mude {{v}}, mantenha {{other}} parada",
+      "partsTwice": "por partes duas vezes e depois isole a integral",
+      "halveAngle": "reduza a potência pela metade com o arco duplo",
+      "fallback": "esta regra transforma a linha da esquerda na linha da direita.",
+      "first": {
+        "whole": "esta é a regra da linha inteira. os passos menores acontecem dentro dela.",
+        "sum": "a linha é uma soma de partes, então separe-as antes de tudo.",
+        "product": "a linha inteira é uma multiplicação. as regras menores ficam dentro dela.",
+        "quotient": "a linha inteira é uma fração. as regras menores ficam dentro dela.",
+        "chain": "a parte de fora envolve tudo, então comece por ela e vá para dentro.",
+        "constant-multiple": "o número simples multiplica a linha inteira, então deixe-o de lado primeiro.",
+        "partial": "decida qual letra muda antes de usar qualquer regra.",
+        "repeat": "uma ordem maior começa na ordem anterior.",
+        "substitution": "dar outro nome a um pedaço primeiro deixa o resto mais fácil de ver.",
+        "parts": "nenhuma regra simples serve para a linha inteira, então troque-a por uma mais fácil."
+      },
+      "d": {
+        "constant": "não tem x, então nunca muda. a inclinação é 0.",
+        "identity": "x sobe um a cada passo adiante. a inclinação é 1.",
+        "power": "desça o expoente para a frente. depois diminua um do expoente.",
+        "constant-multiple": "um número simples está multiplicando. mantenha-o. mude só o resto.",
+        "sum": "há partes somadas. mude cada parte separadamente.",
+        "product": "há coisas multiplicadas. mude uma e mantenha o resto. depois troque e some.",
+        "quotient": "uma coisa é dividida por outra. mude a de cima, mantenha a de baixo. subtraia a de cima vezes a de baixo mudada. divida pela de baixo ao quadrado.",
+        "chain": "uma coisa está dentro de outra. mude a de fora e multiplique pela mudança da de dentro.",
+        "exponential": "x está no expoente. mantenha a linha e multiplique pelo log da base.",
+        "logarithmic": "esta passa por logaritmos. a mudança de ln x é 1 sobre x.",
+        "trig": "cada função trigonométrica tem uma mudança conhecida. sin vira cos. cos vira menos sin.",
+        "inverse-trig": "uma função trigonométrica inversa tem uma mudança conhecida, escrita como fração.",
+        "abs": "valor absoluto. a inclinação é 1 acima de zero e menos 1 abaixo.",
+        "partial": "só uma letra muda. trate as outras como números simples.",
+        "repeat": "pegue a linha que você tem e ache a inclinação. cada ordem faz isso uma vez."
+      },
+      "i": {
+        "constant": "não tem x. escreva o número vezes x.",
+        "power": "aumente um no expoente e divida pelo novo. 1 sobre x vira ln de x.",
+        "constant-multiple": "um número simples está multiplicando. mantenha-o. trabalhe no resto.",
+        "sum": "há partes somadas. desfaça cada parte separadamente.",
+        "table": "este formato tem uma resposta conhecida, consultada como uma tabuada.",
+        "linear": "há algo simples como 2x + 1 dentro. use a mesma regra e divida pelo número ao lado de x.",
+        "substitution": "chame um pedaço de u para a linha ficar mais simples. no final, coloque-o de volta.",
+        "parts": "desfaça um pedaço e mude o outro, para chegar a algo mais fácil. o pedaço desfeito pode ser só 1.",
+        "partial-fractions": "divida uma fração grande em pequenas que sejam fáceis de desfazer.",
+        "trig-power": "uma potência de sin, cos ou tan. uma identidade a reescreve em pedaços mais fáceis.",
+        "rewrite": "a mesma coisa escrita de outro jeito, para uma regra servir."
+      }
+    }
   },
   "paywall": {
     "title": "calcCalc Pro",
@@ -782,7 +919,8 @@
   "modules": {
     "group": {
       "everyday": "dia a dia",
-      "study": "estudo e clássicos"
+      "study": "estudo e clássicos",
+      "studyShort": "estudo"
     },
     "switch": "trocar de ferramenta",
     "current": "{{name}}, trocar de ferramenta",
@@ -832,7 +970,7 @@
       "ex1": "derivada de 3x^2 − x/2 + 5",
       "ex2": "fatores primos de 360",
       "ex3": "as primeiras 50 casas decimais de π",
-      "keywords": "cálculo, primos, matriz, dígitos, pi"
+      "keywords": "cálculo, primos, matriz, dígitos, pi, derivada, integral, mdc"
     },
     "discrete": {
       "how": "Escreva um argumento com letras e veja se a última linha realmente segue. Todos os casos são testados, então a resposta é certa.",
@@ -1043,6 +1181,34 @@
     "cumulative-gpa": {
       "title": "calcular um GPA acumulado",
       "keywords": "gpa geral, gpa anterior, histórico, créditos até agora"
+    },
+    "fn-derivative": {
+      "title": "derivada",
+      "keywords": "cálculo, função, taxa de variação, inclinação"
+    },
+    "fn-second-derivative": {
+      "title": "segunda derivada",
+      "keywords": "cálculo, curva, concavidade"
+    },
+    "fn-partials": {
+      "title": "derivadas parciais",
+      "keywords": "cálculo, duas variáveis"
+    },
+    "slope-of-curve": {
+      "title": "inclinação de uma curva",
+      "keywords": "declividade, reta tangente, derivada"
+    },
+    "fn-integral": {
+      "title": "integral",
+      "keywords": "cálculo, área, primitiva"
+    },
+    "fn-limit": {
+      "title": "limite",
+      "keywords": "cálculo, tende a"
+    },
+    "gcd-lcm": {
+      "title": "mdc e mmc",
+      "keywords": "máximo divisor comum, mínimo múltiplo comum, fatores"
     }
   },
   "share": {
@@ -1112,7 +1278,11 @@
       "equals": "igual",
       "clear": "limpar",
       "delete": "apagar",
-      "negate": "mais ou menos"
+      "negate": "sinal",
+      "open": "abrir",
+      "close": "fechar",
+      "power": "potência",
+      "root": "raiz"
     },
     "why": {
       "title": "por que isto está aqui?",
@@ -1180,7 +1350,67 @@
         "does": "compara quantidades: tanto disto para tanto daquilo."
       }
     },
-    "unfinished": "ainda não terminou. continue digitando."
+    "unfinished": "ainda não terminou. continue digitando.",
+    "band": {
+      "ones": "abaixo de {{n}}",
+      "thousands": "milhares",
+      "millions": "milhões",
+      "billions": "bilhões",
+      "trillions": "trilhões",
+      "lakhs": "lakhs",
+      "crores": "crores"
+    },
+    "say": {
+      "plus": "mais",
+      "minus": "menos",
+      "times": "vezes",
+      "divide": "dividido por",
+      "over": "sobre",
+      "power": "elevado a",
+      "percent": "por cento",
+      "equals": "é igual a",
+      "about": "aproximadamente",
+      "open": "abre parênteses",
+      "close": "fecha parênteses",
+      "root": "raiz quadrada de",
+      "pi": "pi",
+      "to": "a",
+      "negative": "menos",
+      "and": "e"
+    },
+    "sayIt": "falar",
+    "seeIt": "ver este número",
+    "lineLabel": "reta numérica de {{min}} a {{max}}",
+    "copyNote": "antes: {{n}}. igual?",
+    "thisNumber": {
+      "title": "este número",
+      "picture": "imagem",
+      "words": "por extenso",
+      "symbol": "símbolo",
+      "written": "escrito",
+      "inParts": "em partes",
+      "from": "de onde veio",
+      "sits": "onde fica",
+      "nearerZero": "mais perto de 0 que de {{end}}.",
+      "nearerEnd": "mais perto de {{end}} que de 0.",
+      "half": "no meio entre 0 e {{end}}.",
+      "atZero": "em 0.",
+      "atEnd": "em {{end}}.",
+      "about": "cerca de {{n}}.",
+      "below": "abaixo de zero",
+      "thousands_many": "{{count}} milhares",
+      "thousands_one": "{{count}} milhar",
+      "thousands_other": "{{count}} milhares",
+      "hundreds_many": "{{count}} centenas",
+      "hundreds_one": "{{count}} centena",
+      "hundreds_other": "{{count}} centenas",
+      "tens_many": "{{count}} dezenas",
+      "tens_one": "{{count}} dezena",
+      "tens_other": "{{count}} dezenas",
+      "ones_many": "{{count}} unidades",
+      "ones_one": "{{count}} unidade",
+      "ones_other": "{{count}} unidades"
+    }
   },
   "logic": {
     "title": "lógica",
@@ -1823,5 +2053,78 @@
     "feedback": "Enviar feedback",
     "feedbackHint": "Abre um e-mail para nós. Fica só entre nós e não é publicado em lugar nenhum.",
     "feedbackSubject": "feedback do calcCalc"
+  },
+  "header": {
+    "back": "voltar"
+  },
+  "search": {
+    "placeholder": "buscar ferramentas e tarefas",
+    "clear": "limpar busca",
+    "try": "experimente",
+    "tryChips": {
+      "split": "dividir a conta",
+      "derivative": "derivada",
+      "gcd": "mdc",
+      "cups": "xícaras em gramas",
+      "mortgage": "financiamento",
+      "days": "dias até"
+    },
+    "recent": "recentes",
+    "tasks": "tarefas",
+    "tools": "ferramentas",
+    "noMatch": "nada combina ainda. tente outras palavras.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "ajuda com números",
+      "crumb": "apoios ao lado dos números, pensados para a discalculia",
+      "keywords": "discalculia, numeramento, calmo, números são difíceis, valor posicional, ler em voz alta"
+    }
+  },
+  "numberHelp": {
+    "title": "ajuda com números",
+    "intro": "pensada para a discalculia. a ajuda aparece ao lado do número, em cada ferramenta.",
+    "masterOn": "ligada. escolha o que quiser.",
+    "masterOff": "desligada. ligue para escolher o que quiser.",
+    "calm": "o visual calmo está ligado, então as palavras nas teclas, a resposta aproximada e um passo por vez aparecem nele mesmo que estejam desligados aqui.",
+    "tryIt": "teste na calculadora",
+    "promise": "sem cronômetros, sem pontuação. as respostas nunca mudam.",
+    "aboutLabel": "o que a ajuda com números faz",
+    "about": {
+      "title": "o que faz",
+      "adds": "ela só acrescenta. cada tecla fica onde está e cada resposta continua igual.",
+      "where": "a ajuda fica ao lado do número: por extenso, seus grupos, uma resposta aproximada e onde ele cai numa reta.",
+      "choose": "desligue aqui qualquer ajuda, quando quiser."
+    },
+    "aid": {
+      "words": {
+        "name": "número por extenso",
+        "line": "abaixo da resposta"
+      },
+      "bands": {
+        "name": "faixas de posição",
+        "line": "dá nome a cada grupo"
+      },
+      "rough": {
+        "name": "resposta aproximada",
+        "line": "e onde ela fica"
+      },
+      "say": {
+        "name": "ouvir de volta",
+        "line": "lê em voz alta"
+      },
+      "keys": {
+        "name": "palavras nas teclas",
+        "line": "segure uma tecla para saber o porquê"
+      },
+      "copy": {
+        "name": "conferir cópia",
+        "line": "acha dígitos trocados"
+      },
+      "steps": {
+        "name": "um passo por vez",
+        "line": "você aperta próximo"
+      }
+    },
+    "next": "próximo"
   }
 }

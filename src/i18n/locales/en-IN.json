@@ -89,7 +89,29 @@
     "plus": "calcCalc Pro",
     "plusCta": "see plans",
     "plusCtaTrial": "start free trial",
-    "plusTrialGeneric": "free trial"
+    "plusTrialGeneric": "free trial",
+    "numberHelp": "number help",
+    "pickUp": "pick up",
+    "pickUpLabel": "pick up where you left off: {{sum}}",
+    "proCard": "logic, lab, colours",
+    "calmRest": "every other tool is in search.",
+    "tile": {
+      "calculator": "exact answers",
+      "cooking": "cups to grams",
+      "build": "feet & inches",
+      "money": "tip & split",
+      "loans": "mortgage, APR",
+      "dates": "days between",
+      "health": "kg or lb",
+      "school": "fractions",
+      "fractions": "ratios",
+      "grades": "GPA, weighted",
+      "discrete": "truth tables",
+      "lab": "calculus, primes, more",
+      "calc101": "derivatives",
+      "calc102": "integrals",
+      "calc103": "partials"
+    }
   },
   "onboarding": {
     "s1": {
@@ -250,7 +272,10 @@
     "previewStepCount": "step {{n}} of {{total}}",
     "previewNext": "next step",
     "previewRoomy": "this is how a few lines of plain words read with your spacing.",
-    "previewTint": "this is how the page looks behind the words with your tint."
+    "previewTint": "this is how the page looks behind the words with your tint.",
+    "numberHelp": "number help",
+    "numberHelpBody": "dyscalculia-friendly aids beside the numbers.",
+    "homeFirst": "what comes first on the first screen"
   },
   "calc": {
     "clear": "AC",
@@ -269,8 +294,8 @@
     "delete": "delete",
     "mixedForm": "show as mixed number",
     "travelHint": "answer travels ↓",
-    "exactAnswer": "Exact answer",
-    "decimalAnswer": "Decimal answer",
+    "exactAnswer": "exact answer",
+    "decimalAnswer": "decimal answer",
     "flipHint": "tap to flip · exact first",
     "viewExact": "show exact answer",
     "viewDecimal": "show decimal answer",
@@ -286,7 +311,22 @@
     "historyUse": "use {{line}}",
     "historyClear": "clear history",
     "historyRemove": "remove {{line}}",
-    "historySaved": "saved"
+    "historySaved": "saved",
+    "showSteps": "show steps",
+    "more": "more for this answer",
+    "holdHint": "tap to switch exact and decimal, hold for more",
+    "menu": {
+      "copy": "copy",
+      "share": "share",
+      "save": "save"
+    },
+    "keys": {
+      "openBracket": "open bracket",
+      "closeBracket": "close bracket",
+      "fraction": "fraction",
+      "power": "power",
+      "root": "square root"
+    }
   },
   "cooking": {
     "title": "cooking",
@@ -450,6 +490,12 @@
         "next": "next discount",
         "together": "saved as a percent"
       }
+    },
+    "seg": {
+      "split": "split",
+      "discount": "discount",
+      "percent": "percent",
+      "save": "savings"
     }
   },
   "school": {
@@ -725,6 +771,97 @@
         "mid": "midpoint",
         "trap": "trapezoid",
         "simpson": "simpson"
+      },
+      "all": "all {{n}}",
+      "allLabel": "all {{n}} modes",
+      "modesCount": "{{n}} modes",
+      "order": "order",
+      "orders": {
+        "1": "1st",
+        "2": "2nd",
+        "3": "3rd"
+      },
+      "about": {
+        "derivative": "slope of f, up to the third",
+        "integral": "antiderivative, with + C",
+        "definite": "area between two x values",
+        "limit": "what f approaches near a point",
+        "series": "maclaurin and taylor terms",
+        "partial": "slopes of a two variable f",
+        "extrema": "where f peaks, dips or flattens",
+        "roots": "where f(x) = 0",
+        "riemann": "left, right, midpoint, simpson"
+      }
+    },
+    "index": {
+      "intro": "eight workbenches. every answer stays exact.",
+      "free": "free: one worked example in each. pro unlocks your own numbers.",
+      "modes": {
+        "calculus": "graph a polynomial: slope, tangent, area",
+        "functions": "derivative, integral, limit, series +{{n}}",
+        "primes": "is it prime? factors, sieve",
+        "digits": "pi, e and roots to many places",
+        "matrix": "determinant and inverse",
+        "numbers": "gcd, lcm, divisors, bases, roman +{{n}}",
+        "powers": "laws, logs, growth, half-life +{{n}}",
+        "counting": "arrange, chance, series, pattern +{{n}}"
+      }
+    },
+    "steps": {
+      "showAll": "show all",
+      "oneAtATime": "one at a time",
+      "previous": "previous",
+      "whyFirst": "why this first",
+      "whyNow": "why this now",
+      "whyRule": "why this rule",
+      "only": "it is the only rule this line needs.",
+      "inside": "it carries on from the steps before it.",
+      "nextOrder": "it starts from the line the step before made.",
+      "partialIn": "change {{v}}, hold {{other}} still",
+      "partsTwice": "by parts twice, then solve for the integral",
+      "halveAngle": "halve the power with the double angle",
+      "fallback": "this rule turns the line on the left into the line on the right.",
+      "first": {
+        "whole": "this is the rule for the whole line. smaller steps happen inside it.",
+        "sum": "the line is parts added together, so split it before anything else.",
+        "product": "the whole line is one multiply. the smaller rules happen inside it.",
+        "quotient": "the whole line is one fraction. the smaller rules happen inside it.",
+        "chain": "the outside wraps everything, so start there and work inward.",
+        "constant-multiple": "the plain number multiplies the whole line, so set it aside first.",
+        "partial": "decide which letter moves before using any rule.",
+        "repeat": "a higher order starts from the one below it.",
+        "substitution": "renaming a piece first makes the rest easier to see.",
+        "parts": "no simpler rule fits the whole line, so swap it for an easier one first."
+      },
+      "d": {
+        "constant": "there is no x in it, so it never changes. its slope is 0.",
+        "identity": "x goes up by one for each step along. its slope is 1.",
+        "power": "bring the power down in front. then make the power one smaller.",
+        "constant-multiple": "a plain number is multiplying. keep it. change only the rest.",
+        "sum": "parts are added. change each part on its own.",
+        "product": "things are multiplied. change one, keep the rest. then swap, and add.",
+        "quotient": "one thing is divided by another. change the top, keep the bottom. take away the top times the changed bottom. divide by the bottom squared.",
+        "chain": "one thing sits inside another. change the outside, then multiply by the change of the inside.",
+        "exponential": "x is up in the power. keep the line and multiply by the log of the base.",
+        "logarithmic": "this one goes through logs. the change of ln x is 1 over x.",
+        "trig": "each trig function has a known change. sin becomes cos. cos becomes minus sin.",
+        "inverse-trig": "an inverse trig function has a known change, written as a fraction.",
+        "abs": "absolute value. the slope is 1 above zero and minus 1 below it.",
+        "partial": "only one letter moves. treat every other letter like a plain number.",
+        "repeat": "take the line you have and find its slope. each order does this once."
+      },
+      "i": {
+        "constant": "there is no x in it. write the number times x.",
+        "power": "make the power one bigger, then divide by the new power. 1 over x becomes ln of x.",
+        "constant-multiple": "a plain number is multiplying. keep it. work on the rest.",
+        "sum": "parts are added. undo each part on its own.",
+        "table": "this shape has a known answer, looked up like a times table.",
+        "linear": "a simple piece like 2x + 1 is inside. use the same rule, then divide by the number beside x.",
+        "substitution": "call one piece u so the line looks simpler. at the end, put it back.",
+        "parts": "undo one piece and change the other, to get an easier one. the piece you undo can be just 1.",
+        "partial-fractions": "split one big fraction into small ones that are easy to undo.",
+        "trig-power": "a power of sin, cos or tan. an identity rewrites it into easier pieces.",
+        "rewrite": "the same thing written another way, so that a rule fits."
       }
     }
   },
@@ -779,7 +916,8 @@
   "modules": {
     "group": {
       "everyday": "everyday",
-      "study": "study & classics"
+      "study": "study & classics",
+      "studyShort": "study"
     },
     "switch": "switch tool",
     "current": "{{name}}, switch tool",
@@ -829,7 +967,7 @@
       "ex1": "derivative of 3x^2 − x/2 + 5",
       "ex2": "prime factors of 360",
       "ex3": "the first 50 decimals of π",
-      "keywords": "calculus, primes, matrix, digits, pi"
+      "keywords": "calculus, primes, matrix, digits, pi, derivative, integral, gcd"
     },
     "discrete": {
       "how": "Write an argument in letters and see whether the last line really follows. Every case is tried, so the answer is certain.",
@@ -1040,6 +1178,34 @@
     "cumulative-gpa": {
       "title": "work out a cumulative GPA",
       "keywords": "overall gpa, prior gpa, transcript, credits so far"
+    },
+    "fn-derivative": {
+      "title": "derivative",
+      "keywords": "calculus, function, rate of change, slope"
+    },
+    "fn-second-derivative": {
+      "title": "second derivative",
+      "keywords": "calculus, curve, bends"
+    },
+    "fn-partials": {
+      "title": "partial derivatives",
+      "keywords": "calculus, two variables"
+    },
+    "slope-of-curve": {
+      "title": "slope of a curve",
+      "keywords": "steepness, tangent line, derivative"
+    },
+    "fn-integral": {
+      "title": "integral",
+      "keywords": "calculus, area, antiderivative"
+    },
+    "fn-limit": {
+      "title": "limit",
+      "keywords": "calculus, approaches"
+    },
+    "gcd-lcm": {
+      "title": "gcd and lcm",
+      "keywords": "greatest common divisor, lowest common multiple, factors"
     }
   },
   "share": {
@@ -1108,7 +1274,11 @@
       "equals": "equals",
       "clear": "clear",
       "delete": "delete",
-      "negate": "plus or minus"
+      "negate": "sign",
+      "open": "open",
+      "close": "close",
+      "power": "power",
+      "root": "root"
     },
     "why": {
       "title": "why is this here?",
@@ -1176,7 +1346,63 @@
         "does": "compares amounts: so much of this for so much of that."
       }
     },
-    "unfinished": "not finished yet. keep typing."
+    "unfinished": "not finished yet. keep typing.",
+    "band": {
+      "ones": "under {{n}}",
+      "thousands": "thousands",
+      "millions": "millions",
+      "billions": "billions",
+      "trillions": "trillions",
+      "lakhs": "lakhs",
+      "crores": "crores"
+    },
+    "say": {
+      "plus": "plus",
+      "minus": "minus",
+      "times": "times",
+      "divide": "divided by",
+      "over": "over",
+      "power": "to the power",
+      "percent": "percent",
+      "equals": "equals",
+      "about": "about",
+      "open": "open bracket",
+      "close": "close bracket",
+      "root": "square root of",
+      "pi": "pi",
+      "to": "to",
+      "negative": "negative",
+      "and": "and"
+    },
+    "sayIt": "say it",
+    "seeIt": "see this number",
+    "lineLabel": "number line from {{min}} to {{max}}",
+    "copyNote": "earlier: {{n}}. same?",
+    "thisNumber": {
+      "title": "this number",
+      "picture": "picture",
+      "words": "words",
+      "symbol": "symbol",
+      "written": "written",
+      "inParts": "in parts",
+      "from": "where it came from",
+      "sits": "where it sits",
+      "nearerZero": "nearer 0 than {{end}}.",
+      "nearerEnd": "nearer {{end}} than 0.",
+      "half": "halfway between 0 and {{end}}.",
+      "atZero": "at 0.",
+      "atEnd": "at {{end}}.",
+      "about": "about {{n}}.",
+      "below": "below zero",
+      "thousands_one": "{{count}} thousand",
+      "thousands_other": "{{count}} thousands",
+      "hundreds_one": "{{count}} hundred",
+      "hundreds_other": "{{count}} hundreds",
+      "tens_one": "{{count}} ten",
+      "tens_other": "{{count}} tens",
+      "ones_one": "{{count}} one",
+      "ones_other": "{{count}} ones"
+    }
   },
   "logic": {
     "title": "logic",
@@ -1804,5 +2030,78 @@
     "feedback": "Send feedback",
     "feedbackHint": "Opens an email to us. It stays between us and is not posted anywhere.",
     "feedbackSubject": "calcCalc feedback"
+  },
+  "header": {
+    "back": "back"
+  },
+  "search": {
+    "placeholder": "search tools and tasks",
+    "clear": "clear search",
+    "try": "try",
+    "tryChips": {
+      "split": "split a bill",
+      "derivative": "derivative",
+      "gcd": "gcd",
+      "cups": "cups to grams",
+      "mortgage": "mortgage",
+      "days": "days until"
+    },
+    "recent": "recent",
+    "tasks": "tasks",
+    "tools": "tools",
+    "noMatch": "nothing matches that yet. try other words.",
+    "sumCrumb": "{{tool}} · = {{answer}}",
+    "numberHelp": {
+      "title": "number help",
+      "crumb": "dyscalculia-friendly aids beside the numbers",
+      "keywords": "dyscalculia, numeracy, calm, numbers are hard, place value, read aloud"
+    }
+  },
+  "numberHelp": {
+    "title": "number help",
+    "intro": "dyscalculia-friendly. the help shows next to the number, inside each tool.",
+    "masterOn": "on. pick what you want.",
+    "masterOff": "off. turn it on to pick what you want.",
+    "calm": "calm view is on, so words on keys, rough answer and one step at a time show there even when switched off here.",
+    "tryIt": "try it on the calculator",
+    "promise": "no timers, no scores. answers never change.",
+    "aboutLabel": "what number help does",
+    "about": {
+      "title": "what it does",
+      "adds": "it only adds. every key stays where it is, and every answer stays the same.",
+      "where": "the help sits next to the number: its words, its groups, a rough answer and where it falls on a line.",
+      "choose": "turn any one help off here, at any time."
+    },
+    "aid": {
+      "words": {
+        "name": "number in words",
+        "line": "under the answer"
+      },
+      "bands": {
+        "name": "place bands",
+        "line": "names each group"
+      },
+      "rough": {
+        "name": "rough answer",
+        "line": "and where it sits"
+      },
+      "say": {
+        "name": "say it back",
+        "line": "reads it out loud"
+      },
+      "keys": {
+        "name": "words on keys",
+        "line": "hold a key for why"
+      },
+      "copy": {
+        "name": "copy check",
+        "line": "spots swapped digits"
+      },
+      "steps": {
+        "name": "one step at a time",
+        "line": "you press next"
+      }
+    },
+    "next": "next"
   }
 }
