@@ -1,5 +1,5 @@
 {
-  "apply": false,
+  "apply": true,
   "base": { "territory": "USA", "currency": "USD" },
   "products": {
     "calccalc.pro.monthly": { "kind": "subscription", "period": "ONE_MONTH", "price": "3.99", "name": "calcCalc Pro Monthly" },

@@ -25,6 +25,8 @@ jobs:
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
       APP_ID: tech.mander.calccalc
       FASTLANE_SKIP_UPDATE_CHECK: "1"
+      # empty = every language; a space-separated list = only those (their screenshots are replaced, others are left)
+      ONLY: "en-GB"
     steps:
       - uses: actions/checkout@v4
 
@@ -40,6 +42,7 @@ jobs:
           set -euo pipefail
           for dir in store/screenshots/*/iphone-6.9; do
             lang="$(basename "$(dirname "$dir")")"
+            if [ -n "$ONLY" ] && [[ " $ONLY " != *" $lang "* ]]; then continue; fi
             mkdir -p "$RUNNER_TEMP/shots/$lang"
             cp "$dir"/0[1-8]-*.png "$RUNNER_TEMP/shots/$lang/"
           done
