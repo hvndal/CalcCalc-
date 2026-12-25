@@ -2,6 +2,9 @@
 
 You are an LLM driving a web browser (or computer-use tool) to upload ready-made files into App Store Connect (ASC) for the app **calcCalc**. Every file you need is in this repository. Follow the steps literally. Do not improvise.
 
+
+> The header (21:9) and search results (3:2) images have their own steps in `store/creative/README.md`.
+
 ## 0. Rules that override everything
 
 1. **Never ask the owner for a password, 2FA code, recovery key or API key in chat.** The owner logs in to ASC themselves in the browser you control (or hands you an already logged-in session). If a login or 2FA screen appears, stop and say: "Please sign in yourself; tell me when the dashboard is visible."
