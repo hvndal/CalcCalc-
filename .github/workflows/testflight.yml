@@ -1,0 +1,217 @@
+name: CalcCalc TestFlight
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - claude/wonderful-lovelace-8o30sh
+    paths:
+      - .github/workflows/testflight.yml
+
+concurrency:
+  group: calccalc-testflight
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      EXPO_PUBLIC_REVENUECAT_IOS_KEY: ${{ vars.EXPO_PUBLIC_REVENUECAT_IOS_KEY }}
+      EXPO_PUBLIC_APP_STORE_ID: "6849864105"
+      CI: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      # The support address is kept out of this file: a repository variable, else the value already on testflight/v1.0
+      - name: Set the support address
+        env:
+          FROM_VARS: ${{ vars.EXPO_PUBLIC_SUPPORT_EMAIL }}
+        run: |
+          set -euo pipefail
+          email="$FROM_VARS"
+          if [ -z "$email" ] && git fetch --depth=1 origin testflight/v1.0; then
+            email="$(git show FETCH_HEAD:.github/workflows/testflight.yml | sed -n 's/^ *EXPO_PUBLIC_SUPPORT_EMAIL: *//p' | head -1)"
+          fi
+          echo "EXPO_PUBLIC_SUPPORT_EMAIL=$email" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Check environment and secrets
+        run: |
+          set -euo pipefail
+          ls -d /Applications/Xcode*.app || true
+          xcodebuild -version
+          node -v
+          pod --version
+          missing=0
+          for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do
+            if [ -z "${!v:-}" ]; then
+              echo "::error::Missing repository secret $v"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate iOS project (Expo prebuild)
+        run: |
+          set -euo pipefail
+          npx expo prebuild --platform ios --clean --non-interactive
+          WORKSPACE="$(ls -d ios/*.xcworkspace | head -n 1)"
+          SCHEME="$(basename "$WORKSPACE" .xcworkspace)"
+          INFO_PLIST="ios/${SCHEME}/Info.plist"
+          if /usr/libexec/PlistBuddy -c "Print :UIBackgroundModes" "$INFO_PLIST" 2>/dev/null | grep -q "audio"; then
+            echo "::error::UIBackgroundModes contains 'audio' in ${INFO_PLIST}"
+            exit 1
+          fi
+          echo "Verified: no 'audio' entry in UIBackgroundModes (${INFO_PLIST})."
+
+      - name: Install CocoaPods
+        run: |
+          set -euo pipefail
+          cd ios && pod install
+
+      - name: Archive, sign and upload to TestFlight
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/keys" build/logs
+
+          KEY_PATH="$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
+          export KEY_PATH
+          python3 - <<'PY'
+          import base64, os, re, sys
+
+          key_path = os.environ["KEY_PATH"]
+          raw = os.environ.get("ASC_KEY_P8", "").strip()
+          if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in ("'", '"'):
+              raw = raw[1:-1].strip()
+
+          def fmt_pem(label, body_str):
+              body = re.sub(r"\s+", "", body_str)
+              lines = [body[i:i+64] for i in range(0, len(body), 64)]
+              return f"-----BEGIN {label}-----\n" + "\n".join(lines) + f"\n-----END {label}-----\n"
+
+          txt = raw.replace("\\r\\n", "\n").replace("\\n", "\n").replace("\r\n", "\n").replace("\r", "\n")
+          pem = None
+          mode = None
+          for label in ("PRIVATE KEY", "EC PRIVATE KEY", "RSA PRIVATE KEY"):
+              m = re.search(rf"-----BEGIN {label}-----(.*?)-----END {label}-----", txt, re.S)
+              if m:
+                  pem = fmt_pem(label, m.group(1))
+                  mode = f"pem:{label}"
+                  break
+
+          if pem is None:
+              compact = re.sub(r"\s+", "", txt)
+              for fn in (base64.b64decode, base64.urlsafe_b64decode):
+                  try:
+                      dec = fn(compact + "=" * (-len(compact) % 4))
+                  except Exception:
+                      continue
+                  dec_txt = dec.decode("utf-8", errors="ignore")
+                  for label in ("PRIVATE KEY", "EC PRIVATE KEY", "RSA PRIVATE KEY"):
+                      m = re.search(rf"-----BEGIN {label}-----(.*?)-----END {label}-----", dec_txt, re.S)
+                      if m:
+                          pem = fmt_pem(label, m.group(1))
+                          mode = f"b64_pem:{label}"
+                          break
+                  if pem is not None:
+                      break
+                  if dec.startswith(b"\x30") and len(dec) > 64:
+                      pem = fmt_pem("PRIVATE KEY", base64.b64encode(dec).decode("ascii"))
+                      mode = "b64_der"
+                      break
+
+          if pem is None:
+              print(f"error: could not parse ASC_KEY_P8 (len={len(raw)})", file=sys.stderr)
+              sys.exit(1)
+
+          with open(key_path, "w", encoding="utf-8") as f:
+              f.write(pem)
+          os.chmod(key_path, 0o600)
+          print(f"== Parsed ASC key cleanly (mode={mode}, out_bytes={len(pem)})")
+          PY
+          trap 'rm -rf "$RUNNER_TEMP/keys"' EXIT
+          openssl pkey -in "$KEY_PATH" -noout
+
+          BUILD_NUM="$(date -u +%y%m%d%H%M)"
+          WORKSPACE="$(ls -d ios/*.xcworkspace | head -n 1)"
+          SCHEME="$(basename "$WORKSPACE" .xcworkspace)"
+          INFO_PLIST="ios/${SCHEME}/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${BUILD_NUM}" "$INFO_PLIST"
+          echo "== Archiving ${SCHEME} 1.0.0 (build ${BUILD_NUM}) from ${WORKSPACE}"
+
+          xcodebuild archive \
+            -workspace "$WORKSPACE" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/${SCHEME}.xcarchive" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUM" \
+            CODE_SIGNING_ALLOWED=NO \
+            > build/logs/archive.log 2>&1 || {
+              grep -E "error:|\*\* ARCHIVE" build/logs/archive.log | sort -u | head -n 100 || true
+              tail -80 build/logs/archive.log
+              exit 1
+            }
+
+          grep -q "ARCHIVE SUCCEEDED" build/logs/archive.log || {
+            tail -80 build/logs/archive.log
+            exit 1
+          }
+
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          PLIST
+
+          echo "== Exporting and uploading ${SCHEME} 1.0.0 (${BUILD_NUM}) to TestFlight"
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/${SCHEME}.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            > build/logs/export.log 2>&1 || {
+              tail -80 build/logs/export.log
+              exit 1
+            }
+
+          grep -q "EXPORT SUCCEEDED" build/logs/export.log || {
+            tail -80 build/logs/export.log
+            exit 1
+          }
+          echo "== Uploaded ${SCHEME} 1.0.0 (${BUILD_NUM}) to TestFlight!"
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calccalc-testflight-logs
+          path: build/logs/*
+          if-no-files-found: ignore

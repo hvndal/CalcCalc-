@@ -1,5 +1,7 @@
 # CalcCalc — status
 
+> Pictures under `docs/screens/` that older entries mention were removed on 2026-12-25 to tidy the repo. They are in git history (before that date).
+
 Updated on every push. "Done" = exists, checked, pushed.
 
 ## Done
