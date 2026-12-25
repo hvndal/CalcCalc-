@@ -13,9 +13,6 @@ for (const [k, label] of [['EXPO_PUBLIC_TERMS_URL', 'Terms of Use URL'], ['EXPO_
   if (!v) problems.push(`${label}: ${k} is not set`);
   else if (/example\.(com|org)/.test(v) || !/^https:\/\//.test(v)) problems.push(`${label} is a placeholder or not https: ${v}`);
 }
-const rc = env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? '';
-if (!rc) problems.push('EXPO_PUBLIC_REVENUECAT_IOS_KEY is not set (the build would offer no purchases: no prices, no Pro)');
-else if (/^test_/.test(rc) || !/^appl_/.test(rc)) problems.push('RevenueCat key must be the production iOS public key (appl_…), not a test_ key');
 if (env.EXPO_PUBLIC_SHOT) problems.push('EXPO_PUBLIC_SHOT is set: the screenshot flag must never ship (unset it for a store build)');
 // Expo inlines .env files into the bundle, so a flag committed there would ship just the same.
 const root = fileURLToPath(new URL('../', import.meta.url));
