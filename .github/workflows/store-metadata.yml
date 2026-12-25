@@ -61,8 +61,12 @@ jobs:
 
       - name: Upload metadata
         run: |
-          fastlane deliver --api_key_path "$RUNNER_TEMP/asc-key.json" --app_identifier "$APP_ID" \
+          mkdir -p fastlane "$RUNNER_TEMP/empty-shots"
+          printf 'force true\n' > fastlane/Deliverfile
+          fastlane deliver \
+            --api_key_path "$RUNNER_TEMP/asc-key.json" --app_identifier "$APP_ID" \
             --metadata_path "$RUNNER_TEMP/meta" \
+            --screenshots_path "$RUNNER_TEMP/empty-shots" \
             --skip_binary_upload true --skip_screenshots true --skip_app_version_update true \
             --submit_for_review false --run_precheck_before_submit false --force true \
             --app_version "1.0"
