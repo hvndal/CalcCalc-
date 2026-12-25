@@ -1,0 +1,72 @@
+name: CalcCalc store metadata
+
+# Uploads localized App Store metadata (name, subtitle, promotional_text, keywords, description, URLs)
+# for the non-English App Store Connect locales in store/metadata/. Leaves en-US untouched and skips sl-SI.
+# Uploads no build or screenshots, and submits nothing for review.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/wonderful-lovelace-8o30sh
+    paths:
+      - .github/workflows/store-metadata.yml
+
+concurrency:
+  group: calccalc-store-metadata
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      APP_ID: tech.mander.calccalc
+      FASTLANE_SKIP_UPDATE_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Install fastlane
+        run: gem install fastlane --no-document
+
+      - name: Prepare metadata folder (32 non-English ASC locales)
+        run: |
+          set -euo pipefail
+          META="$RUNNER_TEMP/meta"
+          mkdir -p "$META"
+          for dir in store/metadata/*/; do
+            lang="$(basename "$dir")"
+            if [ "$lang" = "en-US" ] || [ "$lang" = "sl-SI" ]; then
+              echo "Skipping $lang"
+              continue
+            fi
+            mkdir -p "$META/$lang"
+            for f in name.txt subtitle.txt promotional_text.txt keywords.txt description.txt; do
+              [ -f "$dir/$f" ] && cp "$dir/$f" "$META/$lang/$f"
+            done
+            printf 'https://www.mander.tech/apps/calccalc/support\n' > "$META/$lang/support_url.txt"
+            printf 'https://www.mander.tech/apps/calccalc\n' > "$META/$lang/marketing_url.txt"
+            printf 'https://www.mander.tech/apps/calccalc/privacy\n' > "$META/$lang/privacy_url.txt"
+          done
+          echo "Prepared locales: $(find "$META" -mindepth 1 -maxdepth 1 -type d | wc -l)"
+
+      - name: Write the API key file
+        run: python3 scripts/asc-api-key.py "$RUNNER_TEMP/asc-key.json"
+
+      - name: Upload metadata
+        run: |
+          fastlane deliver --api_key_path "$RUNNER_TEMP/asc-key.json" --app_identifier "$APP_ID" \
+            --metadata_path "$RUNNER_TEMP/meta" \
+            --skip_binary_upload true --skip_screenshots true --skip_app_version_update true \
+            --submit_for_review false --run_precheck_before_submit false --force true \
+            --app_version "1.0"
+
+      - name: Remove the key file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/asc-key.json"
