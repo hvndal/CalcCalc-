@@ -65,3 +65,20 @@ export function DecimalView({ decimal, label, variant = 'small', style }: Props)
     </View>
   );
 }
+
+/** A repeating decimal at any size, its bar drawn over the digits that repeat (the big answer, the "this number" sheet). */
+export function RepeatingNumber({ decimal, size, color }: { decimal: DecimalForm; size: number; color?: string }) {
+  const { t: th } = useTheme();
+  const line = size * 1.15;
+  const thick = Math.max(2, Math.round(size / 13));
+  const text = { fontFamily: 'CourierPrime_700Bold', fontSize: size, lineHeight: line, ...(color ? { color } : null) };
+  return (
+    <View {...({ dir: 'ltr' } as object)} style={{ flexDirection: 'row', alignItems: 'flex-end', direction: 'ltr' }}>
+      <Text variant="digits" maxFontSizeMultiplier={1.2} style={text}>{decimal.lead}</Text>
+      <View>
+        <Text variant="digits" maxFontSizeMultiplier={1.2} style={text}>{decimal.repeat}</Text>
+        <View style={{ position: 'absolute', left: size * 0.06, right: size * 0.06, top: Math.max(0, line / 2 - size * 0.37 - size / 10 - thick), height: thick, backgroundColor: color ?? th.ink }} />
+      </View>
+    </View>
+  );
+}

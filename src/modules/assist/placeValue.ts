@@ -62,10 +62,19 @@ export function placeValueParts(text: string, syntax: Syntax): PlaceValueParts |
   return { sign, groups, fraction };
 }
 
-/** i18n keys of the band names, index = band. Bands past the end have no name. */
+/** i18n keys of the band names for three-digit grouping, index = band. The first takes {{n}}: "under 1,000". */
 export const BAND_NAME_KEYS: readonly string[] = [
   'assist.band.ones',
   'assist.band.thousands',
   'assist.band.millions',
   'assist.band.billions',
+  'assist.band.trillions',
 ];
+
+/** Indian 3;2 grouping names its groups differently: ones, thousands, lakhs, crores. */
+const INDIAN_BAND_KEYS: readonly string[] = ['assist.band.ones', 'assist.band.thousands', 'assist.band.lakhs', 'assist.band.crores'];
+
+/** The name of a band under this grouping, or null past the last named one. */
+export function bandNameKey(band: number, pattern: NumberSyntax['pattern']): string | null {
+  return (pattern === '3;2' ? INDIAN_BAND_KEYS : BAND_NAME_KEYS)[band] ?? null;
+}

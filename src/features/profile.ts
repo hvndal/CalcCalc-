@@ -2,7 +2,7 @@
  * What Home shows first, worked out from the three first-launch answers.
  *
  * Pure (no React, no storage). The answers choose the space Home opens on and the order of its
- * tools; every tool stays reachable under "all tools" and the other space is one tap away.
+ * tools; every tool stays reachable (Home tiles, or search in the calm view) and the space can be changed in Settings.
  * "Numbers are hard for me" is a separate switch (calm view) that changes how things look and how
  * much is on screen at once, never which tools exist.
  */

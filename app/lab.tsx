@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { TextInput, View } from 'react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { formatValue, parseNumber } from '../src/engine/format';
 import { Rat } from '../src/engine/rat';
@@ -15,7 +15,10 @@ import { shotEnum, shotNum, shotStr } from '../src/shot/params';
 import { Card, Enter, Field, Key, Pill, Row, Screen, Text, useTheme, withTool } from '../src/ui';
 import { CountingTool } from '../src/modules/lab/Counting';
 import { FunctionsTool } from '../src/modules/lab/Functions';
+import { LabIndex } from '../src/modules/lab/Index';
 import { NumbersTool } from '../src/modules/lab/Numbers';
+import { EXAMPLE_PRIME, EXAMPLE_SECTIONS, isSection, type Section } from '../src/modules/lab/sections';
+import type { ModuleExample } from '../src/modules/examples';
 import { PowersTool } from '../src/modules/lab/Powers';
 import { PenGraph, type PenCurve } from '../src/ui/PenGraph';
 import { Ripple, useSettled } from '../src/ui/Receipt';
@@ -26,13 +29,13 @@ import type { ShareCard } from '../src/features/share';
 import { DIG, Exact, Out, card, plain, useSyntax } from '../src/modules/lab/kit';
 import { ExactView } from '../src/ui/Fraction';
 
-type Section = 'calculus' | 'primes' | 'digits' | 'matrix' | 'numbers' | 'powers' | 'counting' | 'functions';
-const SECTIONS = ['calculus', 'functions', 'primes', 'digits', 'matrix', 'numbers', 'powers', 'counting'] as const;
 type CalcMode = 'derivative' | 'integral' | 'tangent' | 'definite';
 
-function Calculus({ free }: { free?: boolean }) {
+const CALC_MODES = ['derivative', 'integral', 'tangent', 'definite'] as const;
+
+function Calculus({ free, initial }: { free?: boolean; initial?: string }) {
   const { t } = useTranslation();
-  const [mode, setMode] = useState<CalcMode>(free ? 'derivative' : shotEnum('mode', ['derivative', 'integral', 'tangent', 'definite'] as const, 'derivative'));
+  const [mode, setMode] = useState<CalcMode>(() => (free ? 'derivative' : CALC_MODES.find((m) => m === initial) ?? shotEnum('mode', CALC_MODES, 'derivative')));
   const [text, setText] = useState(shotStr('expr', '3x^2 - x/2 + 5'));
   const [x0, setX0] = useState(shotStr('x0', '2'));
   const [lo, setLo] = useState(shotStr('lo', '0'));
@@ -131,9 +134,9 @@ function Calculus({ free }: { free?: boolean }) {
   );
 }
 
-function Primes({ free }: { free?: boolean }) {
+function Primes({ free, seed }: { free?: boolean; seed?: string }) {
   const { t } = useTranslation();
-  const [text, setText] = useState(free ? '360' : shotStr('n', '360360'));
+  const [text, setText] = useState(free ? EXAMPLE_PRIME : seed ?? shotStr('n', '360360'));
   const parsed = parseFactorable(text);
   const n = 'n' in parsed ? parsed.n : null;
   const f = n !== null ? primeFactors(n) : null;
@@ -317,25 +320,34 @@ function Locked() {
   );
 }
 
+/** A section opened by a link has nothing behind it: back then goes to the index. */
+const toIndex = () => (router.canGoBack() ? router.back() : router.replace('/lab'));
+
 function Lab() {
   const { t } = useTranslation();
   const isPro = usePro((s) => s.isPro);
-  const [section, setSection] = useState<Section>(shotEnum('section', SECTIONS, 'calculus'));
+  // /lab is the index; /lab?section=primes is one workbench (a task adds `mode` and `order`). `eg` and `n` say an example was just tapped.
+  const params = useLocalSearchParams<{ section?: string; mode?: string; order?: string; eg?: string; n?: string }>();
+  const section: Section | null = isSection(params.section) ? params.section : null;
   // Without Pro each section still shows one worked example (fixed, not editable) before the offer to unlock.
   const free = !isPro;
+  // an example from the "?" sheet, or the task chosen on Home, opens its own section
+  const openExample = (e: ModuleExample) => router.setParams({ section: EXAMPLE_SECTIONS[e.index], eg: String(e.index), n: String(Date.now()), mode: undefined, order: undefined });
   return (
-    <Screen title={t('lab.title')} moduleId="lab">
-      <Row style={{ marginBottom: 8 }}>
-        {SECTIONS.map((s) => (
-          <Pill key={s} label={t(`lab.${s}`)} selected={section === s} onPress={() => setSection(s)} />
-        ))}
-      </Row>
-      {free ? <Text variant="micro" tone="soft" style={{ marginBottom: 6 }}>{t('lab.freeExample')}</Text> : null}
-      {/* each section steps in when it is picked */}
-      <Enter key={`${section}${free}`}>
-        {section === 'calculus' ? <Calculus free={free} /> : section === 'functions' ? <FunctionsTool free={free} /> : section === 'primes' ? <Primes free={free} /> : section === 'digits' ? <Digits free={free} /> : section === 'matrix' ? <MatrixTool free={free} /> : section === 'numbers' ? <NumbersTool free={free} /> : section === 'powers' ? <PowersTool free={free} /> : <CountingTool free={free} />}
-      </Enter>
-      {free ? <Locked /> : null}
+    // keyed so that a section starts at its top, not where the index was scrolled to
+    <Screen key={section ?? 'index'} title={section ? t(`lab.${section}`) : t('lab.title')} moduleId="lab" onExample={openExample} onBack={section ? toIndex : undefined}>
+      {section === null ? (
+        <LabIndex free={free} onOpen={(s) => router.push({ pathname: '/lab', params: { section: s } })} />
+      ) : (
+        <>
+          {free ? <Text variant="micro" tone="soft" style={{ marginBottom: 6 }}>{t('lab.freeExample')}</Text> : null}
+          {/* each section steps in when it is opened, and again when an example is filled in */}
+          <Enter key={`${section}${free}${params.mode ?? ''}${params.order ?? ''}${params.n ?? ''}`}>
+            {section === 'calculus' ? <Calculus free={free} initial={params.eg === '0' ? 'derivative' : params.mode} /> : section === 'functions' ? <FunctionsTool free={free} initialMode={params.mode} initialOrder={params.order} /> : section === 'primes' ? <Primes free={free} seed={params.eg === '1' ? EXAMPLE_PRIME : undefined} /> : section === 'digits' ? <Digits free={free} /> : section === 'matrix' ? <MatrixTool free={free} /> : section === 'numbers' ? <NumbersTool free={free} /> : section === 'powers' ? <PowersTool free={free} /> : <CountingTool free={free} />}
+          </Enter>
+          {free ? <Locked /> : null}
+        </>
+      )}
     </Screen>
   );
 }

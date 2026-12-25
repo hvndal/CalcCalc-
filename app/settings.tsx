@@ -15,7 +15,11 @@ import { canChangeIcon, currentIcon, setIcon } from '../src/feel/appIcon';
 import { usePro } from '../src/state/pro';
 import { useMode } from '../src/features/mode';
 import { feedbackLink, reviewLink } from '../src/features/reviewPrompt';
-import { SPACES } from '../src/features/profile';
+import { HOME_TABS, isSpaceTab, type HomeTab } from '../src/features/homeTabs';
+import { openNumberHelp } from '../src/modules/home/open';
+import { useHomeLead, useHomePrefs } from '../src/modules/home/prefs';
+import { Chevron, HardBox } from '../src/modules/home/parts';
+import { Icon } from '../src/ui/Icon';
 import { useSettings, type PaperTint, type ThemeChoice } from '../src/state/settings';
 import { Card, Pill, Row, Screen, Text, useTheme } from '../src/ui';
 import { tile as tileGradient } from '../src/ui/gradientPlan';
@@ -327,6 +331,12 @@ export default function Settings() {
   const hapticsOn = useSettings((s) => s.hapticsOn);
   const soundsOn = useSettings((s) => s.soundsOn);
   const { space } = useMode();
+  const lead = useHomeLead();
+  const first: HomeTab = lead ?? space;
+  // everyday and study are the saved spaces; kitchen and build only move their tool to the front of Home
+  const pickFirst = (next: HomeTab) => {
+    if (isSpaceTab(next)) { set({ space: next }); useHomePrefs.getState().setLead(null); } else useHomePrefs.getState().setLead(next);
+  };
   const mode = useMotionMode();
 
   // Rate / feedback links: each row is hidden only while its address is unknown (no App Store id, no support email yet)
@@ -427,17 +437,25 @@ export default function Settings() {
         {restoreMsg ? <Text variant="small" tone="soft" accessibilityLiveRegion="polite">{restoreMsg}</Text> : null}
       </Section>
 
+      <Press sink kind="open" accessibilityRole="button" accessibilityLabel={t('settings.numberHelp')} accessibilityHint={t('settings.numberHelpBody')} onPress={openNumberHelp} style={{ marginTop: 20 }}>
+        <HardBox fill={palette.butter} style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 10 }}>
+          <Icon name="numberline" color={palette.ink} />
+          <View style={{ flex: 1 }}>
+            <Text variant="bodyBold">{t('settings.numberHelp')}</Text>
+            <Text variant="small" tone="soft">{t('settings.numberHelpBody')}</Text>
+          </View>
+          <Chevron color={palette.ink} />
+        </HardBox>
+      </Press>
+
       <Section title={t('settings.setup')}>
-        {/* the same two choices as the tabs on Home, for someone looking for them here */}
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' }}>
-          {SPACES.map((sp, i) => (
-            <React.Fragment key={sp}>
-              {i ? <View style={{ width: 8 }} /> : null}
-              <Pill label={t(`home.space.${sp}`)} selected={space === sp} onPress={() => set({ space: sp })} />
-            </React.Fragment>
+        <Text variant="small" tone="soft" style={{ marginBottom: 6 }}>{t('settings.homeFirst')}</Text>
+        <Row style={{ rowGap: 0 }}>
+          {HOME_TABS.map((tab) => (
+            <Pill key={tab} label={t(`home.space.${tab}`)} selected={first === tab} onPress={() => pickFirst(tab)} />
           ))}
-        </View>
-        <Text variant="small" tone="soft" style={{ marginBottom: 10 }}>{t(`home.about.${space}`)}</Text>
+        </Row>
+        <Text variant="small" tone="soft" style={{ marginBottom: 10 }}>{t(isSpaceTab(first) ? `home.about.${first}` : `home.spaceHint.${first}`)}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' }}>
           <Pill label={t('settings.calmOn')} selected={assist} onPress={() => set({ assist: true })} />
           <View style={{ width: 8 }} />

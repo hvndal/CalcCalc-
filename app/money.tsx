@@ -16,6 +16,7 @@ import type { ModuleExample } from '../src/modules/examples';
 import { Card, DragBar, Enter, Field, Pill, ResultLand, Row, Rule, Screen, ShareLink, Stepper, Text, useTheme, withTool } from '../src/ui';
 import { CoinSlot, Receipt, useSettled } from '../src/ui/Receipt';
 import { Notes, Notice } from '../src/modules/everyday/kit';
+import { Segmented } from '../src/modules/lab/Segmented';
 import { isExactWithin, shownNumber, shownPercent } from '../src/modules/everyday/format';
 import { adjustSums, changeSums, moneyWorkingFmt, percentOfSums, plainFmt, savingsSums, whatPercentSums, type Sum } from '../src/modules/everyday/percentView';
 
@@ -518,10 +519,12 @@ function Save() {
   );
 }
 
+const MODES = ['split', 'discount', 'percent', 'save'] as const;
+
 function Money() {
   const { t } = useTranslation();
   // a task from Home can name the mode (and the percentage kind) to open; it is read once, then cleared
-  const [mode, setMode] = useState<'split' | 'discount' | 'percent' | 'save'>(() => peekPendingMoneyTarget()?.mode ?? shotEnum('mode', ['split', 'discount', 'percent', 'save'] as const, 'split'));
+  const [mode, setMode] = useState<(typeof MODES)[number]>(() => peekPendingMoneyTarget()?.mode ?? shotEnum('mode', MODES, 'split'));
   useEffect(() => { clearPendingMoneyTarget(); }, []);
   // a tapped example remounts the form (new key) with that example's numbers
   const [seed, setSeed] = useState<{ n: number; ex: SplitSeed | DiscountSeed } | null>(null);
@@ -533,12 +536,9 @@ function Money() {
   const ex = seed?.ex;
   return (
     <Screen title={t('money.title')} moduleId="money" onExample={applyExample}>
-      <Row style={{ marginBottom: 8 }}>
-        <Pill label={t('money.split')} selected={mode === 'split'} onPress={() => setMode('split')} />
-        <Pill label={t('money.discount')} selected={mode === 'discount'} onPress={() => setMode('discount')} />
-        <Pill label={t('money.percent')} selected={mode === 'percent'} onPress={() => setMode('percent')} />
-        <Pill label={t('money.save.pill')} selected={mode === 'save'} onPress={() => setMode('save')} />
-      </Row>
+      <View style={{ marginBottom: 14 }}>
+        <Segmented stretch options={MODES.map((m) => ({ value: m, label: t(`money.seg.${m}`) }))} value={mode} onChange={setMode} />
+      </View>
       {/* the form steps in (the enter token) whenever it is new: first show, the other mode, or an example filled in */}
       <Enter key={`${mode}-${seed?.n ?? 0}`}>
         {mode === 'split' ? <Split seed={ex?.mode === 'split' ? ex : undefined} />

@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { typeScale } from '../../design/tokens';
 import { Art } from '../../ui/Art';
 import { IconButton } from '../../ui/Icon';
 import { Text } from '../../ui/Text';
@@ -41,8 +42,14 @@ export function ModuleHeader({ moduleId, title, onExample, onBack, action }: Pro
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const name = title ?? (moduleId ? t(getModule(moduleId).titleKey) : '');
+  // a long name is set smaller rather than cut off: the room left after the buttons, the drawing and the chevron
+  const { width, fontScale } = useWindowDimensions();
+  const buttons = 1 + (action ? 1 : 0) + (moduleId ? 1 : 0);
+  const room = Math.min(width, 520) - 40 - buttons * 58 - (moduleId ? 28 + 8 + 20 + 8 : 0);
+  const fits = Math.floor(room / (Math.max(name.length, 1) * 0.63 * Math.min(fontScale, 1.3)));
+  const size = Math.min(typeScale.h2.size, Math.max(16, fits));
   const label = (
-    <Text variant="h2" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} maxFontSizeMultiplier={1.3} accessibilityRole="header" style={{ flexShrink: 1 }}>{name}</Text>
+    <Text variant="h2" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} maxFontSizeMultiplier={1.3} accessibilityRole="header" style={{ flexShrink: 1, fontSize: size }}>{name}</Text>
   );
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 56, gap: 12, marginBottom: 8 }}>

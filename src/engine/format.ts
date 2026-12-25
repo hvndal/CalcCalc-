@@ -206,7 +206,8 @@ function approxText(p: ApproxParts, syn: NumberSyntax, grouped: boolean): string
   return (p.neg ? '-' : '') + body + exp;
 }
 
-const coefParts = (a: Rat, syn: NumberSyntax): { num: string; den: string } | null => (a.n === 1n && a.d === 1n ? null : { num: fmtAbs(a.n, syn), den: fmtAbs(a.d, syn) });
+/** The number in front of √ or π: none for 1, and no denominator for a whole one (5√2, never a fraction over 1). */
+const coefParts = (a: Rat, syn: NumberSyntax): { num: string; den: string } | null => (a.n === 1n && a.d === 1n ? null : { num: fmtAbs(a.n, syn), den: a.d === 1n ? '' : fmtAbs(a.d, syn) });
 const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
 
 export function formatValue(v: Value, syntax: NumberSyntax = EN, opts: { maxDecimals?: number; mixed?: boolean } = {}): Formatted {

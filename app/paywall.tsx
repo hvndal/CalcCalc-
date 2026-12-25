@@ -258,7 +258,7 @@ export default function Paywall() {
     : offer && copy ? t(copy.key, { plan: t(copy.planKey), price: offer.priceString, period: copy.periodKey ? t(copy.periodKey) : '' })
     : t('paywall.continue');
   // accent text on the page: the first of the accent ink, the accent and the plain ink that reads at 4.5 to 1 on this theme's page
-  const titleColor = [cw.accentInk, cw.accent].find((c) => contrast(c, th.bg) >= 4.5) ?? th.ink;
+  const titleColor = [cw.accentInk, cw.accentInkNight, cw.accent].find((c) => contrast(c, th.bg) >= 4.5) ?? th.ink;
   const linkStyle = { minHeight: 44, justifyContent: 'center' as const };
   const strip = (unlocked: boolean) => (
     <View accessibilityRole={unlocked ? undefined : 'radiogroup'} style={{ flexDirection: 'row', marginHorizontal: -3, marginTop: 12 }}>
@@ -268,7 +268,7 @@ export default function Paywall() {
 
   const close = (
     <GlassChip onPress={busy ? () => {} : done ? leave : goBack} accessibilityLabel={t(done ? 'paywall.done' : 'paywall.notNow')} style={{ opacity: busy ? 0.5 : 1 }}>
-      <Text variant="small" style={{ color: palette.ink }}>{done ? t('paywall.done') : `✕  ${t('paywall.notNow')}`}</Text>
+      <Text variant="small" style={{ color: th.ink }}>{done ? t('paywall.done') : `✕  ${t('paywall.notNow')}`}</Text>
     </GlassChip>
   );
   const restoreLink = done ? <View /> : (

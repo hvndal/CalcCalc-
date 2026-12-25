@@ -6,6 +6,7 @@ import { explain, type ExplainStep } from '../../engine/explain';
 import type { NumberSyntax } from '../../engine/numberSyntax';
 import { geometry, palette } from '../../design/tokens';
 import type { Mode } from '../../features/mode';
+import { useNumberHelp } from '../../features/useNumberHelp';
 import { Card } from '../../ui/Card';
 import { Sheet } from '../../ui/Sheet';
 import { OnFill, Text } from '../../ui/Text';
@@ -88,16 +89,17 @@ interface LinkProps {
 }
 
 /**
- * The "steps" link and its sheet. Everyday and study see every step at once; in the calm view the
- * steps come one at a time, on tap, never on their own.
+ * The "steps" link and its sheet. Every step is shown at once, unless "one step at a time" is on (number help, or the
+ * calm view): then they come one at a time, on tap, never on their own, with "show all" beside them.
  */
 export function StepsLink({ steps, answer, mode }: LinkProps) {
   const { t } = useTranslation();
   const { accent } = useTheme();
   const [open, setOpen] = useState(false);
   const [upTo, setUpTo] = useState(1);
+  const oneAtATime = useNumberHelp().steps;
   if (!steps) return null;
-  const visible = mode.calm ? steps.slice(0, upTo) : steps;
+  const visible = oneAtATime ? steps.slice(0, upTo) : steps;
   const done = visible.length === steps.length;
   return (
     <>
@@ -121,6 +123,11 @@ export function StepsLink({ steps, answer, mode }: LinkProps) {
               </OnFill.Provider>
             </Card>
             <Text variant="small" tone="soft" style={{ textAlign: 'center', marginTop: 8 }}>{t('steps.count', { n: visible.length, total: steps.length })}</Text>
+          </Press>
+        )}
+        {done ? null : (
+          <Press onPress={() => setUpTo(steps.length)} accessibilityRole="button" accessibilityLabel={t('lab.steps.showAll')} style={{ minHeight: geometry.hit, justifyContent: 'center', alignItems: 'center' }}>
+            <Text variant="small" tone="accent">{t('lab.steps.showAll')}</Text>
           </Press>
         )}
       </Sheet>

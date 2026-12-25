@@ -14,6 +14,8 @@ const STACK = 0.8;
 const STACK_MARGIN = 8;
 
 const stack = (num: string, den: string) => Math.max(num.length, den.length) * GLYPH * STACK;
+/** The number in front of √ or π: stacked when it is a fraction, on the line (full size, no margins) when whole. */
+const coefWidth = (c: { num: string; den: string } | null) => (!c ? { ems: 0, fixed: 0 } : c.den ? { ems: stack(c.num, c.den), fixed: STACK_MARGIN } : { ems: c.num.length * GLYPH, fixed: 0 });
 
 /** How wide the answer is, in font sizes ("ems"), plus the fixed points its fraction margins take. */
 export function exactWidth(form: ExactForm): { ems: number; fixed: number } {
@@ -26,12 +28,9 @@ export function exactWidth(form: ExactForm): { ems: number; fixed: number } {
     case 'mixed':
       return { ems: (form.negative ? GLYPH : 0) + form.whole.length * GLYPH + stack(form.num, form.den), fixed: STACK_MARGIN };
     case 'surd':
-      return {
-        ems: (form.negative ? GLYPH : 0) + (form.coef ? stack(form.coef.num, form.coef.den) : 0) + (1 + form.radicand.length) * GLYPH,
-        fixed: form.coef ? STACK_MARGIN : 0,
-      };
+      return { ems: (form.negative ? GLYPH : 0) + coefWidth(form.coef).ems + (1 + form.radicand.length) * GLYPH, fixed: coefWidth(form.coef).fixed };
     case 'pi':
-      return { ems: (form.negative ? GLYPH : 0) + (form.coef ? stack(form.coef.num, form.coef.den) : 0) + GLYPH, fixed: form.coef ? STACK_MARGIN : 0 };
+      return { ems: (form.negative ? GLYPH : 0) + coefWidth(form.coef).ems + GLYPH, fixed: coefWidth(form.coef).fixed };
   }
 }
 

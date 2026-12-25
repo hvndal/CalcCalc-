@@ -6,8 +6,14 @@ import {
   criticalPoints, definiteIntegral, differentiate, evalExpr, formatExpr, gradient, integrate, limit, maclaurin, newton, nthDerivative, parseExpr, riemann, solveEquation, taylor,
   type Expr, type Step,
 } from '../../engine/calculus';
+import { useNumberHelp } from '../../features/useNumberHelp';
+import { shotEnum, shotNum, shotStr } from '../../shot/params';
 import { Field, Pill, Row, Text } from '../../ui';
 import { DIG, Lines, Out, card, useSyntax } from './kit';
+import { ModeRail } from './ModeRail';
+import { Segmented } from './Segmented';
+import { OneStep, WorkingRows, type WorkItem } from './Working';
+import { stepKeys, stepLine, type Op } from './words';
 
 type Mode = 'derivative' | 'integral' | 'definite' | 'limit' | 'series' | 'partial' | 'extrema' | 'roots' | 'riemann';
 const MODES: readonly Mode[] = ['derivative', 'integral', 'definite', 'limit', 'series', 'partial', 'extrema', 'roots', 'riemann'];
@@ -27,8 +33,27 @@ function useProse() {
   return i18n.language.toLowerCase().startsWith('en');
 }
 
-function ruleLines(steps: readonly Step[], tr: (k: string) => string): string[] {
-  return steps.map((s) => `${tr(`lab.f.rule.${s.rule}`)}:  ${s.from}  →  ${s.to}`);
+/** The engine's rule steps as working lines: the rule's name, what it did, and (for one step at a time) plain words. */
+function useRuleItems(op: Op, steps: readonly Step[], partial?: string): WorkItem[] {
+  const { t } = useTranslation();
+  return steps.map((s, i) => {
+    const k = stepKeys(op, s.rule, i, steps.length);
+    return { name: t(`lab.f.rule.${s.rule}`), words: t(k.words), line: stepLine(s, t, partial), whyTitle: t(k.whyTitle), why: t(k.why) };
+  });
+}
+
+/**
+ * Where the working goes. Normally it is all inside the result card; with "one step at a time" on it moves under the
+ * card and shows one line until the person asks for the next. `id` starts it again at step 1 when the sum changes.
+ */
+function Worked({ children, items, id, max }: { children: (inCard: React.ReactNode) => React.ReactNode; items: readonly WorkItem[]; id: string; max?: number }) {
+  const one = useNumberHelp().steps;
+  return (
+    <>
+      {children(one ? null : <WorkingRows items={items} max={max} />)}
+      {one ? <OneStep key={id} items={items} /> : null}
+    </>
+  );
 }
 
 function FnField({ value, onChange, free, vars = ['x'], label }: { value: string; onChange: (s: string) => void; free?: boolean; vars?: string[]; label: string }) {
@@ -36,23 +61,30 @@ function FnField({ value, onChange, free, vars = ['x'], label }: { value: string
   return <Field label={label} value={value} onChangeText={onChange} placeholder="x^2 sin(x)" digits editable={!free} invalid={!e && !!value.trim()} />;
 }
 
-function Derivative({ free }: { free?: boolean }) {
+function Derivative({ free, initialOrder }: { free?: boolean; initialOrder?: string }) {
   const { t } = useTranslation();
-  const [text, setText] = useState('x^2 sin(x)');
-  const [order, setOrder] = useState(1);
+  const [text, setText] = useState(free ? 'x^2 sin(x)' : shotStr('expr', 'x^2 sin(x)'));
+  const [order, setOrder] = useState(free ? 1 : Math.min(3, Math.max(1, Math.round(Number(initialOrder) || shotNum('order', 1)))));
   const e = parseExpr(text);
   const d = e ? (order === 1 ? differentiate(e) : nthDerivative(e, order)) : null;
+  const name = `f${order === 1 ? '′' : order === 2 ? '″' : '‴'}(x)`;
+  const items = useRuleItems('d', d?.steps ?? []);
   return (
     <>
       <FnField label={t('lab.f.fn')} value={text} onChange={setText} free={free} />
-      <Row style={{ marginBottom: 8 }}>
-        {[1, 2, 3].map((n) => <Pill key={n} label={n === 1 ? "f′" : n === 2 ? "f″" : "f‴"} selected={order === n} onPress={() => !free && setOrder(n)} />)}
-      </Row>
+      <View style={{ flexDirection: 'row', alignItems: 'center', columnGap: 10, marginBottom: 12 }}>
+        <Text variant="small" tone="soft">{t('lab.f.order')}</Text>
+        <Segmented options={([1, 2, 3] as const).map((n) => ({ value: n as number, label: t(`lab.f.orders.${n}`) }))} value={order} onChange={setOrder} disabled={free} />
+      </View>
       {d ? (
-        <Out landKey={`${text}|${order}`} share={card(t('lab.derivative'), { label: 'f(x)', value: text.trim() }, { label: `f${order === 1 ? '′' : order === 2 ? '″' : '‴'}(x)`, value: formatExpr(d.result) })}>
-          <Big label={`f${order === 1 ? '′' : order === 2 ? '″' : '‴'}(x)`} value={formatExpr(d.result)} />
-          <Lines title={t('lab.working')} lines={ruleLines(d.steps, t)} max={16} />
-        </Out>
+        <Worked items={items} id={`${text}|${order}`} max={16}>
+          {(working) => (
+            <Out landKey={`${text}|${order}`} share={card(t('lab.derivative'), { label: 'f(x)', value: text.trim() }, { label: name, value: formatExpr(d.result) })}>
+              <Big label={name} value={formatExpr(d.result)} />
+              {working}
+            </Out>
+          )}
+        </Worked>
       ) : <Out error={t('lab.f.bad')} />}
     </>
   );
@@ -60,17 +92,22 @@ function Derivative({ free }: { free?: boolean }) {
 
 function Integral({ free }: { free?: boolean }) {
   const { t } = useTranslation();
-  const [text, setText] = useState('x e^x');
+  const [text, setText] = useState(shotStr('expr', 'x e^x'));
   const e = parseExpr(text);
   const r = e ? integrate(e) : null;
+  const items = useRuleItems('i', r?.steps ?? []);
   return (
     <>
       <FnField label={t('lab.f.fn')} value={text} onChange={setText} free={free} />
       {r ? (
-        <Out landKey={text.trim()} share={card(t('lab.integral'), { label: 'f(x)', value: text.trim() }, { label: '∫ f dx', value: `${formatExpr(r.result)} + C` })}>
-          <Big label="∫ f(x) dx" value={`${formatExpr(r.result)} + C`} />
-          <Lines title={t('lab.working')} lines={ruleLines(r.steps, t)} max={16} />
-        </Out>
+        <Worked items={items} id={text} max={16}>
+          {(working) => (
+            <Out landKey={text.trim()} share={card(t('lab.integral'), { label: 'f(x)', value: text.trim() }, { label: '∫ f dx', value: `${formatExpr(r.result)} + C` })}>
+              <Big label="∫ f(x) dx" value={`${formatExpr(r.result)} + C`} />
+              {working}
+            </Out>
+          )}
+        </Worked>
       ) : <Out error={e ? t('lab.f.noIntegral') : t('lab.f.bad')} />}
     </>
   );
@@ -86,6 +123,8 @@ function Definite({ free }: { free?: boolean }) {
   const e = parseExpr(text);
   const lo = parseNumber(a, syntax), hi = parseNumber(b, syntax);
   const r = e && lo && hi ? definiteIntegral(e, lo, hi) : null;
+  // the engine's lines here are sentences, not named rules
+  const items = r ? (prose ? r.steps : r.steps.filter((s) => /[=∫≈]/.test(s))).map((line) => ({ line })) : [];
   return (
     <>
       <FnField label={t('lab.f.fn')} value={text} onChange={setText} free={free} />
@@ -94,12 +133,16 @@ function Definite({ free }: { free?: boolean }) {
         <Field flex={1} label={t('lab.to')} value={b} onChangeText={setB} keyboardType="numbers-and-punctuation" digits editable={!free} invalid={!hi} />
       </View>
       {r ? (
+        <Worked items={items} id={`${text}|${a}|${b}`} max={10}>
+          {(working) => (
         <Out landKey={`${text}|${a}|${b}`} share={card(t('lab.definite'), { label: `${a.trim()} → ${b.trim()}`, value: text.trim() }, { label: t('lab.value'), value: r.exact ? r.exact.toString() : String(Number(r.approx.toPrecision(10))) })}>
           <Big label={t('lab.value')} value={r.exactText ?? (r.exact ? r.exact.toString() : String(Number(r.approx.toPrecision(10))))} />
           <Big label="≈" value={String(Number(r.approx.toPrecision(10)))} />
           {r.improper ? <Text variant="small" tone="soft">{t('lab.f.improper')}</Text> : null}
-          <Lines title={t('lab.working')} lines={prose ? r.steps : r.steps.filter((s) => /[=∫≈]/.test(s))} max={10} />
+          {working}
         </Out>
+          )}
+        </Worked>
       ) : <Out error={t('lab.f.bad')} />}
     </>
   );
@@ -117,6 +160,7 @@ function Limit({ free }: { free?: boolean }) {
   const point = s === 'inf' || s === '∞' || s === 'oo' ? 'inf' : s === '-inf' || s === '-∞' ? '-inf' : parseNumber(at, syntax);
   const r = e && point ? limit(e, point as never, side) : null;
   const shown = r ? (r.kind === 'inf' ? '∞' : r.kind === '-inf' ? '−∞' : r.kind === 'dne' ? t('lab.f.dne') : r.exactText ?? (r.value ? r.value.toString() : String(Number((r.approx ?? NaN).toPrecision(10))))) : '';
+  const items = r && prose ? r.steps.map((line) => ({ line })) : [];
   return (
     <>
       <FnField label={t('lab.f.fn')} value={text} onChange={setText} free={free} />
@@ -125,10 +169,14 @@ function Limit({ free }: { free?: boolean }) {
         {(['both', 'left', 'right'] as const).map((x) => <Pill key={x} label={t(`lab.f.side.${x}`)} selected={side === x} onPress={() => !free && setSide(x)} />)}
       </Row>
       {r ? (
+        <Worked items={items} id={`${text}|${at}|${side}`} max={10}>
+          {(working) => (
         <Out landKey={`${text}|${at}|${side}`} share={card(t('lab.f.limit'), { label: `x → ${at.trim()}`, value: text.trim() }, { label: 'lim', value: shown })}>
           <Big label={`lim x→${at.trim()}`} value={shown} />
-          <Lines title={t('lab.working')} lines={prose ? r.steps : []} max={10} />
+          {working}
         </Out>
+          )}
+        </Worked>
       ) : <Out error={t('lab.f.bad')} />}
     </>
   );
@@ -168,14 +216,19 @@ function Partial({ free }: { free?: boolean }) {
   const [text, setText] = useState('x^2 y + sin(x y)');
   const e: Expr | null = parseExpr(text, ['x', 'y']);
   const g = e ? gradient(e, ['x', 'y']) : null;
+  const items = useRuleItems('d', g?.[0].steps ?? [], t('lab.steps.partialIn', { v: 'x', other: 'y' }));
   return (
     <>
       <FnField label="f(x, y)" value={text} onChange={setText} free={free} vars={['x', 'y']} />
       {g ? (
+        <Worked items={items} id={text} max={8}>
+          {(working) => (
         <Out landKey={text.trim()} share={card(t('lab.f.partial'), { label: 'f(x, y)', value: text.trim() }, { label: '∂f/∂x', value: formatExpr(g[0].result) }, [{ label: '∂f/∂y', value: formatExpr(g[1].result) }])}>
           {g.map((p) => <Big key={p.variable} label={`∂f/∂${p.variable}`} value={formatExpr(p.result)} />)}
-          <Lines title={t('lab.working')} lines={ruleLines(g[0].steps, t)} max={8} />
+          {working}
         </Out>
+          )}
+        </Worked>
       ) : <Out error={t('lab.f.bad')} />}
     </>
   );
@@ -263,15 +316,16 @@ function Riemann({ free }: { free?: boolean }) {
   );
 }
 
-export function FunctionsTool({ free }: { free?: boolean }) {
+/** `initialMode` and `initialOrder` come from the link that opened the section (a task on Home or in search). */
+export function FunctionsTool({ free, initialMode, initialOrder }: { free?: boolean; initialMode?: string; initialOrder?: string }) {
   const { t } = useTranslation();
-  const [mode, setMode] = useState<Mode>('derivative');
+  const [mode, setMode] = useState<Mode>(() => MODES.find((x) => x === initialMode) ?? shotEnum('mode', MODES, 'derivative'));
   const m: Mode = free ? 'derivative' : mode;
   const label = (id: Mode) => (id === 'derivative' || id === 'integral' || id === 'definite' ? t(`lab.${id}`) : t(`lab.f.${id}`));
   return (
     <>
-      {free ? null : <Row style={{ marginBottom: 4 }}>{MODES.map((id) => <Pill key={id} label={label(id)} selected={mode === id} onPress={() => setMode(id)} />)}</Row>}
-      {m === 'derivative' ? <Derivative free={free} /> : m === 'integral' ? <Integral free={free} /> : m === 'definite' ? <Definite free={free} /> : m === 'limit' ? <Limit free={free} /> : m === 'series' ? <Series free={free} /> : m === 'partial' ? <Partial free={free} /> : m === 'extrema' ? <Extrema free={free} /> : m === 'roots' ? <Roots free={free} /> : <Riemann free={free} />}
+      {free ? null : <ModeRail modes={MODES.map((id) => ({ id, label: label(id), desc: t(`lab.f.about.${id}`) }))} value={mode} onChange={setMode} title={t('lab.functions')} />}
+      {m === 'derivative' ? <Derivative free={free} initialOrder={initialOrder} /> : m === 'integral' ? <Integral free={free} /> : m === 'definite' ? <Definite free={free} /> : m === 'limit' ? <Limit free={free} /> : m === 'series' ? <Series free={free} /> : m === 'partial' ? <Partial free={free} /> : m === 'extrema' ? <Extrema free={free} /> : m === 'roots' ? <Roots free={free} /> : <Riemann free={free} />}
     </>
   );
 }

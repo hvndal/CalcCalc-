@@ -120,15 +120,16 @@ export type Theme = (typeof themes)[ThemeId];
  * Colourways change the accent family only; ink/paper stay put so the look is
  * always recognisably CalcCalc. `fill` = card/strip fill, `accent` = fills & dots,
  * `accentInk` = TEXT in the accent hue (must pass AA on paper — see scripts/contrast).
+ * `accentInkNight` = the same on the night theme: a light tint, readable on carbon as text and as a fill under dark ink.
  * Free: zine + (the Night theme). Pro: the rest.
  */
 export const colorways = {
-  zine: { id: 'zine', fill: '#ECC7D1', accent: '#5465F6', accentInk: '#3F4FE0', pro: false },
-  blueprint: { id: 'blueprint', fill: '#C9D1FA', accent: '#5465F6', accentInk: '#3F4FE0', pro: true },
-  strawberry: { id: 'strawberry', fill: '#ECC7D1', accent: '#D9577A', accentInk: '#B3335A', pro: true },
-  mint: { id: 'mint', fill: '#D4E7D9', accent: '#3E9A6B', accentInk: '#1F6B45', pro: true },
-  butter: { id: 'butter', fill: '#F9F2D3', accent: '#E5A000', accentInk: '#8B5000', pro: true },
-  slate: { id: 'slate', fill: '#D9DEE4', accent: '#5B6B7F', accentInk: '#3B4A5C', pro: true },
+  zine: { id: 'zine', fill: '#ECC7D1', accent: '#5465F6', accentInk: '#3F4FE0', accentInkNight: '#9AA5FF', pro: false },
+  blueprint: { id: 'blueprint', fill: '#C9D1FA', accent: '#5465F6', accentInk: '#3F4FE0', accentInkNight: '#9AA5FF', pro: true },
+  strawberry: { id: 'strawberry', fill: '#ECC7D1', accent: '#D9577A', accentInk: '#B3335A', accentInkNight: '#FF9BB6', pro: true },
+  mint: { id: 'mint', fill: '#D4E7D9', accent: '#3E9A6B', accentInk: '#1F6B45', accentInkNight: '#7FD3A6', pro: true },
+  butter: { id: 'butter', fill: '#F9F2D3', accent: '#E5A000', accentInk: '#8B5000', accentInkNight: '#F0B840', pro: true },
+  slate: { id: 'slate', fill: '#D9DEE4', accent: '#5B6B7F', accentInk: '#3B4A5C', accentInkNight: '#AEBCD0', pro: true },
 } as const;
 
 export type ColorwayId = keyof typeof colorways;
@@ -237,6 +238,11 @@ export const contrastPairs: { name: string; fg: string; bg: string; min: number 
     bg: palette.paper,
     min: 4.5,
   })),
+  ...Object.values(colorways).flatMap((c) => [
+    { name: `colorway ${c.id}: night accent text on bg`, fg: c.accentInkNight, bg: themes.carbon.bg, min: 4.5 },
+    { name: `colorway ${c.id}: night accent text on surface`, fg: c.accentInkNight, bg: themes.carbon.surface, min: 4.5 },
+    { name: `colorway ${c.id}: night label on accent button`, fg: themes.carbon.onAccent, bg: c.accentInkNight, min: 4.5 },
+  ]),
   ...Object.values(colorways).map((c) => ({
     name: `colorway ${c.id}: ink on fill`,
     fg: palette.ink,

@@ -24,6 +24,8 @@ export function FracStack({ num, den, size, color }: { num: string; den: string;
 export function ExactView({ form, size = 40, color }: { form: ExactForm; size?: number; color?: string }) {
   const row = { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' } as const;
   const txt = (s: string) => <Text variant="digits" style={[DIG, { fontSize: size, lineHeight: size * 1.15 }, color ? { color } : null]}>{s}</Text>;
+  // a whole number in front of √ or π is written on the line; only a real fraction is stacked
+  const coef = (c: { num: string; den: string } | null) => (!c ? null : c.den ? <FracStack num={c.num} den={c.den} size={size * 0.8} color={color} /> : txt(c.num));
   switch (form.type) {
     case 'integer':
     case 'approx':
@@ -36,7 +38,7 @@ export function ExactView({ form, size = 40, color }: { form: ExactForm; size?: 
       return (
         <View style={row}>
           {form.negative ? txt('−') : null}
-          {form.coef ? <FracStack num={form.coef.num} den={form.coef.den} size={size * 0.8} color={color} /> : null}
+          {coef(form.coef)}
           {txt(`√${form.radicand}`)}
         </View>
       );
@@ -44,7 +46,7 @@ export function ExactView({ form, size = 40, color }: { form: ExactForm; size?: 
       return (
         <View style={row}>
           {form.negative ? txt('−') : null}
-          {form.coef ? <FracStack num={form.coef.num} den={form.coef.den} size={size * 0.8} color={color} /> : null}
+          {coef(form.coef)}
           {txt('π')}
         </View>
       );

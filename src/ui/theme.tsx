@@ -22,7 +22,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<ResolvedTheme>(() => {
     const themeId: ThemeId = theme === 'system' ? (scheme === 'dark' ? 'carbon' : 'paper') : theme;
     const cw = colorways[colorway] ?? colorways.zine;
-    return { themeId, colorwayId: colorway in colorways ? colorway : 'zine', t: themes[themeId], fill: cw.fill, accent: cw.accent, accentInk: cw.accentInk };
+    return { themeId, colorwayId: colorway in colorways ? colorway : 'zine', t: themes[themeId], fill: cw.fill, accent: cw.accent, accentInk: themeId === 'carbon' ? cw.accentInkNight : cw.accentInk };
   }, [theme, colorway, scheme]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

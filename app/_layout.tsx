@@ -8,6 +8,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 import { useSettings } from '../src/state/settings';
 import { HELP_AIDS } from '../src/features/numberHelp';
+import { sanitizeHistory } from '../src/modules/calculator/history';
+import { useCalcHistory } from '../src/modules/calculator/historyStore';
 import { usePro } from '../src/state/pro';
 import { purchases } from '../src/entitlements/purchases';
 import { ThemeProvider, useTheme } from '../src/ui/theme';
@@ -77,7 +79,13 @@ export default function RootLayout() {
     useSettings.getState().set(patch);
     initI18n(useSettings.getState().language);
     if (q.get('pro') === '1') usePro.getState().setPro(true);
-    queueMicrotask(() => setShotApplied(true));
+    // the calculator's history comes from the link too, and is emptied without it so that nothing leaks between shots
+    const seedHistory = () => {
+      useCalcHistory.setState({ entries: sanitizeHistory(JSON.parse(q.get('history') || '[]')) });
+      queueMicrotask(() => setShotApplied(true));
+    };
+    if (useCalcHistory.persist.hasHydrated()) seedHistory();
+    else useCalcHistory.persist.onFinishHydration(seedHistory);
   }, [ready, shot, shotApplied]);
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => {});

@@ -35,3 +35,19 @@ export function findLookalike(typed: string, earlier: readonly string[]): string
 export function numbersIn(expression: string): string[] {
   return expression.match(/\d[\d.,'  ]*\d|\d/g) ?? [];
 }
+
+/**
+ * The copy check for a whole line: the first earlier number that a number on this line looks like a mis-copy of, or
+ * null. A number that was itself used before is taken as meant. `earlier` is oldest first (the latest match wins).
+ * Reverse the calculator's history, which is newest first.
+ */
+export function copyCheck(expression: string, earlier: readonly string[]): string | null {
+  const seen = earlier.flatMap((e) => numbersIn(e));
+  const used = new Set(seen.map(digitsOf));
+  for (const typed of numbersIn(expression)) {
+    if (used.has(digitsOf(typed))) continue;
+    const found = findLookalike(typed, seen);
+    if (found) return found;
+  }
+  return null;
+}

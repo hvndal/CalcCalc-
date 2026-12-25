@@ -1,7 +1,9 @@
 import React, { useEffect } from 'react';
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { Pressable, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
-import { geometry, motion } from '../design/tokens';
+import { geometry, motion, palette } from '../design/tokens';
+import type { IconName } from '../design/illustrations/icons';
+import { Icon } from './Icon';
 import type { Feel } from '../feel/feel';
 import { useTheme } from './theme';
 import { usePressMotion, useSinkStyle } from './Press';
@@ -20,6 +22,14 @@ interface Props {
   digits?: boolean;
   /** A word under the symbol ("times" under ×). Only adds to the key: its size, place and action stay the same. */
   sub?: string;
+  /** The size of that word, set smaller for a long one. */
+  subSize?: number;
+  /** An interface icon drawn in place of the label (delete). `label` still names the key. */
+  icon?: IconName;
+  /** A short key (44 pt): a smaller symbol, so that a word still fits under it. */
+  compact?: boolean;
+  /** What a screen reader adds after the name. */
+  accessibilityHint?: string;
   onLongPress?: () => void;
   /** For keys whose symbol needs another face (the logic symbols). */
   labelStyle?: StyleProp<TextStyle>;
@@ -66,7 +76,7 @@ function Shine({ width }: { width: number }) {
  * A keycap: presses into its own hard shadow with a light haptic. Tier 1 motion: the offset closes 3 pt to 0 in 50 ms
  * and opens again in 50 ms. No spring, no bounce, no scale, on every kind of key.
  */
-export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, digits, sub, onLongPress, labelStyle, disabled, feelOnDown = true, feelKind, invite }: Props) {
+export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, digits, sub, onLongPress, labelStyle, disabled, feelOnDown = true, feelKind, invite, icon, compact, accessibilityHint, subSize }: Props) {
   const [w, setW] = React.useState(0);
   const { t, fill, accent, themeId, colorwayId } = useTheme();
   const sh = geometry.shadow.key;
@@ -82,6 +92,7 @@ export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, d
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled: !!disabled }}
+      accessibilityHint={accessibilityHint}
       disabled={disabled}
       onPressIn={m.onPressIn}
       onPressOut={m.onPressOut}
@@ -108,10 +119,14 @@ export function Key({ label, onPress, kind = 'num', accessibilityLabel, style, d
           {invite && kind === 'primary' ? <Shine width={w} /> : null}
           {/* operator keys sit on a pastel fill: keep the dark ink there in the Night theme too */}
           <OnFill.Provider value={kind === 'op'}>
-            <Text variant="key" maxFontSizeMultiplier={1.15} tone={fg as 'ink' | 'onAccent'} style={[digits ? { fontFamily: 'CourierPrime_700Bold' } : undefined, labelStyle]}>
-              {label}
-            </Text>
-            {sub ? <Text variant="micro" maxFontSizeMultiplier={1.15} tone={fg as 'ink' | 'onAccent'} numberOfLines={2} style={{ marginTop: -2 }}>{sub}</Text> : null}
+            {icon ? (
+              <Icon name={icon} size={compact ? 20 : 24} color={kind === 'op' ? palette.ink : t.ink} />
+            ) : (
+              <Text variant="key" maxFontSizeMultiplier={1.15} tone={fg as 'ink' | 'onAccent'} style={[digits ? { fontFamily: 'CourierPrime_700Bold' } : undefined, compact ? { fontSize: 18, lineHeight: sub ? 20 : 24 } : undefined, labelStyle]}>
+                {label}
+              </Text>
+            )}
+            {sub ? <Text variant="micro" maxFontSizeMultiplier={1.15} tone={fg as 'ink' | 'onAccent'} numberOfLines={compact ? 1 : 2} style={[{ marginTop: -2 }, compact ? { fontSize: 11, lineHeight: 14 } : undefined, subSize ? { fontSize: subSize, lineHeight: subSize + 3 } : undefined]}>{sub}</Text> : null}
           </OnFill.Provider>
         </Animated.View>
       </View>

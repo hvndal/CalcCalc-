@@ -68,7 +68,7 @@ describe('number syntax: formatValue exact forms', () => {
   });
   test('surds', () => {
     const f = formatValue(val('sqrt(8)'));
-    expect(f.exact).toEqual({ type: 'surd', negative: false, coef: { num: '2', den: '1' }, radicand: '2' });
+    expect(f.exact).toEqual({ type: 'surd', negative: false, coef: { num: '2', den: '' }, radicand: '2' });
     expect(f.plain).toBe('2√2');
     expect(f.decimal).toEqual({ lead: '2.828427124746', repeat: '', ellipsis: false, approx: true });
     const g = formatValue(val('-1/sqrt(2)'));

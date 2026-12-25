@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { Press } from '../../ui/Press';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { isRtl } from '../../i18n/fontPolicy';
 import { geometry } from '../../design/tokens';
 import { Icon } from '../../ui/Icon';
 import { usePro } from '../../state/pro';
@@ -12,8 +13,10 @@ import { useTheme } from '../../ui/theme';
 import { availableByGroup, getModule, type ModuleDef, type ModuleId } from '../registry';
 
 function ModuleRow({ m, active, onPress }: { m: ModuleDef; active: boolean; onPress: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { t: th, accent } = useTheme();
+  // a line still waiting for its translation starts on the same edge as the translated ones
+  const dir = { writingDirection: isRtl(i18n.language) ? 'rtl' : 'ltr' } as const;
   const isPro = usePro((s) => s.isPro);
   const name = t(m.titleKey);
   return (
@@ -36,8 +39,8 @@ function ModuleRow({ m, active, onPress }: { m: ModuleDef; active: boolean; onPr
         }}
       />
       <View style={{ flex: 1 }}>
-        <Text variant="h3">{name}</Text>
-        <Text variant="small" tone="soft">{t(m.blurbKey)}</Text>
+        <Text variant="h3" style={dir}>{name}</Text>
+        <Text variant="small" tone="soft" style={dir}>{t(m.blurbKey)}</Text>
       </View>
       {m.pro && !isPro ? <Text variant="micro" tone="soft" style={{ marginStart: 8 }}>{t('home.proTag')}</Text> : null}
     </Press>

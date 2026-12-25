@@ -16,8 +16,14 @@ export interface TaskDef {
   titleKey: string;
   /** i18n key of a comma-separated list of extra search words in the user's language. */
   keywordsKey: string;
-  /** i18n key of the example that is filled in when the task is chosen. */
+  /** i18n key of the example that is filled in when the task is chosen. '' = the task opens with `params` instead. */
   exampleKey: string;
+  /** i18n keys of the places below the tool this task lives in, for the breadcrumb ("lab › functions › partials"). */
+  path?: readonly string[];
+  /** Route params that open the right section of the tool (Lab reads `section`, `mode`, `order`). */
+  params?: Readonly<Record<string, string>>;
+  /** The drawing for this task when it is not the tool's own. */
+  art?: string;
   /**
    * Search words that are matched in every language: course names and terms people type in
    * English or Latin whatever their UI language (modus ponens, gcd, AP calculus).
@@ -55,6 +61,30 @@ export const MONEY_TARGET: Readonly<Record<string, MoneyTarget>> = {
   'add-percent': { mode: 'percent', pct: 'adjust' },
   'two-discounts': { mode: 'save' },
 };
+
+/** Where a task lives inside its tool, for tasks that are not the tool's front page. */
+const PATHS: Readonly<Record<string, readonly string[]>> = {
+  'split-bill': ['money.split'],
+  'tip-amount': ['money.split'],
+  'sale-price': ['money.discount'],
+  'how-much-saved': ['money.discount'],
+  'percent-of': ['money.percent'],
+  'what-percent': ['money.percent'],
+  'percent-change': ['money.percent'],
+  'add-percent': ['money.percent'],
+  'two-discounts': ['money.save.pill'],
+  'polynomial-derivative': ['lab.calculus'],
+  'prime-factors': ['lab.primes'],
+  'digits-of-pi': ['lab.digits'],
+};
+
+/** A task that is one section (and mode) of Lab. */
+const labTask = (id: string, art: string, path: readonly string[], params: Record<string, string>, terms: readonly string[]): TaskDef => ({
+  ...task(id, 'lab', '', terms),
+  art,
+  path,
+  params,
+});
 
 export const TASKS: readonly TaskDef[] = [
   // calculator
@@ -103,9 +133,16 @@ export const TASKS: readonly TaskDef[] = [
   task('simplify-ratio', 'fractions', 'modules.fractions.ex2'),
   task('scale-ratio', 'fractions', 'modules.fractions.ex3', ['proportion']),
   // lab
-  task('polynomial-derivative', 'lab', 'modules.lab.ex1'),
-  task('prime-factors', 'lab', 'modules.lab.ex2', ['factorization', 'factorisation']),
-  task('digits-of-pi', 'lab', 'modules.lab.ex3'),
+  labTask('fn-derivative', 'functions', ['lab.functions'], { section: 'functions', mode: 'derivative' }, ['derivative', 'differentiate', 'differentiation', 'chain rule', 'product rule']),
+  { ...task('polynomial-derivative', 'lab', 'modules.lab.ex1'), art: 'calc101' },
+  { ...task('prime-factors', 'lab', 'modules.lab.ex2', ['factorization', 'factorisation']), art: 'primes' },
+  { ...task('digits-of-pi', 'lab', 'modules.lab.ex3'), art: 'digits' },
+  labTask('fn-second-derivative', 'functions', ['lab.functions', 'lab.derivative'], { section: 'functions', mode: 'derivative', order: '2' }, ['second derivative', 'third derivative', 'concavity']),
+  labTask('fn-partials', 'functions', ['lab.functions', 'lab.f.partial'], { section: 'functions', mode: 'partial' }, ['partial derivative', 'gradient', 'multivariable']),
+  labTask('slope-of-curve', 'calc101', ['lab.calculus'], { section: 'calculus', mode: 'tangent' }, ['derivative', 'tangent', 'slope']),
+  labTask('fn-integral', 'functions', ['lab.functions', 'lab.integral'], { section: 'functions', mode: 'integral' }, ['integral', 'integration', 'antiderivative']),
+  labTask('fn-limit', 'functions', ['lab.functions', 'lab.f.limit'], { section: 'functions', mode: 'limit' }, ['limit', 'approaches']),
+  labTask('gcd-lcm', 'numbers', ['lab.numbers'], { section: 'numbers' }, ['gcd', 'lcm', 'greatest common divisor', 'least common multiple', 'hcf']),
   // discrete (Phase 2)
   task('check-argument', 'discrete', 'modules.discrete.ex1', [
     'modus ponens', 'modus tollens', 'syllogism', 'valid argument', 'proof', 'inference',
@@ -123,10 +160,19 @@ export const TASKS: readonly TaskDef[] = [
   ]),
 ];
 
+/** The same list with each task's breadcrumb filled in. */
+const withPath = (t: TaskDef): TaskDef => (t.path || !PATHS[t.id] ? t : { ...t, path: PATHS[t.id] });
+
 /** Tasks whose module exists today, in list order. */
 export function availableTasks(): TaskDef[] {
   const open = new Set(MODULES.filter((m) => m.available).map((m) => m.id));
   return TASKS.filter((t) => open.has(t.module));
+}
+
+/** A task by id, with its breadcrumb; undefined for an unknown id or a tool that is not built. */
+export function findTask(id: string): TaskDef | undefined {
+  const found = availableTasks().find((t) => t.id === id);
+  return found && withPath(found);
 }
 
 /**
@@ -208,7 +254,7 @@ export function search(query: string, t: (key: string) => string): SearchHit[] {
     const title = tr(task.titleKey);
     const keywords = [...splitKeywords(tr(task.keywordsKey)), ...task.terms, tr(module.titleKey)];
     const score = words.length ? scoreEntry(words, title, keywords) : 1;
-    if (score > 0) hits.push({ kind: 'task', task, module, title, score });
+    if (score > 0) hits.push({ kind: 'task', task: withPath(task), module, title, score });
   }
   for (const module of MODULES) {
     if (!module.available) continue;
@@ -222,4 +268,41 @@ export function search(query: string, t: (key: string) => string): SearchHit[] {
     .map((h, i) => ({ h, i }))
     .sort((a, b) => b.h.score - a.h.score || (a.h.kind === b.h.kind ? a.i - b.i : a.h.kind === 'task' ? -1 : 1))
     .map((x) => x.h);
+}
+
+/** The "try" chips in Search, and the task each one stands for. */
+const TRY_CHIPS = [
+  ['split', 'split-bill'], ['derivative', 'fn-derivative'], ['gcd', 'gcd-lcm'],
+  ['cups', 'cups-to-grams'], ['mortgage', 'mortgage-payment'], ['days', 'days-between'],
+] as const;
+
+/**
+ * The words on those chips. A chip's own word is used when this language has it (`own`) and it finds something;
+ * otherwise the chip carries its task's title, so that no chip is in the wrong language or leads to nothing.
+ */
+export function tryChips(t: (key: string) => string, own: (key: string) => boolean): { id: string; word: string }[] {
+  return TRY_CHIPS.flatMap(([id, taskId]) => {
+    const key = `search.tryChips.${id}`;
+    const word = own(key) ? t(key) : '';
+    if (word && search(word, t).length) return [{ id, word }];
+    const task = findTask(taskId);
+    return task ? [{ id, word: t(task.titleKey) }] : [];
+  });
+}
+
+/** Words that find number help in every language. */
+const HELP_TERMS = ['number help', 'dyscalculia', 'numeracy'] as const;
+
+/**
+ * Number help is not a tool or a task (it has its own screen, /help), so it is matched on its own.
+ * Returns its score, 0 when the query is empty or does not ask for it.
+ */
+export function numberHelpScore(query: string, t: (key: string) => string): number {
+  const words = normalize(query).split(' ').filter(Boolean);
+  if (!words.length) return 0;
+  const tr = (key: string) => {
+    const v = t(key);
+    return v === key ? '' : v;
+  };
+  return scoreEntry(words, tr('search.numberHelp.title'), [...splitKeywords(tr('search.numberHelp.keywords')), ...HELP_TERMS]);
 }

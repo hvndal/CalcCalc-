@@ -1,6 +1,6 @@
 import React, { createContext, useContext } from 'react';
 import { Text as RNText, type TextProps } from 'react-native';
-import { palette, typeScale } from '../design/tokens';
+import { colorways, palette, typeScale } from '../design/tokens';
 import { useTheme } from './theme';
 import { useScriptFonts } from '../i18n/fontPolicy';
 
@@ -17,13 +17,13 @@ interface Props extends TextProps {
 
 /** Headline variants use the pixel face; the font policy swaps in system fonts for scripts Pixelify lacks. */
 export function Text({ variant = 'body', tone = 'ink', style, ...rest }: Props) {
-  const { t, accentInk } = useTheme();
+  const { t, accentInk, colorwayId } = useTheme();
   const spec = typeScale[variant];
   const { headingFamily, systemBody } = useScriptFonts();
   const onFill = useContext(OnFill);
   const isHeading = spec.family.startsWith('Pixelify');
   const color =
-    onFill && tone === 'soft' ? palette.inkSoft : onFill && tone === 'ink' ? palette.ink : tone === 'soft' ? t.inkSoft : tone === 'accent' ? accentInk : tone === 'danger' ? t.dangerInk : tone === 'onAccent' ? t.onAccent : t.ink;
+    onFill && tone === 'soft' ? palette.inkSoft : onFill && tone === 'ink' ? palette.ink : tone === 'soft' ? t.inkSoft : tone === 'accent' ? (onFill ? colorways[colorwayId].accentInk : accentInk) : tone === 'danger' ? t.dangerInk : tone === 'onAccent' ? t.onAccent : t.ink;
   return (
     <RNText
       maxFontSizeMultiplier={1.6}

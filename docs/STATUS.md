@@ -240,3 +240,7 @@ Type check clean, lint 0 errors, 746 tests pass, `expo-doctor` 20/20, web and iO
 **HawkScan.** Not run. The post-change hook asked for a scan of commit `11e5aa7`, but `HAWK_API_KEY` is not set and this app is an Expo mobile app with no running HTTP service, so there is nothing to scan dynamically.
 
 **Screenshots in this commit.** `docs/screens/audit-2026-12-14/` holds the paywall in English and German, the locked and Pro logic screens, and the Hebrew calculator store shot. Not yet captured: the Settings dark row and the German home at 375 points.
+
+## Update 2026-12-25 (redesign: translations pending)
+
+Release blocker: the redesign's new strings are in English only. `node scripts/check-locales.mjs` fails (about 223 keys per language, so other languages show English next to their own words) and `node scripts/check-captions.mjs` fails (new store captions). Translate both before a release.
