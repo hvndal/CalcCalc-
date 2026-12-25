@@ -8,27 +8,14 @@ jest.mock('expo-sqlite/kv-store', () => ({
     removeItemAsync: async (k: string) => { mockMem.delete(k); },
   },
 }));
-jest.mock('react-native-purchases', () => {
-  const Purchases = {
-    setLogLevel: jest.fn(),
-    configure: jest.fn(),
-    getCustomerInfo: jest.fn(async () => ({ entitlements: { active: {} } })),
-    getOfferings: jest.fn(async () => ({ current: null })),
-    purchasePackage: jest.fn(async () => ({ customerInfo: { entitlements: { active: { pro: {} } } } })),
-    restorePurchases: jest.fn(async () => ({ entitlements: { active: {} } })),
-    checkTrialOrIntroductoryPriceEligibility: jest.fn(async () => ({})),
-  };
-  return {
-    __esModule: true,
-    default: Purchases,
-    LOG_LEVEL: { WARN: 'WARN' },
-    STOREKIT_VERSION: { STOREKIT_2: 'STOREKIT_2' },
-    DEVICE_IDENTIFIER_COLLECTION_MODE: { MANUAL_ONLY: 'MANUAL_ONLY' },
-    INTRO_ELIGIBILITY_STATUS: {
-      INTRO_ELIGIBILITY_STATUS_UNKNOWN: 0,
-      INTRO_ELIGIBILITY_STATUS_INELIGIBLE: 1,
-      INTRO_ELIGIBILITY_STATUS_ELIGIBLE: 2,
-      INTRO_ELIGIBILITY_STATUS_NO_INTRO_OFFER_EXISTS: 3,
-    },
-  };
-});
+jest.mock('expo-iap', () => ({
+  __esModule: true,
+  initConnection: jest.fn(async () => true),
+  fetchProducts: jest.fn(async () => []),
+  getAvailablePurchases: jest.fn(async () => []),
+  requestPurchase: jest.fn(async () => undefined),
+  finishTransaction: jest.fn(async () => undefined),
+  restorePurchases: jest.fn(async () => undefined),
+  purchaseUpdatedListener: jest.fn(() => ({ remove: jest.fn() })),
+  purchaseErrorListener: jest.fn(() => ({ remove: jest.fn() })),
+}));
