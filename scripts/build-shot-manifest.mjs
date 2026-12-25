@@ -33,7 +33,7 @@ for (const [sk, S] of Object.entries(SIZES)) {
         file: i.file, width: i.width, height: i.height, has_alpha: i.colorType === 4 || i.colorType === 6, bytes: i.bytes,
         caption: caps[captionKey(slot)], pro_note: slot.pro ? caps['shot.lab.pro'] : undefined, sha256: i.sha256 });
     };
-    // default page: slots 01-07 in order
+    // default page: the carousel frames in order
     for (const [n, id] of DEFAULT_SLOTS.entries()) push(SLOTS.find((s) => s.id === id), 'default', n + 1);
     // custom product pages: only locales that have CPP promo copy for the page
     for (const c of cpps) {

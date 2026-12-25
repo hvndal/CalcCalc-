@@ -4,10 +4,10 @@
   "deep_link": "calccalc://school",
   "deep_link_note": "Needs iOS 18+; must be approved with the page; route must exist in the shipped build (see docs/STORE_UPLOAD.md).",
   "screenshots": [
-    "05-school-steps",
-    "10-school-common-denominator",
+    "11-school-steps",
+    "12-school-common-denominator",
     "01-fractions-exact",
-    "07-private-offline"
+    "08-private-offline"
   ],
   "audience": "Students, parents helping with homework, teachers; fraction homework help.",
   "search_ads_theme": {

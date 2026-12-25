@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Validates store/screenshots/captions/<in-app-locale>.json (plain Node, no packages).
 //  - one file per locale in src/i18n/locales (so none missing, none extra)
-//  - exactly the 14 caption keys, non-empty strings, no template leftovers / prices / "free"
-//  - <= 40 graphemes (Latin and other alphabets), <= 20 for ja / ko / zh (docs: store/screenshots/PLAN.md rule 6)
+//  - exactly the caption keys of shots-config.mjs, non-empty strings, no template leftovers / prices / "free"
+//  - headlines are two lines; per line / sub line / sticker length limits, half as long for ja / ko / zh (docs: store/screenshots/PLAN.md rule 6)
 //  - the Pro line contains "calcCalc Pro" (Guideline 2.3.2)
 //  - captions/README.md carries the MACHINE-TRANSLATED, UNREVIEWED notice
 import fs from 'node:fs';
@@ -23,13 +23,19 @@ for (const l of locales) {
   try { j = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { err(`${l}: invalid JSON (${e.message})`); continue; }
   for (const k of ALL_CAPTION_KEYS) if (!(k in j)) err(`${l}: missing key ${k}`);
   for (const k of Object.keys(j)) if (!ALL_CAPTION_KEYS.includes(k)) err(`${l}: unexpected key ${k}`);
-  const max = isCjk(l) ? 20 : 40;
+  const cjk = isCjk(l);
   for (const [k, v] of Object.entries(j)) {
     if (typeof v !== 'string' || !v.trim()) { err(`${l}: ${k} empty`); continue; }
-    if (v !== v.trim()) err(`${l}: ${k} has leading/trailing space`);
     if (/undefined|\{\{|<[a-z]|TODO|PLACEHOLDER/i.test(v)) err(`${l}: ${k} has template leftovers`);
     if (/[$€£¥]|\b(free|gratis)\b/i.test(v)) err(`${l}: ${k} mentions a price or "free" (PLAN rule 4)`);
-    if (len(v) > max) err(`${l}: ${k} is ${len(v)} graphemes (max ${max}): ${v}`);
+    const lines = v.split('\n');
+    if (k.endsWith('.caption') && lines.length !== 2) err(`${l}: ${k} must be two lines`);
+    if (!k.endsWith('.caption') && lines.length !== 1) err(`${l}: ${k} must be one line`);
+    const max = k.endsWith('.caption') ? (cjk ? 12 : 24) : k.endsWith('.sticker') ? (cjk ? 12 : 26) : (cjk ? 24 : 48);
+    for (const line of lines) {
+      if (line !== line.trim() || !line) err(`${l}: ${k} has an empty line or leading/trailing space`);
+      if (len(line) > max) err(`${l}: ${k} is ${len(line)} graphemes (max ${max}): ${line}`);
+    }
   }
   if (j[PRO_KEY] && !j[PRO_KEY].includes('calcCalc Pro')) err(`${l}: ${PRO_KEY} must name "calcCalc Pro"`);
 }

@@ -4,10 +4,10 @@
   "deep_link": "calccalc://money",
   "deep_link_note": "Needs iOS 18+; must be approved with the page; route must exist in the shipped build (see docs/STORE_UPLOAD.md).",
   "screenshots": [
-    "04-money-tip-split",
-    "11-money-discount",
+    "07-money-tip-split",
+    "13-money-discount",
     "01-fractions-exact",
-    "07-private-offline"
+    "08-private-offline"
   ],
   "audience": "Diners splitting a bill, shoppers checking discounts, anyone calculating a tip.",
   "search_ads_theme": {

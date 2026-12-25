@@ -4,10 +4,10 @@
   "deep_link": "calccalc://lab",
   "deep_link_note": "Needs iOS 18+; must be approved with the page; route must exist in the shipped build (see docs/STORE_UPLOAD.md).",
   "screenshots": [
-    "06-lab-derivative",
-    "12-lab-primes-digits",
-    "13-lab-matrices",
-    "07-private-offline"
+    "04-calculus-steps",
+    "14-lab-primes-digits",
+    "15-lab-matrices",
+    "08-private-offline"
   ],
   "audience": "Maths students, hobbyists and the curious who want exact calculus on polynomials, primes, digits and matrices.",
   "search_ads_theme": {

@@ -1,33 +1,31 @@
 # Screenshot captions
 
-One file per in-app locale (`src/i18n/locales/*.json`, 33 locales): `<in-app-locale>.json`, a flat object with 14 keys:
-`shot.<name>.caption` for the 13 slots plus `shot.lab.pro` (the "needs calcCalc Pro" line shown on Lab slots 06, 12, 13).
+One file per in-app locale (`src/i18n/locales/*.json`): `<in-app-locale>.json`. Each slot has `shot.<name>.caption` (the headline, exactly two lines joined by a newline) and `shot.<name>.sub`; the eight default frames also have `shot.<name>.sticker`. `shot.lab.pro` is the "needs calcCalc Pro" line shown on Lab frames.
 
-Key to slot map (the first seven keys are fixed by `store/screenshots/PLAN.md`; 08-13 are new, because PLAN's `shot.cooking.caption` etc. cannot be shared with a second slot):
-
-| slot | key |
+| slot | name |
 |---|---|
-| 01-fractions-exact | `shot.fractions.caption` |
-| 02-cooking-scale | `shot.cooking.caption` |
-| 03-diy-inch-fractions | `shot.diy.caption` |
-| 04-money-tip-split | `shot.money.caption` |
-| 05-school-steps | `shot.school.caption` |
-| 06-lab-derivative | `shot.lab.caption` (+ `shot.lab.pro`) |
-| 07-private-offline | `shot.private.caption` |
-| 08-cooking-cups-grams | `shot.cookingHalve.caption` (see deviations in `../README.md`) |
-| 09-diy-round-1-16 | `shot.diyRound.caption` |
-| 10-school-common-denominator | `shot.schoolDenominator.caption` |
-| 11-money-discount | `shot.moneyDiscount.caption` |
-| 12-lab-primes-digits | `shot.labDigits.caption` (+ `shot.lab.pro`) |
-| 13-lab-matrices | `shot.labMatrix.caption` (+ `shot.lab.pro`) |
+| 01-fractions-exact | `fractions` |
+| 02-every-tool | `tools` |
+| 03-number-help | `help` |
+| 04-calculus-steps | `lab` |
+| 05-cooking-scale | `cooking` |
+| 06-diy-inch-fractions | `diy` |
+| 07-money-tip-split | `money` |
+| 08-private-offline | `private` |
+| 09-cooking-cups-grams | `cookingHalve` |
+| 10-diy-round-1-16 | `diyRound` |
+| 11-school-steps | `school` |
+| 12-school-common-denominator | `schoolDenominator` |
+| 13-money-discount | `moneyDiscount` |
+| 14-lab-primes-digits | `labDigits` |
+| 15-lab-matrices | `labMatrix` |
 
-Limits: <= 40 characters (graphemes) for Latin and other alphabets, <= 20 for ja, ko, zh-Hans, zh-Hant.
-Check with `node scripts/check-captions.mjs`. Captions are composed into the image by `scripts/make-store-shots.mjs`.
+Limits per line (graphemes): headline 24, sub 48, sticker 26; half that (rounded as in `check-captions.mjs`) for ja, ko, zh-Hans, zh-Hant.
+Check with `node scripts/check-captions.mjs`.
 
 ## Status of the text
 
-- `en` is hand-written from PLAN.md. Two deliberate edits: `shot.lab.caption` is "the math lab" (PLAN says "the maths lab"; US spelling for the US listing; `en-GB`, `en-AU`, `en-IN` use "the maths lab"), and 08-13 are new.
-- `en-GB`, `en-AU`, `en-IN` are hand-adapted from `en` (identical except spelling).
+- `en` is hand-written for the 2026-12-25 redesign.
+- `en-GB`, `en-AU`, `en-IN` are `en` with British spelling.
 - **All other 36 files: MACHINE-TRANSLATED, UNREVIEWED.** Written by a language model, not a native speaker: ar, bg, ca, cs, da, de, el, es, es-MX, fi, fr, fr-CA, he, hi, hr, hu, id, it, ja, ko, ms, nb, nl, pl, pt-BR, pt-PT, ro, ru, sk, sv, th, tr, uk, vi, zh-Hans, zh-Hant. Have a native speaker read each one before that locale is uploaded; edit the JSON and re-run `npm run shots -- --locales <locale>`.
-- Slot 08's caption describes what the screen really shows (halving a recipe), not cups to grams.
 - `bg` and `en-IN` have captions but no images: App Store Connect has no Bulgarian or Indian-English localization.

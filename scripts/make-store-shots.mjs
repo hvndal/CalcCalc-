@@ -6,7 +6,8 @@
 //
 // 1. builds the web bundle with EXPO_PUBLIC_SHOT=1 (unless --dist is given), 2. serves it as a SPA,
 // 3. per locale+slot opens the real route with fixture query params (src/shot/params.ts), screenshots it,
-// 4. composes the store image (status bar, caption band, bordered card) at exactly 1320x2868 (or 1206x2622),
+// 4. composes the store image (headline, the number line that runs on into the next frame, the app in a device) at
+//    exactly 1320x2868 (or 1206x2622). The frames join like one long picture when swiped,
 // 5. writes RGB PNGs (no alpha) to <out>/<asc-locale>/<size-dir>/<slot-id>.png and rebuilds manifest.json.
 // Playwright is loaded from the global tool dir if it is not installed locally.
 import fs from 'node:fs';
@@ -16,8 +17,8 @@ import http from 'node:http';
 import { createRequire } from 'node:module';
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
-  ROOT, SLOTS, DEFAULT_SLOTS, ASC, APP_LOCALES, EXTRA_ASC, SIZES, BAND, PRO_KEY, captionKey, readCaptions,
-  decimalFor, readLocaleJson, isRtl, isSystemHeading, isCjk, baseLang,
+  ROOT, SLOTS, DEFAULT_SLOTS, ASC, APP_LOCALES, EXTRA_ASC, SIZES, BAND, PRO_KEY, captionKey, subKey, stickerKey, readCaptions,
+  decimalFor, readLocaleJson, isRtl, isSystemHeading,
 } from './shots-config.mjs';
 
 function arg(name, def) {
@@ -82,57 +83,109 @@ const server = http.createServer((q, r) => {
 const port = server.address().port;
 
 // ---------- composer page ----------
-const pixelFont = fs.readFileSync(path.join(ROOT, 'assets/fonts/PixelifySans_400Regular.ttf')).toString('base64');
+const font = (f) => fs.readFileSync(path.join(ROOT, 'assets/fonts', f)).toString('base64');
+const face = (name, file, weight) => `@font-face{font-family:'${name}';src:url(data:font/ttf;base64,${font(file)}) format('truetype');font-weight:${weight}}`;
+const SYS = `-apple-system,'Inter','DejaVu Sans',sans-serif`;
+// the device: the app is rendered at a real iPhone width and bleeds off the bottom edge
+const DEV = { left: 32, width: 376, top: 272, border: 3, status: 44 };
+const APP = { w: 402, h: 820 };
 const COMPOSE_HTML = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:'PixelifyBold';src:url(data:font/ttf;base64,${pixelFont}) format('truetype');font-weight:700}
+${face('Pix', 'PixelifySans_400Regular.ttf', 400)}${face('Cour', 'CourierPrime_700Bold.ttf', 700)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#F9F8F4;overflow:hidden}
-#stage{position:relative;width:440px;background:#F9F8F4;overflow:hidden;transform-origin:0 0}
-#status{position:absolute;left:0;right:0;top:0;height:50px;color:#1C1B1A}
-#time{position:absolute;left:36px;top:14px;font:700 17px/22px -apple-system,'Inter','DejaVu Sans',sans-serif;letter-spacing:.2px}
-#icons{position:absolute;right:30px;top:17px;display:flex;gap:6px;align-items:center}
-#band{position:absolute;left:16px;width:408px;top:56px;height:150px;border:2px solid #1C1B1A;box-shadow:5px 5px 0 #1C1B1A;padding:14px 18px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-#cap{color:#1C1B1A;font-weight:700;letter-spacing:0;overflow-wrap:anywhere;word-break:normal;text-wrap:balance}
-#cap.ko{word-break:keep-all}
-#cap.pix{font-family:'PixelifyBold',monospace}
-#cap.sys{font-family:-apple-system,'Inter','DejaVu Sans',sans-serif}
-#pro{align-self:flex-start;display:none;border:1.5px solid #1C1B1A;border-radius:999px;background:#C9D1FA;padding:2px 12px;color:#1C1B1A;font:700 14px/20px -apple-system,'Inter','DejaVu Sans',sans-serif;box-shadow:2px 2px 0 #1C1B1A}
-#card{position:absolute;left:16px;width:408px;top:226px;border:2px solid #1C1B1A;border-bottom:0;box-shadow:5px 0 0 #1C1B1A;background:#F9F8F4;overflow:hidden}
-#card img{display:block;width:404px}
+#stage{position:relative;width:440px;overflow:hidden;transform-origin:0 0;color:#1C1B1A}
+#bg{position:absolute;left:0;top:0;width:440px}
+#head{position:absolute;left:30px;width:380px;top:48px;height:172px;display:flex;flex-direction:column;justify-content:flex-start}
+#h1,#h2{font-weight:400;text-wrap:balance;word-break:normal;overflow-wrap:break-word}
+#h2{color:#2B37B8}
+.ko #h1,.ko #h2{word-break:keep-all}
+.pix #h1,.pix #h2{font-family:'Pix',monospace;font-variant-ligatures:none}
+.sys #h1,.sys #h2{font-family:${SYS};font-weight:800}
+#sub{margin-top:10px;font:700 15px/20px 'Cour',monospace;text-wrap:balance}
+.sys #sub,.sys #sticker,.sys #pro{font-family:${SYS}}
+#pro{align-self:flex-start;display:none;margin-top:8px;border:1.5px solid #1C1B1A;border-radius:999px;background:#C9D1FA;padding:1px 12px;font:700 13px/20px 'Cour',monospace;box-shadow:2px 2px 0 #1C1B1A}
+#device{position:absolute;left:${DEV.left}px;width:${DEV.width}px;top:${DEV.top}px;border:${DEV.border}px solid #1C1B1A;border-radius:42px;background:#F9F8F4;overflow:hidden;box-shadow:6px 6px 0 #1C1B1A}
+#status{position:relative;height:${DEV.status}px}
+#time{position:absolute;left:34px;top:13px;font:700 16px/22px ${SYS}}
+#icons{position:absolute;right:28px;top:18px;display:flex;gap:6px;align-items:center}
+#device img{display:block;width:100%}
+#sticker{position:absolute;right:16px;top:254px;transform:rotate(5deg);background:#1C1B1A;color:#F9F8F4;border-radius:999px;padding:6px 15px;font:700 14px/20px 'Cour',monospace;white-space:nowrap;max-width:300px}
 </style></head><body><div id="stage">
-<div id="status"><div id="time">9:41</div><div id="icons">
+<svg id="bg"></svg>
+<div id="head"><div id="h1"></div><div id="h2"></div><div id="sub"></div><div id="pro"></div></div>
+<div id="device"><div id="status"><div id="time">9:41</div><div id="icons">
 <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1C1B1A"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#1C1B1A"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#1C1B1A"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1C1B1A"/></svg>
-<svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.3c2.3 0 4.4.9 6 2.4l1-1.1C13.6 1.8 11.2.7 8.5.7S3.400 1.800 1.500 3.600l1 1.100c1.600-1.500 3.700-2.400 6-2.400z" fill="#1C1B1A"/><path d="M8.5 6c1.300 0 2.500.5 3.400 1.300l1-1.100C11.800 5.200 10.200 4.500 8.500 4.500S5.200 5.200 4.100 6.200l1 1.100C6 6.500 7.200 6 8.500 6z" fill="#1C1B1A"/><circle cx="8.5" cy="10" r="1.6" fill="#1C1B1A"/></svg>
-<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="22" height="12" rx="3.500" fill="none" stroke="#1C1B1A" opacity=".45"/><rect x="2" y="2" width="19" height="9" rx="2" fill="#1C1B1A"/><path d="M24 4.500v4c.8-.3 1.500-1.100 1.500-2s-.7-1.700-1.500-2z" fill="#1C1B1A" opacity=".5"/></svg>
-</div></div>
-<div id="band"><div id="cap"></div><div id="pro"></div></div>
-<div id="card"><img id="shot"></div>
+<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="#1C1B1A" opacity=".45"/><rect x="2" y="2" width="19" height="9" rx="2" fill="#1C1B1A"/><path d="M24 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="#1C1B1A" opacity=".5"/></svg>
+</div></div><img id="shot"></div>
+<div id="sticker"></div>
 </div></body></html>`;
 
+/**
+ * The layer the frames share, drawn in one long coordinate space and shown `pos` frames along: stepped pixel edges
+ * between the colours, and a number line in quarters with hops that carry over from one frame to the next.
+ * Only shapes cross a seam; every label sits well inside its frame.
+ */
+function panorama(pos, count, stageH) {
+  const x0 = pos * 440;
+  const out = [`<rect x="${x0}" y="0" width="440" height="${stageH}" fill="${BAND[pos % BAND.length]}"/>`];
+  const zig = [-16, -8, 0, 8, 16, 8, 0, -8];
+  for (let seam = 1; seam < count; seam++) {
+    const x = seam * 440;
+    if (x < x0 - 1 || x > x0 + 441) continue;
+    let d = `M${x + 20} 0`;
+    for (let i = 0; i * 14 < stageH + 14; i++) d += `H${x + zig[i % zig.length]}V${(i + 1) * 14}`;
+    // left of the stepped edge is the left frame's colour
+    out.push(`<path d="${d}H${x - 24}V0Z" fill="${BAND[(seam - 1) % BAND.length]}"/>`);
+    out.push(`<path d="${d.replace(`M${x + 20} 0`, `M${x + 20} 0`)}V${stageH}H${x + 24}V0Z" fill="${BAND[seam % BAND.length]}"/>`);
+  }
+  const Y = 246, STEP = 44, FRAC = ['', '¼', '½', '¾'];
+  out.push(`<path d="M${x0 - 4} ${Y}H${x0 + 444}" stroke="#1C1B1A" stroke-width="2.5"/>`);
+  for (let j = Math.floor((x0 - 90) / STEP); j <= Math.ceil((x0 + 530) / STEP); j++) {
+    if (j < 0) continue;
+    const x = 22 + j * STEP;
+    out.push(`<path d="M${x} ${Y - 5}V${Y + 6}" stroke="#1C1B1A" stroke-width="2"/>`);
+    const near = x % 440 < 16 || x % 440 > 424;
+    const label = `${j >= 4 ? Math.floor(j / 4) : ''}${FRAC[j % 4]}` || '0';
+    if (!near) out.push(`<text x="${x}" y="${Y + 20}" text-anchor="middle" font-family="Cour" font-weight="700" font-size="12" fill="#1C1B1A">${label}</text>`);
+    if (j % 3 === 0) {
+      out.push(`<path d="M${x} ${Y - 6}Q${x + STEP * 1.5} ${Y - 38} ${x + STEP * 3} ${Y - 6}" fill="none" stroke="#3F4FE0" stroke-width="2.5" stroke-dasharray="6 5"/>`);
+      out.push(`<rect x="${x + STEP * 3 - 5}" y="${Y - 11}" width="10" height="10" rx="5" fill="#3F4FE0" stroke="#1C1B1A" stroke-width="1.5"/>`);
+    }
+  }
+  return { viewBox: `${x0} 0 440 ${stageH}`, body: out.join('') };
+}
+
 const fitScript = `(opts) => {
-  const { text, proText, rtl, lang, sys, cjk, band, tall, stageH, k, img } = opts;
+  const { head, sub, sticker, proText, rtl, lang, sys, stageH, k, img, bg } = opts;
   const stage = document.getElementById('stage');
   stage.style.height = stageH + 'px';
   stage.style.transform = 'scale(' + k + ')';
-  const bandEl = document.getElementById('band'); bandEl.style.background = band;
-  bandEl.style.direction = rtl ? 'rtl' : 'ltr';
-  const cap = document.getElementById('cap'); const pro = document.getElementById('pro');
+  stage.className = (sys ? 'sys' : 'pix') + (lang.startsWith('ko') ? ' ko' : '');
   document.documentElement.lang = lang;
-  cap.className = (sys ? 'sys' : 'pix') + (lang.startsWith('ko') ? ' ko' : ''); cap.textContent = text; cap.style.textAlign = rtl ? 'right' : 'left';
+  const svg = document.getElementById('bg'); svg.setAttribute('viewBox', bg.viewBox); svg.setAttribute('height', stageH); svg.innerHTML = bg.body;
+  const box = document.getElementById('head'); box.style.direction = rtl ? 'rtl' : 'ltr';
+  const h1 = document.getElementById('h1'), h2 = document.getElementById('h2'), subEl = document.getElementById('sub'), pro = document.getElementById('pro');
+  h1.textContent = head[0]; h2.textContent = head[1]; subEl.textContent = sub;
   pro.style.display = proText ? 'block' : 'none'; pro.textContent = proText || '';
-  pro.style.alignSelf = 'flex-start';
-  const lh = tall ? 1.4 : 1.15;
-  const avail = bandEl.clientHeight - 28 - (proText ? 28 + 8 : 0);
-  const maxLines = 3; const startSize = cjk ? 38 : 34; let size = startSize, ok = false, lines = 0;
-  for (; size >= 15; size -= 1) {
-    cap.style.fontSize = size + 'px'; cap.style.lineHeight = lh;
-    const h = cap.getBoundingClientRect().height / k;
-    lines = Math.round(h / (size * lh));
-    if (lines <= maxLines && h <= avail + 0.5 && cap.scrollWidth <= cap.clientWidth + 1) { ok = true; break; }
+  const st = document.getElementById('sticker'); st.style.display = sticker ? 'block' : 'none'; st.textContent = sticker || ''; st.style.direction = rtl ? 'rtl' : 'ltr';
+  const room = 222 - 48; // the head must end above the number line's hops
+  let size = 46, ok = false, lines = 0;
+  for (; size >= 20; size -= 1) {
+    for (const h of [h1, h2]) { h.style.fontSize = size + 'px'; h.style.lineHeight = sys ? 1.22 : 1.08; }
+    const n = (h) => Math.round(h.getBoundingClientRect().height / k / (size * (sys ? 1.22 : 1.08)));
+    lines = n(h1) + n(h2);
+    const used = (pro.style.display === 'block' ? pro : subEl).getBoundingClientRect().bottom / k - 48;
+    // one line each down to a comfortable size, then wrapping is allowed
+    if (used <= room && h1.scrollWidth <= h1.clientWidth + 1 && h2.scrollWidth <= h2.clientWidth + 1 && lines <= (size > 32 ? 2 : 3)) { ok = true; break; }
   }
-  const card = document.getElementById('card'); card.style.height = (stageH - 226) + 'px';
+  // a label half under the sticker reads as a misprint, so the sticker takes its place
+  if (sticker) {
+    const c = st.getBoundingClientRect();
+    for (const tx of svg.querySelectorAll('text')) { const r = tx.getBoundingClientRect(); if (r.right > c.left - 4 && r.left < c.right + 4 && r.bottom > c.top - 4 && r.top < c.bottom + 4) tx.remove(); }
+  }
+  const device = document.getElementById('device'); device.style.height = (stageH - 272 + 60) + 'px';
   const el = document.getElementById('shot');
-  return new Promise((res) => { el.onload = () => res({ ok, size, lines }); el.src = img; });
+  return new Promise((res) => { el.onload = async () => { await document.fonts.ready; res({ ok, size, lines }); }; el.src = img; });
 }`;
 
 const fitFn = eval(fitScript);
@@ -140,32 +193,44 @@ const fitFn = eval(fitScript);
 // ---------- helpers ----------
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+/** The title the screen of a slot carries, in this language: a Lab section has its own, not the Lab's. */
+function screenTitle(slot, L, dec) {
+  if (slot.route === '/lab') return L.lab?.[slot.q(dec).section];
+  const key = { '/cooking': 'cooking', '/build': 'build', '/money': 'money', '/school': 'school' }[slot.route];
+  return key ? L[key]?.title : undefined;
+}
+
 /** Language-neutral checks that the screen shows the intended state (not an error / locked / default state). */
-function checks(slot, lines, text, loc, dec) {
+function checks(slot, lines, text, L, dec) {
   const j = [...lines];
   const has = (s) => j.includes(s);
   const rx = (re) => re.test(text);
+  const num = (a, b) => rx(new RegExp(a + escRe(dec) + b));
   const bad = [];
-  const L = loc;
   const fail = (m) => bad.push(m);
-  switch (slot.id.slice(0, 2)) {
-    case '01': if (!(has('5') && has('8'))) fail('expected 5/8 result'); break;
-    case '07': if (!(has('7') && has('8'))) fail('expected 7/8 result'); break;
-    case '02': if (!(has('4') && has('6') && j.length > 14)) fail('expected recipe scaled 4 -> 6'); break;
-    case '08': if (!(has('4') && has('2') && j.length > 14)) fail('expected recipe scaled 4 -> 2'); break;
-    case '03': if (!(has('5') && has('3') && has('16'))) fail('expected 5 3/16'); break;
-    case '09': if (!(has('3') && has('16'))) fail('expected 3/16'); break;
-    case '04': if (!rx(new RegExp('33' + escRe(dec) + '98'))) fail('expected 33' + dec + '98 per person'); break;
-    case '11': if (!(rx(new RegExp('12' + escRe(dec) + '50')) && rx(new RegExp('40' + escRe(dec) + '49')))) fail('expected 12' + dec + '50 / 40' + dec + '49'); break;
-    case '05': if (!(has('5') && has('6'))) fail('expected 5/6'); break;
-    case '10': if (!(has('7') && has('20'))) fail('expected 7/20'); break;
-    case '06': if (!/6x\s*[−-]\s*1\/2/.test(text)) fail('expected derivative 6x - 1/2'); break;
-    case '12': if (!new RegExp('1[.' + escRe(dec) + ']41421356').test(text.replace(/[\s]/g, ''))) fail('expected sqrt2 digits'); break;
-    case '13': if (!(has('6'))) fail('expected determinant 6'); break;
-  }
+  // keyed by what the slot shows, not by its number: slots are renumbered when frames are added
+  const expect = {
+    fractions: [has('1') && has('2'), 'expected 1/2'],
+    tools: [rx(/1\/3 \+ 1\/6/), 'expected the last sum on Home'],
+    help: [has('2') && has('437') && rx(new RegExp('1\\D?234')), 'expected 2,437 in its place groups and the copy check'],
+    lab: [rx(/cos\(x\)/), 'expected the derivative of x^2 sin(x)'],
+    cooking: [has('4') && has('6') && j.length > 14, 'expected recipe scaled 4 -> 6'],
+    diy: [has('5') && has('3') && has('16'), 'expected 5 3/16'],
+    money: [num('33', '98'), 'expected 33' + dec + '98 per person'],
+    private: [has('7') && has('8'), 'expected 7/8 result'],
+    cookingHalve: [has('4') && has('2') && j.length > 14, 'expected recipe scaled 4 -> 2'],
+    diyRound: [has('3') && has('16'), 'expected 3/16'],
+    school: [has('5') && has('6'), 'expected 5/6'],
+    schoolDenominator: [has('7') && has('20'), 'expected 7/20'],
+    moneyDiscount: [num('12', '50') && num('40', '49'), 'expected 12' + dec + '50 / 40' + dec + '49'],
+    labDigits: [new RegExp('1[.' + escRe(dec) + ']41421356').test(text.replace(/\s/g, '')), 'expected sqrt2 digits'],
+    labMatrix: [has('6'), 'expected determinant 6'],
+  }[slot.key];
+  if (!expect) fail(`no check for slot "${slot.key}"`);
+  else if (!expect[0]) fail(expect[1]);
   if (slot.pro && L.lab?.locked && text.includes(L.lab.locked)) fail('Lab is locked');
-  const tkey = { '/cooking': 'cooking', '/build': 'build', '/money': 'money', '/school': 'school', '/lab': 'lab' }[slot.route];
-  if (tkey && L[tkey]?.title && !text.includes(L[tkey].title)) fail(`title "${L[tkey].title}" missing (language not applied?)`);
+  const title = screenTitle(slot, L, dec);
+  if (title && !text.includes(title)) fail(`title "${title}" missing (language not applied?)`);
   for (const k of ['badPoly', 'badNumber', 'badMatrix']) if (slot.route === '/lab' && L.lab?.[k] && text.includes(L.lab[k])) fail('lab error shown');
   if (slot.route === '/build' && L.build?.error && text.includes(L.build.error)) fail('build error shown');
   if (slot.route === '/money' && (text.includes(L.money?.bad ?? '\u0000') || text.includes(L.money?.error ?? '\u0000'))) fail('money error shown');
@@ -191,22 +256,23 @@ async function worker(browser, jobs, results) {
     for (const sk of sizeKeys) {
       const S = SIZES[sk];
       const k = S.w / 440; const stageH = S.h / k;
-      const appW = 440; const cardInner = 404;
-      const appH = Math.ceil((stageH - 228) / (cardInner / 440));
-      const dpr = 3 * k * (cardInner / 440);
-      const appCtx = await browser.newContext({ viewport: { width: appW, height: appH }, deviceScaleFactor: dpr, colorScheme: 'light', locale: 'en-US' });
+      const dpr = 3 * k * ((DEV.width - 2 * DEV.border) / APP.w);
+      const appCtx = await browser.newContext({ viewport: { width: APP.w, height: APP.h }, deviceScaleFactor: dpr, colorScheme: 'light', locale: 'en-US' });
       const app = await appCtx.newPage();
       const errs = [];
       app.on('pageerror', (e) => errs.push(String(e).slice(0, 160)));
       for (const slot of slots) {
         const q = new URLSearchParams({ lang: loc, theme: 'paper', colorway: 'zine', ...slot.q(dec) });
+        // the calculator's own history, so "pick up" and the copy check have something real to show (app/_layout.tsx reads it)
+        if (slot.history) q.set('history', JSON.stringify(slot.history(dec)));
+        await app.goto(`http://localhost:${port}/favicon.ico`);
+        await app.evaluate(() => localStorage.clear());
         await app.goto(`http://localhost:${port}${slot.route}?${q}`, { waitUntil: 'load' });
         let text = '';
         for (let i = 0; i < 40; i++) {
           await app.waitForTimeout(150);
           text = await app.evaluate('document.body.innerText');
-          const tkey = { '/cooking': 'cooking', '/build': 'build', '/money': 'money', '/school': 'school', '/lab': 'lab' }[slot.route];
-          const ready = slot.route === '/calculator' ? text.includes('AC') : text.includes(L[tkey]?.title ?? '');
+          const ready = slot.route === '/calculator' ? text.includes('AC') : text.includes(screenTitle(slot, L, dec) ?? '');
           if (ready && (!slot.pro || !L.lab?.locked || !text.includes(L.lab.locked)) && text.length > 40) break;
         }
         await app.evaluate('document.fonts.ready');
@@ -216,21 +282,25 @@ async function worker(browser, jobs, results) {
         const bad = checks(slot, lines, text, L, dec);
         const appPng = await app.screenshot({ type: 'png' });
         const cap = caps[captionKey(slot)];
+        const sub = caps[subKey(slot)];
+        const sticker = slot.page === 'default' ? caps[stickerKey(slot)] : '';
         const pro = slot.pro ? caps[PRO_KEY] : '';
-        if (!cap) throw new Error(`${loc}: missing caption ${captionKey(slot)}`);
+        if (!cap || !sub) throw new Error(`${loc}: missing caption for ${slot.id}`);
         const comp = compose.get(sk).page;
-        const lang = baseLang(loc);
+        // the extra frames follow the eight default ones. In right-to-left languages the store swipes the other way,
+        // so the long picture is laid out from the right
+        const count = slot.page === 'default' ? DEFAULT_SLOTS.length : SLOTS.length;
+        const pos = isRtl(loc) ? count - slot.order : slot.order - 1;
         const res = await comp.evaluate(fitFn, {
-          text: cap, proText: pro, rtl: isRtl(loc), lang: loc, sys: isSystemHeading(loc), cjk: isCjk(loc),
-          tall: ['th', 'hi', 'ar', 'he', 'vi'].includes(lang), band: BAND[(slot.order - 1) % 3], stageH, k,
-          img: 'data:image/png;base64,' + appPng.toString('base64'),
+          head: cap.split('\n'), sub, sticker, proText: pro, rtl: isRtl(loc), lang: loc, sys: isSystemHeading(loc), stageH, k,
+          img: 'data:image/png;base64,' + appPng.toString('base64'), bg: panorama(pos, count, stageH),
         });
         await comp.waitForTimeout(60);
         const dir = path.join(out, asc, S.dir);
         fs.mkdirSync(dir, { recursive: true });
         const file = path.join(dir, `${slot.id}.png`);
         await comp.screenshot({ path: file, type: 'png' });
-        const rec = { locale: loc, asc, size: sk, slot: slot.id, file: path.relative(ROOT, file), caption: cap, fontSize: res.size, lines: res.lines, fits: res.ok, problems: [...bad, ...(res.ok ? [] : ['caption does not fit in 3 lines at min size'])], pageErrors: errs.length ? [...errs] : undefined, shellText: lines.slice(0, 40) };
+        const rec = { locale: loc, asc, size: sk, slot: slot.id, file: path.relative(ROOT, file), caption: cap, fontSize: res.size, lines: res.lines, fits: res.ok, problems: [...bad, ...(res.ok ? [] : ['headline does not fit above the number line'])], pageErrors: errs.length ? [...errs] : undefined, shellText: lines.slice(0, 40) };
         results.push(rec);
         console.log(`${rec.problems.length ? 'WARN' : 'ok  '} ${asc.padEnd(8)} ${sk} ${slot.id} font=${res.size} lines=${res.lines}${rec.problems.length ? '  ' + rec.problems.join('; ') : ''}`);
       }

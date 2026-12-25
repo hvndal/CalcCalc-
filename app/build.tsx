@@ -62,8 +62,8 @@ function Build() {
   });
   const markKeys = (
     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-      <Key label="'" onPress={() => mark("'")} accessibilityLabel={t('build.footMark')} kind="op" digits style={{ flex: 0, width: 64 }} />
-      <Key label={'"'} onPress={() => mark('"')} accessibilityLabel={t('build.inchMark')} kind="op" digits style={{ flex: 0, width: 64 }} />
+      <Key label="'" onPress={() => mark("'")} accessibilityLabel={t('build.footMark')} kind="op" digits style={{ flexGrow: 0, flexShrink: 0, flexBasis: 'auto', width: 64, minHeight: 44 }} />
+      <Key label={'"'} onPress={() => mark('"')} accessibilityLabel={t('build.inchMark')} kind="op" digits style={{ flexGrow: 0, flexShrink: 0, flexBasis: 'auto', width: 64, minHeight: 44 }} />
     </View>
   );
 
@@ -97,7 +97,7 @@ function Build() {
         <InputAccessoryView nativeID={MARKS_ID}>
           <View style={{ backgroundColor: th.bg, paddingHorizontal: 8, paddingVertical: 4, borderTopWidth: 1, borderColor: th.inkSoft }}>{markKeys}</View>
         </InputAccessoryView>
-      ) : (
+      ) : process.env.EXPO_PUBLIC_SHOT === '1' ? null : ( // store pictures show the iPhone, where these sit above the keyboard
         <View style={{ marginBottom: 8, alignSelf: 'flex-start' }}>{markKeys}</View>
       )}
 

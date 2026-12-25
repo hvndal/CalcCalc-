@@ -4,10 +4,10 @@
   "deep_link": "calccalc://cooking",
   "deep_link_note": "Needs iOS 18+; must be approved with the page; route must exist in the shipped build (see docs/STORE_UPLOAD.md).",
   "screenshots": [
-    "02-cooking-scale",
-    "08-cooking-cups-grams",
+    "05-cooking-scale",
+    "09-cooking-cups-grams",
     "01-fractions-exact",
-    "07-private-offline"
+    "08-private-offline"
   ],
   "audience": "Home cooks scaling recipes, people converting US cups to grams or millilitres, bakers.",
   "search_ads_theme": {

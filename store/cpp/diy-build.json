@@ -4,10 +4,10 @@
   "deep_link": "calccalc://build",
   "deep_link_note": "Needs iOS 18+; must be approved with the page; route must exist in the shipped build (see docs/STORE_UPLOAD.md).",
   "screenshots": [
-    "03-diy-inch-fractions",
-    "09-diy-round-1-16",
+    "06-diy-inch-fractions",
+    "10-diy-round-1-16",
     "01-fractions-exact",
-    "07-private-offline"
+    "08-private-offline"
   ],
   "audience": "Woodworkers, DIYers, sewists and makers who work in inches and fractions of an inch.",
   "search_ads_theme": {

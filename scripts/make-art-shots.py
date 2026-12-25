@@ -42,6 +42,11 @@ def place(name, shot):
     mask = screen_mask(scene)
     ys, xs = np.where(mask); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
     app = Image.open(shot).convert('RGB')
+    # room for the phone's notch: the web render has no safe area of its own
+    inset = round(app.width * 0.11)
+    framed = Image.new('RGB', (app.width, app.height + inset), app.getpixel((2, 2)))
+    framed.paste(app, (0, inset))
+    app = framed
     sw, sh = x1 - x0, y1 - y0
     k = 4  # work at 4x so the pasted screen stays sharp
     big = scene.resize((scene.width * k, scene.height * k), Image.LANCZOS)
@@ -68,7 +73,7 @@ def fit(d, text, path, size, room):
 
 def compose(jobs, placed, out_of, fonts, pro_word='pro'):
     tpath, tsize, spath, ssize = fonts
-    tag = ImageFont.truetype('assets/fonts/PixelifySans_700Bold.ttf', 56)
+    tag = ImageFont.truetype('assets/fonts/PixelifySans_400Regular.ttf', 56)
     # every card is the same size: as tall as the shortest scene allows, at the bottom, caption in the space above
     cw = W - 160
     ch = min([H - 750] + [big.height for big, _, _ in placed])
@@ -95,7 +100,7 @@ def compose(jobs, placed, out_of, fonts, pro_word='pro'):
         out.save(path, optimize=True, quality=88) if path.endswith('.jpg') else out.save(path, optimize=True)
 
 def main():
-    latin = ('assets/fonts/PixelifySans_700Bold.ttf', 118, 'assets/fonts/Caveat_500Medium.ttf', 84)
+    latin = ('assets/fonts/PixelifySans_400Regular.ttf', 118, 'assets/fonts/Caveat_500Medium.ttf', 84)
     only = sys.argv[1:]
     if not only or 'en' in only:
         compose(JOBS, [place(n, shot) for n, shot, *_ in JOBS], lambda n: f'store/screenshots-art/{n}.png', latin)

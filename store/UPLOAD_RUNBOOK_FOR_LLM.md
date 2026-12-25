@@ -28,56 +28,56 @@ You are an LLM driving a web browser (or computer-use tool) to upload ready-made
 - Custom product pages: `store/cpp/*.json` (5 pages: cooking, diy-build, lab, money-split, school-fractions).
 - Captions on the images are **MACHINE-TRANSLATED, UNREVIEWED** for every locale except en-US/en-GB/en-AU (see `store/screenshots/captions/README.md`). Tell the owner this before uploading a non-English locale.
 
-### Default page order (always this order, 7 files per localization)
+### Default page order (always this order, 8 files per localization)
 
-1. 01-fractions-exact.png  2. 02-cooking-scale.png  3. 03-diy-inch-fractions.png  4. 04-money-tip-split.png  5. 05-school-steps.png  6. 06-lab-derivative.png  7. 07-private-offline.png
+1. 01-fractions-exact.png  2. 02-every-tool.png  3. 03-number-help.png  4. 04-calculus-steps.png  5. 05-cooking-scale.png  6. 06-diy-inch-fractions.png  7. 07-money-tip-split.png  8. 08-private-offline.png
 
-The first three show without scrolling, so the order matters.
+The eight join into one long picture (a number line runs through them), so upload them in exactly this order. The first three show without scrolling. For he and ar-SA the picture is laid out right to left, on the assumption that the store swipes that way there: check it in the upload preview.
 
 ## 3. Which localizations get which files
 
 Only localizations whose **in-app translation ships in the build** may be added. The 38 below all have it. All other ASC languages (bn-BD, gu-IN, kn-IN, ml-IN, mr-IN, or-IN, pa-IN, ta-IN, te-IN, ur-PK, sl-SI) have no in-app translation and **must not be added**: they automatically fall back to the primary language (en-US) listing and its screenshots. Bulgarian (bg) and Indian English (en-IN) exist in-app but are not App Store Connect languages: skip them.
 
-| ASC localization | in-app locale | metadata folder | default page (slots 01-07) | extra slots 08-13 (CPP only) |
+| ASC localization | in-app locale | metadata folder | default page (slots 01-08) | extra slots 09-15 (CPP only) |
 |---|---|---|---|---|
-| ar-SA | ar | store/metadata/ar-SA/ | 7 files in store/screenshots/ar-SA/iphone-6.9/ | none |
-| ca | ca | store/metadata/ca/ | 7 files in store/screenshots/ca/iphone-6.9/ | none |
-| cs | cs | store/metadata/cs/ | 7 files in store/screenshots/cs/iphone-6.9/ | none |
-| da | da | store/metadata/da/ | 7 files in store/screenshots/da/iphone-6.9/ | none |
-| de-DE | de | store/metadata/de-DE/ | 7 files in store/screenshots/de-DE/iphone-6.9/ | 6 files (08-13) |
-| el | el | store/metadata/el/ | 7 files in store/screenshots/el/iphone-6.9/ | none |
-| en-AU | en-AU | store/metadata/en-AU/ | 7 files in store/screenshots/en-AU/iphone-6.9/ | none |
-| en-GB | en-GB | store/metadata/en-GB/ | 7 files in store/screenshots/en-GB/iphone-6.9/ | 6 files (08-13) |
-| en-US | en | store/metadata/en-US/ | 7 files in store/screenshots/en-US/iphone-6.9/ | 6 files (08-13) |
-| es-ES | es | store/metadata/es-ES/ | 7 files in store/screenshots/es-ES/iphone-6.9/ | 6 files (08-13) |
-| es-MX | es-MX | store/metadata/es-MX/ | 7 files in store/screenshots/es-MX/iphone-6.9/ | 6 files (08-13) |
-| fi | fi | store/metadata/fi/ | 7 files in store/screenshots/fi/iphone-6.9/ | none |
-| fr-CA | fr-CA | store/metadata/fr-CA/ | 7 files in store/screenshots/fr-CA/iphone-6.9/ | none |
-| fr-FR | fr | store/metadata/fr-FR/ | 7 files in store/screenshots/fr-FR/iphone-6.9/ | 6 files (08-13) |
-| he | he | store/metadata/he/ | 7 files in store/screenshots/he/iphone-6.9/ | none |
-| hi | hi | store/metadata/hi/ | 7 files in store/screenshots/hi/iphone-6.9/ | none |
-| hr | hr | store/metadata/hr/ | 7 files in store/screenshots/hr/iphone-6.9/ | none |
-| hu | hu | store/metadata/hu/ | 7 files in store/screenshots/hu/iphone-6.9/ | none |
-| id | id | store/metadata/id/ | 7 files in store/screenshots/id/iphone-6.9/ | none |
-| it | it | store/metadata/it/ | 7 files in store/screenshots/it/iphone-6.9/ | 6 files (08-13) |
-| ja | ja | store/metadata/ja/ | 7 files in store/screenshots/ja/iphone-6.9/ | 6 files (08-13) |
-| ko | ko | store/metadata/ko/ | 7 files in store/screenshots/ko/iphone-6.9/ | 6 files (08-13) |
-| ms | ms | store/metadata/ms/ | 7 files in store/screenshots/ms/iphone-6.9/ | none |
-| nl-NL | nl | store/metadata/nl-NL/ | 7 files in store/screenshots/nl-NL/iphone-6.9/ | none |
-| no | nb | store/metadata/no/ | 7 files in store/screenshots/no/iphone-6.9/ | none |
-| pl | pl | store/metadata/pl/ | 7 files in store/screenshots/pl/iphone-6.9/ | none |
-| pt-BR | pt-BR | store/metadata/pt-BR/ | 7 files in store/screenshots/pt-BR/iphone-6.9/ | 6 files (08-13) |
-| pt-PT | pt-PT | store/metadata/pt-PT/ | 7 files in store/screenshots/pt-PT/iphone-6.9/ | none |
-| ro | ro | store/metadata/ro/ | 7 files in store/screenshots/ro/iphone-6.9/ | none |
-| ru | ru | store/metadata/ru/ | 7 files in store/screenshots/ru/iphone-6.9/ | 6 files (08-13) |
-| sk | sk | store/metadata/sk/ | 7 files in store/screenshots/sk/iphone-6.9/ | none |
-| sv | sv | store/metadata/sv/ | 7 files in store/screenshots/sv/iphone-6.9/ | none |
-| th | th | store/metadata/th/ | 7 files in store/screenshots/th/iphone-6.9/ | none |
-| tr | tr | store/metadata/tr/ | 7 files in store/screenshots/tr/iphone-6.9/ | none |
-| uk | uk | store/metadata/uk/ | 7 files in store/screenshots/uk/iphone-6.9/ | none |
-| vi | vi | store/metadata/vi/ | 7 files in store/screenshots/vi/iphone-6.9/ | none |
-| zh-Hans | zh-Hans | store/metadata/zh-Hans/ | 7 files in store/screenshots/zh-Hans/iphone-6.9/ | 6 files (08-13) |
-| zh-Hant | zh-Hant | store/metadata/zh-Hant/ | 7 files in store/screenshots/zh-Hant/iphone-6.9/ | none |
+| ar-SA | ar | store/metadata/ar-SA/ | 8 files in store/screenshots/ar-SA/iphone-6.9/ | none |
+| ca | ca | store/metadata/ca/ | 8 files in store/screenshots/ca/iphone-6.9/ | none |
+| cs | cs | store/metadata/cs/ | 8 files in store/screenshots/cs/iphone-6.9/ | none |
+| da | da | store/metadata/da/ | 8 files in store/screenshots/da/iphone-6.9/ | none |
+| de-DE | de | store/metadata/de-DE/ | 8 files in store/screenshots/de-DE/iphone-6.9/ | 7 files (09-15) |
+| el | el | store/metadata/el/ | 8 files in store/screenshots/el/iphone-6.9/ | none |
+| en-AU | en-AU | store/metadata/en-AU/ | 8 files in store/screenshots/en-AU/iphone-6.9/ | none |
+| en-GB | en-GB | store/metadata/en-GB/ | 8 files in store/screenshots/en-GB/iphone-6.9/ | 7 files (09-15) |
+| en-US | en | store/metadata/en-US/ | 8 files in store/screenshots/en-US/iphone-6.9/ | 7 files (09-15) |
+| es-ES | es | store/metadata/es-ES/ | 8 files in store/screenshots/es-ES/iphone-6.9/ | 7 files (09-15) |
+| es-MX | es-MX | store/metadata/es-MX/ | 8 files in store/screenshots/es-MX/iphone-6.9/ | 7 files (09-15) |
+| fi | fi | store/metadata/fi/ | 8 files in store/screenshots/fi/iphone-6.9/ | none |
+| fr-CA | fr-CA | store/metadata/fr-CA/ | 8 files in store/screenshots/fr-CA/iphone-6.9/ | none |
+| fr-FR | fr | store/metadata/fr-FR/ | 8 files in store/screenshots/fr-FR/iphone-6.9/ | 7 files (09-15) |
+| he | he | store/metadata/he/ | 8 files in store/screenshots/he/iphone-6.9/ | none |
+| hi | hi | store/metadata/hi/ | 8 files in store/screenshots/hi/iphone-6.9/ | none |
+| hr | hr | store/metadata/hr/ | 8 files in store/screenshots/hr/iphone-6.9/ | none |
+| hu | hu | store/metadata/hu/ | 8 files in store/screenshots/hu/iphone-6.9/ | none |
+| id | id | store/metadata/id/ | 8 files in store/screenshots/id/iphone-6.9/ | none |
+| it | it | store/metadata/it/ | 8 files in store/screenshots/it/iphone-6.9/ | 7 files (09-15) |
+| ja | ja | store/metadata/ja/ | 8 files in store/screenshots/ja/iphone-6.9/ | 7 files (09-15) |
+| ko | ko | store/metadata/ko/ | 8 files in store/screenshots/ko/iphone-6.9/ | 7 files (09-15) |
+| ms | ms | store/metadata/ms/ | 8 files in store/screenshots/ms/iphone-6.9/ | none |
+| nl-NL | nl | store/metadata/nl-NL/ | 8 files in store/screenshots/nl-NL/iphone-6.9/ | none |
+| no | nb | store/metadata/no/ | 8 files in store/screenshots/no/iphone-6.9/ | none |
+| pl | pl | store/metadata/pl/ | 8 files in store/screenshots/pl/iphone-6.9/ | none |
+| pt-BR | pt-BR | store/metadata/pt-BR/ | 8 files in store/screenshots/pt-BR/iphone-6.9/ | 7 files (09-15) |
+| pt-PT | pt-PT | store/metadata/pt-PT/ | 8 files in store/screenshots/pt-PT/iphone-6.9/ | none |
+| ro | ro | store/metadata/ro/ | 8 files in store/screenshots/ro/iphone-6.9/ | none |
+| ru | ru | store/metadata/ru/ | 8 files in store/screenshots/ru/iphone-6.9/ | 7 files (09-15) |
+| sk | sk | store/metadata/sk/ | 8 files in store/screenshots/sk/iphone-6.9/ | none |
+| sv | sv | store/metadata/sv/ | 8 files in store/screenshots/sv/iphone-6.9/ | none |
+| th | th | store/metadata/th/ | 8 files in store/screenshots/th/iphone-6.9/ | none |
+| tr | tr | store/metadata/tr/ | 8 files in store/screenshots/tr/iphone-6.9/ | none |
+| uk | uk | store/metadata/uk/ | 8 files in store/screenshots/uk/iphone-6.9/ | none |
+| vi | vi | store/metadata/vi/ | 8 files in store/screenshots/vi/iphone-6.9/ | none |
+| zh-Hans | zh-Hans | store/metadata/zh-Hans/ | 8 files in store/screenshots/zh-Hans/iphone-6.9/ | 7 files (09-15) |
+| zh-Hant | zh-Hant | store/metadata/zh-Hant/ | 8 files in store/screenshots/zh-Hant/iphone-6.9/ | none |
 
 Locales with 13 files also have extra slots 08-13; those are **only** used by custom product pages (section 5), never on the default page.
 
@@ -108,11 +108,11 @@ Each page is defined by `store/cpp/<id>.json`:
 
 | file | Reference Name | Deep link | Screenshots, in this order |
 |---|---|---|---|
-| cooking.json | Cooking scaler | calccalc://cooking | 02-cooking-scale, 08-cooking-cups-grams, 01-fractions-exact, 07-private-offline |
-| diy-build.json | DIY inch fractions | calccalc://build | 03-diy-inch-fractions, 09-diy-round-1-16, 01-fractions-exact, 07-private-offline |
-| lab.json | Maths lab (Pro) | calccalc://lab | 06-lab-derivative, 12-lab-primes-digits, 13-lab-matrices, 07-private-offline |
-| money-split.json | Tip, split and discount | calccalc://money | 04-money-tip-split, 11-money-discount, 01-fractions-exact, 07-private-offline |
-| school-fractions.json | School fractions with steps | calccalc://school | 05-school-steps, 10-school-common-denominator, 01-fractions-exact, 07-private-offline |
+| cooking.json | Cooking scaler | calccalc://cooking | 05-cooking-scale, 09-cooking-cups-grams, 01-fractions-exact, 08-private-offline |
+| diy-build.json | DIY inch fractions | calccalc://build | 06-diy-inch-fractions, 10-diy-round-1-16, 01-fractions-exact, 08-private-offline |
+| lab.json | Maths lab (Pro) | calccalc://lab | 04-calculus-steps, 14-lab-primes-digits, 15-lab-matrices, 08-private-offline |
+| money-split.json | Tip, split and discount | calccalc://money | 07-money-tip-split, 13-money-discount, 01-fractions-exact, 08-private-offline |
+| school-fractions.json | School fractions with steps | calccalc://school | 11-school-steps, 12-school-common-denominator, 01-fractions-exact, 08-private-offline |
 
 (The JSON is authoritative; if it differs from this table, follow the JSON and tell the owner.)
 

@@ -66,7 +66,7 @@ for (const r of manifest) {
 for (const [asc, m] of perLocale) {
   for (const [size, rows] of m) {
     const orders = rows.map((r) => r.order).sort((a, b) => a - b);
-    const want = FULL.has(asc) ? 7 : 7; // default page is always slots 1-7
+    const want = 8; // the default page is the eight frames of the carousel
     if (rows.length !== want) err(`${asc} ${size}: ${rows.length} default-page images, expected ${want}`);
     orders.forEach((o, i) => { if (o !== i + 1) err(`${asc} ${size}: default-page order is not 1..${want}`); });
   }

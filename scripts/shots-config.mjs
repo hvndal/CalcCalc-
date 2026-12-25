@@ -6,43 +6,51 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-/** Slots. `q` builds the URL query for the real screen; `dec` is the locale decimal separator. */
+/** Slots. `q` builds the URL query for the real screen; `dec` is the locale decimal separator. `history` seeds the calculator's own history. */
 const d = (s, dec) => s.replace('.', dec);
+const past = (expr, answer) => [{ expr, answer, saved: false, at: 1 }];
 export const SLOTS = [
   { id: '01-fractions-exact', order: 1, route: '/calculator', key: 'fractions', page: 'default',
-    q: () => ({ expr: '1÷4 + 3÷8' }) },
-  { id: '02-cooking-scale', order: 2, route: '/cooking', key: 'cooking', page: 'default',
+    q: () => ({ expr: '1/3 + 1/6' }) },
+  { id: '02-every-tool', order: 2, route: '/', key: 'tools', page: 'default',
+    q: () => ({}), history: () => past('1/3 + 1/6', '1/2') },
+  { id: '03-number-help', order: 3, route: '/calculator', key: 'help', page: 'default',
+    q: () => ({ help: '1', expr: '1243 + 1194' }), history: () => past('1234', '1234') },
+  { id: '04-calculus-steps', order: 4, route: '/lab', key: 'lab', page: 'default', pro: true,
+    q: () => ({ pro: '1', section: 'functions', mode: 'derivative', expr: 'x^2 sin(x)' }) },
+  { id: '05-cooking-scale', order: 5, route: '/cooking', key: 'cooking', page: 'default',
     q: () => ({ from: '4', to: '6' }) },
-  { id: '03-diy-inch-fractions', order: 3, route: '/build', key: 'diy', page: 'default',
+  { id: '06-diy-inch-fractions', order: 6, route: '/build', key: 'diy', page: 'default',
     q: () => ({ a: '3 5/16', b: '1 7/8', op: '+', round: '16' }) },
-  { id: '04-money-tip-split', order: 4, route: '/money', key: 'money', page: 'default',
+  { id: '07-money-tip-split', order: 7, route: '/money', key: 'money', page: 'default',
     q: (dec) => ({ mode: 'split', bill: d('86.40', dec), tip: '18', people: '3' }) },
-  { id: '05-school-steps', order: 5, route: '/school', key: 'school', page: 'default',
-    q: () => ({ a: '1/2', b: '1/3', op: '+' }) },
-  { id: '06-lab-derivative', order: 6, route: '/lab', key: 'lab', page: 'default', pro: true,
-    q: () => ({ pro: '1', section: 'calculus', mode: 'derivative', expr: '3x^2 - x/2 + 5' }) },
-  { id: '07-private-offline', order: 7, route: '/calculator', key: 'private', page: 'default',
+  { id: '08-private-offline', order: 8, route: '/calculator', key: 'private', page: 'default',
     q: () => ({ expr: '5÷8 + 1÷4' }) },
-  { id: '08-cooking-cups-grams', order: 8, route: '/cooking', key: 'cookingHalve', page: 'extra',
+  { id: '09-cooking-cups-grams', order: 9, route: '/cooking', key: 'cookingHalve', page: 'extra',
     q: () => ({ from: '4', to: '2' }) },
-  { id: '09-diy-round-1-16', order: 9, route: '/build', key: 'diyRound', page: 'extra',
+  { id: '10-diy-round-1-16', order: 10, route: '/build', key: 'diyRound', page: 'extra',
     q: () => ({ a: '13/64', b: '', op: '+', round: '16' }) },
-  { id: '10-school-common-denominator', order: 10, route: '/school', key: 'schoolDenominator', page: 'extra',
+  { id: '11-school-steps', order: 11, route: '/school', key: 'school', page: 'extra',
+    q: () => ({ a: '1/2', b: '1/3', op: '+' }) },
+  { id: '12-school-common-denominator', order: 12, route: '/school', key: 'schoolDenominator', page: 'extra',
     q: () => ({ a: '3/4', b: '2/5', op: '-' }) },
-  { id: '11-money-discount', order: 11, route: '/money', key: 'moneyDiscount', page: 'extra',
+  { id: '13-money-discount', order: 13, route: '/money', key: 'moneyDiscount', page: 'extra',
     q: (dec) => ({ mode: 'discount', price: d('49.99', dec), off: '25', tax: '8' }) },
-  { id: '12-lab-primes-digits', order: 12, route: '/lab', key: 'labDigits', page: 'extra', pro: true,
+  { id: '14-lab-primes-digits', order: 14, route: '/lab', key: 'labDigits', page: 'extra', pro: true,
     q: () => ({ pro: '1', section: 'digits', what: 'sqrt', rad: '2', count: '50' }) },
-  { id: '13-lab-matrices', order: 13, route: '/lab', key: 'labMatrix', page: 'extra', pro: true,
+  { id: '15-lab-matrices', order: 15, route: '/lab', key: 'labMatrix', page: 'extra', pro: true,
     q: () => ({ pro: '1', section: 'matrix', n: '3' }) },
 ];
 export const DEFAULT_SLOTS = SLOTS.filter((s) => s.page === 'default').map((s) => s.id);
+/** Headline (two lines, the second in the accent colour), the line under it, and the sticker on the default-page frames. */
 export const captionKey = (slot) => `shot.${slot.key}.caption`;
+export const subKey = (slot) => `shot.${slot.key}.sub`;
+export const stickerKey = (slot) => `shot.${slot.key}.sticker`;
 export const PRO_KEY = 'shot.lab.pro';
-export const ALL_CAPTION_KEYS = [...SLOTS.map(captionKey), PRO_KEY];
+export const ALL_CAPTION_KEYS = [...SLOTS.map(captionKey), ...SLOTS.map(subKey), ...SLOTS.filter((s) => s.page === 'default').map(stickerKey), PRO_KEY];
 
-/** Rotating band colours (docs/DESIGN.md: pink, cream, mint). */
-export const BAND = ['#ECC7D1', '#F9F2D3', '#D4E7D9'];
+/** One colour per frame, in swipe order. */
+export const BAND = ['#ECC7D1', '#C5E3F6', '#F7E08A', '#BFE8DF', '#DDD0F5', '#FAD4B4', '#CFE3B4', '#F9F2D3'];
 
 /** In-app locale -> App Store Connect locale code (docs/STORE_UPLOAD.md section 1.4). null = no ASC locale. */
 export const ASC = {
