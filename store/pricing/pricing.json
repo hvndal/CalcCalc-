@@ -10,6 +10,6 @@
   "group": "calcCalc Pro",
   "discounts": {
     "0.60": ["POL", "CZE", "HUN", "ROU", "SVK", "BGR", "HRV", "CHL", "MYS", "THA", "MEX", "COL", "PER"],
-    "0.70": ["BRA", "ARG", "IND", "TUR", "EGY", "PAK", "NGA", "IDN", "PHL", "VNM", "BGD", "KEN", "UKR"]
+    "0.70": ["BRA", "ARG", "IND", "TUR", "EGY", "PAK", "NGA", "IDN", "PHL", "VNM", "KEN", "UKR"]
   }
 }
