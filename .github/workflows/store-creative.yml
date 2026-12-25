@@ -1,0 +1,118 @@
+name: CalcCalc store creative assets
+
+# Mass-uploads all 32 languages' header-21x9.png and search-3x2.jpg (64 files)
+# into App Store Connect's Asset Library and assigns them to iOS 1.0 Prepare for Submission.
+# Uploads no build, screenshots, or metadata, and submits nothing for review.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/wonderful-lovelace-8o30sh
+    paths:
+      - .github/workflows/store-creative.yml
+
+concurrency:
+  group: calccalc-store-creative
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      APP_ID: tech.mander.calccalc
+      FASTLANE_SKIP_UPDATE_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Install fastlane
+        run: gem install fastlane --no-document
+
+      - name: Write the API key file
+        run: python3 scripts/asc-api-key.py "$RUNNER_TEMP/asc-key.json"
+
+      - name: Upload all 32 locales' Header & Search Results creative assets
+        run: |
+          mkdir -p fastlane "$RUNNER_TEMP/empty-shots" "$RUNNER_TEMP/empty-meta"
+          cat > fastlane/Fastfile <<'RUBY'
+          default_platform(:ios)
+          platform :ios do
+            lane :upload_creative do
+              api_key = app_store_connect_api_key(
+                key_id: ENV.fetch("ASC_KEY_ID"),
+                issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+                key_content: ENV.fetch("ASC_KEY_P8")
+              )
+              ref = Spaceship::ConnectAPI::AppAssetLibraryRefDatum.all.first
+              raise "No AppAssetLibraryRefDatum returned" unless ref
+
+              pick_group = lambda do |placement_type, target_w, target_h|
+                pt = ref.placement_types.find { |item| item["placementTypeId"] == placement_type }
+                raise "Placement type not found: #{placement_type}" unless pt
+                mappings = pt["specMappings"] || []
+                specs_by_id = {}
+                (ref.image_specs || []).each do |s|
+                  id = s["specId"] || s["id"]
+                  specs_by_id[id] = s if id
+                end
+                UI.message("#{placement_type} mappings: #{mappings.inspect}")
+                # Prefer a mapping whose image spec matches target dimensions; fall back to first mapping
+                match = mappings.find do |m|
+                  ids = Array(m["specIds"] || m["imageSpecIds"] || m["specId"])
+                  ids.any? do |sid|
+                    s = specs_by_id[sid]
+                    s && (s["width"] == target_w || s["maxWidth"] == target_w || s.inspect.include?(target_w.to_s))
+                  end
+                end
+                chosen = match || mappings.first
+                gid = chosen && (chosen["placementGroupId"] || chosen["id"])
+                raise "Could not determine placementGroupId for #{placement_type}" unless gid
+                UI.message("Selected #{placement_type} -> placement_group=#{gid}")
+                gid
+              end
+
+              header_group = pick_group.call("PRODUCT_PAGE_HEADER_ASSET", 3840, 1646)
+              search_group = pick_group.call("APP_STORE_SEARCH_RESULTS_ASSET", 3840, 2560)
+
+              assets = []
+              Dir.glob("store/creative/*/").sort.each do |dir|
+                locale = File.basename(dir)
+                next if locale == "art"
+                hdr = File.join(dir, "header-21x9.png")
+                srch = File.join(dir, "search-3x2.jpg")
+                assets << { locale: locale, path: File.expand_path(hdr), placement_type: "PRODUCT_PAGE_HEADER_ASSET", placement_group: header_group } if File.exist?(hdr)
+                assets << { locale: locale, path: File.expand_path(srch), placement_type: "APP_STORE_SEARCH_RESULTS_ASSET", placement_group: search_group } if File.exist?(srch)
+              end
+
+              UI.message("Uploading #{assets.length} creative assets across #{assets.map { |a| a[:locale] }.uniq.length} locales")
+
+              deliver(
+                api_key: api_key,
+                app_identifier: ENV.fetch("APP_ID"),
+                app_version: "1.0",
+                metadata_path: File.expand_path("#{ENV.fetch('RUNNER_TEMP')}/empty-meta"),
+                screenshots_path: File.expand_path("#{ENV.fetch('RUNNER_TEMP')}/empty-shots"),
+                creative_assets: assets,
+                skip_binary_upload: true,
+                skip_screenshots: true,
+                skip_metadata: true,
+                skip_app_version_update: true,
+                submit_for_review: false,
+                run_precheck_before_submit: false,
+                force: true
+              )
+            end
+          end
+          RUBY
+          fastlane ios upload_creative
+
+      - name: Remove the key file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/asc-key.json"
